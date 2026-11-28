@@ -1032,3 +1032,7 @@ details.clogd[open]>summary{margin-bottom:8px}
 .ptabs button{min-height:44px}.pshow-sq{min-height:44px}.pinfo{padding:0}.pinfo summary{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;list-style:none;cursor:pointer}.pinfo summary::-webkit-details-marker{display:none}.pinfo summary::before{content:'▸';color:#c9a24a;transition:transform .15s}.pinfo[open] summary::before{transform:rotate(90deg)}.pinfo>p{margin:0 12px 12px}.sqv-pan .btn{min-height:46px}
 .sqv-back{flex:none;width:44px;height:44px}.sqv-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sqv-pill{flex:none}.sqv-tag{font-size:clamp(9px,2.6vw,10px)}.sqv-buy.shine{animation-iteration-count:3}
 .sqv-pan .row .btn{flex:1 1 auto;min-width:0}.pintro{margin:8px 2px 0} /* критик 28.11, коло 2 */
+
+/* 28.11: Циклопеня — подарунок за гонку кланів, позначка в гонці */
+.gift-pet{display:block;width:128px;height:128px;object-fit:contain;margin:0 auto 6px;filter:drop-shadow(0 0 10px #ffb45a66) drop-shadow(0 4px 6px #000a)}
+.cr-pet .pet-ic{width:24px;height:24px;display:inline-block;vertical-align:middle;margin-right:2px}
