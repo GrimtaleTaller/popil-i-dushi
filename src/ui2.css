@@ -991,3 +991,4 @@ details.clogd[open]>summary{margin-bottom:8px}
 /* 28.11: Циклопеня — подарунок за гонку кланів, позначка в гонці */
 .gift-pet{display:block;width:128px;height:128px;object-fit:contain;margin:0 auto 6px;filter:drop-shadow(0 0 10px #ffb45a66) drop-shadow(0 4px 6px #000a)}
 .cr-pet .pet-ic{width:24px;height:24px;display:inline-block;vertical-align:middle;margin-right:2px}
+.sqlist{display:grid;gap:4px;margin:6px 0 4px}.sqlist>div{display:flex;align-items:center;gap:6px;font-size:13px}.sqlist .pet-ic{width:28px;height:28px}.sqlist .up{margin-left:auto;color:var(--good,#7fd67f);white-space:nowrap}.sqcard.on{border-color:#7fd6a666;box-shadow:0 0 0 1px #7fd6a633 inset} /* 28.11: Загін вихованців */
