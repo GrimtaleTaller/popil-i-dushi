@@ -987,3 +987,21 @@ details.clogd[open]>summary{margin-bottom:8px}
 .relw .relg{color:var(--gold);font-weight:600}
 /* 27.11: підказка про Печатку Вічності (будівлі, кування вічної, Болото) */
 .sealh{color:#7fe3e8;margin:6px 0 0}
+
+/* 28.11 (Влад): скіни героя — вікно «Скіни», значок колекції біля рівня, червона крапка на 👤 */
+.skg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 2px}
+.skc{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:4px;text-align:center;min-width:0}
+.skc.on{border-color:var(--gold);box-shadow:0 0 0 1px #f2c14e55,0 0 12px #f2c14e22}
+.skc.rdy{border-color:var(--green);box-shadow:0 0 12px #56c27133}
+.ski{aspect-ratio:1;background:radial-gradient(circle at 50% 62%,#2a2330,#141117 72%);border-radius:9px;display:grid;place-items:center;overflow:hidden}
+.ski img{width:94%;height:94%;object-fit:contain}
+.skc.lock .ski img{filter:grayscale(.5) brightness(.72)}
+.skc b{font-size:14px;line-height:1.2}
+.skc small{color:var(--mut);font-size:13px;line-height:1.25;min-height:32px}
+.skc .btn{width:100%;min-height:44px}
+.skp{height:8px;border-radius:5px;background:#ffffff14;overflow:hidden;margin:18px 0}.skp i{display:block;height:100%;background:linear-gradient(90deg,#c0563a,#f2c14e)}
+.skbi{width:16px;height:16px;vertical-align:-3px;margin-right:2px;filter:drop-shadow(0 0 2px #000)}
+.ski.skbig{width:160px;margin:0 auto 6px}
+.shski{float:right;width:64px;height:64px;margin:-4px -4px 4px 8px;border-radius:9px;background:radial-gradient(circle at 50% 62%,#2a2330,#141117 72%)}.shski img{width:100%;height:100%;object-fit:contain}
+.lvlw{position:relative}.lvlw .skb{position:absolute;left:24px;bottom:-9px;width:22px;height:22px;pointer-events:none;filter:drop-shadow(0 0 3px #000)}
+.lvlme.skdot{position:relative}.lvlme.skdot::after{content:'';position:absolute;top:-3px;right:-5px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
