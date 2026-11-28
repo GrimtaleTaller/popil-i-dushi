@@ -1028,3 +1028,6 @@ details.clogd[open]>summary{margin-bottom:8px}
 .sqv-pan .row{margin:0}.sqv-buy{border:0!important;background:linear-gradient(135deg,#f6cf62,#c98d1f)!important;color:#1a1408!important;font-weight:800}
 .sqv-buy.shine{height:52px;font-size:16px;background-image:linear-gradient(110deg,#f6cf62 0%,#c98d1f 40%,#fff0b8 50%,#c98d1f 60%,#f6cf62 100%)!important;background-size:460px 100%!important;animation:sqshine 2.8s linear infinite}
 @keyframes sqshine{0%{background-position:-200px 0}100%{background-position:260px 0}}
+.pshow-dup{margin-top:3px;font-size:11px;color:#cfc6d6;text-shadow:0 1px 3px #000}.pst small.g{display:block;color:#8fe3a8;font-size:10px;font-weight:700;line-height:1.2}.pst.no{opacity:1;background:#141117}.pst.no span{filter:grayscale(1);opacity:.5}.pst.no b{color:#b9afc2}.pst.no small.g{color:#7fae8f} /* критики 28.11: бонус у стрічці, контраст, повтори до зірки */
+.ptabs button{min-height:44px}.pshow-sq{min-height:36px}.pinfo{padding:0}.pinfo summary{display:block;padding:12px}.pinfo>p{margin:0 12px 12px}.sqv-pan .btn{min-height:46px}
+.sqv-back{flex:none;width:44px;height:44px}.sqv-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sqv-pill{flex:none}.sqv-tag{font-size:clamp(9px,2.6vw,10px)}.sqv-buy.shine{animation-iteration-count:3}
