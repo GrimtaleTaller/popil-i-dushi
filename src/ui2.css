@@ -987,3 +987,7 @@ details.clogd[open]>summary{margin-bottom:8px}
 .relw .relg{color:var(--gold);font-weight:600}
 /* 27.11: підказка про Печатку Вічності (будівлі, кування вічної, Болото) */
 .sealh{color:#7fe3e8;margin:6px 0 0}
+
+/* 28.11: Циклопеня — подарунок за гонку кланів, позначка в гонці */
+.gift-pet{display:block;width:128px;height:128px;object-fit:contain;margin:0 auto 6px;filter:drop-shadow(0 0 10px #ffb45a66) drop-shadow(0 4px 6px #000a)}
+.cr-pet .pet-ic{width:24px;height:24px;display:inline-block;vertical-align:middle;margin-right:2px}

@@ -235,6 +235,7 @@ function replayTick(dt){
   const [,who,d,cr]=R.res.ev[R.i++];
   if(who===0){B.m.hp-=d;anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');B.hp=Math.min(R.maxHp,B.hp+R.maxHp*0.02)}
   else if(who===2){B.m.hp-=d;anim('ms','hit');floatNum('🐺'+fmt(d),'crit','m')}
+  else if(who===6){B.m.hp-=d;anim('ms','hit');floatNum('👁️'+fmt(d),'crit','m')} // 28.11: Тупіт Циклопеняти
   else if(who===3){anim('ms','lunge-l');floatNum('👻 '+T('ev_dodge'),'','h')}
   else if(who===4){anim('ms','lunge-l');floatNum('🗿 '+T('ev_skin'),'','h')}
   else if(who===5){B.hp=d;floatNum('🔥 '+T('ev_rebirth'),'crit','h');anim('hs','hit')}
@@ -308,9 +309,11 @@ var wdUsd=null;function wdChip(u){if(u!=null)wdUsd=Number(u)||0;const c=$('wdChi
 const CIC_V=1,cIc=(n,c)=>`<img class="cic${c?' '+c:''}" src="assets/clan/${n}.webp?v=${CIC_V}" alt="" loading="lazy" decoding="async">`;
 const CIC_H={'🏦':'main','🗝️':'keys','🏗️':'castle','👥':'members','📜':'log','💬':'chat','⚒️':'forge'};
 const cDecor=h=>h.replace(/<h4>(🏦|🗝️|🏗️|👥|📜|💬|⚒️) /g,(m,e)=>'<h4 class="cih">'+cIc(CIC_H[e])+' ');
+const RACE_PET_TOP=[10,8,6,4,2]; // 28.11 (Влад): Циклопеня — першим N топ-5 кланів гонки (сервер: L.RACE_PET, 0083)
 var giftBusy=0;function giftShow(L){if(!L||!L.length)return;for(const g of L){if(queue.some(q=>q.tag==='gift'+g.id))continue;
- modal(`<div class="gift"><div class="gift-ic">🎁</div><h3>${T('gift_t')}</h3><div class="gift-tx">${esc(g.t).replace(/\n/g,'<br>')}</div>${g.ash?`<div class="gift-rw">⚱️ <b>${String(g.ash)}</b></div>`:''}<button class="btn pri" id="giftGo${g.id}">${g.ash?T('gift_claim_a',{a:String(g.ash)}):T('gift_claim')}</button></div>`,null,null,()=>{const b=$('giftGo'+g.id);if(b)b.onclick=()=>{if(giftBusy)return;giftBusy=1;b.disabled=true;
-  act('giftClaim',{id:g.id},r=>{haptic('heavy');if(r.out&&r.out.ash)toast(T('gift_got',{a:String(r.out.ash)}))}).then(()=>{giftBusy=0;if(queue[0]&&queue[0].tag==='gift'+g.id){queue.shift();showModal()}})}},'gift'+g.id)}} // невдача (мережа) — вікно закривається, подарунок прийде знову з наступним sync
+ const gp=g.pet&&PETIC[g.pet]; // 28.11: Циклопеня за гонку кланів (сервер race_pet_give) — текст мовою гравця
+ modal(gp?`<div class="gift"><img class="gift-pet" src="${petImg(g.pet,1)}" alt=""><h3>${T('gift_pet_t')}</h3><div class="gift-tx">${T('gift_pet_tx',{p:String(g.pl||1),n:String(RACE_PET_TOP[(g.pl||1)-1]||'')})}</div><button class="btn pri" id="giftGo${g.id}">${T('gift_pet_claim')}</button></div>`:`<div class="gift"><div class="gift-ic">🎁</div><h3>${T('gift_t')}</h3><div class="gift-tx">${esc(g.t).replace(/\n/g,'<br>')}</div>${g.ash?`<div class="gift-rw">⚱️ <b>${String(g.ash)}</b></div>`:''}<button class="btn pri" id="giftGo${g.id}">${g.ash?T('gift_claim_a',{a:String(g.ash)}):T('gift_claim')}</button></div>`,null,null,()=>{const b=$('giftGo'+g.id);if(b)b.onclick=()=>{if(giftBusy)return;giftBusy=1;b.disabled=true;
+  act('giftClaim',{id:g.id},r=>{haptic('heavy');if(r.out&&r.out.pet)toast(T(r.out.pet.isNew?'gift_pet_new':r.out.pet.star?'gift_pet_star':'gift_pet_dup',{s:String(r.out.pet.star||'')}));else if(r.out&&r.out.ash)toast(T('gift_got',{a:String(r.out.ash)}))}).then(()=>{giftBusy=0;if(queue[0]&&queue[0].tag==='gift'+g.id){queue.shift();showModal()}})}},'gift'+g.id)}} // невдача (мережа) — вікно закривається, подарунок прийде знову з наступним sync
 // 14.11 (Влад): «один телефон — одні нагороди» — другий акаунт з того самого телефона грає без нагород; попередження раз на день
 function twinShow(t){if(!t)return;const d=new Date().toISOString().slice(0,10);let k='';try{k=localStorage.getItem('gt_twin')||''}catch(e){}if(k===d)return;try{localStorage.setItem('gt_twin',d)}catch(e){}
  modal(`<div class="big">📱</div><h3>${T('twin_t')}</h3><p>${T('twin_d')}</p>`,T('ok'),null,null,'twin')}
@@ -944,6 +947,7 @@ function dngPlay(o){
   x.ev.forEach((e,k)=>{t+=step;const tt=t;at(tt,()=>{
    if(e[1]===0){fh-=e[2];hit('dvH','lunge-r');hit('dvM','hit');fl(fmt(e[2])+(e[3]?'!':''),e[3]?'crit':'','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'}
    else if(e[1]===2){fh-=e[2];hit('dvM','hit');fl('🐺'+fmt(e[2]),'crit','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'}
+   else if(e[1]===6){fh-=e[2];hit('dvM','hit');fl('👁️'+fmt(e[2]),'crit','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'} // 28.11: Тупіт
    else if(e[1]===3){hit('dvM','lunge-l');fl('👻 '+T('ev_dodge'),'','h')}
    else if(e[1]===4){hit('dvM','lunge-l');fl('🗿 '+T('ev_skin'),'','h')}
    else if(e[1]===5){hp=e[2];fl('🔥 '+T('ev_rebirth'),'crit','h');$('dvHh').style.width=Math.max(0,hp/o.heroHp*100)+'%'}
@@ -1104,7 +1108,7 @@ function renderWd(){const el=$('p-wd');
  el.querySelectorAll('[data-wdhand]').forEach(b=>b.onclick=()=>modal(`<p>${T('wd_hand_q',{id:b.dataset.wdhand})}</p>`,T('wd_hand'),()=>{api('wdTake',{id:+b.dataset.wdhand}).then(()=>api('wdAdmin')).then(r=>{wdAdm=r.out;dirty.wd=1;flush()}).catch(e=>toast(errT(e)))},null,'wdhand'+b.dataset.wdhand)); // 21.11: забрати в касира, тоді ✅ з хешем
 }
 // ---------- вихованці ----------
-const PETIC={wolf:'🐺',golem:'🗿',raven:'🐦‍⬛',owl:'🦉',ghost:'👻',phoenix:'🐦‍🔥'},PETS_ORD=['wolf','golem','raven','owl','ghost','phoenix'];
+const PETIC={wolf:'🐺',golem:'🗿',raven:'🐦‍⬛',owl:'🦉',ghost:'👻',phoenix:'🐦‍🔥',cyc:'👁️'},PETS_ORD=['wolf','golem','raven','owl','ghost','phoenix','cyc']; // 28.11: Циклопеня — лише за гонку кланів
 const SVG_SADDLE='<svg class="svi" viewBox="0 0 32 32"><path d="M4 13.5c3.5-4.5 8-6 12-6s8.5 1.5 12 6c-1.4 2.2-3.6 3-6 3.4-.4 3-2.6 5.6-6 5.6s-5.6-2.6-6-5.6c-2.4-.4-4.6-1.2-6-3.4z" fill="#8a5a33" stroke="#2b2f36" stroke-width="1.4" stroke-linejoin="round"/><path d="M5.3 13.4c3.2-3.7 7-4.9 10.7-4.9v12.8c-2.8 0-4.5-2.3-4.8-5-2.6-.3-4.6-1-5.9-2.9z" fill="#b07a45"/><path d="M10 16.9c1.8.5 4 .7 6 .7s4.2-.2 6-.7" fill="none" stroke="#2b2f36" stroke-width="1.1" opacity=".55" stroke-dasharray="1.6 1.3"/><path d="M11 21.5v4.5M21 21.5v4.5" stroke="#6b4a2a" stroke-width="1.6"/><path d="M8.5 25.5h5v3.5h-5zM18.5 25.5h5v3.5h-5z" fill="#9aa4b0" stroke="#2b2f36" stroke-width="1.2" stroke-linejoin="round"/><circle cx="16" cy="11" r="1.6" fill="#b98a3e" stroke="#2b2f36" stroke-width="1"/></svg>',SVG_PARM='<svg class="svi" viewBox="0 0 32 32"><path d="M3 9.5 9 6h14l6 3.5-1.5 9.5c-3.3 1-7 1.5-11.5 1.5S7.8 20 4.5 19z" fill="#9aa4b0" stroke="#2b2f36" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.3 6.8H16v12.9c-4.2 0-7.6-.5-10.7-1.4L4 10z" fill="#c9d0d8"/><path d="M16 6v14.5M4.2 13.5c3.7 1 7.6 1.5 11.8 1.5s8.1-.5 11.8-1.5" fill="none" stroke="#2b2f36" stroke-width="1.2" opacity=".55"/><path d="M6 20.5l-1 6h4.5l1-5.3M26 20.5l1 6h-4.5l-1-5.3" fill="#8a5a33" stroke="#2b2f36" stroke-width="1.2" stroke-linejoin="round"/><g fill="#b98a3e" stroke="#2b2f36" stroke-width=".8"><circle cx="9" cy="10" r="1.1"/><circle cx="23" cy="10" r="1.1"/><circle cx="12" cy="17" r="1.1"/><circle cx="20" cy="17" r="1.1"/></g></svg>',SVG_PHELM='<svg class="svi" viewBox="0 0 32 32"><path d="M5 4l5 6M27 4l-5 6" stroke="#2b2f36" stroke-width="3.6" stroke-linecap="round"/><path d="M5 4l5 6M27 4l-5 6" stroke="#c9d0d8" stroke-width="1.6" stroke-linecap="round"/><path d="M16 7c-6 0-9.5 4-9.5 9 0 3 1.2 5.5 3.5 7.5L16 29l6-5.5c2.3-2 3.5-4.5 3.5-7.5 0-5-3.5-9-9.5-9z" fill="#9aa4b0" stroke="#2b2f36" stroke-width="1.4" stroke-linejoin="round"/><path d="M16 7.7c-5.3 0-8.7 3.6-8.7 8.3 0 2.8 1.1 5 3.2 6.9L16 28z" fill="#c9d0d8"/><path d="M10 15.5h4.3v2.4H10zM17.7 15.5H22v2.4h-4.3z" fill="#16181d"/><path d="M16 8v20" stroke="#2b2f36" stroke-width="1.1" opacity=".5"/><path d="M13 22.5h6" stroke="#2b2f36" stroke-width="1.2" opacity=".6"/></svg>';
 const PGSLOTS=['saddle','parmor','phelmet'],PGIC={saddle:SLOTIMG('saddle'),parmor:SLOTIMG('parmor'),phelmet:SLOTIMG('phelmet')};let pgCat=false,pgLv=0,pgLvFor='';const pgCost=l=>({mat:Math.min(2,Math.floor(l/10)),matN:10+l,shards:30*l}); // як pgearCost на сервері
 
@@ -1122,11 +1126,11 @@ function petFighter(){const e=$('petf');if(!e)return;const P=G&&G.pet;if(P&&P.ac
 const pstMax=()=>(((V.pet||{}).cfg||{}).storeMax)||15;
 function pstCard(P){const st=P.st||[],m=pstMax();if(!st.length)return '';const g={};for(const x of st)g[x.sp]=(g[x.sp]||0)+1;
  return `<div class="card"><h4>🐾 ${T('pst_t',{n:st.length,m})}</h4><p class="hint">${T('pst_hint')}</p>${st.length>=m?`<p class="hint" style="color:var(--gold)">⚠️ ${T('pst_full')}</p>`:''}`+
-  Object.keys(g).map(sp=>{const nb=st.filter(x=>x.sp===sp&&x.b).length;return `<div class="item"><div class="ic">${petIc(sp,0,1)}</div><div class="info"><div class="nm">${T('pet_'+sp)}${g[sp]>1?' ×'+g[sp]:''}</div><div class="sub">${T('pst_sub')}${nb?' · '+T('pst_sub_b',{n:nb}):''}</div></div><div class="acts"><button class="btn" data-pss="${sp}">⚖️ ${T('mkt_put')}</button></div></div>`}).join('')+'</div>'} // 24.11 (Влад): з Лігва — на ринок
+  Object.keys(g).map(sp=>{const nb=st.filter(x=>x.sp===sp&&x.b).length;return `<div class="item"><div class="ic">${petIc(sp,0,1)}</div><div class="info"><div class="nm">${T('pet_'+sp)}${g[sp]>1?' ×'+g[sp]:''}</div><div class="sub">${T('pst_sub')}${nb?' · '+T('pst_sub_b',{n:nb}):''}${sp==='cyc'?' · '+T('pet_race_only'):''}</div></div>${sp==='cyc'?'':`<div class="acts"><button class="btn" data-pss="${sp}">⚖️ ${T('mkt_put')}</button></div>`}</div>`}).join('')+'</div>'} // 24.11 (Влад): з Лігва — на ринок
 function renderPet(){const P=G.pet||{list:{},act:null,eggs:{c:0,r:0},inc:null,fn:0},D=V.pet||{},I=D.info||{},C=D.cfg||{},now=Date.now();
  let h='';const a=P.act&&P.list[P.act];
  if(a){const sp=P.act,b=(D.defs||{})[sp]||{},bv=(I.bonus||{})[sp]||0,nx=I.next,f=petEvoN(a.l);
-  h+=`<div class="card petcard"><div class="petmain">${petFrame(sp,a.l,a.s,1)}<div><h4>${T('pet_'+sp)} · ${T('pet_form',{f:ROM[f]})}</h4><div>${stars(a.s)} · ${T('lvl',{n:a.l})}/${C.maxLvl||30}</div><div class="up">${T('petb_'+b.b,{v:bv})}</div><div class="sub">${a.s<5?T('pet_dups',{d:a.d,n:C.dupStar||2}):T('pet_maxstar')}</div></div></div>`;
+  h+=`<div class="card petcard"><div class="petmain">${petFrame(sp,a.l,a.s,1)}<div><h4>${T('pet_'+sp)} · ${T('pet_form',{f:ROM[f]})}</h4><div>${stars(a.s)} · ${T('lvl',{n:a.l})}/${C.maxLvl||30}</div><div class="up">${T('petb_'+b.b,{v:bv})}</div>${sp==='cyc'?`<div class="sub">🏁 ${T('pet_race_only')}</div>`:''}<div class="sub">${a.s<5?T('pet_dups',{d:a.d,n:C.dupStar||2}):T('pet_maxstar')}</div></div></div>`;
   if(nx){const ok=((G.mats||[])[nx.mat]||0)>=nx.matN&&G.shards>=nx.shards&&G.cat>=nx.cat;
    h+=`<p class="hint">${nx.cat?T('pet_evo_hint',{f:ROM[f+1]}):T('pet_feed_hint')}</p>${needRows([['⛏️',T('gem_mm_mat',{m:MATN[nx.mat]}),nx.matN,(G.mats||[])[nx.mat]||0],['🔩',T('gem_mm_sh'),nx.shards,G.shards||0],...(nx.cat?[['💎',T('need_cat'),nx.cat,G.cat||0]]:[])])}<div class="row"><button class="btn pri" id="pFeed" data-m="${nx.mat}" data-n="${nx.matN}" ${ok?'':'disabled'}>${nx.cat?T('pet_evo_btn'):T('pet_feed')}</button>${nx.cat?'':`<button class="btn" id="pFeedM" ${ok?'':'disabled'}>${T('pet_feed_max')}</button>`}</div>`}
   else h+=`<p class="hint">${T('max_reached')}</p>`;
@@ -1568,7 +1572,7 @@ function cgCard(C){ // 18.11 (Влад): внески в казну по гра�
  </div>`}
 // ===== Печера Циклопа (з 23.11): загони клану, гонка кланів =====
 let cycData=null,cycBusy=0;
-const PETE={wolf:'🐺',golem:'🗿',raven:'🐦‍⬛',owl:'🦉',ghost:'👻',phoenix:'🔥'};
+const PETE={wolf:'🐺',golem:'🗿',raven:'🐦‍⬛',owl:'🦉',ghost:'👻',phoenix:'🔥',cyc:'👁️'};
 function cycDo(a,args,cb){return act(a,args,r=>{if(r.out&&r.out.live!==undefined)cycData=r.out;else cycData=null;dirty.clan=1;if(cb)cb(r)})}
 function cycRes(f,mine){if(!f||!f.res)return;if(f.id)cyfMark(f.id);
  const rows=f.res.map(x=>`<div><span>${PETE[x.pet]||'👤'} ${esc(x.name)} <small style="opacity:.6">${T('stage',{n:x.st})}</small></span><b>${x.t>=60?'✓':'💀'} ${x.t} ${T('cyc_s')} · ${fmt(Math.round(x.pts))}</b></div>`).join('');
@@ -1835,9 +1839,10 @@ function crHtml(C){
  let h=`<div class="card"><h4 style="display:flex;align-items:center;gap:8px"><span style="flex:1">🏁 ${T('cyc_race')} <small class="hint">· ${wl}</small></span>${rb}</h4>`;
  h+=D.place?`<p><b>${T('cr_place',{p:D.place,n:D.n,v:fmt(D.v)})}</b>${D.bank?` · <span style="color:var(--gold)">${T('cr_bank',{a:D.bank})}</span>`:''}</p>${D.pa?`<p class="sub">🎁 ${T(D.place===1?'cr_pa1':D.place<=5?'cr_pa5':'cr_pa',{a:D.pa,m:D.min})}</p>`:''}`:`<p class="hint">${T('cr_noplace')}</p>`;
  h+=`<p class="sub">⏳ ${T('prize_reset',{t:T('dhm',{d:dd,h:hh,m:mm})})}</p><p class="hint">${T('cr_h',{n:D.top,m:D.min})}</p>`;
+ const pN=D.place>=1&&D.place<=5?RACE_PET_TOP[D.place-1]:0; h+=`<p class="sub cr-pet">${petIc('cyc',0,1)} ${T('cr_pet',{m:D.min})}${pN?` <b>${T('cr_pet_n',{n:pN})}</b>`:''}</p>`; // 28.11: Циклопеня найактивнішим топ-5
  if(D.x)h+=`<p class="hint">${T('cr_x')}</p>`;
  const R=D.rows||[];
- h+=R.length?'<div class="rank">'+R.map(r=>(r.rn===D.top+1?`<div style="justify-content:center;opacity:.7"><small>── ${T('cr_out',{n:D.top})} ──</small></div>`:'')+`<div class="${r.me?'me':''}"${r.top?'':' style="opacity:.6"'}><b>${r.rn<=3&&r.s>0?['🥇','🥈','🥉'][r.rn-1]:r.rn}</b><span>${esc(r.name)}${r.me?` <small>(${T('you')})</small>`:''}<br>${pts(r)}</span><i>${fmt(r.s)}${r.top?' ✅':''}${r.pz?' 🎁':''}</i></div>`).join('')+'</div>':`<p class="hint">${T('cr_none')}</p>`;
+ h+=R.length?'<div class="rank">'+R.map(r=>(r.rn===D.top+1?`<div style="justify-content:center;opacity:.7"><small>── ${T('cr_out',{n:D.top})} ──</small></div>`:'')+`<div class="${r.me?'me':''}"${r.top?'':' style="opacity:.6"'}><b>${r.rn<=3&&r.s>0?['🥇','🥈','🥉'][r.rn-1]:r.rn}</b><span>${esc(r.name)}${r.me?` <small>(${T('you')})</small>`:''}<br>${pts(r)}</span><i>${fmt(r.s)}${r.top?' ✅':''}${r.pz?' 🎁':''}${pN&&r.pz&&r.rn<=pN?' 👁️':''}</i></div>`).join('')+'</div>':`<p class="hint">${T('cr_none')}</p>`;
  if(D.cut)h+=`<p class="hint">${T('cr_cut',{n:D.top,v:fmt(D.cut)})}</p>`;
  if((D.wait||[]).length)h+=`<p class="sub" style="margin-top:10px">${T('cr_wait_t')}</p><div class="rank">${D.wait.map(w=>`<div class="${w.me?'me':''}" style="opacity:.75"><b>⏳</b><span style="white-space:normal">${esc(w.name)}${w.me?` <small>(${T('you')})</small>`:''}<br>${pts(w)}<br><small style="opacity:.65">${T('cr_from',{d:dt(w.at)})}</small></span><i>${fmt(w.s)}${w.pz?' 🎁':''}</i></div>`).join('')}</div>`;
  if((D.late||[]).length)h+=`<p class="sub" style="margin-top:10px">${T('cr_late_t')}</p><p class="hint">${D.late.map(w=>`${w.me?'<b>':''}${esc(w.name)}${w.me?'</b>':''}`).join(', ')}</p>`;
@@ -2249,8 +2254,8 @@ function renderWb(){
 }
 let wbCdT=0;const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1e3));return Math.floor(ms/60)+':'+String(ms%60).padStart(2,'0')};
 function wbResult(o){
- const hits=o.ev.filter(e=>e[1]===0||e[1]===2);
- modal(`<div class="sbr"><img class="sbr-b" src="assets/boss/upyr_poster.jpg?v=1" alt=""><div class="sbr-h">${hits.map((e,i)=>`<i class="sbr-n ${e[3]?'cr':''} ${e[1]===2?'bt':''}" style="animation-delay:${0.15+i*0.35}s">${e[1]===2?T('sbx_bite')+' ':''}${e[3]?T('sbx_crit')+' ':''}${fmt(e[2])}</i>`).join('')}</div></div>
+ const hits=o.ev.filter(e=>e[1]===0||e[1]===2||e[1]===6); // 6 — Тупіт Циклопеняти (28.11)
+ modal(`<div class="sbr"><img class="sbr-b" src="assets/boss/upyr_poster.jpg?v=1" alt=""><div class="sbr-h">${hits.map((e,i)=>`<i class="sbr-n ${e[3]?'cr':''} ${e[1]===2||e[1]===6?'bt':''}" style="animation-delay:${0.15+i*0.35}s">${e[1]===2?T('sbx_bite')+' ':e[1]===6?T('sbx_stomp')+' ':''}${e[3]?T('sbx_crit')+' ':''}${fmt(e[2])}</i>`).join('')}</div></div>
   <h3>${T('sbx_res',{d:fmt(o.dmg)})}</h3>${o.boss&&o.boss.killed?`<p class="sbr-k">☠️ ${T('sbx_kill_me')}</p>`:''}<p class="sbr-c">${chestIc(o.chest&&o.chest.g)} ${T('chest_'+((o.chest&&o.chest.g)||2))} · ${T('lvl',{n:o.chest?o.chest.il:G.lvl})}</p>${o.paid?`<p class="hint">${RIS('ash')}−${o.paid}</p>`:''}`,T('ok'));
  haptic('heavy');
 }

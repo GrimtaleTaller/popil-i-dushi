@@ -78,7 +78,7 @@
     const el = document.createElement('div'); el.className = 'cfx';
     el.innerHTML = `<div class="g"><div class="top"><b>👁️ ${T('cyc_t')} · ${T('cyc_d' + f.d)}</b><span class="pill" data-k="ck">⏳ ${TIME} ${T('cyc_s')}</span></div>
 <div class="tb"><i data-k="tb"></i></div>
-<div class="bf">${[B.skin && T('cfx_skin', { n: B.skin }), B.dodge && T('cfx_dodge_b', { n: Math.round(B.dodge) }), B.sight && T('cfx_sight', { n: Math.round(B.sight) }), B.bite && T('cfx_bite', { n: Math.round(B.bite) }), B.rebirth && T('cfx_reb', { n: Math.round(B.rebirth) }), B.loot && T('cfx_loot', { n: Math.round(B.loot) })].filter(Boolean).map((x) => `<span>${x}</span>`).join('')}</div>
+<div class="bf">${[B.skin && T('cfx_skin', { n: B.skin }), B.dodge && T('cfx_dodge_b', { n: Math.round(B.dodge) }), B.sight && T('cfx_sight', { n: Math.round(B.sight) }), B.bite && T('cfx_bite', { n: Math.round(B.bite) }), B.rebirth && T('cfx_reb', { n: Math.round(B.rebirth) }), B.loot && T('cfx_loot', { n: Math.round(B.loot) }), B.stomp && T('cfx_stomp_b', { n: Math.round(B.stomp) }), B.kin && T('cfx_kin')].filter(Boolean).map((x) => `<span>${x}</span>`).join('')}</div>
 <div class="ar" data-k="ar" style="background-image:url(assets/cyc/arena.jpg?v=${V})"><div class="tot">⚔️ ${T('cfx_tot')}<b data-k="tot">0</b></div>
 <div class="cy hide" data-k="cy"><img data-k="ci" src="assets/cyc/idle.webp?v=${V}" alt=""></div><div class="eye" data-k="eye"></div>
 <div class="fx" data-k="fx"></div><div class="bn" data-k="bn"></div><div class="dk" data-k="dk"></div></div>
@@ -101,7 +101,7 @@
     const hitOn = (h) => { const [i, v, r] = h; if (v < 0) { tag(i, T('cfx_dodge'), '#b8e6ff'); return; } card(i); hp(i, r); tag(i, '−' + fmt(v), '#ff6b78'); };
     function apply(e) {
       const [kd, et] = e;
-      if (kd === 'a') { const s = e[2].reduce((a, v) => a + v, 0); tot += s; if (s > 0) float(58 + Math.random() * 14, 20 + Math.random() * 14, '+' + fmt(s) + (e[4] ? ' 🐺' : ''), !!e[3]);
+      if (kd === 'a') { const s = e[2].reduce((a, v) => a + v, 0); tot += s; if (s > 0) float(58 + Math.random() * 14, 20 + Math.random() * 14, '+' + fmt(s) + (e[4] ? ' 🐺' : '') + (e[5] ? ' 👁️' : ''), !!e[3]); // e[5] — тупіт Циклопеняти (28.11)
         e[2].forEach((v, i) => { if (v > 0) slash((e[3] >> i) & 1); if ((e[4] >> i) & 1) { const p = M[i] && M[i].querySelector('.pe'); if (p) { p.classList.remove('go'); void p.offsetWidth; p.classList.add('go'); } } });
         q('tot').textContent = fmt(tot); }
       else if (kd === 's') { const i = e[2]; cy.classList.remove('idle'); cy.classList.add(i < R.length / 2 - 0.5 ? 'l' : i > R.length / 2 - 0.5 ? 'r' : 'up'); pose('swing', 260); later(120, () => hitOn([i, e[3], e[4]])); }
