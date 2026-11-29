@@ -2268,7 +2268,7 @@ function renderWb(){
  const go=()=>act('wbAttack',{pay:kind==='ash',...(kind==='ash'?{p:W.price}:{}),...(W.cer?{lv:cerLvOf(W)}:{})},r=>{const o=r.out;wbResult(o);wbArtFix();setTimeout(()=>{wbData=null;dirty.wboss=1;flush()},1800)}); // 29.11: Цербер — з рівнем лютості
  $('wbHit').onclick=()=>kind==='ash'?modal(`<div class="big">${RIC('ash')}</div><p>${T('sbx_ash_ask',{p:fmt(W.price),n:W.paidLeft})}</p>`,T('sbx_go_ash',{p:fmt(W.price)}),go):go();
 }
-(function(){const s=document.createElement('script');s.src='src/cerfx.js?v=2';s.async=true;s.onload=()=>{try{dirty.wboss=1;dirty.log=1;flush()}catch(e){}};document.head.appendChild(s)})(); // 29.11: модуль і тексти Цербера вантажимо звідси, без рядка в index.html (критик: нічні злиття губили рядок)
+(function(){const s=document.createElement('script');s.src='src/cerfx.js?v=3';s.async=true;s.onload=()=>{try{dirty.wboss=1;dirty.log=1;flush()}catch(e){}};document.head.appendChild(s)})(); // 29.11: модуль і тексти Цербера вантажимо звідси, без рядка в index.html (критик: нічні злиття губили рядок)
 let cerLv=0;const cerLvOf=W=>{const C=W.cer;if(!cerLv||cerLv<C.min||cerLv>C.max)cerLv=C.lv;return cerLv}; // 29.11: обраний рівень лютості (за замовчуванням — останній з сервера)
 let wbCdT=0;const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1e3));return Math.floor(ms/60)+':'+String(ms%60).padStart(2,'0')};
 function wbResult(o){

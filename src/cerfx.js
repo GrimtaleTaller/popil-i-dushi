@@ -188,7 +188,7 @@ ${EYES.map(([x, y]) => `<div class="ey" style="left:${x}%;top:${y}%"></div>`).jo
     const tag = (s, col) => { const g = q('tg'); g.textContent = s; g.style.color = col; g.classList.add('on'); later(800, () => g.classList.remove('on')); };
     const hurtFx = () => { hc.classList.remove('hit'); void hc.offsetWidth; hc.classList.add('hit'); };
     const setHp = (x) => { hpNow = Math.max(0, Math.min(1, x)); q('hp').style.width = hpNow * 100 + '%'; hc.classList.toggle('lo', hpNow < 0.3); q('hs').textContent = '❤️ ' + fmt(Math.round((r.hp || 0) * hpNow)); };
-    const score = (tt) => { q('pt').textContent = fmt(Math.round(lv * (Math.min(tt, END) + Math.min(w, tt) + tr) / (o.pts || 6))); };
+    const score = (tt) => { q('pt').textContent = fmt(Math.round(lv * (Math.min(tt, END) + Math.min(w, tt) + Math.min(tr, o.trickMax || 30)) / (o.pts || 6))); }; // прийоми — не більше межі сервера
     const trick = (v, kd) => { tr += v; const d = document.createElement('div'); d.textContent = `+${n1(v)} ${T('cer_wnd')} · ${T('cer_tk_' + kd)}`; q('tk').appendChild(d); setTimeout(() => d.remove(), 1800); };
     const biteAt = (hd) => { const b = document.createElement('div'); b.className = 'bt'; b.style.left = HEAD[hd][0] + '%'; b.style.top = HEAD[hd][1] + '%'; fx.appendChild(b); setTimeout(() => b.remove(), 430); };
     const HD = ['fire', 'stone', 'shadow'];
@@ -196,8 +196,8 @@ ${EYES.map(([x, y]) => `<div class="ey" style="left:${x}%;top:${y}%"></div>`).jo
       const kd = e[0];
       if (kd === 'h') { const d = +e[2], f = +e[3]; if (ref > 0) w += Math.min(1, d / ref); slash(f & 1); float(48 + Math.random() * 16, 12 + Math.random() * 16, (f & 1 ? T('sbx_crit') + ' ' : '') + fmt(d) + (f & 2 ? ' 🐺' : '') + (f & 4 ? ' 👊' : ''), f & 1 ? 'c' : f & 8 ? 'g' : ''); }
       else if (kd === 'b') { const v = +e[2], tri = +e[4], hd = tri ? HD[tri - 1] : HD[nb++ % 3]; biteAt(hd); if (tri === 1) ban(T('cer_tri'), 900);
-        if (v === -1) tag(T('cfx_dodge'), '#b8e6ff'); else if (v === -2) tag('🛡 ' + T('cer_tk_skin'), '#e9dcc4'); else { later(110, () => { hurtFx(); setHp(+e[3]); tag('−' + fmt(v), '#ff6b78'); }); } }
-      else if (kd === 'f') { const f = document.createElement('div'); f.className = 'fl'; fx.appendChild(f); setTimeout(() => f.remove(), 900); shake(); ban(T('cer_breath'), 900); later(200, () => { hurtFx(); setHp(+e[3]); tag('🔥 −' + fmt(+e[2]), '#ffb36b'); }); }
+        if (v === -1) tag(T('cfx_dodge'), '#b8e6ff'); else if (v === -2) tag('🛡 ' + T('cer_tk_skin'), '#e9dcc4'); else { setHp(+e[3]); hurtFx(); tag('−' + fmt(v), '#ff6b78'); } } // здоров'я — одразу, щоб відродження Фенікса не «перекрилось» відкладеним ударом (критик 29.11)
+      else if (kd === 'f') { const f = document.createElement('div'); f.className = 'fl'; fx.appendChild(f); setTimeout(() => f.remove(), 900); shake(); ban(T('cer_breath'), 900); setHp(+e[3]); hurtFx(); tag('🔥 −' + fmt(+e[2]), '#ffb36b'); }
       else if (kd === 'r') { setHp(+e[2]); const fi = document.createElement('div'); fi.className = 'fi'; hc.appendChild(fi); setTimeout(() => fi.remove(), 1100); ban(`${T('cer_reborn')}<small>${T('cfx_reborn_s', { p: Math.round(+e[2] * 100) })}</small>`, 1500); }
       else if (kd === 'x') { hc.classList.add('dd'); setHp(0); }
       else if (kd === 'p') trick(+e[2], e[3]);
