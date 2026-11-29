@@ -860,7 +860,7 @@ function swampCard(){
 }
 // 23.11 (Влад «А»): скільки очок Жнив дає похід — та сама таблиця, що на сервері (ZH_DNG у logic.ts): [на скільки тирів нижче найвищого][складність]
 const ZH_DNG_C=[[10,13,16],[8,10,12],[5,6,8],[2,3,4]];
-function zhDngLine(t,d){const Z=V&&V.zh;if(!Z||!Z.live)return'';const mx=Math.max((G.dng&&G.dng.max)||0,t),b=(ZH_DNG_C[mx-t]||[])[Math.min(3,Math.max(1,d))-1]||0;
+function zhDngLine(t,d){const Z=V&&V.zh;if(!Z||!Z.live||wGap())return''; // 29.11 (критики): у вікні після закриття тижня очок немаєconst mx=Math.max((G.dng&&G.dng.max)||0,t),b=(ZH_DNG_C[mx-t]||[])[Math.min(3,Math.max(1,d))-1]||0;
  if(!b)return `<div class="sub dzh off">${RIS('zh')} ${T('dzh_zero',{t:mx,f:Math.max(1,mx-3)})}</div>`;
  const x2=Z.x2==='dng',over=Z.c&&Z.norm&&Z.norm.dng&&(Z.c.dng||0)>=Z.norm.dng[0];
  return `<div class="sub dzh">${RIS('zh')} ${T('dzh_pts',{n:b*(x2?2:1)})}${x2?' · '+T('dzh_x2'):''}${over?' · '+T('dzh_over'):''}</div>`}
@@ -1633,13 +1633,14 @@ function cycHtml(){const D=cycData;
  if(!D){if(!cycBusy){cycBusy=1;api('cycInfo').then(r=>{cycData=r.out;dirty.clan=1;flush()}).catch(e=>toast(errT(e))).finally(()=>{cycBusy=0})}return `<div class="empty">${T('loading')}</div>`}
  if(!D.live)return `<div class="card"><h4>👁️ ${T('cyc_t')}</h4><p class="hint">${T('cyc_soon')}</p></div>`;
  if(!D.clan||!D.atk)return `<div class="card"><h4>👁️ ${T('cyc_t')}</h4><p class="hint">${T('cyc_noclan')}</p></div>`; // вийшов з клану при відкритій вкладці (критик 21.11)
- let h=`<div class="card cyc"><div class="dd-art" style="background-image:url(assets/cyc/cave.jpg?v=1)"></div><h4>👁️ ${T('cyc_t')}</h4><p class="hint">${T('cyc_lore')}</p><p class="sub">${T('cyc_me',{l:D.lead,lm:D.leadMax,n:D.dn,nm:D.dayMax,p:fmt(Math.round(D.pts))})}</p>`;
+ const gp=wGap(); // 29.11 (критики): вікно після закриття тижня — загони не збираються
+ let h=wGapCard()+`<div class="card cyc"><div class="dd-art" style="background-image:url(assets/cyc/cave.jpg?v=1)"></div><h4>👁️ ${T('cyc_t')}</h4><p class="hint">${T('cyc_lore')}</p><p class="sub">${T('cyc_me',{l:D.lead,lm:D.leadMax,n:D.dn,nm:D.dayMax,p:fmt(Math.round(D.pts))})}</p>`;
  if(D.young)h+=`<p class="dn">${T('cyc_young')}</p>`;
- const inP=(D.open||[]).some(p=>p.me),can=!D.young&&!inP&&D.lead<D.leadMax&&D.dn<D.dayMax;
+ const inP=(D.open||[]).some(p=>p.me),can=!gp&&!D.young&&!inP&&D.lead<D.leadMax&&D.dn<D.dayMax;
  h+=`<div class="cyc-d">${[1,2,3].map(d=>`<button class="btn${d===2?' pri':''}" data-cyo="${d}" ${can&&!busy?'':'disabled'}><b>${T('cyc_d'+d)}</b><small>${T('cyc_dh',{a:D.atk[d-1],p:D.ptsMul[d-1]})}</small><small>🧰${D.ch[d-1][0]} ${T('chest_'+D.ch[d-1][1])} · ⛏️${D.mat[d-1]} · ${T('r_ess')} ${Math.round(D.ess[d-1]*100)}%</small></button>`).join('')}</div>
  <p class="hint">${T('cyc_how',{a:D.min,b:D.max,l:D.leadMax,m:Math.round(D.ttl/60),n:D.dayMax})}</p></div>`;
  h+=`<div class="card"><h4>⚔️ ${T('cyc_open')}</h4>`+((D.open||[]).length?(D.open||[]).map(p=>{const left=Math.max(0,p.until-Date.now());
-  return `<div class="item cyc-p"><div class="info"><div class="nm">${T('cyc_d'+p.d)} · ${p.members.length}/${D.max} · ⏳${Math.ceil(left/6e4)} ${T('cyc_min')}</div>${p.members.map(m=>`<div class="sub">${m.id===p.leader?'👑':'👤'} ${PETE[m.pet]||''} ${esc(m.name)} · ${T('lvl',{n:m.lvl})} · ${T('stage',{n:m.st})}${p.mine&&m.id!==p.leader?` <button class="btn" style="padding:1px 7px;min-height:0;font-size:11px;line-height:1.5;margin-left:6px;vertical-align:middle" data-cyk="${p.id}" data-cykp="${m.id}" title="${T('cyc_kick')}" ${busy?'disabled':''}>❌</button>`:''}</div>`).join('')}</div><div class="acts">${p.me?(p.mine?`<button class="btn pri" data-cys="${p.id}" ${p.members.length>=D.min&&!busy?'':'disabled'}>⚔️ ${T('cyc_go')}</button>`:'')+`<button class="btn" data-cyl="${p.id}">✖</button>`:`<button class="btn pri" data-cyj="${p.id}" ${!D.young&&!inP&&!p.kicked&&D.dn<D.dayMax&&p.members.length<D.max&&!busy?'':'disabled'}>${p.kicked?T('cyc_kicked_b'):T('cyc_join')}</button>`}</div></div>`}).join(''):`<p class="hint">${T('cyc_none')}</p>`)+'</div>';
+  return `<div class="item cyc-p"><div class="info"><div class="nm">${T('cyc_d'+p.d)} · ${p.members.length}/${D.max} · ⏳${Math.ceil(left/6e4)} ${T('cyc_min')}</div>${p.members.map(m=>`<div class="sub">${m.id===p.leader?'👑':'👤'} ${PETE[m.pet]||''} ${esc(m.name)} · ${T('lvl',{n:m.lvl})} · ${T('stage',{n:m.st})}${p.mine&&m.id!==p.leader?` <button class="btn" style="padding:1px 7px;min-height:0;font-size:11px;line-height:1.5;margin-left:6px;vertical-align:middle" data-cyk="${p.id}" data-cykp="${m.id}" title="${T('cyc_kick')}" ${busy?'disabled':''}>❌</button>`:''}</div>`).join('')}</div><div class="acts">${p.me?(p.mine?`<button class="btn pri" data-cys="${p.id}" ${p.members.length>=D.min&&!busy&&!gp?'':'disabled'}>⚔️ ${T('cyc_go')}</button>`:'')+`<button class="btn" data-cyl="${p.id}">✖</button>`:`<button class="btn pri" data-cyj="${p.id}" ${!gp&&!D.young&&!inP&&!p.kicked&&D.dn<D.dayMax&&p.members.length<D.max&&!busy?'':'disabled'}>${p.kicked?T('cyc_kicked_b'):T('cyc_join')}</button>`}</div></div>`}).join(''):`<p class="hint">${T('cyc_none')}</p>`)+'</div>';
  if((D.done||[]).length)h+=`<div class="card"><h4>📜 ${T('cyc_last')}</h4>`+D.done.map(x=>`<div class="item"><div class="info"><div class="nm">${T('cyc_d'+x.d)}${x.me?' · '+T('you'):''}</div><div class="sub">${x.res?x.res.res.map(r=>esc(r.name)+' '+fmt(Math.round(r.pts))).join(' · '):''}</div></div><div class="acts"><button class="btn" data-cyr="${x.id}">👁️</button></div></div>`).join('')+'</div>';
  h+=`<div class="card"><h4>🏆 ${T('cyc_race')}</h4><p class="hint">${T('cyc_race_h')}</p>`+((D.race||[]).length?'<div class="rank">'+D.race.map(r=>`<div class="${r.me?'me':''}"><b>${r.place<=3?['🥇','🥈','🥉'][r.place-1]:r.place}</b><span>${esc(r.name)} <small style="opacity:.6">👥${r.n}</small></span><i>${fmt(r.pts)}</i></div>`).join('')+'</div>':`<p class="hint">${T('cyc_race_none')}</p>`)+'</div>';
  return h}
@@ -1674,7 +1675,7 @@ function renderClan(){
  if(C.clan.desc)cdH+=`<div class="cdesc${C.role==='leader'?' ed':''}">📜 ${esc(C.clan.desc).replace(/\n/g,'<br>')}${C.role==='leader'?`<button class="cdesced" id="cDescEd" aria-label="${T('clan_desc_t')}">✏️</button>`:''}</div>`; // 14.11 (Влад): опис клану
  else if(C.role==='leader')cdH+=`<button class="cdescadd" id="cDescEd">📜 ${T('clan_desc_add')}</button>`; // 14.11 (Влад): окреме вікно опису для голови
  const bank=C.clan.bank||0;
- S.main+=`<div class="card"><h4>🏦 ${T('clan_bank')}: <span style="color:var(--gold)">💰${fmt(bank)}</span></h4><p class="hint">${T('clan_bank_hint')}</p>${V&&V.zh&&V.zh.live&&V.zh.cm?`<p class="sub dzh">${RIS('zh')} ${T('zh_clan_hint',{g:fmt(V.zh.cm.gold),a:V.zh.cm.ash,n:V.zh.cm.mn,m:MATN[V.zh.cm.m],s:fmt(V.zh.cm.sh)})}</p>`:''}
+ S.main+=`<div class="card"><h4>🏦 ${T('clan_bank')}: <span style="color:var(--gold)">💰${fmt(bank)}</span></h4><p class="hint">${T('clan_bank_hint')}</p>${V&&V.zh&&V.zh.live&&V.zh.cm&&!wGap()?`<p class="sub dzh">${RIS('zh')} ${T('zh_clan_hint',{g:fmt(V.zh.cm.gold),a:V.zh.cm.ash,n:V.zh.cm.mn,m:MATN[V.zh.cm.m],s:fmt(V.zh.cm.sh)})}</p>`:''}
   <div class="row" style="align-items:center"><input id="cGive" class="inp" type="number" min="1" inputmode="numeric" placeholder="${T('amount')}"><button class="btn" id="cGiveAll">${T('give_all')}</button><button class="btn pri" id="cGiveGo">${T('give')}</button></div>
   <h4 style="margin-top:12px">⚱️ ${T('clan_ash')}: <span style="color:var(--gold)">${fmt(C.clan.ash||0)}</span></h4>
   <div class="row" style="align-items:center"><input id="cAsh" class="inp" type="number" min="1" inputmode="numeric" placeholder="⚱️ ${fmtX(G.ash)}"><button class="btn" id="cAshAll">${T('give_all')}</button><button class="btn pri" id="cAshGo">${T('give')}</button></div>
@@ -1814,6 +1815,7 @@ function renderArena(){
  const myF=A.myFp||H.power;if(A.myFp)h+=`<p class="hint" style="margin:0 0 8px">${T('arena_myfp',{n:fmt(A.myFp)})}</p>`; // 26.11 (Влад «А»): Сила в бою — без вихованця й урону по босах
   A.opps.forEach((o,i)=>{const of=o.fp||o.power,c=of>myF*1.05?'#e0484e':of<myF*0.95?'#56c271':'#f2c14e';
   h+=`<div class="item" style="border-left-color:${c}"><div class="ic">${penI(o.pn,30)||'🛡️'}</div><div class="info"><div class="nm">${esc(o.name)}</div><div class="sub">${T('lvl',{n:o.lvl})} · 🏆 ${o.rating}</div><div class="st" style="color:${c}">${o.fp?T('arena_fp',{n:fmt(o.fp)}):T('power',{n:fmt(o.power)})}</div></div><div class="acts"><button class="btn pri" data-af="${i}" ${A.left&&!busy&&!gp?'':'disabled'}>${T('to_fight')}</button></div></div>`});
+ if(!gp&&new Date().getUTCDay()===0)h+=`<p class="hint" style="margin:0 0 8px">⏳ ${T('arena_sun')}</p>`; // 29.11 (критики): у неділю арена закривається о 19:00 UTC
  h+=`<div class="card"><h4>🎖️ ${T('arena_shop')}</h4><div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">🎟️ ${T('ticket')}<br><span class="hint" style="margin:0">${T('ticket_hint')}</span></span><button class="btn" id="aTk" ${G.ash>=A.ticket&&!busy&&!gp?'':'disabled'}>⚱️ ${A.ticket}</button></div>`+Object.entries(A.shop).map(([k,v])=>`<div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">${T('shop_'+k)}</span><button class="btn" data-ab="${k}" ${A.pts>=v.pts?'':'disabled'}>🎖️ ${v.pts}</button></div>`).join('')+'</div>';
  h+=`<div class="card"><h4>🗓️ ${T('season')}</h4><p class="hint" style="margin:0">${T('season_hint',{t:tLeft(A.seasonEnd-Date.now())})}</p></div>`;
  h+=`<p class="hint">${T('arena_hint',{n:A.daily,w:A.win,l:A.lose})}</p>`;
@@ -1840,7 +1842,7 @@ function zhCard(d){const Z0=V&&V.zh;if(!Z0||!Z0.live)return'';const Z={th:ZH_TH,
  const nx=Z.th.find(v=>Z.pts<v),can=Z.th.some((v,i)=>Z.pts>=v&&!(Z.got&(1<<i)));
  let h=`<div class="card zh"><div class="dd-art" style="background-image:url(assets/news/n11.jpg?v=1)"></div><h4>${RIS('zh')} ${T('zh_t')}</h4><p class="hint">${T('zh_hint')}</p>
  <div class="zh-pts"><b>${fmt(Math.floor(Z.pts))}</b><span>${T('zh_week_pts')}</span></div>
- <p class="sub">${T('zh_today',{d:Z.day,c:Z.cap})}${Z.x2?' · '+T('zh_x2',{a:ZH_I[Z.x2]+' '+T('zh_k_'+Z.x2)}):''}</p>
+ <p class="sub">${T('zh_today',{d:Z.day,c:Z.cap})}${Z.x2&&!wGap()?' · '+T('zh_x2',{a:ZH_I[Z.x2]+' '+T('zh_k_'+Z.x2)}):''}</p>
  <div class="zh-th">${Z.th.map((v,i)=>{const got=Z.got&(1<<i),ok=Z.pts>=v;return `<div class="${got?'got':ok?'ok':''}"><b>${got?'✅':ok?'🎁':'🔒'} ${v}</b><span>${zhRew(Z.thR[i])}</span></div>`}).join('')}</div>
  ${can?`<div class="row"><button class="btn pri glow" id="zhClaim" ${busy?'disabled':''}>🎁 ${T('claim_all')}</button></div>`:nx?`<p class="sub">${T('zh_next',{n:fmt(Math.ceil(nx-Z.pts))})}</p>`:''}
  <details class="zh-how"><summary>${T('zh_how')}</summary><p class="hint">${T('zh_how_hint',{c:Z.cap})}</p>${ZH_K.map(k=>{const c=(Z.c&&Z.c[k])||0,[f,hf]=Z.norm[k]||[0,0],dn=c>=f&&!hf,ls=c>=f&&hf; /* 23.11 (Влад «А»): норму дня виконано — видно одразу */
@@ -1896,6 +1898,7 @@ function renderRank(){
   live('top:'+topKind,()=>api('top',{kind:topKind}).then(r=>r.out),o=>{if(same(o,topData[o.kind]))return false;topData[o.kind]=o;return o.kind===topKind});
   const kinds=(d.kinds||[]).concat('clan'),hasPrize=kinds.includes(topKind),P=topKind==='clan'?(d.clanPrizes||[]):(d.prizes||[]);
   const prizeOf=pl=>{const x=P.find(q=>pl>=q.from&&pl<=q.to);return x?x.ash:0};
+  if(topKind==='race'||topKind==='rating')h+=wGapCard(); // 29.11 (критики): вікно після закриття тижня
   if(topKind==='race')h+=raceCard(d); // 23.11 (Влад): гонка кланів окремо в Рейтингах
   else if(d.prizes){const ms=Math.max(0,d.resetIn||0),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
    h+=`<div class="card"><h4>🏆 ${T('prize_t')}</h4><p class="hint">${T('prize_hint')}</p>${hasPrize?`<div class="chips">${P.map(q=>`<span class="chip">${q.from===q.to?q.from:q.from+'–'+q.to}: ⚱️${q.ash}</span>`).join('')}</div>`:`<p class="hint">${T('prize_none')}</p>`}
@@ -1916,7 +1919,7 @@ function renderRank(){
 // дія на сервері: блокує кнопки, показує помилки
 async function act(a,args,ok){
  if(busy)return;busy=true;renderBoss();
- try{const r=await api(a,args);ok&&ok(r);afterSync(r);return r}catch(e){toast(errT(e));if(e&&(e.code==='price_changed'||String(e.message||e).includes('price_changed')))setTimeout(()=>sync(),50);if(/wb_fled/.test(String(e&&e.message||e))){wbData=null;setTimeout(()=>sync(true),50)}if(/ad_gap|ad_limit|inc2_paused|inc2_rent_end|no_egg|pet_ready/.test(String(e&&e.message||e)))setTimeout(()=>sync(true),50)}finally{busy=false;renderBoss();paintArena()}
+ try{const r=await api(a,args);ok&&ok(r);afterSync(r);return r}catch(e){toast(errT(e));if(e&&(e.code==='price_changed'||String(e.message||e).includes('price_changed')))setTimeout(()=>sync(),50);if(/wb_fled/.test(String(e&&e.message||e))){wbData=null;setTimeout(()=>sync(true),50)}if(/week_gap/.test(String(e&&e.message||e))){cycData=null;setTimeout(()=>sync(true),50)}if(/ad_gap|ad_limit|inc2_paused|inc2_rent_end|no_egg|pet_ready/.test(String(e&&e.message||e)))setTimeout(()=>sync(true),50)}finally{busy=false;renderBoss();paintArena()}
 }
 
 // ---------- модалки ----------
