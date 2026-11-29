@@ -537,9 +537,9 @@ Object.assign(window.I18N.en.t,{dzh_pts:'+{n} Harvest points per win',dzh_x2:'×
 Object.assign(window.I18N.uk.t,{zh_kp_clan:'5 за внесок від {g} золота (≈ година фарму), {a} Попелу, {n} матеріалів {m} (свого тиру) або {s} уламків'});
 Object.assign(window.I18N.ru.t,{zh_kp_clan:'5 за взнос от {g} золота (≈ час фарма), {a} Пепла, {n} материалов {m} (своего тира) или {s} осколков'});
 Object.assign(window.I18N.en.t,{zh_kp_clan:'5 per donation of {g} gold (≈ an hour of farming), {a} Ash, {n} {m} materials (your tier) or {s} shards'});
-Object.assign(window.I18N.uk.t,{zh_clan_hint:'Жнива: +5 очок за внесок від {g} золота, {a} Попелу, {n} матеріалів {m} або {s} уламків (до 3 на день)'});
-Object.assign(window.I18N.ru.t,{zh_clan_hint:'Жатва: +5 очков за взнос от {g} золота, {a} Пепла, {n} материалов {m} или {s} осколков (до 3 в день)'});
-Object.assign(window.I18N.en.t,{zh_clan_hint:'Harvest: +5 points per donation of {g} gold, {a} Ash, {n} {m} materials or {s} shards (up to 3 a day)'});
+Object.assign(window.I18N.uk.t,{zh_clan_hint:'Жнива: +5 очок за внесок від {g} золота, {a} Попелу, {n} матеріалів {m} або {s} уламків (до {k} на день)'});
+Object.assign(window.I18N.ru.t,{zh_clan_hint:'Жатва: +5 очков за взнос от {g} золота, {a} Пепла, {n} материалов {m} или {s} осколков (до {k} в день)'});
+Object.assign(window.I18N.en.t,{zh_clan_hint:'Harvest: +5 points per donation of {g} gold, {a} Ash, {n} {m} materials or {s} shards (up to {k} a day)'});
 // 23.11 (Влад): внески рахуються кількістю — кожен мінімум = 1 внесок
 Object.assign(window.I18N.uk.t,{zh_kp_clan:'5 за кожні {g} золота (≈ година фарму), {n} матеріалів {m} (свого тиру), {s} уламків або {a} Попелу на свої ключі — до 3 на день',zh_clan_hint:'Жнива: +5 очок за кожні {g} золота, {n} матеріалів {m} або {s} уламків (до 3 на день; 3 мінімуми за раз — одразу всі 3). Попіл у казну очок не дає — рахуються {a} Попелу, витрачені на свої ключі'});
 Object.assign(window.I18N.ru.t,{zh_kp_clan:'5 за каждые {g} золота (≈ час фарма), {n} материалов {m} (своего тира), {s} осколков или {a} Пепла на свои ключи — до 3 в день',zh_clan_hint:'Жатва: +5 очков за каждые {g} золота, {n} материалов {m} или {s} осколков (до 3 в день; 3 минимума за раз — сразу все 3). Пепел в казну очков не даёт — считаются {a} Пепла, потраченные на свои ключи'});
