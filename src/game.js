@@ -425,16 +425,16 @@ function refineDlg(id){const it=findItem(id);if(!it)return;const R0=V.refine||{}
 }
 
 // 29.11 (Влад: «кнопку, щоб скинути зірки й перекидання, і після цього можна виставляти на ринок»)
-// зірки зникають; перекинуті властивості стають нові випадкові. Ціна: лише зірки — даром; з перекиданнями — як одне перекидання (сервер — resetCost)
+// зірки зникають; перекинуті властивості повертаються до початкових (it.a0; у речей, перекинутих до 29.11, — нові випадкові). Ціна — V.afx.rst (зараз 0, сервер — resetCost)
 function rstCost(it){const A=V.afx;if(!it||!it.rr||!A||!A.rst||!A.rst.cost)return{gold:0,shards:0};const c=afCost(it),k=A.reroll.cost*A.rst.cost;return{gold:Math.round(c.gold*k),shards:Math.round(c.shards*k)}}
 function upgResetDlg(id,after){const it=findItem(id);if(!it||!(it.sr||it.rr))return;const c=rstCost(it),free=!c.gold&&!c.shards,lack=G.gold<c.gold?'no_gold':G.shards<c.shards?'no_shards':'';
  let h=`<div class="big">${gearIc(it,1)}</div><h3 style="color:${RAR[it.r].c}">${itemName(it)} ${starsOf(it)}</h3><p>${T('rst_txt')}</p>`;
  if(it.sr)h+=`<div class="card ipanel"><h4>★ ${T('rst_stars',{s:'★'.repeat(it.sr)})}</h4><div class="st">${statLine(it.st,stSr(it))}</div></div>`;
- if(it.rr)h+=`<div class="card ipanel"><h4>✦ ${T('rst_af',{n:it.rr})}</h4>${(it.af||[]).map(a=>`<div class="afrow"><span style="opacity:.6;text-decoration:line-through">${afTxt(a)}</span><span>🎲</span></div>`).join('')}<p class="hint">${T('rst_af_new')}</p></div>`;
+ if(it.rr){const a0=it.a0&&it.a0.length?it.a0:null;h+=`<div class="card ipanel"><h4>✦ ${T(a0?'rst_af':'rst_af_old',{n:it.rr})}</h4>${(it.af||[]).map((a,i)=>`<div class="afrow"><span style="opacity:.6;text-decoration:line-through">${afTxt(a)}</span><span>${a0&&a0[i]?'→ '+afTxt(a0[i]):'🎲'}</span></div>`).join('')}${a0&&a0.length>(it.af||[]).length?a0.slice((it.af||[]).length).map(a=>`<div class="afrow"><span></span><span>→ ${afTxt(a)}</span></div>`).join(''):''}${a0?'':`<p class="hint">${T('rst_af_new')}</p>`}</div>`}
  else if(it.af&&it.af.length)h+=`<p class="hint">${T('rst_af_keep')}</p>`;
  h+=`<p><b>${free?T('rst_free'):T('rst_cost',{g:fmt(c.gold),s:fmt(c.shards)})}</b></p>`+(lack?`<p class="hint" style="color:var(--red,#e66)">${ERR[lack]}</p>`:'')+`<p class="hint">${T('rst_warn')}</p>`;
  modal(h,'♻️ '+T('rst_go'),()=>{if(lack){toast(ERR[lack]);return false}
-  act('upgReset',{id:it.id,max:c.gold},r=>{haptic('heavy');const o=r.out||{};toast(T('rst_done')+(o.rr&&o.af&&o.af.length?`<small style="display:block">${o.af.map(afTxt).join(' · ')}</small>`:''));if(after)after()})},null,'upgrst')}
+  act('upgReset',{id:it.id,max:c.gold},r=>{haptic('heavy');const o=r.out||{};toast(T('rst_done')+(o.rr&&o.af&&o.af.length?`<small style="display:block">${o.back?T('rst_back')+' ':''}${o.af.map(afTxt).join(' · ')}</small>`:''));if(after)after()})},null,'upgrst')}
 
 // Особисті ключі в сумці + передача соклановцю (04.11)
 function keysBar(){const K=G.keys||{},ts=Object.keys(K).filter(t=>K[t]>0).sort((a,b)=>a-b);if(!ts.length)return '';
