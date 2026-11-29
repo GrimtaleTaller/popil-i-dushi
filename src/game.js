@@ -860,7 +860,8 @@ function swampCard(){
 }
 // 23.11 (Влад «А»): скільки очок Жнив дає похід — та сама таблиця, що на сервері (ZH_DNG у logic.ts): [на скільки тирів нижче найвищого][складність]
 const ZH_DNG_C=[[10,13,16],[8,10,12],[5,6,8],[2,3,4]];
-function zhDngLine(t,d){const Z=V&&V.zh;if(!Z||!Z.live||wGap())return''; // 29.11 (критики): у вікні після закриття тижня очок немаєconst mx=Math.max((G.dng&&G.dng.max)||0,t),b=(ZH_DNG_C[mx-t]||[])[Math.min(3,Math.max(1,d))-1]||0;
+// 29.11 (критики): у вікні після закриття тижня очок немає — рядок не показуємо
+function zhDngLine(t,d){const Z=V&&V.zh;if(!Z||!Z.live||wGap())return'';const mx=Math.max((G.dng&&G.dng.max)||0,t),b=(ZH_DNG_C[mx-t]||[])[Math.min(3,Math.max(1,d))-1]||0;
  if(!b)return `<div class="sub dzh off">${RIS('zh')} ${T('dzh_zero',{t:mx,f:Math.max(1,mx-3)})}</div>`;
  const x2=Z.x2==='dng',over=Z.c&&Z.norm&&Z.norm.dng&&(Z.c.dng||0)>=Z.norm.dng[0];
  return `<div class="sub dzh">${RIS('zh')} ${T('dzh_pts',{n:b*(x2?2:1)})}${x2?' · '+T('dzh_x2'):''}${over?' · '+T('dzh_over'):''}</div>`}
@@ -1803,7 +1804,10 @@ function renderClan(){
 let arenaInfo=null,arenaLoaded=false,topKind='stage',topBusy=false;const topData={};
 // 28.11 (Влад «3.а»): вікно після закриття тижня (нд 19:00 UTC → пн 00:00 UTC) — тижневі рейтинги, Жнива, гонка й арена закриті
 const wGap=()=>{const e=(V&&V.wgap)||0;return e>Date.now()?e-Date.now():0};
-const wGapCard=()=>{const ms=wGap();return ms?`<div class="card wgap"><b>⏳ ${T('wgap_t')}</b><p class="hint" style="margin:4px 0 0">${T('wgap_tx',{t:tLeft(ms)})}</p></div>`:''};
+// місцевий час межі тижня (Київ / Москва) — з поясом, тож і влітку правильно (критик 29.11)
+const tzT=(ms,tz,dflt)=>{try{return new Date(ms).toLocaleTimeString('uk-UA',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false})}catch(e){return dflt}};
+const tzK=ms=>LANG==='ru'?tzT(ms,'Europe/Moscow','03:00'):tzT(ms,'Europe/Kyiv','02:00');
+const wGapCard=()=>{const ms=wGap();return ms?`<div class="card wgap"><b>⏳ ${T('wgap_t')}</b><p class="hint" style="margin:4px 0 0">${T('wgap_tx',{t:tLeft(ms),k:tzK(V.wgap)})}</p></div>`:''};
 function renderArena(){
  const A=V.arena,el=$('p-arena');
  if(!A||G.maxStage<A.stage){el.innerHTML=`<div class="empty">${T('arena_unlock',{n:A?A.stage:10})}</div>`;return}
@@ -1815,7 +1819,7 @@ function renderArena(){
  const myF=A.myFp||H.power;if(A.myFp)h+=`<p class="hint" style="margin:0 0 8px">${T('arena_myfp',{n:fmt(A.myFp)})}</p>`; // 26.11 (Влад «А»): Сила в бою — без вихованця й урону по босах
   A.opps.forEach((o,i)=>{const of=o.fp||o.power,c=of>myF*1.05?'#e0484e':of<myF*0.95?'#56c271':'#f2c14e';
   h+=`<div class="item" style="border-left-color:${c}"><div class="ic">${penI(o.pn,30)||'🛡️'}</div><div class="info"><div class="nm">${esc(o.name)}</div><div class="sub">${T('lvl',{n:o.lvl})} · 🏆 ${o.rating}</div><div class="st" style="color:${c}">${o.fp?T('arena_fp',{n:fmt(o.fp)}):T('power',{n:fmt(o.power)})}</div></div><div class="acts"><button class="btn pri" data-af="${i}" ${A.left&&!busy&&!gp?'':'disabled'}>${T('to_fight')}</button></div></div>`});
- if(!gp&&new Date().getUTCDay()===0)h+=`<p class="hint" style="margin:0 0 8px">⏳ ${T('arena_sun')}</p>`; // 29.11 (критики): у неділю арена закривається о 19:00 UTC
+ if(!gp&&new Date(Date.now()).getUTCDay()===0){const c=new Date(Date.now());c.setUTCHours(19,0,0,0);h+=`<p class="hint" style="margin:0 0 8px">⏳ ${T('arena_sun',{k:tzK(c.getTime())})}</p>`} // 29.11 (критики): у неділю арена закривається о 19:00 UTC
  h+=`<div class="card"><h4>🎖️ ${T('arena_shop')}</h4><div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">🎟️ ${T('ticket')}<br><span class="hint" style="margin:0">${T('ticket_hint')}</span></span><button class="btn" id="aTk" ${G.ash>=A.ticket&&!busy&&!gp?'':'disabled'}>⚱️ ${A.ticket}</button></div>`+Object.entries(A.shop).map(([k,v])=>`<div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">${T('shop_'+k)}</span><button class="btn" data-ab="${k}" ${A.pts>=v.pts?'':'disabled'}>🎖️ ${v.pts}</button></div>`).join('')+'</div>';
  h+=`<div class="card"><h4>🗓️ ${T('season')}</h4><p class="hint" style="margin:0">${T('season_hint',{t:tLeft(A.seasonEnd-Date.now())})}</p></div>`;
  h+=`<p class="hint">${T('arena_hint',{n:A.daily,w:A.win,l:A.lose})}</p>`;
