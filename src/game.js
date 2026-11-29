@@ -1237,8 +1237,8 @@ const skPct=x=>{const v=Math.round((x||0)*10)/10;return LANG==='en'?String(v):St
 function skHead(){const hi=document.querySelector('#hs img'),src=skImg(G.sk&&G.sk.on);if(hi&&hi.getAttribute('src')!==src)hi.setAttribute('src',src);
  const b=(V&&V.sk&&V.sk.badge)||0,bi=$('skb');if(bi){bi.hidden=!b;if(b&&bi.dataset.b!=String(b)){bi.dataset.b=String(b);bi.src='assets/skins/badge_'+SKB[b]+'.webp?v=1'}}
  const me=document.querySelector('#lvlw .lvlme');if(me)me.classList.toggle('skdot',skReady())}
-// 29.11: ефекти скінів на арені (Влад: «гравець зі скіном має сильно виділятися»). ARFX: 1 — лише образ, 2 — + сяйво й частинки, 3 — + поява й удари в кольорі скіна
-let ARFX=+(new URLSearchParams(location.search).get('arfx')||3);
+// 29.11: ефекти скінів на арені (Влад: «гравець зі скіном має сильно виділятися»). ARFX: 1 — лише образ, 2 — + сяйво й частинки, 3 — + поява й удари в кольорі скіна (код 3 лишено на майбутнє)
+const ARFX=2; // Влад 29.11 «б»: варіант Б «аура» — образ скіна + сяйво й частинки (без спалаху появи й кольорових іскор)
 const SKFX={forest:['#9be36b','spore'],ice:['#c4ecff','flake'],caroler:['#ffcf6b','star'],pilgrim:['#ff8a3d','ember'],swamp:['#e0405e','mist'],harlequin:['#d2b8ff','shard'],sailor:['#6fe8d8','bubble'],candle:['#ffd27a','flame'],abyss:['#b07bff','soul'],lamplighter:['#ffd45c','gold']};
 function skFx(id,n){if(ARFX<2||!SKFX[id])return'';const[c,p]=SKFX[id];let h=`<i class="skaura" style="--c:${c}"></i><span class="fxw">`;
  for(let i=0;i<n;i++){const x=(i*37+11)%92+4,y=(i*53+7)%70+6,d=(i*0.71)%3.2,sz=0.7+((i*29)%7)/10;h+=`<i class="fxp fx-${p}" style="--c:${c};--x:${x}%;--y:${y}%;--d:-${d.toFixed(2)}s;--s:${sz.toFixed(2)}"></i>`}
@@ -1255,7 +1255,7 @@ function renderSkins(){
  let h=`<div class="card"><h4>🎭 ${T('sk_t')}</h4><p class="hint">${T('sk_hint')}</p><div class="resg"><div><span>${T('sk_coll')}</span><b>${n} / ${S.list.length}</b></div><div><span>⚔️ ${T('sk_pow')}</span><b>+${skPct(S.pow)}%</b></div><div><span>💰 ${T('sk_eco')}</span><b>+${skPct(S.eco)}%</b></div></div>
   <p class="hint">${S.badge?skBdg(S.badge)+' '+T('sk_badge_'+S.badge):''}${nb?(S.badge?' · ':'')+T('sk_badge_next',{n:nb-n,b:T('sk_badge_'+(S.b.badge.indexOf(nb)+1))}):''}</p></div><div class="skg">`;
  const card=(id,x)=>{const on=(S.on||'')===id,own=!id||!!x.own;let src='',btn='';
-  if(!id)src=T('sk_base');else if(x.src==='ash')src=T('sk_src_ash');else if(x.src==='shop')src=T('sk_src_shop');else src=T('sk_src_'+x.src,{n:fmtN(x.n||0)})+(x.src!=='event'&&!x.own?` · ${fmtN(x.c||0)}/${fmtN(x.n||0)}`:'');
+  if(!id)src=T('sk_base');else if(x.src==='ash')src=T('sk_src_ash');else if(x.src==='shop')src=T(x.own?'sk_src_bought':'sk_src_shop');else src=T('sk_src_'+x.src,{n:fmtN(x.n||0)})+(x.src!=='event'&&!x.own?` · ${fmtN(x.c||0)}/${fmtN(x.n||0)}`:'');
   if(own)btn=on?`<button class="btn" disabled>✓ ${T('sk_on')}</button>`:`<button class="btn" data-skw="${id}">${T('sk_wear')}</button>`;
   else if(x.ok)btn=`<button class="btn pri" data-skc="${id}">🎁 ${T('sk_claim')}</button>`;
   else if(x.src==='ash')btn=`<button class="btn pri" data-ska="${id}"${(G.ash||0)>=x.n?'':' disabled'}>⚱️ ${fmt(x.n)}</button>`;
@@ -1346,7 +1346,7 @@ function renderShop(){
  for(const it of list){
   const done=it.left===0,full=!!it.cap,desc=T(SHOP_DESC[it.k]||'',{s:it.slots||0,r:it.room!=null?it.room:''}),isBest=it===best&&best!==base,perDay=VIP_D[it.k]?T('shop_perday',{n:(pd(it)).toFixed(1)}):'',save=isBest&&base?Math.round((1-pd(it)/pd(base))*100):0;
   h+=`<div class="card shopc${isBest?' shbest':''}">${isBest?`<div class="shtag">${T('shop_best')}${save?` · −${fmtN(save)}%`:''}</div>`:''}${it.k==='starter'?`<div class="shtag shnew">${T('shop_once')}</div>`:''}${it.k==='newb'?`<div class="shtag shnew">🎁 ${T('nb_tag')} · −${Math.round((1-it.usd/(it.old||40))*100)}%</div>`:''}${it.bon>0?`<div class="shtag">🔥 ${T('shop_bon_tag')}</div>`:''}${it.k.startsWith('skin_')?`<div class="shski"><img src="${skImg(it.k.slice(5))}" alt="" loading="lazy"></div>`:''}<h4 class="shh"><span>${T('shop_i_'+it.k)}</span>${it.k!=='test'&&it.pool?`<em>${T('shop_pool_add',{x:Math.max(1,Math.round(it.pool.crypto))})}</em>`:''}</h4>${desc?`<p class="hint">${desc}</p>`:''}${it.k==='newb'?`<p class="shash"><s>$${it.old||40}</s> <b>$${it.usd.toFixed(2)}</b>${it.until>Date.now()?` <em>⏳ ${sbHms(it.until-Date.now())}</em>`:''}</p>`:''}${it.ash?`<p class="shash">${it.bon>0?`<s>⚱️ ${n3(it.ash)}</s> <b>⚱️ ${n3(it.ash+it.bon)}</b> <em>+${n3(it.bon)}</em>`:`<b>⚱️ ${n3(it.ash)}</b>`}</p>${it.bon===0&&ASH_BON[it.k]?`<p class="hint">${T('shop_bon_used')}</p>`:''}`:''}${perDay?`<p class="hint shpd">⭐ ${perDay}</p>`:''}
-   ${done?"":vipLine(it.k)}${cardLine(it.k)}${it.left!=null&&!done?`<p class="hint">${T('shop_left',{n:it.left})}</p>`:''}
+   ${done?"":vipLine(it.k)}${cardLine(it.k)}${it.left!=null&&!done&&!/^skin_/.test(it.k)?`<p class="hint">${T('shop_left',{n:it.left})}</p>`:''}
    ${done?`<p class="hint"><b>${T('shop_done')}</b></p>`:full?`<p class="hint"><b>🎒 ${T('bag_cap_t',{r:it.room})}</b></p>`:`<div class="row shopb">
     <button class="btn pri" data-buy="${it.k}" data-m="stars"${soon?' disabled':''}>⭐ ${it.stars}</button>
     ${it.gram?`<button class="btn" data-buy="${it.k}" data-m="gram"${soon?' disabled':''}>💎 ${it.gram} GRAM</button>`:''}

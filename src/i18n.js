@@ -647,7 +647,7 @@ Object.assign(window.I18N.uk.t,{sub_skins:'🎭 Скіни',ssub_skin:'🎭 Ск
  sk_t:'Скіни героя',sk_hint:'Кожен відкритий скін назавжди посилює героя: +1% Сили й +3% золота та досвіду, кожен наступний — трохи менше. Діє з будь-яким надітим образом.',
  sk_coll:'Колекція',sk_pow:'Сила',sk_eco:'Золото й досвід',sk_badge_1:'бронзовий значок',sk_badge_2:'срібний значок',sk_badge_3:'золотий значок «Колекціонер»',sk_badge_next:'ще {n} — {b}',
  sk_n_base:'Мандрівник',sk_n_forest:'Лісовий скиталець',sk_n_ice:'Крижаний вартовий',sk_n_caroler:'Колядник Попелу',sk_n_pilgrim:'Попелястий пілігрим',sk_n_swamp:'Багряний болотник',sk_n_harlequin:'Дзеркальний арлекін',sk_n_sailor:'Утоплений моряк',sk_n_candle:'Свічкар склепів',sk_n_abyss:'Вісник Безодні',sk_n_lamplighter:'Ліхтарник Душ',
- sk_base:'Перший образ героя',sk_src_lvl:'За {n}-й рівень',sk_src_stage:'За етап {n}',sk_src_mp:'Місячна стежка, {n}-й рівень',sk_src_event:'Зимова подія',sk_src_ash:'За Попіл',sk_src_shop:'У магазині',
+ sk_base:'Перший образ героя',sk_src_lvl:'За {n}-й рівень',sk_src_stage:'За етап {n}',sk_src_mp:'Місячна стежка, {n}-й рівень',sk_src_event:'Зимова подія',sk_src_ash:'За Попіл',sk_src_shop:'У магазині',sk_src_bought:'Куплено',
  sk_on:'Надіто',sk_wear:'Надіти',sk_claim:'Забрати',sk_soon:'Скоро',sk_got:'🎭 Новий скін: {n}',sk_ash_q:'Купити цей образ назавжди за ⚱️ {a}?',sk_buy_ash:'Купити за ⚱️ {a}',
  sk_note:'Значок колекції видно біля рівня й ніка в рейтингах: 3 скіни — бронзовий, 5 — срібний, 10 — золотий.',
  lg_skin:'🎭 Новий скін: {n}',lg_skinash:'🎭 Скін «{n}» за ⚱️ {a}',lg_skinbuy:'🎭 Куплено скін: {n}'});
@@ -656,7 +656,7 @@ Object.assign(window.I18N.ru.t,{sub_skins:'🎭 Скины',ssub_skin:'🎭 Ск
  sk_t:'Скины героя',sk_hint:'Каждый открытый скин навсегда усиливает героя: +1% Силы и +3% золота и опыта, каждый следующий — чуть меньше. Действует с любым надетым образом.',
  sk_coll:'Коллекция',sk_pow:'Сила',sk_eco:'Золото и опыт',sk_badge_1:'бронзовый значок',sk_badge_2:'серебряный значок',sk_badge_3:'золотой значок «Коллекционер»',sk_badge_next:'ещё {n} — {b}',
  sk_n_base:'Странник',sk_n_forest:'Лесной скиталец',sk_n_ice:'Ледяной страж',sk_n_caroler:'Колядник Пепла',sk_n_pilgrim:'Пепельный пилигрим',sk_n_swamp:'Багровый болотник',sk_n_harlequin:'Зеркальный арлекин',sk_n_sailor:'Утопленный моряк',sk_n_candle:'Свечник склепов',sk_n_abyss:'Вестник Бездны',sk_n_lamplighter:'Фонарщик Душ',
- sk_base:'Первый образ героя',sk_src_lvl:'За {n}-й уровень',sk_src_stage:'За этап {n}',sk_src_mp:'Лунная тропа, {n}-й уровень',sk_src_event:'Зимнее событие',sk_src_ash:'За Пепел',sk_src_shop:'В магазине',
+ sk_base:'Первый образ героя',sk_src_lvl:'За {n}-й уровень',sk_src_stage:'За этап {n}',sk_src_mp:'Лунная тропа, {n}-й уровень',sk_src_event:'Зимнее событие',sk_src_ash:'За Пепел',sk_src_shop:'В магазине',sk_src_bought:'Куплено',
  sk_on:'Надет',sk_wear:'Надеть',sk_claim:'Забрать',sk_soon:'Скоро',sk_got:'🎭 Новый скин: {n}',sk_ash_q:'Купить этот образ навсегда за ⚱️ {a}?',sk_buy_ash:'Купить за ⚱️ {a}',
  sk_note:'Значок коллекции виден у уровня и ника в рейтингах: 3 скина — бронзовый, 5 — серебряный, 10 — золотой.',
  lg_skin:'🎭 Новый скин: {n}',lg_skinash:'🎭 Скин «{n}» за ⚱️ {a}',lg_skinbuy:'🎭 Куплен скин: {n}'});
@@ -665,7 +665,7 @@ Object.assign(window.I18N.en.t,{sub_skins:'🎭 Skins',ssub_skin:'🎭 Skins',ss
  sk_t:'Hero skins',sk_hint:'Every skin you unlock makes your hero stronger forever: +1% Power and +3% gold and XP, each next one a bit less. Works with any look you wear.',
  sk_coll:'Collection',sk_pow:'Power',sk_eco:'Gold & XP',sk_badge_1:'bronze badge',sk_badge_2:'silver badge',sk_badge_3:'gold “Collector” badge',sk_badge_next:'{n} more — {b}',
  sk_n_base:'Wanderer',sk_n_forest:'Forest Wanderer',sk_n_ice:'Ice Warden',sk_n_caroler:'Ash Caroler',sk_n_pilgrim:'Ash Pilgrim',sk_n_swamp:'Crimson Swamp Walker',sk_n_harlequin:'Mirror Harlequin',sk_n_sailor:'Drowned Sailor',sk_n_candle:'Crypt Candlekeeper',sk_n_abyss:'Abyss Herald',sk_n_lamplighter:'Soul Lamplighter',
- sk_base:'Your first hero look',sk_src_lvl:'Reach level {n}',sk_src_stage:'Reach stage {n}',sk_src_mp:'Monthly Path, level {n}',sk_src_event:'Winter event',sk_src_ash:'For Ash',sk_src_shop:'In the shop',
+ sk_base:'Your first hero look',sk_src_lvl:'Reach level {n}',sk_src_stage:'Reach stage {n}',sk_src_mp:'Monthly Path, level {n}',sk_src_event:'Winter event',sk_src_ash:'For Ash',sk_src_shop:'In the shop',sk_src_bought:'Purchased',
  sk_on:'Worn',sk_wear:'Wear',sk_claim:'Claim',sk_soon:'Soon',sk_got:'🎭 New skin: {n}',sk_ash_q:'Buy this look forever for ⚱️ {a}?',sk_buy_ash:'Buy for ⚱️ {a}',
  sk_note:'The collection badge shows next to your level and your name in the rankings: 3 skins — bronze, 5 — silver, 10 — gold.',
  lg_skin:'🎭 New skin: {n}',lg_skinash:'🎭 Skin “{n}” for ⚱️ {a}',lg_skinbuy:'🎭 Skin bought: {n}'});
