@@ -4,7 +4,7 @@
 // window.scApply() підміняє тексти Печери на тексти Скорпіона (викликається, коли сервер каже V.scorp); window.scPlay(f, o) — повтор бою.
 (function () { const I18N = window.I18N; if (!I18N) return;
   const TX = {
-    uk: { cyc_t: 'Піщаний скорпіон', csub_cyc: '🦂 Скорпіон', zh_k_cyc: 'Піщаний скорпіон',
+    uk: { rel_sting: 'Жало Скорпіона', rel_claw: 'Клешня Скорпіона', rel_shell: 'Панцир Скорпіона', rel_eye: 'Око пустелі', rel_heart: 'Серце піску', rel_for_sco: 'За що: {p} місце в гонці кланів, етап Піщаного скорпіона ({w}).', cyc_t: 'Піщаний скорпіон', csub_cyc: '🦂 Скорпіон', zh_k_cyc: 'Піщаний скорпіон',
       cyc_lore: 'Гравці хотіли закрити портал і помітили дивне світіння на стіні печери Циклопа. Стіна обвалилась — за нею безкрайня пустеля, і з сипучих пісків вискочив скорпіон. Ходять загоном — сам не вистоїш.',
       cyc_dh: 'бос етапу {a} · очки ×{p}',
       cyc_how: 'Загін {a}–{b} учасників клану. Збирає будь-хто — безкоштовний вхід ({l} на день) списується лише з того, хто зібрав; інші йдуть безкоштовно (до {n} походів на день). Загін чекає {m} хв. Скорпіон однаково сильний для всіх — як бос етапу складності: живе довше той, у кого кращі одяг, руни й камені. Кожен 5-й удар жала — крит ×2, а панцир відбиває 15% ударів героїв. Вихованці всіх учасників підсилюють увесь загін — чим різноманітніші, тим краще.',
@@ -19,7 +19,7 @@
       sfx_time: '⏳ Час вийшов!', sfx_away: 'Скорпіон пірнає в піски', sfx_fall: '💀 Загін поліг на {n} с', sfx_fall_s: 'Скорпіон зарився в пісок',
       sfx_res: 'Підсумок походу', sfx_tot: 'Шкода загону', sfx_w: 'рани {w} · мимо {m}', sfx_f: 'рани {w} × {k} + {t} с ÷ 2 = {p}', sfx_st: 'бос етапу {n}',
       sfx_miss_b: 'панцир {n}%', sfx_reborn: '🔥 Фенікс піднімає загін!', sfx_reborn_s: 'один раз за бій, {p}% здоров’я', sfx_speed: '⏩ ×{n}', sfx_skip: '⏭ До підсумку' },
-    ru: { cyc_t: 'Песчаный скорпион', csub_cyc: '🦂 Скорпион', zh_k_cyc: 'Песчаный скорпион',
+    ru: { rel_sting: 'Жало Скорпиона', rel_claw: 'Клешня Скорпиона', rel_shell: 'Панцирь Скорпиона', rel_eye: 'Око пустыни', rel_heart: 'Сердце песка', rel_for_sco: 'За что: {p} место в гонке кланов, этап Песчаного скорпиона ({w}).', cyc_t: 'Песчаный скорпион', csub_cyc: '🦂 Скорпион', zh_k_cyc: 'Песчаный скорпион',
       cyc_lore: 'Игроки хотели закрыть портал и заметили странное свечение на стене пещеры Циклопа. Стена обвалилась — за ней бескрайняя пустыня, и из зыбучих песков выскочил скорпион. Ходят отрядом — в одиночку не выстоишь.',
       cyc_dh: 'босс этапа {a} · очки ×{p}',
       cyc_how: 'Отряд {a}–{b} участников клана. Собирает кто угодно — бесплатный вход ({l} в день) списывается только с того, кто собрал; остальные идут бесплатно (до {n} походов в день). Отряд ждёт {m} мин. Скорпион одинаково силён для всех — как босс этапа сложности: дольше живёт тот, у кого лучше одежда, руны и камни. Каждый 5-й удар жала — крит ×2, а панцирь отражает 15% ударов героев. Питомцы всех участников усиливают весь отряд — чем разнообразнее, тем лучше.',
@@ -34,7 +34,7 @@
       sfx_time: '⏳ Время вышло!', sfx_away: 'Скорпион ныряет в пески', sfx_fall: '💀 Отряд пал на {n} с', sfx_fall_s: 'Скорпион зарылся в песок',
       sfx_res: 'Итог похода', sfx_tot: 'Урон отряда', sfx_w: 'раны {w} · мимо {m}', sfx_f: 'раны {w} × {k} + {t} с ÷ 2 = {p}', sfx_st: 'босс этапа {n}',
       sfx_miss_b: 'панцирь {n}%', sfx_reborn: '🔥 Феникс поднимает отряд!', sfx_reborn_s: 'один раз за бой, {p}% здоровья', sfx_speed: '⏩ ×{n}', sfx_skip: '⏭ К итогу' },
-    en: { cyc_t: 'Sand Scorpion', csub_cyc: '🦂 Scorpion', zh_k_cyc: 'Sand Scorpion',
+    en: { rel_sting: 'Scorpion’s Sting', rel_claw: 'Scorpion’s Claw', rel_shell: 'Scorpion’s Shell', rel_eye: 'Eye of the Desert', rel_heart: 'Heart of Sand', rel_for_sco: 'Earned for: place {p} in the clan race, Sand Scorpion stage ({w}).', cyc_t: 'Sand Scorpion', csub_cyc: '🦂 Scorpion', zh_k_cyc: 'Sand Scorpion',
       cyc_lore: 'The heroes wanted to close the portal and noticed a strange glow on the wall of the Cyclops cave. The wall collapsed — behind it lay an endless desert, and a scorpion leapt out of the quicksand. Go as a squad — alone you won’t stand.',
       cyc_dh: 'stage {a} boss · points ×{p}',
       cyc_how: 'A squad of {a}–{b} clan members. Anyone can gather one — the free entry ({l} a day) is charged only to the one who gathered it; others go free (up to {n} runs a day). The squad waits {m} min. The scorpion is equally strong for everyone — like the boss of the difficulty’s stage: better gear, runes and stones live longer. Every 5th sting is a ×2 crit, and its shell deflects 15% of the heroes’ hits. Every member’s pet buffs the whole squad — the more varied, the better.',
@@ -51,7 +51,7 @@
       sfx_miss_b: 'shell {n}%', sfx_reborn: '🔥 The Phoenix raises the squad!', sfx_reborn_s: 'once per fight, {p}% health', sfx_speed: '⏩ ×{n}', sfx_skip: '⏭ To results' },
   };
   // тексти Скорпіона-only (sfx_*, log_sco) — одразу; тексти Печери (cyc_*) — лише коли Скорпіон у грі (scApply)
-  for (const l of ['uk', 'ru', 'en']) { if (!I18N[l]) continue; for (const k in TX[l]) if (k.startsWith('sfx_') || k === 'log_sco') I18N[l].t[k] = TX[l][k]; }
+  for (const l of ['uk', 'ru', 'en']) { if (!I18N[l]) continue; for (const k in TX[l]) if (k.startsWith('sfx_') || k.startsWith('rel_') || k === 'log_sco') I18N[l].t[k] = TX[l][k]; } // реліквії — завжди (Зала показує їх і після етапу)
   let applied = false;
   window.scApply = function () { if (applied) return; applied = true; for (const l of ['uk', 'ru', 'en']) if (I18N[l]) Object.assign(I18N[l].t, TX[l]); };
   window.scArt = 'assets/scorp/poster.jpg?v=1';
@@ -65,7 +65,7 @@
 .sfx .ar{position:relative;aspect-ratio:3/4;max-height:min(98vw,430px);margin:0 auto;border-radius:14px;overflow:hidden;background:#1a1208 center/cover}
 .sfx .ar .bgi{position:absolute;inset:-3%;background:center/cover;transition:filter .6s}
 .sfx .ar.hide .bgi{filter:brightness(.3) sepia(.5)}
-.sfx .sc{position:absolute;left:50%;bottom:3%;height:79%;transform:translateX(-50%);transform-origin:50% 92%;z-index:2;transition:transform .2s ease-out,opacity .5s,filter .25s;will-change:transform}
+.sfx .sc{position:absolute;left:51.4%;bottom:15.2%;height:72.5%;transform:translateX(-50%);transform-origin:50% 92%;z-index:2;transition:transform .2s ease-out,opacity .5s,filter .25s;will-change:transform}
 .sfx .sc img{height:100%;display:block;filter:drop-shadow(0 14px 18px #000d)}
 .sfx .sc.idle{animation:scBr 2.4s ease-in-out infinite}
 @keyframes scBr{50%{transform:translateX(-50%) scale(1.014,1.03)}}
@@ -74,16 +74,16 @@
 @keyframes scSw{0%{transform:translateX(-50%) rotate(0)}35%{transform:translateX(-58%) rotate(-8deg) scale(1.06)}70%{transform:translateX(-44%) rotate(5deg) scale(1.06)}100%{transform:translateX(-50%) rotate(0)}}
 .sfx .sc.rage{filter:drop-shadow(0 0 22px #ff3a2a) brightness(1.15)}
 .sfx .sc.hurt{filter:brightness(1.8) saturate(.6)}
-.sfx .sc.out{opacity:0;transform:translateX(-50%) translateY(62%) scale(.85)}
-.sfx .sc.burrow{transition:transform 1.5s ease-in,opacity 1.5s ease-in;opacity:0;transform:translateX(-50%) translateY(70%) scale(.82) rotate(3deg)}
+.sfx .sc.out{opacity:0;transform:translateX(-50%) translateY(40%) scale(.85)}
+.sfx .sc.burrow{transition:transform 1.5s ease-in,opacity 1.5s ease-in;opacity:0;transform:translateX(-50%) translateY(45%) scale(.82) rotate(3deg)}
 .sfx .em{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:4;opacity:0;transition:opacity .45s;pointer-events:none}
 .sfx .em.on{opacity:1}
 .sfx .ar.hide .sc{filter:brightness(.25) blur(1px)}
 .sfx .vs{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:radial-gradient(circle,#d6ff9a,#45d33a 55%,transparent 72%);animation:sfxSp .5s ease-out forwards;z-index:5}
 .sfx .ar::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,transparent 45%,#000a 100%);pointer-events:none;z-index:2}
 .sfx .shk{animation:sfxShake .4s}@keyframes sfxShake{20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,3px)}80%{transform:translate(3px,-1px)}}
-.sfx .vx{position:absolute;left:50%;bottom:-42%;width:140%;aspect-ratio:1;transform:translateX(-50%) scaleY(.32);border-radius:50%;background:repeating-conic-gradient(from 0deg,#c9954a33 0 12deg,transparent 12deg 30deg);mix-blend-mode:screen;animation:sfxVx 7s linear infinite;z-index:1;pointer-events:none;opacity:.45;transition:opacity .6s}
-.sfx .ar.hide .vx{opacity:0}
+.sfx .vx{position:absolute;left:51%;bottom:-48%;width:120%;aspect-ratio:1;transform:translateX(-50%) scaleY(.32);border-radius:50%;background:repeating-conic-gradient(from 0deg,#c9954a33 0 12deg,transparent 12deg 30deg);mix-blend-mode:screen;animation:sfxVx 7s linear infinite;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s}
+.sfx .ar.vxon .vx{opacity:.5} /* вир — лише коли скорпіон вилазить чи зарився: у бою пісок закритий (Влад 29.11) */
 @keyframes sfxVx{to{transform:translateX(-50%) scaleY(.32) rotate(360deg)}}
 .sfx .sd{position:absolute;width:3px;height:3px;border-radius:50%;background:#e9c98d;opacity:0;z-index:3;pointer-events:none;animation:sfxSd var(--d) linear infinite;animation-delay:var(--w)}
 @keyframes sfxSd{0%{opacity:0;transform:translate(0,0)}10%{opacity:.8}100%{opacity:0;transform:translate(var(--x),var(--y))}}
@@ -201,8 +201,8 @@
       fx.innerHTML = ''; em.classList.remove('on'); try { em.pause(); } catch (e) {} si.src = 'assets/scorp/idle.webp?v=1'; sc.className = 'sc idle'; sc.style.removeProperty('--dx');
       q('ck').textContent = '⏳ ' + (allDead ? Math.max(0, TIME - END) : 0) + ' ' + T('cyc_s'); q('tb').style.width = (allDead ? END / TIME * 100 : 100) + '%'; q('tot').textContent = fmt(R.reduce((a, x) => a + x.dmg, 0));
       q('dk').style.opacity = 0;
-      if (allDead) { si.src = 'assets/scorp/rage.webp?v=1'; sc.classList.add('rage'); ban(`${T('sfx_fall', { n: END })}<small>${T('sfx_fall_s')}</small>`, 1800); later(1700, () => { sc.className = 'sc burrow'; }); }
-      else { ban(`${T('sfx_time')}<small>${T('sfx_away')}</small>`, 1500); later(900, () => { sc.className = 'sc burrow'; shake(); }); later(2300, () => ar.classList.add('hide')); }
+      if (allDead) { si.src = 'assets/scorp/rage.webp?v=1'; sc.classList.add('rage'); ban(`${T('sfx_fall', { n: END })}<small>${T('sfx_fall_s')}</small>`, 1800); later(1700, () => { ar.classList.add('vxon'); sc.className = 'sc burrow'; }); }
+      else { ban(`${T('sfx_time')}<small>${T('sfx_away')}</small>`, 1500); later(900, () => { ar.classList.add('vxon'); sc.className = 'sc burrow'; shake(); }); later(2300, () => ar.classList.add('hide')); }
       q('sk').hidden = true; q('sp').hidden = true;
       q('rs').innerHTML = `<div class="rs"><h3>${T('sfx_res')}</h3>${R.map((x) => `<div class="rw">${x.pet ? `<img src="${pimg(x)}" alt="">` : '<span></span>'}<div><b>${esc(x.name)}</b><small>${T('sfx_w', { w: n1(x.w), m: x.miss || 0 })}</small><small>${T('sfx_f', { w: n1(x.w), k: n1(mult), t: x.t, p: n1(x.pts) })}</small></div><span class="t ${x.t >= TIME ? 'ok' : 'die'}">${x.t >= TIME ? '✓ ' + TIME : '💀 ' + x.t} ${T('cyc_s')}</span><span class="p">🦂 ${n1(x.pts)}</span></div>`).join('')}<p class="hint">${T('cyc_res_h')}</p>${o.mine || ''}<button class="btn pri" data-k="ok" style="width:100%;margin-top:10px">${T('ok')}</button></div>`;
       q('ok').onclick = close;
@@ -214,11 +214,11 @@
     if (!L.length) { finish(); return el; }
     q('dk').style.opacity = 0.85;
     const go = () => { if (ph !== 'intro') return; ban(`${T('sfx_awake')}<small>${T('sfx_hold', { n: TIME })}</small>`, 1500); later(1300, () => { if (ph !== 'intro') return; ph = 'fight'; last = performance.now(); raf = requestAnimationFrame(frame); }); };
-    later(150, () => { ban(T('sfx_dark'), 1300); shake(); q('dk').style.opacity = 0; ar.classList.remove('hide'); });
+    later(150, () => { ban(T('sfx_dark'), 1300); shake(); q('dk').style.opacity = 0; ar.classList.remove('hide'); if (emOk || em.readyState >= 2) em.classList.add('on'); else ar.classList.add('vxon'); }); // перший кадр кліпу — пустеля з виром
     later(1100, () => { // 29.11 (Влад «максимальна версія»): скорпіон вистрибує з виру — кліп; якщо кліп не встиг завантажитись — спрайт піднімається з піску
       if (emOk || em.readyState >= 3) { em.classList.add('on'); let done = false; const fin = () => { if (done) return; done = true; sc.className = 'sc idle'; later(60, () => em.classList.remove('on')); go(); };
         em.addEventListener('ended', fin, { once: true }); later(5600, fin); const pr = em.play(); if (pr && pr.catch) pr.catch(fin); shake(); later(1900, shake); later(3100, shake); }
-      else { shake(); sc.className = 'sc idle'; later(700, go); } });
+      else { em.classList.remove('on'); ar.classList.add('vxon'); shake(); later(250, () => { sc.className = 'sc idle'; }); later(1100, () => ar.classList.remove('vxon')); later(900, go); } });
     return el;
   };
 })();
