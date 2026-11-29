@@ -63,13 +63,26 @@
 .sfx .tb{height:6px;border-radius:4px;background:#0008;overflow:hidden}.sfx .tb i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8c27a,#ff8a2f)}
 .sfx .bf{display:flex;flex-wrap:wrap;gap:5px;padding:7px 2px}.sfx .bf span{font-size:12px;background:#0006;border:1px solid #ffffff1f;border-radius:8px;padding:2px 7px}
 .sfx .ar{position:relative;aspect-ratio:3/4;max-height:min(98vw,430px);margin:0 auto;border-radius:14px;overflow:hidden;background:#1a1208 center/cover}
-.sfx .ar video,.sfx .ar .po{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 75%;transition:transform .18s ease-out,filter .4s}
-.sfx .ar .po{background:center/cover}
+.sfx .ar .bgi{position:absolute;inset:-3%;background:center/cover;transition:filter .6s}
+.sfx .ar.hide .bgi{filter:brightness(.3) sepia(.5)}
+.sfx .sc{position:absolute;left:50%;bottom:3%;height:79%;transform:translateX(-50%);transform-origin:50% 92%;z-index:2;transition:transform .2s ease-out,opacity .5s,filter .25s;will-change:transform}
+.sfx .sc img{height:100%;display:block;filter:drop-shadow(0 14px 18px #000d)}
+.sfx .sc.idle{animation:scBr 2.4s ease-in-out infinite}
+@keyframes scBr{50%{transform:translateX(-50%) scale(1.014,1.03)}}
+.sfx .sc.lunge{animation:none;transform:translateX(calc(-50% + var(--dx,0%))) translateY(7%) scale(1.17)}
+.sfx .sc.sweep{animation:scSw .55s ease-in-out}
+@keyframes scSw{0%{transform:translateX(-50%) rotate(0)}35%{transform:translateX(-58%) rotate(-8deg) scale(1.06)}70%{transform:translateX(-44%) rotate(5deg) scale(1.06)}100%{transform:translateX(-50%) rotate(0)}}
+.sfx .sc.rage{filter:drop-shadow(0 0 22px #ff3a2a) brightness(1.15)}
+.sfx .sc.hurt{filter:brightness(1.8) saturate(.6)}
+.sfx .sc.out{opacity:0;transform:translateX(-50%) translateY(62%) scale(.85)}
+.sfx .sc.burrow{transition:transform 1.5s ease-in,opacity 1.5s ease-in;opacity:0;transform:translateX(-50%) translateY(70%) scale(.82) rotate(3deg)}
+.sfx .em{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:4;opacity:0;transition:opacity .45s;pointer-events:none}
+.sfx .em.on{opacity:1}
+.sfx .ar.hide .sc{filter:brightness(.25) blur(1px)}
+.sfx .vs{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:radial-gradient(circle,#d6ff9a,#45d33a 55%,transparent 72%);animation:sfxSp .5s ease-out forwards;z-index:5}
 .sfx .ar::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,transparent 45%,#000a 100%);pointer-events:none;z-index:2}
-.sfx .ar.lunge video,.sfx .ar.lunge .po{transform:scale(1.09) translateY(2%)}.sfx .ar.lunge.l video,.sfx .ar.lunge.l .po{transform:scale(1.09) translate(4%,2%) rotate(-1.5deg)}.sfx .ar.lunge.r video,.sfx .ar.lunge.r .po{transform:scale(1.09) translate(-4%,2%) rotate(1.5deg)}
-.sfx .ar.hide video,.sfx .ar.hide .po{filter:brightness(.25) sepia(.6) blur(2px);transform:scale(.94) translateY(10%)}
 .sfx .shk{animation:sfxShake .4s}@keyframes sfxShake{20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,3px)}80%{transform:translate(3px,-1px)}}
-.sfx .vx{position:absolute;left:50%;bottom:-38%;width:150%;aspect-ratio:1;transform:translateX(-50%) scaleY(.32);border-radius:50%;background:repeating-conic-gradient(from 0deg,#c9954a33 0 12deg,transparent 12deg 30deg);mix-blend-mode:screen;animation:sfxVx 7s linear infinite;z-index:1;pointer-events:none;opacity:.45;transition:opacity .6s}
+.sfx .vx{position:absolute;left:50%;bottom:-42%;width:140%;aspect-ratio:1;transform:translateX(-50%) scaleY(.32);border-radius:50%;background:repeating-conic-gradient(from 0deg,#c9954a33 0 12deg,transparent 12deg 30deg);mix-blend-mode:screen;animation:sfxVx 7s linear infinite;z-index:1;pointer-events:none;opacity:.45;transition:opacity .6s}
 .sfx .ar.hide .vx{opacity:0}
 @keyframes sfxVx{to{transform:translateX(-50%) scaleY(.32) rotate(360deg)}}
 .sfx .sd{position:absolute;width:3px;height:3px;border-radius:50%;background:#e9c98d;opacity:0;z-index:3;pointer-events:none;animation:sfxSd var(--d) linear infinite;animation-delay:var(--w)}
@@ -132,13 +145,15 @@
     el.innerHTML = `<div class="g"><div class="top"><b>🦂 ${T('cyc_t')} · ${T('cyc_d' + f.d)}<small>${T('sfx_st', { n: f.st || [60, 90, 120][(f.d || 1) - 1] })}</small></b><span class="pill" data-k="ck">⏳ ${TIME} ${T('cyc_s')}</span></div>
 <div class="tb"><i data-k="tb"></i></div>
 <div class="bf">${[B.miss != null && T('sfx_miss_b', { n: Math.round(B.miss) }), B.skin && T('cfx_skin', { n: B.skin }), B.dodge && T('cfx_dodge_b', { n: Math.round(B.dodge) }), B.sight && T('cfx_sight', { n: Math.round(B.sight) }), B.bite && T('cfx_bite', { n: Math.round(B.bite) }), B.rebirth && T('cfx_reb', { n: Math.round(B.rebirth) }), B.loot && T('cfx_loot', { n: Math.round(B.loot) })].filter(Boolean).map((s) => `<span>${s}</span>`).join('')}</div>
-<div class="ar hide" data-k="ar"><div class="po" style="background-image:url(${window.scArt})"></div><video data-k="vd" src="assets/scorp/idle.mp4?v=1" poster="${window.scArt}" muted loop playsinline autoplay></video><div class="vx"></div>${sand}
+<div class="ar hide" data-k="ar"><div class="bgi" style="background-image:url(assets/scorp/bg.jpg?v=1)"></div><div class="vx"></div><div class="sc out" data-k="sc"><img data-k="si" src="assets/scorp/idle.webp?v=1" alt=""></div><video class="em" data-k="em" src="assets/scorp/emerge.mp4?v=1" muted playsinline preload="auto"></video>${sand}
 <div class="tot">🩸 ${T('sfx_tot')}<b data-k="tot">0</b></div><div class="fx" data-k="fx"></div><div class="bn" data-k="bn"></div><div class="dk" data-k="dk"></div></div>
 <div class="pt" style="grid-template-columns:repeat(${Math.max(3, R.length)},minmax(0,1fr))">${R.map((x, i) => `<div class="m" data-m="${i}"><span class="tg"></span><div class="pc"><img class="hr" src="assets/hero.webp" alt="" style="filter:hue-rotate(${[0, 40, -35, 150, -90][i % 5]}deg)">${x.pet ? `<img class="pe" src="${pimg(x)}" alt="">` : ''}<span class="sk">💀</span></div><div class="n">${esc(x.name)}</div><div class="hp"><i></i></div><div class="s">${T('stage', { n: x.st })}</div></div>`).join('')}</div>
 <div class="ct"><button class="btn" data-k="sp">${T('sfx_speed', { n: 4 })}</button><button class="btn" data-k="sk">${T('sfx_skip')}</button></div><div data-k="rs"></div></div>`;
     document.body.appendChild(el);
     const q = (k) => el.querySelector(`[data-k="${k}"]`), M = [...el.querySelectorAll('.m')], ar = q('ar'), fx = q('fx');
-    try { const v = q('vd'); v.play && v.play().catch(() => {}); } catch (e) {}
+    const sc = q('sc'), si = q('si'), em = q('em');
+    ['sting', 'tail', 'rage'].forEach((n) => { const i = new Image(); i.src = `assets/scorp/${n}.webp?v=1`; });
+    let emOk = false; em.addEventListener('canplaythrough', () => { emOk = true; }, { once: true }); em.addEventListener('error', () => { emOk = false; }, { once: true });
     let speed = 4, t = 0, k = 0, tot = 0, raf = 0, last = 0, ph = 'intro', tm = [];
     const later = (ms, fn) => tm.push(setTimeout(fn, ms));
     const ban = (h, ms, cls) => { const b = q('bn'); b.className = 'bn on' + (cls ? ' ' + cls : ''); b.innerHTML = h; later(ms || 1400, () => b.classList.remove('on')); };
@@ -150,17 +165,22 @@
     const card = (i, cr) => { const c = M[i]; if (!c) return; c.classList.remove('hit', 'cr'); void c.offsetWidth; c.classList.add('hit'); if (cr) c.classList.add('cr'); };
     const tag = (i, s, col) => { const g = M[i] && M[i].querySelector('.tg'); if (!g) return; g.textContent = s; g.style.color = col; g.classList.add('on'); later(900, () => g.classList.remove('on')); };
     const hp = (i, r) => { hpR[i] = r; const c = M[i]; if (!c) return; c.querySelector('.hp i').style.width = Math.max(0, Math.min(1, r)) * 100 + '%'; c.classList.toggle('lo', r < 0.3); };
-    const lunge = (side, ms) => { ar.classList.remove('l', 'r'); if (side) ar.classList.add(side); ar.classList.add('lunge'); later(ms || 220, () => ar.classList.remove('lunge', 'l', 'r')); };
-    const sting = (i, cr) => { const x = (i + 0.5) / Math.max(1, R.length) * 100; const s = add('st' + (cr ? ' c' : ''), 360); s.style.setProperty('--r', ((50 - x) * 0.55) + 'deg'); };
+    const pose = (n, ms) => { si.src = `assets/scorp/${n}.webp?v=1`; sc.classList.remove('idle'); later(ms, () => { si.src = 'assets/scorp/idle.webp?v=1'; sc.classList.remove('lunge', 'sweep', 'rage'); sc.classList.add('idle'); }); };
+    const lunge = (i, ms) => { const x = (i + 0.5) / Math.max(1, R.length) * 100; sc.style.setProperty('--dx', ((x - 50) * 0.45) + '%'); sc.classList.remove('sweep'); sc.classList.add('lunge'); pose('sting', ms || 300); };
+    const hurt = () => { sc.classList.add('hurt'); later(110, () => sc.classList.remove('hurt')); };
+    const sting = (i, cr) => { const x = (i + 0.5) / Math.max(1, R.length) * 100; const s = add('st' + (cr ? ' c' : ''), 360); s.style.setProperty('--r', ((50 - x) * 0.55) + 'deg'); later(260, () => { for (let j = 0; j < 5; j++) add('vs', 500, { left: (x + (Math.random() * 14 - 7)) + '%', top: (88 + Math.random() * 8) + '%' }); }); };
     const hitOn = (h, cr) => { const [i, v, r] = h; if (v < 0) { tag(i, T('sfx_dodge'), '#b8e6ff'); return; } card(i, cr); hp(i, r); tag(i, '−' + fmt(v), cr ? '#ff6a4a' : '#9bff7a'); };
     function apply(e) {
       const [kd, et] = e;
-      if (kd === 'a') { const s = e[2].reduce((a, v) => a + v, 0); tot += s; if (s > 0) float(56 + Math.random() * 16, 22 + Math.random() * 14, '+' + fmt(s) + (e[4] ? ' 🐺' : '') + (e[5] ? ' 👁️' : ''), e[3] ? 'c' : '');
+      if (kd === 'a') { const s = e[2].reduce((a, v) => a + v, 0); tot += s; if (e[3]) hurt(); if (s > 0) float(56 + Math.random() * 16, 22 + Math.random() * 14, '+' + fmt(s) + (e[4] ? ' 🐺' : '') + (e[5] ? ' 👁️' : ''), e[3] ? 'c' : '');
         e[2].forEach((v, i) => { if (v > 0) slash((e[3] >> i) & 1); if ((e[4] >> i) & 1) { const p = M[i] && M[i].querySelector('.pe'); if (p) { p.classList.remove('go'); void p.offsetWidth; p.classList.add('go'); } } });
         const mm = e[6] || 0; if (mm) for (let i = 0; i < R.length; i++) if ((mm >> i) & 1) { spark(); tag(i, T('sfx_miss'), '#c9c0b0'); }
         q('tot').textContent = fmt(tot); }
-      else if (kd === 's') { const i = e[2], cr = e[5] === 1, mid = (R.length - 1) / 2; lunge(i < mid ? 'l' : i > mid ? 'r' : '', 240); later(90, () => sting(i, cr)); later(200, () => { hitOn([i, e[3], e[4]], cr); if (cr && e[3] >= 0) { add('fl', 500); ban(T('sfx_crit'), 900, 'cr'); } }); }
-      else if (kd === 'p') { const cr = e[3] === 1; lunge('', 420); later(140, () => { shake(); add('tw', 700); if (cr) add('fl', 500); ban(T('sfx_tail') + (cr ? '<small>' + T('sfx_crit') + '</small>' : ''), 1000); e[2].forEach((h) => hitOn(h, cr)); }); }
+      else if (kd === 's') { const i = e[2], cr = e[5] === 1, d0 = cr ? 160 : 0;
+        if (cr) { si.src = 'assets/scorp/rage.webp?v=1'; sc.classList.remove('idle'); sc.classList.add('rage'); }
+        later(d0, () => { lunge(i, 320); later(90, () => sting(i, cr)); later(200, () => { hitOn([i, e[3], e[4]], cr); if (cr && e[3] >= 0) { add('fl', 500); ban(T('sfx_crit'), 900, 'cr'); } }); }); }
+      else if (kd === 'p') { const cr = e[3] === 1; if (cr) { si.src = 'assets/scorp/rage.webp?v=1'; sc.classList.add('rage'); }
+        later(cr ? 160 : 0, () => { sc.classList.remove('idle', 'lunge'); void sc.offsetWidth; sc.classList.add('sweep'); pose('tail', 560); later(140, () => { shake(); add('tw', 700); if (cr) add('fl', 500); ban(T('sfx_tail') + (cr ? '<small>' + T('sfx_crit') + '</small>' : ''), 1000); e[2].forEach((h) => hitOn(h, cr)); }); }); }
       else if (kd === 'x') { const c = M[e[2]]; if (c) { c.classList.add('dd'); hp(e[2], 0); c.querySelector('.s').textContent = '💀 ' + Math.round(et) + ' ' + T('cyc_s'); } }
       else if (kd === 'r') { for (const j of e[2]) { const c = M[j]; if (!c) continue; c.classList.remove('dd'); hp(j, e[3] / 100); c.querySelector('.s').textContent = T('stage', { n: R[j].st }); const fi = document.createElement('div'); fi.className = 'fi'; c.appendChild(fi); setTimeout(() => fi.remove(), 1100); }
         ban(`${T('sfx_reborn')}<small>${T('sfx_reborn_s', { p: Math.round(e[3]) })}</small>`, 1600); }
@@ -178,11 +198,11 @@
       for (const e of L) { // здоров'я наприкінці — з усього журналу (відкладені ефекти скасовано вище)
         if (e[0] === 's' && e[3] >= 0) hpR[e[2]] = e[4]; else if (e[0] === 'p') e[2].forEach((h) => { if (h[1] >= 0) hpR[h[0]] = h[2]; }); else if (e[0] === 'r') e[2].forEach((j) => { hpR[j] = e[3] / 100; }); }
       R.forEach((x, i) => { const c = M[i]; c.classList.remove('hit', 'cr'); c.querySelector('.tg').classList.remove('on'); if (x.t < TIME) { c.classList.add('dd'); hp(i, 0); c.querySelector('.s').textContent = '💀 ' + x.t + ' ' + T('cyc_s'); } else { c.classList.remove('dd'); hp(i, Math.max(hpR[i], 0.01)); c.querySelector('.s').textContent = '✓ ' + TIME + ' ' + T('cyc_s'); } });
-      fx.innerHTML = ''; ar.classList.remove('lunge', 'l', 'r');
+      fx.innerHTML = ''; em.classList.remove('on'); try { em.pause(); } catch (e) {} si.src = 'assets/scorp/idle.webp?v=1'; sc.className = 'sc idle'; sc.style.removeProperty('--dx');
       q('ck').textContent = '⏳ ' + (allDead ? Math.max(0, TIME - END) : 0) + ' ' + T('cyc_s'); q('tb').style.width = (allDead ? END / TIME * 100 : 100) + '%'; q('tot').textContent = fmt(R.reduce((a, x) => a + x.dmg, 0));
       q('dk').style.opacity = 0;
-      if (allDead) ban(`${T('sfx_fall', { n: END })}<small>${T('sfx_fall_s')}</small>`, 1800);
-      else { ban(`${T('sfx_time')}<small>${T('sfx_away')}</small>`, 1500); later(1300, () => ar.classList.add('hide')); }
+      if (allDead) { si.src = 'assets/scorp/rage.webp?v=1'; sc.classList.add('rage'); ban(`${T('sfx_fall', { n: END })}<small>${T('sfx_fall_s')}</small>`, 1800); later(1700, () => { sc.className = 'sc burrow'; }); }
+      else { ban(`${T('sfx_time')}<small>${T('sfx_away')}</small>`, 1500); later(900, () => { sc.className = 'sc burrow'; shake(); }); later(2300, () => ar.classList.add('hide')); }
       q('sk').hidden = true; q('sp').hidden = true;
       q('rs').innerHTML = `<div class="rs"><h3>${T('sfx_res')}</h3>${R.map((x) => `<div class="rw">${x.pet ? `<img src="${pimg(x)}" alt="">` : '<span></span>'}<div><b>${esc(x.name)}</b><small>${T('sfx_w', { w: n1(x.w), m: x.miss || 0 })}</small><small>${T('sfx_f', { w: n1(x.w), k: n1(mult), t: x.t, p: n1(x.pts) })}</small></div><span class="t ${x.t >= TIME ? 'ok' : 'die'}">${x.t >= TIME ? '✓ ' + TIME : '💀 ' + x.t} ${T('cyc_s')}</span><span class="p">🦂 ${n1(x.pts)}</span></div>`).join('')}<p class="hint">${T('cyc_res_h')}</p>${o.mine || ''}<button class="btn pri" data-k="ok" style="width:100%;margin-top:10px">${T('ok')}</button></div>`;
       q('ok').onclick = close;
@@ -193,10 +213,12 @@
     R.forEach((x, i) => hp(i, 1));
     if (!L.length) { finish(); return el; }
     q('dk').style.opacity = 0.85;
-    later(200, () => { ban(T('sfx_dark'), 1300); shake(); });
-    later(1300, () => { shake(); q('dk').style.opacity = 0; ar.classList.remove('hide'); });
-    later(2100, () => ban(`${T('sfx_awake')}<small>${T('sfx_hold', { n: TIME })}</small>`, 1500));
-    later(3400, () => { ph = 'fight'; last = performance.now(); raf = requestAnimationFrame(frame); });
+    const go = () => { if (ph !== 'intro') return; ban(`${T('sfx_awake')}<small>${T('sfx_hold', { n: TIME })}</small>`, 1500); later(1300, () => { if (ph !== 'intro') return; ph = 'fight'; last = performance.now(); raf = requestAnimationFrame(frame); }); };
+    later(150, () => { ban(T('sfx_dark'), 1300); shake(); q('dk').style.opacity = 0; ar.classList.remove('hide'); });
+    later(1100, () => { // 29.11 (Влад «максимальна версія»): скорпіон вистрибує з виру — кліп; якщо кліп не встиг завантажитись — спрайт піднімається з піску
+      if (emOk || em.readyState >= 3) { em.classList.add('on'); let done = false; const fin = () => { if (done) return; done = true; sc.className = 'sc idle'; later(60, () => em.classList.remove('on')); go(); };
+        em.addEventListener('ended', fin, { once: true }); later(5600, fin); const pr = em.play(); if (pr && pr.catch) pr.catch(fin); shake(); later(1900, shake); later(3100, shake); }
+      else { shake(); sc.className = 'sc idle'; later(700, go); } });
     return el;
   };
 })();
