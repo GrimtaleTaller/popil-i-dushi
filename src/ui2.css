@@ -1005,3 +1005,48 @@ details.clogd[open]>summary{margin-bottom:8px}
 .shski{float:right;width:64px;height:64px;margin:-4px -4px 4px 8px;border-radius:9px;background:radial-gradient(circle at 50% 62%,#2a2330,#141117 72%)}.shski img{width:100%;height:100%;object-fit:contain}
 .lvlw{position:relative}.lvlw .skb{position:absolute;left:24px;bottom:-9px;width:22px;height:22px;pointer-events:none;filter:drop-shadow(0 0 3px #000)}
 .lvlme.skdot{position:relative}.lvlme.skdot::after{content:'';position:absolute;top:-3px;right:-5px;width:9px;height:9px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px var(--bg)}
+
+/* 29.11: ефекти скінів на арені — портрет суперника в списку, дует у вікні бою, сяйво й частинки (лише transform / opacity) */
+.arsk-it .ic.arsk{width:52px;height:52px;flex:none;position:relative;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 50% 70%,#2a2330,#141117 75%);box-shadow:0 0 0 1px var(--c),0 0 12px -2px var(--c)}
+.ic.arsk img{position:absolute;left:-14%;top:-2%;width:128%;height:auto;z-index:2}
+.duel{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:2px;margin:6px 0 2px}
+.dvs{font-size:22px;align-self:center;opacity:.8}
+.dl{position:relative;height:150px;display:grid;place-items:end center}
+.dl{min-width:0}
+.dl img{position:relative;z-index:2;height:146px;width:100%;object-fit:contain;object-position:50% 100%}
+.dl.dop img{transform:scaleX(-1)}
+.dl.dbase img{filter:brightness(.85) saturate(.8)}
+.skaura{position:absolute;inset:8% 6% 0;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.32;z-index:1;animation:skAura 2.6s ease-in-out infinite;filter:blur(6px)}
+@keyframes skAura{50%{opacity:.5;transform:scale(1.06)}}
+.fxw{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:visible}
+.fxp{position:absolute;left:var(--x);bottom:var(--y);width:calc(6px*var(--s));height:calc(6px*var(--s));border-radius:50%;background:var(--c);box-shadow:0 0 6px var(--c);opacity:0;animation:fxRise 3.2s linear infinite;animation-delay:var(--d)}
+@keyframes fxRise{10%{opacity:.9}80%{opacity:.6}100%{opacity:0;transform:translate(6px,-46px)}}
+.fx-flake{background:#fff;box-shadow:0 0 5px #bfe6ff;bottom:auto;top:var(--y);animation-name:fxFall}
+@keyframes fxFall{10%{opacity:.95}100%{opacity:0;transform:translate(-8px,48px) rotate(180deg)}}
+.fx-ember{border-radius:40% 40% 50% 50%;animation-name:fxEmber;animation-duration:2.4s}
+@keyframes fxEmber{10%{opacity:1}100%{opacity:0;transform:translate(10px,-60px) scale(.4)}}
+.fx-star{border-radius:1px;transform:rotate(45deg);animation-name:fxTw;animation-duration:1.8s}
+.fx-shard{border-radius:1px;width:calc(5px*var(--s));height:calc(9px*var(--s));transform:rotate(45deg);animation-name:fxTw;animation-duration:1.6s}
+@keyframes fxTw{0%,100%{opacity:0;transform:rotate(45deg) scale(.4)}50%{opacity:1;transform:rotate(45deg) scale(1.2)}}
+.fx-bubble{background:transparent;border:1.5px solid var(--c);box-shadow:none;width:calc(8px*var(--s));height:calc(8px*var(--s));animation-duration:3.6s}
+.fx-mist{bottom:calc(var(--y)/6);width:calc(46px*var(--s));height:calc(16px*var(--s));filter:blur(7px);opacity:0;animation:fxMist 4.5s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes fxMist{0%,100%{opacity:0;transform:translateX(-10px)}50%{opacity:.55;transform:translateX(10px)}}
+.fx-flame{bottom:calc(var(--y)/8);width:calc(5px*var(--s));height:calc(10px*var(--s));border-radius:50% 50% 45% 45%/60% 60% 40% 40%;animation:fxFlick .9s ease-in-out infinite alternate;animation-delay:var(--d);opacity:.9}
+@keyframes fxFlick{to{transform:scaleY(1.35) translateY(-2px);opacity:.6}}
+.fx-soul{width:calc(9px*var(--s));height:calc(5px*var(--s));filter:blur(1px);animation:fxSoul 3s ease-in infinite;animation-delay:var(--d)}
+@keyframes fxSoul{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}100%{opacity:0;transform:translate(calc(50% - var(--x)),-20px) scale(.3)}}
+.fx-gold{animation-duration:2.6s;box-shadow:0 0 8px var(--c),0 0 2px #fff}
+.din{animation:dIn .7s cubic-bezier(.2,1.4,.4,1) both}
+.din::after{content:'';position:absolute;left:50%;bottom:40%;width:10px;height:10px;margin:-5px;border-radius:50%;z-index:4;box-shadow:0 0 0 0 var(--c);animation:dRing .8s ease-out .1s both;pointer-events:none}
+@keyframes dIn{from{opacity:0;transform:translateY(14px) scale(.85)}}
+@keyframes dRing{from{box-shadow:0 0 0 0 var(--c);opacity:1}to{box-shadow:0 0 0 70px transparent;opacity:0}}
+.dleg::before{content:'';position:absolute;inset:-6% -10%;border-radius:50%;background:radial-gradient(closest-side,#fff6c8,#ffd45c88 40%,transparent 70%);z-index:0;animation:dLeg 1.2s ease-out both}
+@keyframes dLeg{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:.35;transform:scale(1.15)}}
+.dhit img{animation:dHit .28s ease-out}
+.dl.dop.dhit img{animation-name:dHitF}
+@keyframes dHit{30%{transform:translateX(-5px);filter:brightness(1.8)}}
+@keyframes dHitF{30%{transform:scaleX(-1) translateX(-5px);filter:brightness(1.8)}}
+.dspk{position:absolute;left:50%;top:42%;z-index:5;pointer-events:none}
+.dspk i{position:absolute;width:3px;height:14px;margin:-7px -1.5px;border-radius:2px;background:var(--c);box-shadow:0 0 6px var(--c);transform:rotate(var(--a)) translateY(-6px);animation:dSpk .5s ease-out forwards}
+@keyframes dSpk{to{transform:rotate(var(--a)) translateY(-34px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.fxp,.skaura,.din,.din::after,.dleg::before,.dspk i{animation:none!important}.fxp{opacity:.6}}

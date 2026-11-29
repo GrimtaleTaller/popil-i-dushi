@@ -1233,6 +1233,18 @@ const skPct=x=>{const v=Math.round((x||0)*10)/10;return LANG==='en'?String(v):St
 function skHead(){const hi=document.querySelector('#hs img'),src=skImg(G.sk&&G.sk.on);if(hi&&hi.getAttribute('src')!==src)hi.setAttribute('src',src);
  const b=(V&&V.sk&&V.sk.badge)||0,bi=$('skb');if(bi){bi.hidden=!b;if(b&&bi.dataset.b!=String(b)){bi.dataset.b=String(b);bi.src='assets/skins/badge_'+SKB[b]+'.webp?v=1'}}
  const me=document.querySelector('#lvlw .lvlme');if(me)me.classList.toggle('skdot',skReady())}
+// 29.11: ефекти скінів на арені (Влад: «гравець зі скіном має сильно виділятися»). ARFX: 1 — лише образ, 2 — + сяйво й частинки, 3 — + поява й удари в кольорі скіна
+let ARFX=+(new URLSearchParams(location.search).get('arfx')||3);
+const SKFX={forest:['#9be36b','spore'],ice:['#c4ecff','flake'],caroler:['#ffcf6b','star'],pilgrim:['#ff8a3d','ember'],swamp:['#e0405e','mist'],harlequin:['#d2b8ff','shard'],sailor:['#6fe8d8','bubble'],candle:['#ffd27a','flame'],abyss:['#b07bff','soul'],lamplighter:['#ffd45c','gold']};
+function skFx(id,n){if(ARFX<2||!SKFX[id])return'';const[c,p]=SKFX[id];let h=`<i class="skaura" style="--c:${c}"></i><span class="fxw">`;
+ for(let i=0;i<n;i++){const x=(i*37+11)%92+4,y=(i*53+7)%70+6,d=(i*0.71)%3.2,sz=0.7+((i*29)%7)/10;h+=`<i class="fxp fx-${p}" style="--c:${c};--x:${x}%;--y:${y}%;--d:-${d.toFixed(2)}s;--s:${sz.toFixed(2)}"></i>`}
+ return h+'</span>'}
+const arSkIc=id=>`<div class="ic arsk" style="--c:${(SKFX[id]||['#f2c14e'])[0]}">${skFx(id,6)}<img src="${skImg(id)}" alt=""></div>`;
+function duelHtml(a,b,na,nb){const one=(id,cls,idd)=>`<div class="dl ${cls}${ARFX>=3&&id?' din'+(id==='lamplighter'?' dleg':''):''}${id?'':' dbase'}" id="${idd}" style="--c:${(SKFX[id]||['#9aa0a6'])[0]}">${skFx(id,10)}<img src="${skImg(id)}" alt=""></div>`;
+ return `<div class="duel">${one(a,'dme','dMe')}<div class="dvs">⚔️</div>${one(b,'dop','dOp')}</div>`}
+function duelHit(tgt,by,crit){const el=$(tgt);if(!el)return;el.classList.remove('dhit');void el.offsetWidth;el.classList.add('dhit');
+ if(ARFX<3)return;const c=(SKFX[by]||['#ffffff'])[0],w=document.createElement('span');w.className='dspk';w.style.setProperty('--c',c);
+ w.innerHTML=Array.from({length:crit?9:6},(_,i)=>`<i style="--a:${i*(360/(crit?9:6))}deg"></i>`).join('');el.appendChild(w);setTimeout(()=>w.remove(),520)}
 function renderSkins(){
  const el=$('p-skins');if(!el)return;const S=V&&V.sk;if(!S||!S.list){el.innerHTML=`<div class="empty">${T('loading')}</div>`;return}
  const n=S.list.filter(x=>x.own).length,nb=S.b.badge.find(k=>k>n);
@@ -1802,7 +1814,7 @@ function renderArena(){
  <div class="row" style="margin:0 0 8px;align-items:center"><span class="hint" style="flex:2;margin:0">${T('arena_w_l',{w:A.w,l:A.l})}</span><button class="btn" id="aRef">🔄 ${T('refresh')}</button></div>`;
  const myF=A.myFp||H.power;if(A.myFp)h+=`<p class="hint" style="margin:0 0 8px">${T('arena_myfp',{n:fmt(A.myFp)})}</p>`; // 26.11 (Влад «А»): Сила в бою — без вихованця й урону по босах
   A.opps.forEach((o,i)=>{const of=o.fp||o.power,c=of>myF*1.05?'#e0484e':of<myF*0.95?'#56c271':'#f2c14e';
-  h+=`<div class="item" style="border-left-color:${c}"><div class="ic">${penI(o.pn,30)||'🛡️'}</div><div class="info"><div class="nm">${esc(o.name)}</div><div class="sub">${T('lvl',{n:o.lvl})} · 🏆 ${o.rating}</div><div class="st" style="color:${c}">${o.fp?T('arena_fp',{n:fmt(o.fp)}):T('power',{n:fmt(o.power)})}</div></div><div class="acts"><button class="btn pri" data-af="${i}" ${A.left&&!busy?'':'disabled'}>${T('to_fight')}</button></div></div>`});
+  h+=`<div class="item${o.sk?' arsk-it':''}" style="border-left-color:${c}">${o.sk?arSkIc(o.sk):`<div class="ic">${penI(o.pn,30)||'🛡️'}</div>`}<div class="info"><div class="nm">${o.sk&&o.pn?penI(o.pn,16):''}${o.sb?skBdg(o.sb):''}${esc(o.name)}</div><div class="sub">${T('lvl',{n:o.lvl})} · 🏆 ${o.rating}</div><div class="st" style="color:${c}">${o.fp?T('arena_fp',{n:fmt(o.fp)}):T('power',{n:fmt(o.power)})}</div></div><div class="acts"><button class="btn pri" data-af="${i}" ${A.left&&!busy?'':'disabled'}>${T('to_fight')}</button></div></div>`});
  h+=`<div class="card"><h4>🎖️ ${T('arena_shop')}</h4><div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">🎟️ ${T('ticket')}<br><span class="hint" style="margin:0">${T('ticket_hint')}</span></span><button class="btn" id="aTk" ${G.ash>=A.ticket&&!busy?'':'disabled'}>⚱️ ${A.ticket}</button></div>`+Object.entries(A.shop).map(([k,v])=>`<div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">${T('shop_'+k)}</span><button class="btn" data-ab="${k}" ${A.pts>=v.pts?'':'disabled'}>🎖️ ${v.pts}</button></div>`).join('')+'</div>';
  h+=`<div class="card"><h4>🗓️ ${T('season')}</h4><p class="hint" style="margin:0">${T('season_hint',{t:tLeft(A.seasonEnd-Date.now())})}</p></div>`;
  h+=`<p class="hint">${T('arena_hint',{n:A.daily,w:A.win,l:A.lose})}</p>`;
@@ -1813,11 +1825,13 @@ function renderArena(){
  el.querySelectorAll('[data-ab]').forEach(b=>b.onclick=()=>act('arenaShop',{item:b.dataset.ab},r=>{toast('✓ '+T('shop_'+b.dataset.ab)+(r.out&&r.out.got?' '+r.out.got.map(k=>gemIc(k)).join(''):''));haptic('light')}));
 }
 function pvpResult(o){
- modal(`<div class="big">${o.win?'🏆':'💀'}</div><h3>${T(o.win?'pvp_win':'pvp_lose')}</h3>
- <div class="pvp"><div><span>${penI(V&&V.pen,18)}${esc(T('hero_name'))}</span><div class="hpb"><i id="pA" style="width:100%;background:linear-gradient(90deg,#2f9a52,#5fd07c)"></i></div></div><div><span>${penI(o.opp.pn,18)}${esc(o.opp.name)} · ${T('lvl',{n:o.opp.lvl})}</span><div class="hpb"><i id="pD" style="width:100%"></i></div></div></div>
- <p>🏆 <b>${o.delta>=0?'+':''}${o.delta}</b>${o.rating!=null?' → '+o.rating:''} · 🎖️ +${o.pts}</p>`,T('ok'));
- let ha=o.hpA,hd=o.hpD;const step=Math.min(110,2600/Math.max(1,o.ev.length));
- o.ev.forEach((e,i)=>setTimeout(()=>{if(e[1]===0)hd-=e[2];else ha-=e[2];const a=$('pA'),d=$('pD');if(a)a.style.width=Math.max(0,ha/o.hpA*100)+'%';if(d)d.style.width=Math.max(0,hd/o.hpD*100)+'%'},250+i*step));
+ const mySk=o.mySk||(G.sk&&G.sk.on)||'';
+ modal(`<h3>${o.win?'🏆':'💀'} ${T(o.win?'pvp_win':'pvp_lose')}</h3>${duelHtml(mySk,o.opp.sk||'',T('hero_name'),o.opp.name)}
+ <div class="pvp"><div><span>${penI(V&&V.pen,18)}${esc(T('hero_name'))}</span><div class="hpb"><i id="pA" style="width:100%;background:linear-gradient(90deg,#2f9a52,#5fd07c)"></i></div></div><div><span>${penI(o.opp.pn,18)}${o.opp.sb?skBdg(o.opp.sb):''}${esc(o.opp.name)} · ${T('lvl',{n:o.opp.lvl})}</span><div class="hpb"><i id="pD" style="width:100%"></i></div></div></div>
+ <p>🏆 <b>${o.delta>=0?'+':''}${o.delta}</b>${o.rating!=null?' → '+o.rating:''} · 🎖️ +${o.pts}</p>`,T('ok'),null,()=>{
+  let ha=o.hpA,hd=o.hpD;const step=Math.min(110,2600/Math.max(1,o.ev.length));
+  o.ev.forEach((e,i)=>setTimeout(()=>{if(e[1]===0)hd-=e[2];else ha-=e[2];const a=$('pA'),d=$('pD');if(a)a.style.width=Math.max(0,ha/o.hpA*100)+'%';if(d)d.style.width=Math.max(0,hd/o.hpD*100)+'%';duelHit(e[1]===0?'dOp':'dMe',e[1]===0?mySk:o.opp.sk||'',e[3])},650+i*step));
+ });
  haptic(o.win?'heavy':'medium');
 }
 const usdF=x=>'$'+(LANG==='en'?Number(x).toFixed(2):Number(x).toFixed(2).replace('.',',')); // 16.11: сума призу з пулу
