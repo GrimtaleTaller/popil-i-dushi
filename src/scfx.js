@@ -11,9 +11,9 @@
       cyc_race_h: 'Лише очки Скорпіона 15 найкращих учасників клану (у клані 3+ дні); Жнива — окремий рейтинг. Попіл і скрині — кожному, хто набрав за тиждень 300+ очок Скорпіона: 1 місце — ⚱️100, 3 епічні скрині, Есенція, 30 матеріалів IV; 2 — ⚱️70, 2 епічні, 20 IV; 3 — ⚱️50, 2 рідкісні, 15 III; 4–5 — ⚱️30, рідкісна, 10 III; інші — ⚱️20, 5 матеріалів II. Банку клану — ⚱️1000 / 700 / 500 / 300 / 300.',
       cr_h: 'У залік клану йдуть {n} найкращих учасників (у клані 3+ дні) — лише очки Скорпіона 🦂. ✅ — у заліку клану, 🎁 — {m}+ очок: особистий Попіл за місце клану.',
       race_my: 'Твої очки Скорпіона: 🦂 {s}',
-      cyc_res_h: 'Очки = рани скорпіону (удар ÷ здоров’я монстра етапу скорпіона, не більше однієї за секунду життя) × складність + половина секунд, які протримався. Нагорода складності — тим, хто протримався 30 с, інакше — на крок нижче; Есенція — з 6 тиру підземель.',
+      sfx_res_h: 'Очки = рани скорпіону (удар ÷ здоров’я монстра етапу скорпіона, не більше однієї за секунду життя) × складність + половина секунд, які протримався. Нагорода складності — тим, хто протримався 30 с; хто впав раніше — нагорода легкої без однієї скрині, матеріали — за секундами; Есенція — з 6 тиру підземель.',
       cyf_t: 'Твій загін бився зі Скорпіоном', cyc_soon: 'Пустеля ще спить — скорпіон з’явиться згодом.',
-      log_sco: '🦂 Похід на Скорпіона: 🧰 {n}',
+      log_sco: '🦂 Похід на Скорпіона: 🧰 {n}', lc_cyc: '{n} веде загін ({c}) у Печеру Циклопа: 👁️ {p} очок', lc_sco: '{n} веде загін ({c}) на Скорпіона: 🦂 {p} очок',
       sfx_skin: '🗿 −{n}% шкоди від Скорпіона', sfx_dark: 'Пісок закручується вирвою…', sfx_awake: '🦂 Скорпіон вирвався з піску!', sfx_hold: 'протримайтеся {n} секунд',
       sfx_sting: 'Жало', sfx_crit: '☠️ КРИТ ЖАЛА ×2', sfx_tail: '🦂 Хвіст — по всіх', sfx_miss: 'мимо', sfx_dodge: 'ухилився',
       sfx_time: '⏳ Час вийшов!', sfx_away: 'Скорпіон пірнає в піски', sfx_fall: '💀 Загін поліг на {n} с', sfx_fall_s: 'Скорпіон зарився в пісок',
@@ -26,9 +26,9 @@
       cyc_race_h: 'Только очки Скорпиона 15 лучших участников клана (в клане 3+ дня); Жатва — отдельный рейтинг. Пепел и сундуки — каждому, кто набрал за неделю 300+ очков Скорпиона: 1 место — ⚱️100, 3 эпических сундука, Эссенция, 30 материалов IV; 2 — ⚱️70, 2 эпических, 20 IV; 3 — ⚱️50, 2 редких, 15 III; 4–5 — ⚱️30, редкий, 10 III; остальные — ⚱️20, 5 материалов II. Банку клана — ⚱️1000 / 700 / 500 / 300 / 300.',
       cr_h: 'В зачёт клана идут {n} лучших участников (в клане 3+ дня) — только очки Скорпиона 🦂. ✅ — в зачёте клана, 🎁 — {m}+ очков: личный Пепел за место клана.',
       race_my: 'Твои очки Скорпиона: 🦂 {s}',
-      cyc_res_h: 'Очки = раны скорпиону (удар ÷ здоровье монстра этапа скорпиона, не больше одной за секунду жизни) × сложность + половина секунд, которые продержался. Награда сложности — тем, кто продержался 30 с, иначе — на шаг ниже; Эссенция — с 6 тира подземелий.',
+      sfx_res_h: 'Очки = раны скорпиону (удар ÷ здоровье монстра этапа скорпиона, не больше одной за секунду жизни) × сложность + половина секунд, которые продержался. Награда сложности — тем, кто продержался 30 с; кто пал раньше — награда лёгкой без одного сундука, материалы — по секундам; Эссенция — с 6 тира подземелий.',
       cyf_t: 'Твой отряд сражался со Скорпионом', cyc_soon: 'Пустыня ещё спит — скорпион появится позже.',
-      log_sco: '🦂 Поход на Скорпиона: 🧰 {n}',
+      log_sco: '🦂 Поход на Скорпиона: 🧰 {n}', lc_cyc: '{n} ведёт отряд ({c}) в Пещеру Циклопа: 👁️ {p} очков', lc_sco: '{n} ведёт отряд ({c}) на Скорпиона: 🦂 {p} очков',
       sfx_skin: '🗿 −{n}% урона от Скорпиона', sfx_dark: 'Песок закручивается воронкой…', sfx_awake: '🦂 Скорпион вырвался из песка!', sfx_hold: 'продержитесь {n} секунд',
       sfx_sting: 'Жало', sfx_crit: '☠️ КРИТ ЖАЛА ×2', sfx_tail: '🦂 Хвост — по всем', sfx_miss: 'мимо', sfx_dodge: 'увернулся',
       sfx_time: '⏳ Время вышло!', sfx_away: 'Скорпион ныряет в пески', sfx_fall: '💀 Отряд пал на {n} с', sfx_fall_s: 'Скорпион зарылся в песок',
@@ -41,9 +41,9 @@
       cyc_race_h: 'Only the Scorpion points of the clan’s 15 best members (in the clan 3+ days); Harvest is a separate ranking. Ash and chests go to everyone with 300+ Scorpion points this week: 1st — ⚱️100, 3 epic chests, Essence, 30 materials IV; 2nd — ⚱️70, 2 epic, 20 IV; 3rd — ⚱️50, 2 rare, 15 III; 4–5 — ⚱️30, a rare, 10 III; others — ⚱️20, 5 materials II. Clan bank — ⚱️1000 / 700 / 500 / 300 / 300.',
       cr_h: 'The clan score counts its {n} best members (in the clan 3+ days) — Scorpion points 🦂 only. ✅ — counts for the clan, 🎁 — {m}+ points: personal Ash for the clan’s place.',
       race_my: 'Your Scorpion points: 🦂 {s}',
-      cyc_res_h: 'Points = wounds dealt to the scorpion (a hit ÷ the health of a monster of the scorpion’s stage, at most one per second alive) × difficulty + half the seconds you held on. The difficulty reward goes to those who held 30 s, otherwise one step lower; Essence — from dungeon tier 6.',
+      sfx_res_h: 'Points = wounds dealt to the scorpion (a hit ÷ the health of a monster of the scorpion’s stage, at most one per second alive) × difficulty + half the seconds you held on. The difficulty reward goes to those who held 30 s; anyone who fell earlier gets the easy reward minus one chest, with materials by seconds held; Essence — from dungeon tier 6.',
       cyf_t: 'Your squad fought the Scorpion', cyc_soon: 'The desert is still asleep — the scorpion will come later.',
-      log_sco: '🦂 Scorpion run: 🧰 {n}',
+      log_sco: '🦂 Scorpion run: 🧰 {n}', lc_cyc: '{n} led a squad of {c} into the Cyclops Cave: 👁️ {p} pts', lc_sco: '{n} led a squad of {c} against the Scorpion: 🦂 {p} pts',
       sfx_skin: '🗿 −{n}% damage from the Scorpion', sfx_dark: 'The sand swirls into a whirlpool…', sfx_awake: '🦂 The Scorpion burst out of the sand!', sfx_hold: 'hold on for {n} seconds',
       sfx_sting: 'Sting', sfx_crit: '☠️ CRITICAL STING ×2', sfx_tail: '🦂 Tail — hits everyone', sfx_miss: 'miss', sfx_dodge: 'dodged',
       sfx_time: '⏳ Time’s up!', sfx_away: 'The Scorpion dives into the sand', sfx_fall: '💀 The squad fell at {n} s', sfx_fall_s: 'The Scorpion burrows into the sand',
@@ -51,9 +51,11 @@
       sfx_miss_b: 'shell {n}%', sfx_reborn: '🔥 The Phoenix raises the squad!', sfx_reborn_s: 'once per fight, {p}% health', sfx_speed: '⏩ ×{n}', sfx_skip: '⏭ To results' },
   };
   // тексти Скорпіона-only (sfx_*, log_sco) — одразу; тексти Печери (cyc_*) — лише коли Скорпіон у грі (scApply)
-  for (const l of ['uk', 'ru', 'en']) { if (!I18N[l]) continue; for (const k in TX[l]) if (k.startsWith('sfx_') || k.startsWith('rel_') || k === 'log_sco') I18N[l].t[k] = TX[l][k]; } // реліквії — завжди (Зала показує їх і після етапу)
+  for (const l of ['uk', 'ru', 'en']) { if (!I18N[l]) continue; for (const k in TX[l]) if (k.startsWith('sfx_') || k.startsWith('rel_') || k.startsWith('lc_') || k === 'log_sco') I18N[l].t[k] = TX[l][k]; } // реліквії — завжди (Зала показує їх і після етапу)
   let applied = false;
   window.scApply = function () { if (applied) return; applied = true; for (const l of ['uk', 'ru', 'en']) if (I18N[l]) Object.assign(I18N[l].t, TX[l]); };
+  let rcOn = false; // тексти гонки (тиждень від 30.11 — лише очки Скорпіона, як міграція 0089) — game.js кличе за D.wk
+  window.scRace = function () { if (rcOn) return; rcOn = true; for (const l of ['uk', 'ru', 'en']) if (I18N[l]) for (const k of ['cyc_race_h', 'cr_h', 'race_my']) I18N[l].t[k] = TX[l][k]; };
   window.scArt = 'assets/scorp/poster.jpg?v=1';
 
   const CSS = `.sfx{position:fixed;inset:0;z-index:9000;background:#0d0a07f2;display:flex;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -199,12 +201,12 @@
         if (e[0] === 's' && e[3] >= 0) hpR[e[2]] = e[4]; else if (e[0] === 'p') e[2].forEach((h) => { if (h[1] >= 0) hpR[h[0]] = h[2]; }); else if (e[0] === 'r') e[2].forEach((j) => { hpR[j] = e[3] / 100; }); }
       R.forEach((x, i) => { const c = M[i]; c.classList.remove('hit', 'cr'); c.querySelector('.tg').classList.remove('on'); if (x.t < TIME) { c.classList.add('dd'); hp(i, 0); c.querySelector('.s').textContent = '💀 ' + x.t + ' ' + T('cyc_s'); } else { c.classList.remove('dd'); hp(i, Math.max(hpR[i], 0.01)); c.querySelector('.s').textContent = '✓ ' + TIME + ' ' + T('cyc_s'); } });
       fx.innerHTML = ''; em.classList.remove('on'); try { em.pause(); } catch (e) {} si.src = 'assets/scorp/idle.webp?v=1'; sc.className = 'sc idle'; sc.style.removeProperty('--dx');
-      q('ck').textContent = '⏳ ' + (allDead ? Math.max(0, TIME - END) : 0) + ' ' + T('cyc_s'); q('tb').style.width = (allDead ? END / TIME * 100 : 100) + '%'; q('tot').textContent = fmt(R.reduce((a, x) => a + x.dmg, 0));
+      q('ck').textContent = '⏳ ' + n1(allDead ? Math.max(0, TIME - END) : 0) + ' ' + T('cyc_s'); q('tb').style.width = (allDead ? END / TIME * 100 : 100) + '%'; q('tot').textContent = fmt(R.reduce((a, x) => a + x.dmg, 0));
       q('dk').style.opacity = 0;
-      if (allDead) { si.src = 'assets/scorp/rage.webp?v=1'; sc.classList.add('rage'); ban(`${T('sfx_fall', { n: END })}<small>${T('sfx_fall_s')}</small>`, 1800); later(1700, () => { ar.classList.add('vxon'); sc.className = 'sc burrow'; }); }
+      if (allDead) { si.src = 'assets/scorp/rage.webp?v=1'; sc.classList.add('rage'); ban(`${T('sfx_fall', { n: n1(END) })}<small>${T('sfx_fall_s')}</small>`, 1800); later(1700, () => { ar.classList.add('vxon'); sc.className = 'sc burrow'; }); }
       else { ban(`${T('sfx_time')}<small>${T('sfx_away')}</small>`, 1500); later(900, () => { ar.classList.add('vxon'); sc.className = 'sc burrow'; shake(); }); later(2300, () => ar.classList.add('hide')); }
       q('sk').hidden = true; q('sp').hidden = true;
-      q('rs').innerHTML = `<div class="rs"><h3>${T('sfx_res')}</h3>${R.map((x) => `<div class="rw">${x.pet ? `<img src="${pimg(x)}" alt="">` : '<span></span>'}<div><b>${esc(x.name)}</b><small>${T('sfx_w', { w: n1(x.w), m: x.miss || 0 })}</small><small>${T('sfx_f', { w: n1(x.w), k: n1(mult), t: x.t, p: n1(x.pts) })}</small></div><span class="t ${x.t >= TIME ? 'ok' : 'die'}">${x.t >= TIME ? '✓ ' + TIME : '💀 ' + x.t} ${T('cyc_s')}</span><span class="p">🦂 ${n1(x.pts)}</span></div>`).join('')}<p class="hint">${T('cyc_res_h')}</p>${o.mine || ''}<button class="btn pri" data-k="ok" style="width:100%;margin-top:10px">${T('ok')}</button></div>`;
+      q('rs').innerHTML = `<div class="rs"><h3>${T('sfx_res')}</h3>${R.map((x) => `<div class="rw">${x.pet ? `<img src="${pimg(x)}" alt="">` : '<span></span>'}<div><b>${esc(x.name)}</b><small>${T('sfx_w', { w: n1(x.w), m: x.miss || 0 })}</small><small>${T('sfx_f', { w: n1(x.w), k: n1(mult), t: n1(x.t), p: n1(x.pts) })}</small></div><span class="t ${x.t >= TIME ? 'ok' : 'die'}">${x.t >= TIME ? '✓ ' + TIME : '💀 ' + n1(x.t)} ${T('cyc_s')}</span><span class="p">🦂 ${n1(x.pts)}</span></div>`).join('')}<p class="hint">${T('sfx_res_h')}</p>${o.mine || ''}<button class="btn pri" data-k="ok" style="width:100%;margin-top:10px">${T('ok')}</button></div>`;
       q('ok').onclick = close;
     }
     function close() { tm.forEach(clearTimeout); cancelAnimationFrame(raf); ph = 'end'; el.remove(); o.onClose && o.onClose(); }
