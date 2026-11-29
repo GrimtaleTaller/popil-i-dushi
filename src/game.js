@@ -1052,6 +1052,7 @@ function renderLog(){$('p-log').innerHTML='<div class="log">'+(G.log.length?G.lo
 const slp=ms=>new Promise(r=>setTimeout(r,ms)); // пауза перед повтором після помилки (15.11)
 function setH(el,h){if(!el)return;const a=SS.a+SS.t;if(el.__h===h&&el.__a===a&&el.childElementCount)return;el.__h=h;el.__a=a;el.innerHTML=h} // якщо гравець щось натискав — перемальовуємо завжди (кнопки з ⏳ мають відновитись)
 function scOn(){try{if(V&&V.scorp&&window.scApply){window.scApply();ZH_I.cyc='🦂'}}catch(e){}} // 29.11: Скорпіон замість Циклопа — тексти й значки
+let raceSc=0;function scWk(w){const on=!!w&&String(w)>='2026-11-30';if(on){raceSc=1;try{window.scRace&&window.scRace()}catch(e){}}return on} // з тижня 30.11 гонка — лише очки Скорпіона (сервер RACE_SC_WK, 0089)
 function flush(){scOn();if(G&&dirty[tab]){dirty[tab]=0;({tasks:renderTasks,ptn:renderPtn,quest:renderQuest,ach:renderAch,coll:renderColl,wboss:renderWb,pet:renderPet,hero:renderHero,bag:renderBag,forge:renderForge,dng:renderDng,train:renderTrain,log:renderLog,arena:renderArena,top:renderRank,prof:renderProfile,skins:renderSkins,wd:renderWd,shop:renderShop,clan:renderClan,market:renderMarket})[tab]()}}
 
 // ---------- профіль ----------
@@ -1370,6 +1371,39 @@ async function tcWallet(){const ui=await loadTC();if(ui.account&&ui.account.addr
   const off2=ui.onModalStateChange?ui.onModalStateChange(st=>{if(st&&st.status==='closed')setTimeout(()=>fin(ui.account?ui.account.address:null),300)}):()=>{}})} // закрив вікно без підключення — не чекаємо (критик 08.11)
 // 12.11 (Влад): карти на 30 днів — «Дар Хранителя» (60 ⚱️ щодня, 30 разів) і «Клятва Мисливця» (×1,5 досвіду, +25% золота, 5 яєць); забрати — тут і в «Завданнях»
 function sqLine(k){const P=V&&V.cards&&V.cards.p;if(k!=='pets30')return '';const pl=(G&&G.pet&&G.pet.list)||{},n=PETS_ORD.filter(sp=>pl[sp]&&sp!==(G.pet.act||'')&&!PET_GUARD.includes(sp)).length,w=n?'':`<p class="hint" style="color:#ff8a7a">${T('sq_warn')}</p>`;if(!P||!(P.end>Date.now()))return w;return w+ `<p class="hint" style="color:var(--gold)">${T('sq_left',{d:dt(P.end)})} — ${T('sq_ext',{d:dt(P.end+30*864e5)})}</p>`} // 28.11: Загін діє — покупка продовжить на 30 днів
+// 29.11 (Влад: «чат для відмальовки для магазину загону для петів»): Загін у магазині — картка з банером squad_a (вигляд «Б»: назва й твої вихованці на банері) і вікно-пропозиція з тим, що дасть саме твій загін.
+// Влад 29.11: «першою кнопкою постав оплату в юсдт, кнопки як у вікні, акцент на те, що бонус лише на місяць»; картка — у VIP і в «Вигідному».
+const SQ_DEAL=1,SQ_IC={atk:'⚔️',def:'🛡️',hp:'❤️',gold:'gold',xp:'📈',off:'💤',souls:'souls'},sqIc=(k,sm)=>SQ_IC[k]==='gold'||SQ_IC[k]==='souls'?(sm?RIS:RIC)(SQ_IC[k]):(SQ_IC[k]||'✦');
+function sqShopS(){const P=G&&G.pet,D=V&&V.pet,I=D&&D.info;if(!P||!P.list||!I||!I.sq)return null;return sqData(P,D,I,Date.now())}
+function sqTot(S){return S?Object.keys(S.tot).map(k=>[k,S.tot[k]]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]):[]}
+function sqTeam(S,cls){const P=(G&&G.pet)||{list:{}},p=Math.round(((S&&S.sh)||0.5)*100),lead=P.act&&P.list[P.act]?[P.act]:[],rest=S?[...S.parts].sort((x,y)=>(y.v||0)-(x.v||0)).map(x=>x.sp):[],all=[...lead,...rest],max=6,show=all.length>max?all.slice(0,max-1):all;
+ if(!all.length)return '';return `<div class="sqw-team ${cls||''}">`+show.map((sp,i)=>{const L=P.list[sp],ld=i===0&&lead.length;return `<div class="sqw-p${ld?' lead':''}"><img src="${petImg(sp,L.l)}" alt="${T('pet_'+sp)}"><b>${ld?'100%':p+'%'}</b></div>`}).join('')+(all.length>max?`<div class="sqw-p more"><span>+${all.length-show.length}</span><b>${p}%</b></div>`:'')+`</div>`}
+const sqMonth=S=>S&&S.on?`<span class="sqmon on">✅ ${T('sqs_until',{d:dt(S.Q.end).slice(0,5),n:S.days})}</span>`:`<span class="sqmon">⏳ ${T('sqs_month')}</span>`; // акцент: бонус лише на 30 днів (Влад 29.11)
+function sqShopCard(it,soon,SD){const S=sqShopS(),on=!!(S&&S.on),tt=sqTot(S),p=Math.round(((S&&S.sh)||0.5)*100),n=S?S.parts.length:0,dis=soon?' disabled':'';
+ const chips=tt.length?`<div class="sqs-lbl">${T(on?'sqs_now':'sqs_yours',{n})}</div><div class="sqchips">${tt.map(([k,v])=>`<span><i>${sqIc(k,1)}</i>${pctS(v)} ${T(SQK[k])}</span>`).join('')}</div>`:'';
+ return `<div class="card shopc sqcard"><div class="sqthumb" data-sqopen><img class="sqbg" src="assets/offer/squad_a.webp?v=1" alt="" loading="lazy" decoding="async"><i class="sqshade"></i><i class="sqsheen"></i><span class="sqtag2">🐾 ${T('sqs_tag')}</span>
+   <div class="sqcap"><h4 class="sqh">${T('sq_t')}</h4>${sqMonth(S)}${sqTeam(S,'sm')}</div></div>
+  <p class="hint">${T('sqs_pitch',{p})}</p>${chips}${sqLine(it.k)}<p class="hint sqs-na">🏟️ ${T('sqv_noarena')}</p>
+  <div class="nbbuy sqbuy"><button class="btn pri nbmain" data-buy="${it.k}" data-m="usdt"${dis}>💵 ${it.usd.toFixed(2)} USDT · ${T(on?'sqs_extend':'sqs_buy')}</button>
+   <div class="nbpay"><button class="btn" data-buy="${it.k}" data-m="stars"${dis}>⭐ ${it.stars}</button><button class="btn" data-buy="${it.k}" data-m="gram"${dis}>💎 ${it.gram?it.gram+' ':''}GRAM</button><button class="btn" data-other="${it.k}"${dis}>🪙 ${T('nb_other')}</button></div>
+   ${!soon&&(SD.bal||0)>=it.usd?`<button class="btn shbalb" data-bal="${it.k}" style="width:100%">💰 ${T('shop_bal_btn',{x:it.usd.toFixed(2)})}</button>`:''}
+   <button class="btn shoth" data-sqopen>👁 ${T('sqs_more')} ›</button></div></div>`}
+function sqOpen(){haptic('medium');const S=sqShopS(),on=!!(S&&S.on),tt=sqTot(S),p=Math.round(((S&&S.sh)||0.5)*100),n=S?S.parts.length:0,it=((shopData&&shopData.items)||[]).find(x=>x.k==='pets30')||{stars:(S&&S.stars)||500,usd:(S&&S.usd)||9.99};
+ const tile=([k,v])=>`<div class="nbt"><span class="nbti">${sqIc(k)}</span><b>${pctS(v)}</b><small>${T(SQK[k])}</small></div>`;
+ modal(`<div class="nbw sqw"><div class="nbart sqart"><img src="assets/offer/squad_a.webp?v=1" alt=""><i class="sqsheen"></i>
+   <div class="nbcap"><span class="nbtag sqtag">🐾 ${T('sqs_tag')}</span><h3 class="nbh">${T('sq_t')}</h3>${sqMonth(S)}</div></div>
+  ${sqTeam(S)}
+  ${tt.length?`<div class="nbsec">${T(on?'sqs_now':'sqs_yours',{n})}</div><div class="nbg ${tt.length===1?'g1':tt.length===2||tt.length===4?'g2':'g3'}">${tt.map(tile).join('')}</div>`:`<p class="hint sqw-warn">${T('sq_warn')}</p>`}
+  <div class="sqw-pills"><span class="g">👑 ${T('sqv_lead100')}</span>${n?`<span>🐾 ${T('sqv_inzag',{n,p})}</span>`:''}</div>
+  <p class="hint sqw-na">🏟️ ${T('sqv_noarena')}</p>
+  <div class="nbbuy"><button class="btn pri nbmain" data-sqm="usdt">💵 ${Number(it.usd).toFixed(2)} USDT · ${T(on?'sqs_extend':'sqs_buy')}</button>
+   <div class="nbpay"><button class="btn" data-sqm="stars">⭐ ${it.stars}</button><button class="btn" data-sqm="gram">💎 GRAM</button><button class="btn" data-sqm="other">🪙 ${T('nb_other')}</button></div><button class="btn shoth" data-sqm="hall">🏛️ ${T('sqs_hall')} ›</button></div>
+  <p class="nbonce">${T('sqs_note')}</p></div>`,null,null,()=>{
+  document.querySelectorAll('#mbox [data-sqm]').forEach(b=>b.onclick=()=>{const m=b.dataset.sqm;queue.shift();showModal();
+   if(m==='hall'){petView='squad';openTab('pet');return}
+   if(m==='other'){(shopData?Promise.resolve():api('shopInfo').then(r=>{shopData=r.out})).then(()=>shopOther('pets30')).catch(e=>toast(errT(e)));return}
+   shopBuy('pets30',m)})},'sqoffer')}
+window.__sqOpen=sqOpen; // для тестів
 function cardLine(k){const C=V&&V.cards;if(!C||(k!=='ash30'&&k!=='hunt30'&&k!=='newb'))return '';const now=Date.now(),D=k==='newb'||k==='ash30',c=k==='ash30'?C.a:k==='newb'?C.n:C.h;if(!c||!(c.end>now)&&!(k==='hunt30'&&c.eggs>0)||(D&&!(c.n>0)))return '';
  const days=D?(c.n||0):Math.max(0,Math.ceil((c.end-now)/864e5)),st=D?(c.ready?'':`✅ ${T('card_got')}`):(c.ready?'':c.eggs>0?`🥚 ${T('card_egg_next',{d:Math.max(1,Math.ceil((c.next-now)/864e5)),n:c.eggs})}`:'');
  return `<div class="cardst">${c.end>now?`<span>⏳ ${T('card_left',{n:days})}</span>`:''}${st?`<span class="hint" style="margin:0">${st}</span>`:''}${c.ready?`<button class="btn pri" data-cardc="1">${T('card_claim')}</button>`:''}</div>`}
@@ -1397,13 +1431,15 @@ function renderShop(){
  if(ssub!=='deal')h=''; // шапка з пулом — лише на «Вигідне»
  if(ssub==='deal')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_deal_h')}</p>`;
  if(ssub==='deal'&&MP&&!MP.prem)h+=mpShopCard(MP);
+ if(ssub==='deal'&&SQ_DEAL){const q=S.items.find(x=>x.k==='pets30');if(q)h+=sqShopCard(q,soon,S)} // 29.11 (Влад): Загін — і у «Вигідному», не лише у VIP
  if(ssub==='skin')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_skin_h')}</p>`;
  if(ssub==='ash')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_ash_h',{a:fmt(G.ash||0)})}</p><p class="hint" style="margin:0 4px 10px">🔥 ${T('shop_d_ash')}</p>`;
  if(ssub!=='mine'&&list.length)h+=`<div class="crnote"><span>💱</span><p>${T('shop_cr_rate')}</p></div>`; // 14.11 (Влад): ціна в крипті — за курсом
  for(const it of list){
   if(it.k==='egg_leg'){h+=eggShopCard(it,soon,S);continue} // 29.11: преміум-яйце — своя картка з банером і «лишилось N з 50»
+  if(it.k==='pets30'){h+=sqShopCard(it,soon,S);continue}
   const done=it.left===0,full=!!it.cap,desc=T(SHOP_DESC[it.k]||'',{s:it.slots||0,r:it.room!=null?it.room:''}),isBest=it===best&&best!==base,perDay=VIP_D[it.k]?T('shop_perday',{n:(pd(it)).toFixed(1)}):'',save=isBest&&base?Math.round((1-pd(it)/pd(base))*100):0;
-  h+=`<div class="card shopc${isBest?' shbest':''}">${isBest?`<div class="shtag">${T('shop_best')}${save?` · −${fmtN(save)}%`:''}</div>`:''}${it.k==='starter'?`<div class="shtag shnew">${T('shop_once')}</div>`:''}${it.k==='newb'?`<div class="shtag shnew">🎁 ${T('nb_tag')} · −${Math.round((1-it.usd/(it.old||40))*100)}%</div>`:''}${it.bon>0?`<div class="shtag">🔥 ${T('shop_bon_tag')}</div>`:''}${it.k==='pets30'?`<div class="shban"><img src="assets/offer/squad_a.webp?v=1" alt="" loading="lazy"></div>`:''}${it.k.startsWith('skin_')?`<div class="shski" style="--c:${skCol(it.k.slice(5))}"><img src="${skImg(it.k.slice(5))}" alt="" loading="lazy"></div>`:''}<h4 class="shh"><span>${T('shop_i_'+it.k)}</span>${it.k!=='test'&&it.pool?`<em>${T('shop_pool_add',{x:Math.max(1,Math.round(it.pool.crypto))})}</em>`:''}</h4>${desc?`<p class="hint">${desc}</p>`:''}${it.k==='newb'?`<p class="shash"><s>$${it.old||40}</s> <b>$${it.usd.toFixed(2)}</b>${it.until>Date.now()?` <em>⏳ ${sbHms(it.until-Date.now())}</em>`:''}</p>`:''}${it.ash?`<p class="shash">${it.bon>0?`<s>⚱️ ${n3(it.ash)}</s> <b>⚱️ ${n3(it.ash+it.bon)}</b> <em>+${n3(it.bon)}</em>`:`<b>⚱️ ${n3(it.ash)}</b>`}</p>${it.bon===0&&ASH_BON[it.k]?`<p class="hint">${T('shop_bon_used')}</p>`:''}`:''}${perDay?`<p class="hint shpd">⭐ ${perDay}</p>`:''}
+  h+=`<div class="card shopc${isBest?' shbest':''}">${isBest?`<div class="shtag">${T('shop_best')}${save?` · −${fmtN(save)}%`:''}</div>`:''}${it.k==='starter'?`<div class="shtag shnew">${T('shop_once')}</div>`:''}${it.k==='newb'?`<div class="shtag shnew">🎁 ${T('nb_tag')} · −${Math.round((1-it.usd/(it.old||40))*100)}%</div>`:''}${it.bon>0?`<div class="shtag">🔥 ${T('shop_bon_tag')}</div>`:''}${it.k.startsWith('skin_')?`<div class="shski" style="--c:${skCol(it.k.slice(5))}"><img src="${skImg(it.k.slice(5))}" alt="" loading="lazy"></div>`:''}<h4 class="shh"><span>${T('shop_i_'+it.k)}</span>${it.k!=='test'&&it.pool?`<em>${T('shop_pool_add',{x:Math.max(1,Math.round(it.pool.crypto))})}</em>`:''}</h4>${desc?`<p class="hint">${desc}</p>`:''}${it.k==='newb'?`<p class="shash"><s>$${it.old||40}</s> <b>$${it.usd.toFixed(2)}</b>${it.until>Date.now()?` <em>⏳ ${sbHms(it.until-Date.now())}</em>`:''}</p>`:''}${it.ash?`<p class="shash">${it.bon>0?`<s>⚱️ ${n3(it.ash)}</s> <b>⚱️ ${n3(it.ash+it.bon)}</b> <em>+${n3(it.bon)}</em>`:`<b>⚱️ ${n3(it.ash)}</b>`}</p>${it.bon===0&&ASH_BON[it.k]?`<p class="hint">${T('shop_bon_used')}</p>`:''}`:''}${perDay?`<p class="hint shpd">⭐ ${perDay}</p>`:''}
    ${done?"":vipLine(it.k)}${cardLine(it.k)}${sqLine(it.k)}${it.left!=null&&!done&&!/^skin_/.test(it.k)?`<p class="hint">${T('shop_left',{n:it.left})}</p>`:''}
    ${done?`<p class="hint"><b>${T('shop_done')}</b></p>`:full?`<p class="hint"><b>🎒 ${T('bag_cap_t',{r:it.room})}</b></p>`:`<div class="row shopb">
     <button class="btn pri" data-buy="${it.k}" data-m="stars"${soon?' disabled':''}>⭐ ${it.stars}</button>
@@ -1421,6 +1457,7 @@ function renderShop(){
  el.innerHTML=h;
  el.querySelectorAll('[data-cardc]').forEach(b=>b.onclick=cardClaim);
  el.querySelectorAll('[data-mpopen]').forEach(b=>b.onclick=mpOpen);
+ el.querySelectorAll('[data-sqopen]').forEach(b=>b.onclick=sqOpen);
  el.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy,m=b.dataset.m;
   // USDT у мережі TON: перед першою оплатою пояснюємо, що потрібно трохи GRAM на комісію і звідки списуються гроші (08.11, Влад: «А»)
   let seen=false;try{seen=localStorage.getItem('gtUsdtHint')==='1'}catch(e){}
@@ -1530,13 +1567,13 @@ function adminHtml(){
 // ---------- клан ----------
 let clanAt=0,clogF='all';let csub='castle',clanData=null,clanBusy=false,craftT=1,kbT=0,clanModeSel=null,resK='m0',cfLast='',clogOpen=false,chFrom=''; // 27.11 (Влад «А»): 5 вкладок клану — Замок (із Залою реліквій) першою; cfLast — остання з «Битв» (race / cyc)
 // 27.11 (Влад «А», «7»): Зала реліквій — 7 однакових постаментів; реліквії клану стають по черзі від середини (кожна — з нової активності, перша — артефакт Циклопа для топ-5 гонки)
-const RELK=['head','helm','armor','club','stone','seal'],RELX=[9.6,22.2,35.2,49.9,65,78,90.9],RELY=[65.5,65.5,65.3,64.9,65.5,65.3,65.5],RELS=[3,2,4,1,5,0,6];
+const RELK=['head','helm','armor','club','stone','seal','sting','claw','shell','eye','heart'],RELX=[9.6,22.2,35.2,49.9,65,78,90.9],RELY=[65.5,65.5,65.3,64.9,65.5,65.3,65.5],RELS=[3,2,4,1,5,0,6];
 function relOf(C){const R0=C&&C.clan&&C.clan.relics,seen=new Set();return (Array.isArray(R0)?R0:[]).filter(r=>r&&RELK.includes(r.k)&&!seen.has(r.k)&&seen.add(r.k)).slice(0,7)} // формат від сервера: [{k,src,wk,p,at,gold,xp}] у порядку здобуття; інше ігноруємо, щоб не впав екран клану
 function zalaH(C){const R=relOf(C),sm=k=>R.reduce((a,r)=>a+Math.max(0,+r[k]||0),0),g=sm('gold'),x=sm('xp'),sc=sm('sc'),as=sm('ast');
  return `<div class="card zala"><h4>🏛️ ${T('zala_t')}</h4><div class="zala-v"><img class="zala-bg" src="assets/clan/zala.jpg?v=2" alt="" decoding="async">${R.map((r,i)=>{const s=RELS[i];return `<img class="zrel" data-zr="${r.k}" style="left:${RELX[s]}%;top:${(RELY[s]-26.3).toFixed(1)}%" src="assets/relic/${r.k}.webp?v=1" alt="${esc(T('rel_'+r.k))}" decoding="async">`}).join('')}</div>${g||x||sc||as?`<p class="zala-b">✨ ${T('zala_bon_t')} ${[g||x?T('zala_bon',{g,x}):'',sc||as?T('zala_bon_c',{s:sc,a:as}):''].filter(Boolean).join('; ')}.</p>`:''}<p class="hint zala-h">${R.length?T('zala_have',{n:R.length})+' ':''}${T('zala_h')}</p></div>`}
 // 27.11 (Влад): тап по реліквії — що дає, коли отримана й за що
 function relWin(r){const n=v=>Math.max(0,+v||0),g=n(r.gold),x=n(r.xp),sc=n(r.sc),as=n(r.ast),d=r.at?new Date(r.at):null,z=v=>String(v).padStart(2,'0'),ok=d&&!isNaN(d),wk=/^\d{4}-\d\d-\d\d$/.test(String(r.wk||''))?raceWk(r.wk):'';
- const giv=[g||x?T('rel_give',{g,x}):'',sc||as?T('rel_give_c',{s:sc,a:as}):''].filter(Boolean),why=r.src==='cyc'?T('rel_for_cyc',{p:esc(String(r.p||'?')),w:wk}):r.src==='castle'?T('rel_for_castle'):'';
+ const giv=[g||x?T('rel_give',{g,x}):'',sc||as?T('rel_give_c',{s:sc,a:as}):''].filter(Boolean),why=r.src==='cyc'?T('rel_for_cyc',{p:esc(String(r.p||'?')),w:wk}):r.src==='sco'?T('rel_for_sco',{p:esc(String(r.p||'?')),w:wk}):r.src==='castle'?T('rel_for_castle'):'';
  modal(`<div class="relw"><img src="assets/relic/${r.k}.webp?v=1" alt=""><h3>${T('rel_'+r.k)}</h3>`+(giv.length?giv.map(t=>`<p class="relg">✨ ${t}</p>`).join(''):`<p>${T('rel_trophy')}</p>`)+(why?`<p>🏆 ${why}</p>`:'')+(ok?`<p class="hint">📅 ${T('rel_when',{d:z(d.getDate())+'.'+z(d.getMonth()+1)+'.'+d.getFullYear()})}</p>`:'')+'</div>','OK',null,null,'relic')}
 function fightIn(){return csub==='race'||csub==='cyc'}
 function fightGo(){return (cfLast==='cyc'&&V&&V.cyc)?'cyc':'race'} // критик 27.11: за замовчуванням Гонка — Циклоп опитує сервер раз на 8 с, тож лише тим, хто сам його відкрив
@@ -1647,6 +1684,7 @@ function clanInvite(){const w=tg(),sp=(w&&w.initDataUnsafe&&w.initDataUnsafe.sta
   modal(`<div class="cinvm"><div class="ic">${penI([c.name,c.pt,c.rp],56)||'🏰'}</div><h3>${esc(c.name)}</h3><p class="hint">${T('cinv_you')}</p><div class="sub">👥 ${c.members}/${c.max||o.max} · ${T('power',{n:fmt(c.power)})} · ${T('clan_mode_'+c.join_mode)}</div>${c.desc?`<div class="cdesc s" style="margin:8px 0">${esc(c.desc)}</div>`:''}${reqs?`<p class="st ${c.ok?'':'dn'}">${T('clan_reqs')}: ${reqs}</p>`:''}${full?`<p class="dn">${ERR.clan_full||T('err',{e:'clan_full'})}</p>`:''}</div>`,
    c.join_mode==='closed'||full||!c.ok?null:(c.join_mode==='apply'?T('apply'):T('join')),()=>act('clanJoin',{id:c.id},x=>{if(x.out)clanData=x.out;profData=null;dirty.clan=1;toast(x.out&&x.out.applied?T('app_sent'):T('cinv_in',{c:c.name}));haptic('heavy');const b=document.querySelector(tabBtn('clan'));if(b)b.click()}))}).catch(e=>toast(errT(e)))}
 function clogTxt(x){const d=x.data||{};if(x.kind==='relic'){const k=RELK.includes(d.k)?T('rel_'+d.k):'—';return d.src==='castle'?T('lc_relic_c',{k}):T('lc_relic',{k,t:d.place||'?'})} // 27.11: клан здобув реліквію
+ if(x.kind==='cyc')return T(d.sc?'lc_sco':'lc_cyc',{n:x.name||'—',c:d.n||1,d:T('cyc_d'+(d.d>=1&&d.d<=3?d.d:1)),p:fmt(d.pts||0)}); // 29.11: похід загону в журналі клану (раніше — сирий ключ; формат як у wip/clan-log-cyc-k)
  if(x.kind==='rating'&&d.kind==='race')return T('lc_race',{t:d.place||'',a:'⚱️'+fmt(d.ash||0)})+(d.place>=1&&d.place<=5?' · '+T('lc_race_i',{i:T('race_ins_'+d.place)}):'');return T('lc_'+x.kind,{n:x.name||'—',w:d.who||'',r:d.role?roleT(d.role):'',g:fmt(d.gold||0),a:d.ash!=null?'⚱️'+fmt(d.ash):'💰'+fmt(d.gold||0),t:d.t||d.place||'',c:d.n||1,k:d.k?(d.k==='sh'?'🔩':/^m\d$/.test(d.k)?'⛏️'+MATN[+d.k[1]]:T('bld_'+d.k)):'',l:d.l||'',x:fmt(d.n||0)})}
 // 16.11: гравець, запрошений посиланням клану, дійшов до етапу вступу — сервер сам приєднав його до клану
 var cinvSeen={};function cinvShow(L){for(const x of L){if(cinvSeen[x.id])continue;cinvSeen[x.id]=1;
@@ -1679,9 +1717,9 @@ function cycDo(a,args,cb){return act(a,args,r=>{if(r.out&&r.out.live!==undefined
 function cycRes(f,mine){if(!f||!f.res)return;if(f.id)cyfMark(f.id);
  const rows=f.res.map(x=>`<div><span>${PETE[x.pet]||'👤'} ${esc(x.name)} <small style="opacity:.6">${T('stage',{n:x.st})}</small></span><b>${x.t>=60?'✓':'💀'} ${x.t} ${T('cyc_s')} · ${fmt(Math.round(x.pts))}</b></div>`).join('');
  const m=mine?`<p>${T('cyc_mine',{n:mine.n,k:T('chest_'+mine.g),m:MATN[mine.mat],q:mine.matN})}${mine.ess?' · '+T('r_ess')+' +1':''}</p>`:'';
- if(f.sc&&f.log&&f.log.length&&window.scPlay){window.scPlay(f,{T,esc,fmt,mine:m});return} // 29.11: бій зі Скорпіоном — свій повтор (пустеля)
+ if(f.sc&&f.log&&f.log.length&&window.scPlay){window.scPlay(f,{T,esc,fmt,mine:m,skf:typeof SKF==='object'?SKF:null});return} // 29.11: бій зі Скорпіоном — свій повтор (пустеля)
  if(f.log&&f.log.length&&window.cycPlay&&!f.sc){window.cycPlay(f,{T,esc,fmt,mine:m,eye:[54.8,18.7],ver:1,skf:SKF});return} // 23.11 (Влад): бій — анімацією за журналом сервера; старі походи без журналу — таблицею
- modal(`<div class="nimg" style="background-image:url(${f.sc?'assets/scorp/poster.jpg?v=1':'assets/cyc/cave.jpg?v=1'})"></div><h3>${T('cyc_t')} · ${T('cyc_d'+f.d)}</h3><div class="rooms cyc-res">${rows}</div><p class="hint">${T('cyc_res_h')}</p>${m}`,T('ok'))}
+ modal(`<div class="nimg" style="background-image:url(${f.sc?'assets/scorp/poster.jpg?v=2':'assets/cyc/cave.jpg?v=1'})"></div><h3>${T('cyc_t')} · ${T('cyc_d'+f.d)}</h3><div class="rooms cyc-res">${rows}</div><p class="hint">${T('cyc_res_h')}</p>${m}`,T('ok'))}
 // 23.11 (Влад): учасник загону після бою теж бачить, як пройшов похід. Сервер кладе в стан cyf {id, at, rw} (останній бій і нагорода);
 // на вкладці Циклопа бій грається одразу, деінде — вікно «Подивитись бій». Переглянуте — у localStorage (gt_cyf), повтор — «Останні походи» → 👁️
 let cyfSeen=0;try{cyfSeen=+(localStorage.getItem('gt_cyf')||0)||0}catch(e){}
@@ -1691,10 +1729,10 @@ let cyfBusy=0,cyfWait=0;
 function cyfPlay(id,rw,force){if(cyfBusy||(!force&&id<=cyfSeen))return;cyfBusy=1;api('cycLog',{id}).then(r=>{const f=r.out&&r.out.fight;if(f&&f.res){cyfMark(id);cycRes({...f,id},rw||(G&&G.cyf&&G.cyf.id===id?G.cyf.rw:null))}}).catch(e=>{if(/cyc_gone|clan_none/.test(String(e&&e.message||e)))cyfMark(id);else cyfWait=Date.now()+3e4;toast(errT(e))}).finally(()=>{cyfBusy=0})}
 function cyfCheck(){
  const c=G&&G.cyf;if(!c||!(c.id>cyfSeen)||Date.now()-c.at>864e5)return;
- if(Date.now()<cyfWait||document.hidden||B.rep||$('dngv')||$('boot')||document.body.classList.contains('chfull')||document.querySelector('.modal.show')||document.querySelector('.cfx')||tutCur&&tutCur.block)return;
+ if(Date.now()<cyfWait||document.hidden||B.rep||$('dngv')||$('boot')||document.body.classList.contains('chfull')||document.querySelector('.modal.show')||document.querySelector('.cfx,.sfx')||tutCur&&tutCur.block)return;
  if(tab==='clan'&&csub==='cyc'){cyfPlay(c.id,c.rw);return}
  cyfMark(c.id);haptic('medium');
- modal(`<div class="nimg" style="background-image:url(${V&&V.scorp?'assets/scorp/poster.jpg?v=1':'assets/cyc/cave.jpg?v=1'})"></div><h3>${V&&V.scorp?'🦂':'👁️'} ${T('cyf_t')}</h3><p>${T('cyf_h')}</p>`,T('cyf_go'),()=>{cyfPlay(c.id,c.rw,1)},null,'cyf');
+ modal(`<div class="nimg" style="background-image:url(${V&&V.scorp?'assets/scorp/poster.jpg?v=2':'assets/cyc/cave.jpg?v=1'})"></div><h3>${V&&V.scorp?'🦂':'👁️'} ${T('cyf_t')}</h3><p>${T('cyf_h')}</p>`,T('cyf_go'),()=>{cyfPlay(c.id,c.rw,1)},null,'cyf');
 }
 setInterval(cyfCheck,2500);
 function cycHtml(){const D=cycData;
@@ -1702,10 +1740,11 @@ function cycHtml(){const D=cycData;
  if(!D.live)return `<div class="card"><h4>👁️ ${T('cyc_t')}</h4><p class="hint">${Date.now()>=Date.UTC(2026,10,29,19,0,0)?(ERR.cyc_off||T('cyc_soon')):T('cyc_soon')}</p></div>`; // 29.11: Печеру закрито — не «відкриється 23.11»
  if(!D.clan||!D.atk)return `<div class="card"><h4>👁️ ${T('cyc_t')}</h4><p class="hint">${T('cyc_noclan')}</p></div>`; // вийшов з клану при відкритій вкладці (критик 21.11)
  const SC=D.sc; // 29.11: Скорпіон — та сама вкладка й загони, інша картинка, значок і тексти (scfx.js)
- let h=`<div class="card cyc"><div class="dd-art" style="background-image:url(${SC?'assets/scorp/poster.jpg?v=1':'assets/cyc/cave.jpg?v=1'})${SC?';background-position:50% 35%':''}"></div><h4>${SC?'🦂':'👁️'} ${T('cyc_t')}</h4><p class="hint">${T('cyc_lore')}</p><p class="sub">${T('cyc_me',{l:D.lead,lm:D.leadMax,n:D.dn,nm:D.dayMax,p:fmt(Math.round(D.pts))})}</p>`;
+ let h=`<div class="card cyc">${SC?(window.scTab?window.scTab():`<div class="dd-art" style="background-image:url(assets/scorp/poster.jpg?v=2);background-position:50% 60%"></div>`):`<div class="dd-art" style="background-image:url(assets/cyc/cave.jpg?v=1)"></div>`}<h4>${SC?'🦂':'👁️'} ${T('cyc_t')}</h4><p class="hint">${T('cyc_lore')}</p><p class="sub">${T('cyc_me',{l:D.lead,lm:D.leadMax,n:D.dn,nm:D.dayMax,p:fmt(Math.round(D.pts))})}</p>`;
  if(D.young)h+=`<p class="dn">${T('cyc_young')}</p>`;
  const inP=(D.open||[]).some(p=>p.me),can=!D.young&&!inP&&D.lead<D.leadMax&&D.dn<D.dayMax;
- h+=`<div class="cyc-d">${[1,2,3].map(d=>`<button class="btn${d===2?' pri':''}" data-cyo="${d}" ${can&&!busy?'':'disabled'}><b>${T('cyc_d'+d)}</b><small>${T('cyc_dh',{a:D.atk[d-1],p:D.ptsMul[d-1]})}</small><small>🧰${D.ch[d-1][0]} ${T('chest_'+D.ch[d-1][1])} · ⛏️${D.mat[d-1]} · ${T('r_ess')} ${Math.round(D.ess[d-1]*100)}%</small></button>`).join('')}</div>
+ const myS=(G&&G.maxStage)||0,sv=SC&&Array.isArray(D.surv)?D.surv:null,rec=SC?(sv?([1,2,3].filter(d=>sv[d-1]>=60).pop()||[1,2,3].filter(d=>sv[d-1]>=30).pop()||1):Math.max(1,[1,2,3].filter(d=>(D.atk[d-1]||0)+10<=myS).pop()||1)):2; // сервер рахує, скільки протримається загін із трьох таких, як гравець (surv) // 29.11 (критик): Скорпіон однаково сильний для всіх — підсвічуємо посильну складність
+ h+=`<div class="cyc-d">${[1,2,3].map(d=>`<button class="btn${d===rec?' pri':''}" data-cyo="${d}" ${can&&!busy?'':'disabled'}><b>${T('cyc_d'+d)}</b><small>${T('cyc_dh',{a:D.atk[d-1],p:String(D.ptsMul[d-1]).replace('.',LANG==='en'?'.':',')})}</small>${sv?`<small style="color:${sv[d-1]>=60?'#9be36b':sv[d-1]>=30?'#ffd27a':'#ff9a7a'}">${T('sfx_surv',{n:sv[d-1]})}</small>`:SC&&(D.atk[d-1]||0)>myS?`<small style="color:#ff9a7a">${T('sfx_strong',{n:(D.atk[d-1]||0)-myS})}</small>`:''}<small>🧰${D.ch[d-1][0]} ${T('chest_'+D.ch[d-1][1])} · ⛏️${D.mat[d-1]} · ${T('r_ess')} ${String(Math.round(D.ess[d-1]*1000)/10).replace('.',LANG==='en'?'.':',')}%</small></button>`).join('')}</div>
  <p class="hint">${T('cyc_how',{a:D.min,b:D.max,l:D.leadMax,m:Math.round(D.ttl/60),n:D.dayMax})}</p></div>`;
  h+=`<div class="card"><h4>⚔️ ${T('cyc_open')}</h4>`+((D.open||[]).length?(D.open||[]).map(p=>{const left=Math.max(0,p.until-Date.now());
   return `<div class="item cyc-p"><div class="info"><div class="nm">${T('cyc_d'+p.d)} · ${p.members.length}/${D.max} · ⏳${Math.ceil(left/6e4)} ${T('cyc_min')}</div>${p.members.map(m=>`<div class="sub">${m.id===p.leader?'👑':'👤'} ${PETE[m.pet]||''} ${esc(m.name)} · ${T('lvl',{n:m.lvl})} · ${T('stage',{n:m.st})}${p.mine&&m.id!==p.leader?` <button class="btn" style="padding:1px 7px;min-height:0;font-size:11px;line-height:1.5;margin-left:6px;vertical-align:middle" data-cyk="${p.id}" data-cykp="${m.id}" title="${T('cyc_kick')}" ${busy?'disabled':''}>❌</button>`:''}</div>`).join('')}</div><div class="acts">${p.me?(p.mine?`<button class="btn pri" data-cys="${p.id}" ${p.members.length>=D.min&&!busy?'':'disabled'}>⚔️ ${T('cyc_go')}</button>`:'')+`<button class="btn" data-cyl="${p.id}">✖</button>`:`<button class="btn pri" data-cyj="${p.id}" ${!D.young&&!inP&&!p.kicked&&D.dn<D.dayMax&&p.members.length<D.max&&!busy?'':'disabled'}>${p.kicked?T('cyc_kicked_b'):T('cyc_join')}</button>`}</div></div>`}).join(''):`<p class="hint">${T('cyc_none')}</p>`)+'</div>';
@@ -1822,7 +1861,7 @@ function renderClan(){
   modal(`<h3>❌ ${T('cyc_kick')}</h3><p>${T('cyc_kick_q',{n:esc(m.name)})}</p>`,T('cyc_kick'),()=>cycDo('cycKick',{id:p.id,p:m.id},()=>toast(T('cyc_kick_ok',{n:m.name}))))});
  el.querySelectorAll('[data-cys]').forEach(b=>b.onclick=()=>cycDo('cycStart',{id:+b.dataset.cys},r=>cycRes(r.out.fight,r.out.mine)));
  el.querySelectorAll('[data-cyr]').forEach(b=>b.onclick=()=>{const x=(cycData.done||[]).find(q=>q.id===+b.dataset.cyr);if(!x)return;api('cycLog',{id:x.id}).then(r=>cycRes(r.out&&r.out.fight||x.res)).catch(()=>{if(x.res)cycRes(x.res)})}); // 23.11: повтор бою з журналом
- if(csub==='cyc')live('cyc',()=>api('cycInfo').then(r=>r.out),o=>{if(same(o,cycData))return false;const was=(cycData&&cycData.open||[]).find(p=>p.me&&!p.mine);cycData=o;if(was){const dn=(o.done||[]).find(x=>x.id===was.id&&x.me&&x.res);if(dn&&dn.id>cyfSeen&&!document.querySelector('.cfx'))setTimeout(()=>cyfPlay(dn.id,G&&G.cyf&&G.cyf.id===dn.id?G.cyf.rw:null),200)}return true},8000); // 23.11: учасник, що чекав у загоні, бачить бій одразу
+ if(csub==='cyc')live('cyc',()=>api('cycInfo').then(r=>r.out),o=>{if(same(o,cycData))return false;const was=(cycData&&cycData.open||[]).find(p=>p.me&&!p.mine);cycData=o;if(was){const dn=(o.done||[]).find(x=>x.id===was.id&&x.me&&x.res);if(dn&&dn.id>cyfSeen&&!document.querySelector('.cfx,.sfx'))setTimeout(()=>cyfPlay(dn.id,G&&G.cyf&&G.cyf.id===dn.id?G.cyf.rw:null),200)}return true},8000); // 23.11: учасник, що чекав у загоні, бачить бій одразу
  el.querySelectorAll('[data-clf]').forEach(b=>b.onclick=()=>{clogF=b.dataset.clf;haptic('light');dirty.clan=1;flush()});
  el.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>{const P=clanData.proj,go=()=>clanAct('clanProj',{s:P.done,cost:P.cost},()=>{toast(T('pj_done'));haptic('medium')}).then(r=>{if(!r){clanData=null;dirty.clan=1}}); // 10.11: підтвердження; після помилки — свіжі дані клану
   modal(`<div class="big">🎯</div><p>${T('pj_ask',{p:fmt(P.cost),n:P.done+1})}</p>`,T('pj_pay'),go)});
@@ -1941,11 +1980,11 @@ function crHtml(C){
  if(D.err||!D.wk)return `<div class="card"><h4 style="display:flex;align-items:center;gap:8px"><span style="flex:1">🏁 ${T('cyc_race')}</span>${rb}</h4><p class="hint">${T('race_soon')}</p></div>`;
  const p2=n=>String(n).padStart(2,'0'),w0=new Date(D.wk+'T00:00:00Z'),w1=new Date(w0.getTime()+6*864e5),wl=w0.getUTCMonth()===w1.getUTCMonth()?`${p2(w0.getUTCDate())}–${p2(w1.getUTCDate())}.${p2(w1.getUTCMonth()+1)}`:`${p2(w0.getUTCDate())}.${p2(w0.getUTCMonth()+1)}–${p2(w1.getUTCDate())}.${p2(w1.getUTCMonth()+1)}`;
  const ms=Math.max(0,(D.left||0)-(Date.now()-crAt)),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4),dt=t=>{const d=new Date(t);return `${p2(d.getDate())}.${p2(d.getMonth()+1)} ${p2(d.getHours())}:${p2(d.getMinutes())}`};
- const pts=r=>V&&V.scorp?`<small style="opacity:.65">🦂 ${fmt(r.cy)}</small>`:`<small style="opacity:.65">🌾 ${fmt(r.zh)} · 👁️ ${fmt(r.cy)}</small>`; // 29.11: гонка — лише Скорпіон
+ const rsc=scWk(D.wk),pts=r=>rsc?`<small style="opacity:.65">🦂 ${fmt(r.cy)}</small>`:`<small style="opacity:.65">🌾 ${fmt(r.zh)} · 👁️ ${fmt(r.cy)}</small>`; // 29.11: гонка — лише Скорпіон
  let h=`<div class="card"><h4 style="display:flex;align-items:center;gap:8px"><span style="flex:1">🏁 ${T('cyc_race')} <small class="hint">· ${wl}</small></span>${rb}</h4>`;
  h+=D.place?`<p><b>${T('cr_place',{p:D.place,n:D.n,v:fmt(D.v)})}</b>${D.bank?` · <span style="color:var(--gold)">${T('cr_bank',{a:D.bank})}</span>`:''}</p>${D.pa?`<p class="sub">🎁 ${T(D.place===1?'cr_pa1':D.place<=5?'cr_pa5':'cr_pa',{a:D.pa,m:D.min})}</p>`:''}`:`<p class="hint">${T('cr_noplace')}</p>`;
  h+=`<p class="sub">⏳ ${T('prize_reset',{t:T('dhm',{d:dd,h:hh,m:mm})})}</p><p class="hint">${T('cr_h',{n:D.top,m:D.min})}</p>`;
- const pN=D.place>=1&&D.place<=5?RACE_PET_TOP[D.place-1]:0; h+=`<p class="sub cr-pet">${petIc('cyc',0,1)} ${T('cr_pet',{m:D.min})}${pN?` <b>${T('cr_pet_n',{n:pN})}</b>`:''}</p>`; // 28.11: Циклопеня найактивнішим топ-5
+ const petOn=D.pet!=null?!!D.pet:!scWk(D.wk),pN=petOn&&D.place>=1&&D.place<=5?RACE_PET_TOP[D.place-1]:0; if(petOn)h+=`<p class="sub cr-pet">${petIc('cyc',0,1)} ${T('cr_pet',{m:D.min})}${pN?` <b>${T('cr_pet_n',{n:pN})}</b>`:''}</p>`; // 29.11 (Влад): за тиждень Скорпіона Циклопеня поки не видається — сервер D.pet=0, рядок і 🐾 сховано // 28.11: Циклопеня найактивнішим топ-5
  if(D.x)h+=`<p class="hint">${T('cr_x')}</p>`;
  const R=D.rows||[];
  h+=R.length?'<div class="rank">'+R.map(r=>(r.rn===D.top+1?`<div style="justify-content:center;opacity:.7"><small>── ${T('cr_out',{n:D.top})} ──</small></div>`:'')+`<div class="${r.me?'me':''}"${r.top?'':' style="opacity:.6"'}><b>${r.rn<=3&&r.s>0?['🥇','🥈','🥉'][r.rn-1]:r.rn}</b><span>${esc(r.name)}${r.me?` <small>(${T('you')})</small>`:''}<br>${pts(r)}</span><i>${fmt(r.s)}${r.top?' ✅':''}${r.pz?' 🎁':''}${pN&&r.pz&&r.rn<=pN?' 🐾':''}</i></div>`).join('')+'</div>':`<p class="hint">${T('cr_none')}</p>`;
@@ -1954,8 +1993,8 @@ function crHtml(C){
  if((D.late||[]).length)h+=`<p class="sub" style="margin-top:10px">${T('cr_late_t')}</p><p class="hint">${D.late.map(w=>`${w.me?'<b>':''}${esc(w.name)}${w.me?'</b>':''}`).join(', ')}</p>`;
  return h+'</div>'}
 const RACE_BANK=[1000,700,500,300,300];
-function raceSub(r){return (r.place<=5?` <small style="color:var(--gold)">🏦⚱️${RACE_BANK[r.place-1]}</small>`:'')+`<br><small style="opacity:.65">${r.zh!=null?(V&&V.scorp?`🦂 ${fmt(r.cy)} · `:`🌾 ${fmt(r.zh)} · 👁️ ${fmt(r.cy)} · `):''}👥${r.lvl||0}</small>`}
-function raceCard(d){const m=d.my,ms=Math.max(0,d.resetIn||0),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
+function raceSub(r){return (r.place<=5?` <small style="color:var(--gold)">🏦⚱️${RACE_BANK[r.place-1]}</small>`:'')+`<br><small style="opacity:.65">${r.zh!=null?(raceSc?`🦂 ${fmt(r.cy)} · `:`🌾 ${fmt(r.zh)} · 👁️ ${fmt(r.cy)} · `):''}👥${r.lvl||0}</small>`}
+function raceCard(d){scWk(d.wk);const m=d.my,ms=Math.max(0,d.resetIn||0),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
  let my='';if(m){const sc=m.s!=null?m.s:Math.floor((m.zh||0)+(m.cy||0));my=`<p><b>${T('race_my',{zh:fmt(m.zh||0),cy:fmt(m.cy||0),s:fmt(sc)})}</b></p><p class="hint">${!m.clan?T('race_noclan'):m.late?T('race_late'):!m.ok?T('race_new'):sc>=300?T('race_ok'):T('race_need',{n:fmt(300-sc)})}</p>`}
  const pv=(d.prev||[]).length?`<p class="sub">${T('race_prev')} ${d.prev.map(x=>`${x.place<=3?['🥇','🥈','🥉'][x.place-1]:x.place+'.'} ${esc(x.name)}`).join(' · ')}</p>`:'';
  const ls=(d.last||[]).filter(x=>x.kind==='racem');const lm=ls.length?`<p class="sub">${T('prize_last')} ${ls.map(x=>'🏰 #'+x.place+' ⚱️'+x.ash).join(', ')}</p>`:'';
@@ -2363,7 +2402,7 @@ function renderWb(){
 }
 (function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,D.err)}catch(e){}try{dirty.wboss=1;dirty.log=1;flush()}catch(e){}},go=(r)=>{const s=document.createElement('script');s.src='src/cerfx.js?v=4'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11: модуль і тексти Цербера вантажимо звідси, без рядка в index.html (критик: нічні злиття губили рядок)
 (function(){const s=document.createElement('script');s.src='src/hatchfx.js?v=1';s.async=true;document.head.appendChild(s)})(); // 29.11 (Влад): анімація вилуплення преміум-яйця — модуль вантажимо звідси, без рядка в index.html (як cerfx/scfx)
-(function(){const s=document.createElement('script');s.src='src/scfx.js?v=1';s.async=true;s.onload=()=>{try{scOn();dirty.clan=1;dirty.log=1;flush()}catch(e){}};document.head.appendChild(s)})(); // 29.11 (Влад): Піщаний скорпіон — модуль і тексти вантажимо звідси, без рядка в index.html
+(function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err&&D.err.cyc_off)ERR.cyc_off=D.err.cyc_off}catch(e){}try{scOn();dirty.clan=1;dirty.log=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/scfx.js?v=2'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11 (Влад): Піщаний скорпіон — модуль і тексти вантажимо звідси, без рядка в index.html
 let cerLv=0;const cerLvOf=W=>{const C=W.cer;if(!cerLv||cerLv<C.min||cerLv>C.max)cerLv=C.lv;return cerLv}; // 29.11: обраний рівень лютості (за замовчуванням — останній з сервера)
 let wbCdT=0;const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1e3));return Math.floor(ms/60)+':'+String(ms%60).padStart(2,'0')};
 function wbResult(o){
