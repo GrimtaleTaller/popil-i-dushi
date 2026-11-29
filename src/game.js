@@ -2155,7 +2155,8 @@ function tutCheck(){
 }
 function tutRestart(){tutLocal.clear();introI=0;api('tut',{reset:true}).then(()=>{toast(T('tut_restarted'));tab='hero';document.querySelector(tabBtn('hero')).click()}).catch(e=>toast(errT(e)))}
 // новина з бота: показуємо один раз
-function newsHtml(s){s=String(s||'');let img='';const m=/^\s*<a href="(https:\/\/grimtaletaller\.github\.io\/popil-i-dushi\/assets\/(?:news|dd)\/[\w.-]+)">[^<]*<\/a>\s*/.exec(s);if(m){img=`<img class="newsimg" src="${m[1]}" alt="">`;s=s.slice(m[0].length)} // 14.11: картинка новини
+function newsHtml(s){s=String(s||'');let img='';const m=/^\s*<a href="(https:\/\/grimtaletaller\.github\.io\/popil-i-dushi\/[\w\/.-]+\.(?:jpe?g|png|webp|gif))">[^<]*<\/a>\s*/i.exec(s);if(m&&!m[1].includes('..')){img=`<img class="newsimg" src="${m[1]}" alt="">`;s=s.slice(m[0].length)} // 14.11: картинка новини; 29.11 — будь-яка папка assets (cyc, scorp…), не лише news|dd
+ s=s.replace(/<a href="[^"]*">\s*(?:&#8203;|​)?\s*<\/a>\s*/gi,''); // 29.11: невідома картинка — прибрати посилання, а не показувати код
  return img+esc(s).replace(/&lt;(\/?)(b|i)&gt;/g,'<$1$2>').replace(/\n/g,'<br>')}
 function showNews(n){
  if(!n||n.id===newsShown)return;newsShown=n.id;
