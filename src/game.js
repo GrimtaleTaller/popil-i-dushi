@@ -2191,6 +2191,7 @@ function renderColl(){
 }
 let wbData=null,wbBusy=false,wbAt=0;
 const wbArt=()=>V&&V.wb&&V.wb.id==='cerber'?'cerber':'upyr'; // 29.11 (Влад «1.б»): тиждень 30.11–06.12 — Цербер; арт за id боса з сервера
+const wbArtFix=()=>{if(wbArt()!=='upyr')document.querySelectorAll('.sbr-b').forEach(i=>{i.src='assets/boss/'+wbArt()+'_poster.jpg?v=1'})}; // вікно результату удару (wbResult не чіпаємо — його міняє нічна викладка Циклопеняти)
 // 15.11 (реліз боса, Влад «усе А» попередньо): вікно Боса сервера — Граф Упир (відео-петля), спроби, 4 удари, рейтинги: тиждень / грошова ліга / клани
 let wbTab='week';
 // 22.11 (Влад): Граф утік — вкладка лишається з підсумками: до закриття тижня — рейтинг шкоди й очікувані призи, після — хто скільки отримав (Попіл і гроші)
@@ -2243,13 +2244,13 @@ function renderWb(){
  $('wbRef').onclick=()=>{wbData=null;dirty.wboss=1;flush()};
  clearInterval(wbCdT);if(rest)wbCdT=setInterval(()=>{const l=B0.back-Date.now();document.querySelectorAll('.wbcd').forEach(x=>x.textContent=mmss(l));if(l<=0){clearInterval(wbCdT);wbData=null;dirty.wboss=1;flush()}},1000); // таймер повернення боса
  live('wboss',()=>api('wbInfo').then(r=>r.out),o=>{if(!o||same(o,wbData))return false;wbData=o;return true},6e4); // 15.11 (критик): рейтинг і здоров'я оновлюються раз на хвилину, поки вкладка відкрита
- const go=()=>act('wbAttack',{pay:kind==='ash',...(kind==='ash'?{p:W.price}:{})},r=>{const o=r.out;wbResult(o);setTimeout(()=>{wbData=null;dirty.wboss=1;flush()},1800)});
+ const go=()=>act('wbAttack',{pay:kind==='ash',...(kind==='ash'?{p:W.price}:{})},r=>{const o=r.out;wbResult(o);wbArtFix();setTimeout(()=>{wbData=null;dirty.wboss=1;flush()},1800)});
  $('wbHit').onclick=()=>kind==='ash'?modal(`<div class="big">${RIC('ash')}</div><p>${T('sbx_ash_ask',{p:fmt(W.price),n:W.paidLeft})}</p>`,T('sbx_go_ash',{p:fmt(W.price)}),go):go();
 }
 let wbCdT=0;const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1e3));return Math.floor(ms/60)+':'+String(ms%60).padStart(2,'0')};
 function wbResult(o){
  const hits=o.ev.filter(e=>e[1]===0||e[1]===2);
- modal(`<div class="sbr"><img class="sbr-b" src="assets/boss/${wbArt()}_poster.jpg?v=1" alt=""><div class="sbr-h">${hits.map((e,i)=>`<i class="sbr-n ${e[3]?'cr':''} ${e[1]===2?'bt':''}" style="animation-delay:${0.15+i*0.35}s">${e[1]===2?T('sbx_bite')+' ':''}${e[3]?T('sbx_crit')+' ':''}${fmt(e[2])}</i>`).join('')}</div></div>
+ modal(`<div class="sbr"><img class="sbr-b" src="assets/boss/upyr_poster.jpg?v=1" alt=""><div class="sbr-h">${hits.map((e,i)=>`<i class="sbr-n ${e[3]?'cr':''} ${e[1]===2?'bt':''}" style="animation-delay:${0.15+i*0.35}s">${e[1]===2?T('sbx_bite')+' ':''}${e[3]?T('sbx_crit')+' ':''}${fmt(e[2])}</i>`).join('')}</div></div>
   <h3>${T('sbx_res',{d:fmt(o.dmg)})}</h3>${o.boss&&o.boss.killed?`<p class="sbr-k">☠️ ${T('sbx_kill_me')}</p>`:''}<p class="sbr-c">${chestIc(o.chest&&o.chest.g)} ${T('chest_'+((o.chest&&o.chest.g)||2))} · ${T('lvl',{n:o.chest?o.chest.il:G.lvl})}</p>${o.paid?`<p class="hint">${RIS('ash')}−${o.paid}</p>`:''}`,T('ok'));
  haptic('heavy');
 }
