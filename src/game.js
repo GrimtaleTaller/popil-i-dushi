@@ -1026,7 +1026,7 @@ const LOGT={
  igot:a=>`<span style="color:${(RAR[a[1]]||RAR[0]).c}">${T('lg_igot',{w:esc(String(a[0]||'')),r:(RAR[a[1]]||RAR[0]).n})}</span>`,
  offline:a=>T('log_offline',{h:Math.floor(a[0]/3600),m:Math.floor(a[0]%3600/60),g:fmt(a[1]),i:a[2]})+(a[3]?', +'+a[3]+' 🔥':'')+(a[4]?', +'+fmt(a[4])+' 🔩':''),
  boss:a=>T('log_boss',{s:a[0],g:fmt(a[1])}),
- wb:a=>T('log_wb',{d:fmt(a[0]),f:a[1]?T('log_wb_f'):''}), // 15.11: бос сервера
+ wb:a=>a[2]&&L.t.log_cer?T('log_cer',{d:fmt(a[0]),l:a[2],f:a[1]?T('log_wb_f'):''}):T('log_wb',{d:fmt(a[0]),f:a[1]?T('log_wb_f'):''}), // 15.11: бос сервера; 29.11: Цербер — очки й рівень
  bossDeath:a=>T('log_bossDeath',{s:a[0]}),
  bossTimeout:a=>T('log_bossTimeout',{s:a[0]}),
  daily:a=>T('log_daily',{n:a[0]}),
@@ -2316,6 +2316,7 @@ function wbGone(el,D){const R=D.res,hm=t=>{const d=new Date(t),z=n=>String(n).pa
  setH(el,h);iconize(el);el.querySelectorAll('[data-wbt]').forEach(b=>b.onclick=()=>{wbTab=b.dataset.wbt;wbGone(el,D)});
  live('wboss',()=>api('wbInfo').then(r=>r.out),o=>{if(!o||same(o,wbData))return false;wbData=o;return true},6e4);
 }
+const wbF=x=>V&&V.wb&&V.wb.id==='cerber'&&window.cerF?window.cerF(x):fmt(x); // 29.11 (критик): очки Цербера в рейтингу — повністю, з десятою (розкид топу малий, «12.3K» зливались)
 function renderWb(){
  if(V.wb&&V.wb.off&&!V.wb.gone||wbHide()){tab='arena';lastSub.arena='arena';showPane();return}
  const W=V.wb,el=$('p-wboss');
@@ -2330,26 +2331,34 @@ function renderWb(){
   <div class="sbx-o"><div class="sbx-nm">${T('sbx_name')}</div><div class="sbx-lv">${T('sbx_lvl',{n:B0.lvl})}${B0.lvl>1?' · '+T('sbx_rage'):''} · ${T('sbx_end',{t:tLeft(D.end-Date.now())})}</div>${D.flee&&D.flee>Date.now()?`<div class="sbx-flee">🦇 ${T('sbx_flee',{t:mmss(D.flee-Date.now())})}</div>`:''}
   ${rest?`<div class="sbx-rest"><b>☠️ ${T('sbx_down')}</b><span>${T('sbx_down_by',{n:esc(B0.by||'')})}</span><span>${T('sbx_back')} <b class="wbcd">${mmss(B0.back-Date.now())}</b> · ❤️ ${fmt(B0.hp_max)}</span></div>`:`<div class="sbx-hp"><i style="width:${Math.max(2,B0.hp/B0.hp_max*100)}%"></i><span>❤️ ${fmt(B0.hp)} / ${fmt(B0.hp_max)}</span></div>`}</div></div>
   ${D.champ?`<div class="sbx-champ">${T('sbx_champ',{n:esc(D.champ.name)})}</div>`:''}
+  ${W.cer&&window.cerPanel&&!rest?window.cerPanel(W.cer,cerLvOf(W),{T}):''}
   <div class="dstat sbst"><div><span>🎟️</span><b>${W.left}/${W.free}</b><small>${T('sbx_free')}</small></div>${W.packLeft?`<div><span>📦</span><b>${W.packLeft}</b><small>${T('sbx_pack')}</small></div>`:`<div><span>${RIC('ash')}</span><b>${W.paidLeft?fmt(W.price):'—'}</b><small>${T('sbx_next')}</small></div>`}<div><span>🏆</span><b>${D.me?'#'+D.me.place:'—'}</b><small>${T('sbx_place')}</small></div></div>
   <button class="btn pri dgo sbx-go" id="wbHit" ${busy||!kind||!canAsh?'disabled':''}>${rest?`⏳ ${T('sbx_back_btn')} <span class="wbcd">${mmss(B0.back-Date.now())}</span>`:kind==='free'?T('sbx_go_free',{n:W.left,m:W.free}):kind==='pack'?T('sbx_go_pack',{n:W.packLeft}):kind==='ash'?T('sbx_go_ash',{p:fmt(W.price)}):T('sbx_out')}</button>
   ${kind==='ash'&&!canAsh?`<p class="hint" style="text-align:center;color:#ff8a7a;margin:6px 0 0">${T('sbx_noash')}</p>`:''}
   <div class="sbx-chest">${chestIc(nextG)}<span>${T('sbx_chest')}</span><button class="btn" id="wbRef" style="margin-left:auto;flex:none">🔄</button></div>
   <div class="chips sbx-tabs">${['week','cash','clan'].map(k=>`<button data-wbt="${k}" class="${wbTab===k?'act':''}">${T('sbx_tab_'+k)}</button>`).join('')}</div>`;
- if(wbTab==='week'){h+=`<div class="card">${D.me?`<p class="hint" style="margin:0 0 6px">${T('sbx_me',{p:D.me.place,d:fmt(D.me.dmg)})}</p>`:''}<div class="rank">`+(D.top.length?D.top.map(x=>`<div class="${x.me?'me':''}${rcrC(x.pn)}"><b>${x.place}</b>${rpenI(x.pn)}<span>${esc(x.name)}</span><i>${fmt(x.dmg)}</i></div>`).join(''):`<div><span class="hint">${T('sbx_empty')}</span></div>`)+`</div><p class="hint">${T('sbx_prizes')}</p></div>`}
+ if(wbTab==='week'){h+=`<div class="card">${D.me?`<p class="hint" style="margin:0 0 6px">${T('sbx_me',{p:D.me.place,d:wbF(D.me.dmg)})}</p>`:''}<div class="rank">`+(D.top.length?D.top.map(x=>`<div class="${x.me?'me':''}${rcrC(x.pn)}"><b>${x.place}</b>${rpenI(x.pn)}<span>${esc(x.name)}</span><i>${wbF(x.dmg)}</i></div>`).join(''):`<div><span class="hint">${T('sbx_empty')}</span></div>`)+`</div><p class="hint">${T('sbx_prizes')}</p></div>`}
  else if(wbTab==='cash'){const C=D.cash||[],cm=D.cashMin||10;
-  h+=`<div class="card"><h4>💰 ${T('sbx_cash_t')}${D.pot>0?' · '+usdF(D.pot):''} · 👥 ${D.cashN||0}</h4>${D.noCash?`<p class="hint" style="color:#f2c14e">${T('sbx_nocash')}</p>`:''}${D.me&&!D.noCash&&!(D.me.hits>=cm&&!D.cashMe)?`<p class="hint" style="margin:0 0 6px">${T('sbx_me_att',{h:D.me.hits||0,n:cm})}</p>`:''}<div class="rank">`+(C.length?C.map(x=>`<div class="${x.me?'me':''}"><b>${x.place}</b><span>${esc(x.name)}</span><i>${fmt(x.dmg)}${D.pot>0?` · <span style="color:#7ee08a">${usdF(x.usd||0)}</span>`:` · ${LANG==='en'?x.pct:String(x.pct).replace('.',',')}%`}</i></div>`).join('')+(D.cashMe&&D.cashMe.place>C.length?`<div class="me"><b>${D.cashMe.place}</b><span>${T('sbx_out20')}</span><i>${fmt(D.cashMe.dmg)}</i></div>`:''):`<div><span class="hint">${T('sbx_cash_empty',{n:cm})}</span></div>`)+`</div><p class="hint">${T('sbx_cash_hint',{n:cm})}</p></div>`}
- else{h+=`<div class="card"><div class="rank">`+(D.clans.length?D.clans.map(x=>`<div class="${rcrC(x.pn)}"><b>${x.place}</b>${rpenI(x.pn)}<span>${esc(x.name)}</span><i>${fmt(x.dmg)}</i></div>`).join(''):`<div><span class="hint">${T('sbx_empty')}</span></div>`)+'</div></div>'}
- h+=`<details class="dinfo"><summary>ℹ️ ${T('dng_how')}</summary><p>${T('sbx_hits',{n:W.hits,f:W.free,p:W.paidMax})}</p><p>${T('sbx_phase')}</p><p>${T('sbx_chest')}</p><p>${T('sbx_prizes')}</p><p>${T('sbx_cash_hint',{n:(D&&D.cashMin)||10})}</p></details>`;
+  h+=`<div class="card"><h4>💰 ${T('sbx_cash_t')}${D.pot>0?' · '+usdF(D.pot):''} · 👥 ${D.cashN||0}</h4>${D.noCash?`<p class="hint" style="color:#f2c14e">${T('sbx_nocash')}</p>`:''}${D.me&&!D.noCash&&!(D.me.hits>=cm&&!D.cashMe)?`<p class="hint" style="margin:0 0 6px">${T('sbx_me_att',{h:D.me.hits||0,n:cm})}</p>`:''}<div class="rank">`+(C.length?C.map(x=>`<div class="${x.me?'me':''}"><b>${x.place}</b><span>${esc(x.name)}</span><i>${wbF(x.dmg)}${D.pot>0?` · <span style="color:#7ee08a">${usdF(x.usd||0)}</span>`:` · ${LANG==='en'?x.pct:String(x.pct).replace('.',',')}%`}</i></div>`).join('')+(D.cashMe&&D.cashMe.place>C.length?`<div class="me"><b>${D.cashMe.place}</b><span>${T('sbx_out20')}</span><i>${fmt(D.cashMe.dmg)}</i></div>`:''):`<div><span class="hint">${T('sbx_cash_empty',{n:cm})}</span></div>`)+`</div><p class="hint">${T('sbx_cash_hint',{n:cm})}</p></div>`}
+ else{h+=`<div class="card"><div class="rank">`+(D.clans.length?D.clans.map(x=>`<div class="${rcrC(x.pn)}"><b>${x.place}</b>${rpenI(x.pn)}<span>${esc(x.name)}</span><i>${wbF(x.dmg)}</i></div>`).join(''):`<div><span class="hint">${T('sbx_empty')}</span></div>`)+'</div></div>'}
+ h+=`<details class="dinfo"><summary>ℹ️ ${T('dng_how')}</summary>${W.cer&&window.cerPanel?`<p>${T('cer_info1',{t:W.cer.time,f:W.free,p:W.paidMax})}</p><p>${T('cer_info2',{p:W.cer.pts})}</p><p>${T('cer_info3')}</p><p>${T('cer_info4')}</p>`:`<p>${T('sbx_hits',{n:W.hits,f:W.free,p:W.paidMax})}</p>`}<p>${T('sbx_phase')}</p><p>${T('sbx_chest')}</p><p>${T('sbx_prizes')}</p><p>${T('sbx_cash_hint',{n:(D&&D.cashMin)||10})}</p></details>`;
  setH(el,h);iconize(el); // без зайвої перемальовки (відео не перезапускається); iconize — повторно безпечно
+ if(W.cer&&window.cerBind&&!rest)window.cerBind(el,W.cer,()=>cerLvOf(W),v=>{cerLv=v}); // 29.11: рівень лютості Цербера
  el.querySelectorAll('[data-wbt]').forEach(b=>b.onclick=()=>{wbTab=b.dataset.wbt;renderWb()});
  $('wbRef').onclick=()=>{wbData=null;dirty.wboss=1;flush()};
  clearInterval(wbCdT);if(rest)wbCdT=setInterval(()=>{const l=B0.back-Date.now();document.querySelectorAll('.wbcd').forEach(x=>x.textContent=mmss(l));if(l<=0){clearInterval(wbCdT);wbData=null;dirty.wboss=1;flush()}},1000); // таймер повернення боса
  live('wboss',()=>api('wbInfo').then(r=>r.out),o=>{if(!o||same(o,wbData))return false;wbData=o;return true},6e4); // 15.11 (критик): рейтинг і здоров'я оновлюються раз на хвилину, поки вкладка відкрита
- const go=()=>act('wbAttack',{pay:kind==='ash',...(kind==='ash'?{p:W.price}:{})},r=>{const o=r.out;wbResult(o);wbArtFix();setTimeout(()=>{wbData=null;dirty.wboss=1;flush()},1800)});
+ const go=()=>act('wbAttack',{pay:kind==='ash',...(kind==='ash'?{p:W.price}:{}),...(W.cer?{lv:cerLvOf(W)}:{})},r=>{const o=r.out;wbResult(o);wbArtFix();setTimeout(()=>{wbData=null;dirty.wboss=1;flush()},1800)}); // 29.11: Цербер — з рівнем лютості
  $('wbHit').onclick=()=>kind==='ash'?modal(`<div class="big">${RIC('ash')}</div><p>${T('sbx_ash_ask',{p:fmt(W.price),n:W.paidLeft})}</p>`,T('sbx_go_ash',{p:fmt(W.price)}),go):go();
 }
+(function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,D.err)}catch(e){}try{dirty.wboss=1;dirty.log=1;flush()}catch(e){}},go=(r)=>{const s=document.createElement('script');s.src='src/cerfx.js?v=4'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11: модуль і тексти Цербера вантажимо звідси, без рядка в index.html (критик: нічні злиття губили рядок)
+let cerLv=0;const cerLvOf=W=>{const C=W.cer;if(!cerLv||cerLv<C.min||cerLv>C.max)cerLv=C.lv;return cerLv}; // 29.11: обраний рівень лютості (за замовчуванням — останній з сервера)
 let wbCdT=0;const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1e3));return Math.floor(ms/60)+':'+String(ms%60).padStart(2,'0')};
 function wbResult(o){
+ if(o.cer&&!window.cerPlay){modal(`<h3>${T('sbx_res',{d:fmt(o.pts||o.dmg||0)})}</h3><p class="hint">🐾 ${o.lv} · ${Math.round((o.life||0)*10)/10} ${T('cyc_s')}</p>`,T('ok'));return} // 29.11 (критик): без cerfx.js — простий підсумок, а не повтор Графа
+ if(o.cer&&window.cerPlay){const P=G.pet,pl=P&&P.act&&P.list&&P.list[P.act],C=(V.wb&&V.wb.cer)||{},A=o.ab||{}; // 29.11: Цербер — повтор бою анімацією
+  const res=`${o.boss&&o.boss.killed?`<p class="kl">☠️ ${T('sbx_kill_me')}</p>`:''}<p class="fm">${chestIc(o.chest&&o.chest.g)} ${T('chest_'+((o.chest&&o.chest.g)||2))}${o.chest&&o.chest.n>1?' ×'+o.chest.n:''} · ${T('lvl',{n:o.chest?o.chest.il:G.lvl})}${o.paid?` · ${RIS('ash')}−${o.paid}`:''}</p>`;
+  window.cerPlay(o,{T,fmt,esc,name:G.nick||'',pet:pl?petImg(P.act,pl.l):'',pts:C.pts||6,ab:A,res});haptic('heavy');return}
  const hits=o.ev.filter(e=>e[1]===0||e[1]===2||e[1]===6); // 6 — Тупіт Циклопеняти (28.11)
  modal(`<div class="sbr"><img class="sbr-b" src="assets/boss/upyr_poster.jpg?v=1" alt=""><div class="sbr-h">${hits.map((e,i)=>`<i class="sbr-n ${e[3]?'cr':''} ${e[1]===2||e[1]===6?'bt':''}" style="animation-delay:${0.15+i*0.35}s">${e[1]===2?T('sbx_bite')+' ':e[1]===6?T('sbx_stomp')+' ':''}${e[3]?T('sbx_crit')+' ':''}${fmt(e[2])}</i>`).join('')}</div></div>
   <h3>${T('sbx_res',{d:fmt(o.dmg)})}</h3>${o.boss&&o.boss.killed?`<p class="sbr-k">☠️ ${T('sbx_kill_me')}</p>`:''}<p class="sbr-c">${chestIc(o.chest&&o.chest.g)} ${T('chest_'+((o.chest&&o.chest.g)||2))} · ${T('lvl',{n:o.chest?o.chest.il:G.lvl})}</p>${o.paid?`<p class="hint">${RIS('ash')}−${o.paid}</p>`:''}`,T('ok'));
@@ -2422,10 +2431,11 @@ function sbPaint(){const b=$('sBos');if(!b)return;if(!G||wbHide()){b.style.displ
  const l=sbLeft();
  $('sBosT').textContent=T('sb_pill');$('sBosC').textContent=l?sbHms(l):T('sb_soon');const c=$('sbCd');if(c)c.textContent=l?sbHms(l):T('sb_soon')}
 function sbOpen(){haptic('medium');if(V&&V.wb&&(!V.wb.off||V.wb.gone)){lastSub.arena='wboss';const b=document.querySelector('.tabs button[data-t="arena"]');if(b)b.click();return}const l=sbLeft();
- modal(`<div class="sbw"><div class="sbart"><img src="assets/boss_teaser.webp?v=1" alt=""><i class="sbeye l"></i><i class="sbeye r"></i><i class="sbcrk"></i><i class="sbfog a"></i><i class="sbfog b"></i><i class="sbbat b1"></i><i class="sbbat b2"></i><i class="sbbat b3"></i></div>
-  <div class="sbtag">${T('sb_tag')}</div><h3 class="sbh">${T('sb_t')}</h3><p class="sbq">${T('sb_q')}</p>
+ const A=window.sbArt; // 29.11: тексти й ефекти тизера Цербера — у cerfx.js; поки він не завантажився — лише картинка, відлік і незмінні правила
+ modal(`<div class="sbw">${A?A():'<div class="sbart"><img src="assets/boss_quake_a.webp?v=1" alt=""></div>'}
+  <div class="sbtag">${T('sb_tag')}</div>${A?`<h3 class="sbh">${T('sb_t')}</h3><p class="sbq">${T('sb_q')}</p>`:''}
   <div class="sbcdw"><span>${T(l?'sb_in':'sb_soon_t')}</span><b id="sbCd">${l?sbHms(l):T('sb_soon')}</b></div>
-  <div class="sbrules"><div>🗡️ ${T('sb_r1')}</div><div>⚔️ ${T('sb_r2')}</div><div>⚱️ ${T('sb_r3')}</div><div>🏆 ${T('sb_r4')}</div></div></div>`,'🔒 '+T('sb_lock'),()=>{},null,'sboss')}
+  <div class="sbrules"><div>🗡️ ${T('sb_r1')}</div>${A?`<div>⚔️ ${T('sb_r2')}</div>`:''}<div>⚱️ ${T('sb_r3')}</div>${A?`<div>🏆 ${T('sb_r4')}</div>`:''}</div></div>`,'🔒 '+T('sb_lock'),()=>{},null,'sboss')}
 if($('sBos'))$('sBos').onclick=sbOpen;
 setInterval(sbPaint,1e3);
 // 16.11 (Влад): «Місячна стежка» — 45 рівнів на 30 днів, платна; нагороди ×2 проти тижневої платної стежки + Сувої, ключі, VIP; акція $5.99 замість $11.99 — 24 год, далі $11.99 назавжди
