@@ -239,3 +239,29 @@ ${EYES.map(([x, y]) => `<div class="ey" style="left:${x}%;top:${y}%"></div>`).jo
     return el;
   };
 })();
+// 29.11 (Влад): тизер боса сервера до появи — «земля трясеться, щось рветься назовні» замість склепу Графа (тексти sb_*, картинка, трусіння)
+(function () { const I18N = window.I18N; if (!I18N) return;
+  Object.assign(I18N.uk.t, { sb_t: 'Земля здригається…', sb_q: 'Під ногами повзе тріщина, з глибини б’є жар, і чути глухий рик — не з одного горла. Щось рветься нагору. Хто він — дізнаєшся, коли він вирветься на поверхню. Б’ємо всім сервером.', sb_soon_t: 'Рветься назовні', sb_r2: 'Спроба — бій до 30 секунд, і він б’є у відповідь', sb_r4: 'Рейтинг тижня й нагороди — з появою боса' });
+  Object.assign(I18N.ru.t, { sb_t: 'Земля содрогается…', sb_q: 'Под ногами ползёт трещина, из глубины бьёт жар, и слышен глухой рык — не из одной глотки. Что-то рвётся наверх. Кто он — узнаешь, когда он вырвется на поверхность. Бьём всем сервером.', sb_soon_t: 'Рвётся наружу', sb_r2: 'Попытка — бой до 30 секунд, и он бьёт в ответ', sb_r4: 'Рейтинг недели и награды — с появлением босса' });
+  Object.assign(I18N.en.t, { sb_t: 'The ground is shaking…', sb_q: 'A crack crawls under your feet, heat bursts from the depths, and a low growl rises — from more than one throat. Something is clawing its way up. Who it is — you will find out when it breaks to the surface. The whole server fights it together.', sb_soon_t: 'Breaking out', sb_r2: 'An attempt is a fight of up to 30 seconds, and it strikes back', sb_r4: 'Weekly ranking and rewards — when the boss appears' });
+  const V = { a: { x: 50, y: 60, w: 34, h: 30 } }; // Влад 29.11 обрав варіант «А — вибух»
+  const CSS = `.sbart.sbq2{aspect-ratio:1/1;animation:sbquake 3.6s linear infinite}
+.sbq2 img{animation:sbheave 3.6s linear infinite!important;transform-origin:50% 70%}
+@keyframes sbquake{0%,80%,100%{transform:none}82%{transform:translate(-3px,1px) rotate(-.4deg)}84%{transform:translate(3px,-2px) rotate(.4deg)}86%{transform:translate(-4px,2px) rotate(-.3deg)}88%{transform:translate(4px,0) rotate(.3deg)}90%{transform:translate(-2px,-1px)}93%{transform:translate(2px,1px)}96%{transform:translate(-1px,0)}}
+@keyframes sbheave{0%,78%,100%{filter:brightness(1) saturate(1.05)}84%{filter:brightness(1.28) saturate(1.3)}92%{filter:brightness(1.1) saturate(1.15)}}
+.sbhot{position:absolute;left:calc(var(--x)*1% - var(--w)*.5%);top:calc(var(--y)*1% - var(--h)*.5%);width:calc(var(--w)*1%);height:calc(var(--h)*1%);border-radius:50%;background:radial-gradient(ellipse,#ffd08a 0,#ff7a2a 30%,#ff3a1a55 55%,transparent 72%);mix-blend-mode:screen;opacity:.45;animation:sbhot 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes sbhot{0%,70%,100%{opacity:.35;transform:scale(1)}84%{opacity:.85;transform:scale(1.12)}}
+.sbrk{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:var(--s);height:var(--s);background:#4b4148;border:1.5px solid #120c10;clip-path:polygon(20% 0,85% 12%,100% 60%,62% 100%,8% 80%,0 30%);opacity:0;animation:sbrk 3.6s cubic-bezier(.2,.7,.4,1) infinite;animation-delay:var(--d)}
+@keyframes sbrk{0%,78%{opacity:0;transform:translate(0,0) rotate(0)}80%{opacity:1}90%{transform:translate(var(--dx),calc(var(--up)*-1)) rotate(140deg);opacity:1}100%{transform:translate(calc(var(--dx)*1.5),calc(var(--up)*-.2)) rotate(260deg);opacity:0}}
+.sbem{position:absolute;left:calc(var(--x)*1% + var(--o));top:calc(var(--y)*1%);width:4px;height:4px;border-radius:50%;background:#ffb35a;box-shadow:0 0 6px 2px #ff6a1a;opacity:0;animation:sbem 2.8s ease-out infinite;animation-delay:var(--d)}
+@keyframes sbem{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-140px)}}
+@media (prefers-reduced-motion:reduce){.sbart.sbq2,.sbq2 img,.sbhot,.sbrk,.sbem{animation:none!important}}`;
+  let css = false;
+  window.sbArt = (v) => {
+    if (!css) { const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); css = true; }
+    v = V[v] ? v : 'a'; const p = V[v];
+    const rk = [[-38, 70, 9, 0], [30, 90, 12, .1], [-14, 110, 7, .05], [46, 60, 8, .15], [-50, 50, 10, .2], [10, 120, 6, .12]].map(([dx, up, s, d]) => `<i class="sbrk" style="--dx:${dx}px;--up:${up}px;--s:${s}px;--d:${d}s"></i>`).join('');
+    const em = [[-10, -6, 0], [6, 10, .5], [-4, -14, 1.1], [12, 4, 1.6], [0, 16, 2.1], [-14, 8, .8], [8, -10, 1.9], [2, 0, 2.5]].map(([o, dx, d]) => `<i class="sbem" style="--o:${o}px;--dx:${dx}px;--d:${d}s"></i>`).join('');
+    return `<div class="sbart sbq2" style="--x:${p.x};--y:${p.y};--w:${p.w};--h:${p.h}"><img src="assets/boss_quake_${v}.webp?v=1" alt=""><i class="sbhot"></i>${rk}${em}<i class="sbfog a"></i><i class="sbfog b"></i><i class="sbbat b1"></i><i class="sbbat b2"></i></div>`;
+  };
+})();

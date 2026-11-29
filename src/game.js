@@ -2268,7 +2268,7 @@ function renderWb(){
  const go=()=>act('wbAttack',{pay:kind==='ash',...(kind==='ash'?{p:W.price}:{}),...(W.cer?{lv:cerLvOf(W)}:{})},r=>{const o=r.out;wbResult(o);wbArtFix();setTimeout(()=>{wbData=null;dirty.wboss=1;flush()},1800)}); // 29.11: Цербер — з рівнем лютості
  $('wbHit').onclick=()=>kind==='ash'?modal(`<div class="big">${RIC('ash')}</div><p>${T('sbx_ash_ask',{p:fmt(W.price),n:W.paidLeft})}</p>`,T('sbx_go_ash',{p:fmt(W.price)}),go):go();
 }
-(function(){const s=document.createElement('script');s.src='src/cerfx.js?v=3';s.async=true;s.onload=()=>{try{dirty.wboss=1;dirty.log=1;flush()}catch(e){}};document.head.appendChild(s)})(); // 29.11: модуль і тексти Цербера вантажимо звідси, без рядка в index.html (критик: нічні злиття губили рядок)
+(function(){const s=document.createElement('script');s.src='src/cerfx.js?v=4';s.async=true;s.onload=()=>{try{dirty.wboss=1;dirty.log=1;flush()}catch(e){}};document.head.appendChild(s)})(); // 29.11: модуль і тексти Цербера вантажимо звідси, без рядка в index.html (критик: нічні злиття губили рядок)
 let cerLv=0;const cerLvOf=W=>{const C=W.cer;if(!cerLv||cerLv<C.min||cerLv>C.max)cerLv=C.lv;return cerLv}; // 29.11: обраний рівень лютості (за замовчуванням — останній з сервера)
 let wbCdT=0;const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1e3));return Math.floor(ms/60)+':'+String(ms%60).padStart(2,'0')};
 function wbResult(o){
@@ -2347,7 +2347,7 @@ function sbPaint(){const b=$('sBos');if(!b)return;if(!G||wbHide()){b.style.displ
  const l=sbLeft();
  $('sBosT').textContent=T('sb_pill');$('sBosC').textContent=l?sbHms(l):T('sb_soon');const c=$('sbCd');if(c)c.textContent=l?sbHms(l):T('sb_soon')}
 function sbOpen(){haptic('medium');if(V&&V.wb&&(!V.wb.off||V.wb.gone)){lastSub.arena='wboss';const b=document.querySelector('.tabs button[data-t="arena"]');if(b)b.click();return}const l=sbLeft();
- modal(`<div class="sbw"><div class="sbart"><img src="assets/boss_teaser.webp?v=1" alt=""><i class="sbeye l"></i><i class="sbeye r"></i><i class="sbcrk"></i><i class="sbfog a"></i><i class="sbfog b"></i><i class="sbbat b1"></i><i class="sbbat b2"></i><i class="sbbat b3"></i></div>
+ modal(`<div class="sbw">${window.sbArt?window.sbArt():'<div class="sbart"><img src="assets/boss_quake_a.webp?v=1" alt=""></div>'}
   <div class="sbtag">${T('sb_tag')}</div><h3 class="sbh">${T('sb_t')}</h3><p class="sbq">${T('sb_q')}</p>
   <div class="sbcdw"><span>${T(l?'sb_in':'sb_soon_t')}</span><b id="sbCd">${l?sbHms(l):T('sb_soon')}</b></div>
   <div class="sbrules"><div>🗡️ ${T('sb_r1')}</div><div>⚔️ ${T('sb_r2')}</div><div>⚱️ ${T('sb_r3')}</div><div>🏆 ${T('sb_r4')}</div></div></div>`,'🔒 '+T('sb_lock'),()=>{},null,'sboss')}
