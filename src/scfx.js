@@ -7,13 +7,13 @@
     uk: { rel_sting: 'Жало Скорпіона', rel_claw: 'Клешня Скорпіона', rel_shell: 'Панцир Скорпіона', rel_eye: 'Око пустелі', rel_heart: 'Серце піску', rel_for_sco: 'За що: {p} місце в гонці кланів, етап Піщаного скорпіона ({w}).', cyc_t: 'Піщаний скорпіон', csub_cyc: '🦂 Скорпіон', zh_k_cyc: 'Піщаний скорпіон',
       cyc_lore: 'Гравці хотіли закрити портал і помітили дивне світіння на стіні печери Циклопа. Стіна обвалилась — за нею безкрайня пустеля, і з сипучих пісків вискочив скорпіон. Ходять загоном — сам не вистоїш.',
       cyc_dh: 'бос етапу {a} · очки ×{p}',
-      cyc_how: 'Загін {a}–{b} учасників клану. Збирає будь-хто — безкоштовний вхід ({l} на день) списується лише з того, хто зібрав; інші йдуть безкоштовно (до {n} походів на день). Загін чекає {m} хв. Скорпіон однаково сильний для всіх — як бос етапу складності: живе довше той, у кого кращі одяг, руни й камені. Кожен 5-й удар скорпіона — жало з критом ×2, а панцир відбиває 15% ударів героїв. Вихованці всіх учасників підсилюють увесь загін — чим різноманітніші, тим краще.',
+      cyc_how: 'Загін {a}–{b} учасників клану. Збирає будь-хто — безкоштовний вхід ({l} на день) списується лише з того, хто зібрав; інші йдуть безкоштовно (до {n} походів на день). Загін чекає {m} хв. Скорпіон однаково сильний для всіх — як бос етапу складності: живе довше той, у кого кращі одяг, руни й камені. Нагорода складності — лише якщо протримаєшся 30 с; інакше — зменшена нагорода легкої. Кожен 5-й удар скорпіона — жало з критом ×2, а панцир відбиває 15% ударів героїв. Вихованці всіх учасників підсилюють увесь загін — чим різноманітніші, тим краще.',
       cyc_race_h: 'Лише очки Скорпіона 15 найкращих учасників клану (у клані 3+ дні); Жнива — окремий рейтинг. Попіл і скрині — кожному, хто набрав за тиждень 300+ очок Скорпіона: 1 місце — ⚱️100, 3 епічні скрині, Есенція, 30 матеріалів IV; 2 — ⚱️70, 2 епічні, 20 IV; 3 — ⚱️50, 2 рідкісні, 15 III; 4–5 — ⚱️30, рідкісна, 10 III; інші — ⚱️20, 5 матеріалів II. Банку клану — ⚱️1000 / 700 / 500 / 300 / 300.',
       cr_h: 'У залік клану йдуть {n} найкращих учасників (у клані 3+ дні) — лише очки Скорпіона 🦂. ✅ — у заліку клану, 🎁 — {m}+ очок: особистий Попіл за місце клану.',
       race_my: 'Твої очки Скорпіона: 🦂 {s}',
       sfx_res_h: 'Очки = рани скорпіону (удар ÷ здоров’я монстра етапу скорпіона, не більше однієї за секунду життя) × складність + половина секунд, які протримався. Нагорода складності — тим, хто протримався 30 с; хто впав раніше — зменшена нагорода легкої складності, матеріали — за секундами; Есенція — з 6 тиру підземель.',
       cyf_t: 'Твій загін бився зі Скорпіоном', cyc_soon: 'Пустеля ще спить — скорпіон з’явиться згодом.',
-      log_sco: '🦂 Похід на Скорпіона: 🧰 {n}', lc_cyc: '{n} веде загін ({c}) у Печеру Циклопа: 👁️ {p} очок', lc_sco: '{n} веде загін ({c}) на Скорпіона: 🦂 {p} очок',
+      log_sco: '🦂 Похід на Скорпіона: 🧰 {n}', lc_cyc: '{n} веде загін 👥{c} у Печеру Циклопа · {d} · очки: {p}', lc_sco: '{n} веде загін 👥{c} на Піщаного скорпіона · {d} · очки: {p}',
       sfx_skin: '🗿 −{n}% шкоди від Скорпіона', sfx_strong: '⚠️ сильніший за тебе на {n} ет.', zala_h: 'Тут зберігаються реліквії клану — кожна з нової активності. Артефакти Циклопа (голова, булава, шолом, обладунок, камінь) і реліквії Піщаного скорпіона (жало, клешня, панцир, око пустелі, серце піску) отримують за 1–5 місця 5 найкращих кланів гонки за свій етап; Печатку Вічності — клан, що прокачав усі 5 будівель замку до 15 рівня.', sfx_dark: 'Пісок закручується вирвою…', sfx_awake: '🦂 Скорпіон вирвався з піску!', sfx_hold: 'протримайтеся {n} секунд',
       sfx_sting: 'Жало', sfx_crit: '☠️ КРИТ ЖАЛА ×2', sfx_tail: '🦂 Хвіст — по всіх', sfx_miss: 'мимо', sfx_dodge: 'ухилився',
       sfx_time: '⏳ Час вийшов!', sfx_away: 'Скорпіон пірнає в піски', sfx_fall: '💀 Загін поліг на {n} с', sfx_fall_s: 'Скорпіон зарився в пісок',
@@ -22,13 +22,13 @@
     ru: { rel_sting: 'Жало Скорпиона', rel_claw: 'Клешня Скорпиона', rel_shell: 'Панцирь Скорпиона', rel_eye: 'Око пустыни', rel_heart: 'Сердце песка', rel_for_sco: 'За что: {p} место в гонке кланов, этап Песчаного скорпиона ({w}).', cyc_t: 'Песчаный скорпион', csub_cyc: '🦂 Скорпион', zh_k_cyc: 'Песчаный скорпион',
       cyc_lore: 'Игроки хотели закрыть портал и заметили странное свечение на стене пещеры Циклопа. Стена обвалилась — за ней бескрайняя пустыня, и из зыбучих песков выскочил скорпион. Ходят отрядом — в одиночку не выстоишь.',
       cyc_dh: 'босс этапа {a} · очки ×{p}',
-      cyc_how: 'Отряд {a}–{b} участников клана. Собирает кто угодно — бесплатный вход ({l} в день) списывается только с того, кто собрал; остальные идут бесплатно (до {n} походов в день). Отряд ждёт {m} мин. Скорпион одинаково силён для всех — как босс этапа сложности: дольше живёт тот, у кого лучше одежда, руны и камни. Каждый 5-й удар скорпиона — жало с критом ×2, а панцирь отражает 15% ударов героев. Питомцы всех участников усиливают весь отряд — чем разнообразнее, тем лучше.',
+      cyc_how: 'Отряд {a}–{b} участников клана. Собирает кто угодно — бесплатный вход ({l} в день) списывается только с того, кто собрал; остальные идут бесплатно (до {n} походов в день). Отряд ждёт {m} мин. Скорпион одинаково силён для всех — как босс этапа сложности: дольше живёт тот, у кого лучше одежда, руны и камни. Награда сложности — только если продержишься 30 с; иначе — уменьшенная награда лёгкой. Каждый 5-й удар скорпиона — жало с критом ×2, а панцирь отражает 15% ударов героев. Питомцы всех участников усиливают весь отряд — чем разнообразнее, тем лучше.',
       cyc_race_h: 'Только очки Скорпиона 15 лучших участников клана (в клане 3+ дня); Жатва — отдельный рейтинг. Пепел и сундуки — каждому, кто набрал за неделю 300+ очков Скорпиона: 1 место — ⚱️100, 3 эпических сундука, Эссенция, 30 материалов IV; 2 — ⚱️70, 2 эпических, 20 IV; 3 — ⚱️50, 2 редких, 15 III; 4–5 — ⚱️30, редкий, 10 III; остальные — ⚱️20, 5 материалов II. Банку клана — ⚱️1000 / 700 / 500 / 300 / 300.',
       cr_h: 'В зачёт клана идут {n} лучших участников (в клане 3+ дня) — только очки Скорпиона 🦂. ✅ — в зачёте клана, 🎁 — {m}+ очков: личный Пепел за место клана.',
       race_my: 'Твои очки Скорпиона: 🦂 {s}',
       sfx_res_h: 'Очки = раны скорпиону (удар ÷ здоровье монстра этапа скорпиона, не больше одной за секунду жизни) × сложность + половина секунд, которые продержался. Награда сложности — тем, кто продержался 30 с; кто пал раньше — уменьшенная награда лёгкой сложности, материалы — по секундам; Эссенция — с 6 тира подземелий.',
       cyf_t: 'Твой отряд сражался со Скорпионом', cyc_soon: 'Пустыня ещё спит — скорпион появится позже.',
-      log_sco: '🦂 Поход на Скорпиона: 🧰 {n}', lc_cyc: '{n} ведёт отряд ({c}) в Пещеру Циклопа: 👁️ {p} очков', lc_sco: '{n} ведёт отряд ({c}) на Скорпиона: 🦂 {p} очков',
+      log_sco: '🦂 Поход на Скорпиона: 🧰 {n}', lc_cyc: '{n} ведёт отряд 👥{c} в Пещеру Циклопа · {d} · очки: {p}', lc_sco: '{n} ведёт отряд 👥{c} на Песчаного скорпиона · {d} · очки: {p}',
       sfx_skin: '🗿 −{n}% урона от Скорпиона', sfx_strong: '⚠️ сильнее тебя на {n} эт.', zala_h: 'Здесь хранятся реликвии клана — каждая из новой активности. Артефакты Циклопа (голова, булава, шлем, доспех, камень) и реликвии Песчаного скорпиона (жало, клешня, панцирь, око пустыни, сердце песка) получают за 1–5 места 5 лучших кланов гонки за свой этап; Печать Вечности — клан, прокачавший все 5 зданий замка до 15 уровня.', sfx_dark: 'Песок закручивается воронкой…', sfx_awake: '🦂 Скорпион вырвался из песка!', sfx_hold: 'продержитесь {n} секунд',
       sfx_sting: 'Жало', sfx_crit: '☠️ КРИТ ЖАЛА ×2', sfx_tail: '🦂 Хвост — по всем', sfx_miss: 'мимо', sfx_dodge: 'увернулся',
       sfx_time: '⏳ Время вышло!', sfx_away: 'Скорпион ныряет в пески', sfx_fall: '💀 Отряд пал на {n} с', sfx_fall_s: 'Скорпион зарылся в песок',
@@ -37,13 +37,13 @@
     en: { rel_sting: 'Scorpion’s Sting', rel_claw: 'Scorpion’s Claw', rel_shell: 'Scorpion’s Shell', rel_eye: 'Eye of the Desert', rel_heart: 'Heart of Sand', rel_for_sco: 'Earned for: place {p} in the clan race, Sand Scorpion stage ({w}).', cyc_t: 'Sand Scorpion', csub_cyc: '🦂 Scorpion', zh_k_cyc: 'Sand Scorpion',
       cyc_lore: 'The heroes wanted to close the portal and noticed a strange glow on the wall of the Cyclops cave. The wall collapsed — behind it lay an endless desert, and a scorpion leapt out of the quicksand. Go as a squad — alone you won’t stand.',
       cyc_dh: 'stage {a} boss · points ×{p}',
-      cyc_how: 'A squad of {a}–{b} clan members. Anyone can gather one — the free entry ({l} a day) is charged only to the one who gathered it; others go free (up to {n} runs a day). The squad waits {m} min. The scorpion is equally strong for everyone — like the boss of the difficulty’s stage: better gear, runes and stones live longer. Every 5th scorpion attack is a ×2 critical sting, and its shell deflects 15% of the heroes’ hits. Every member’s pet buffs the whole squad — the more varied, the better.',
+      cyc_how: 'A squad of {a}–{b} clan members. Anyone can gather one — the free entry ({l} a day) is charged only to the one who gathered it; others go free (up to {n} runs a day). The squad waits {m} min. The scorpion is equally strong for everyone — like the boss of the difficulty’s stage: better gear, runes and stones live longer. The difficulty reward needs 30 s alive; otherwise you get a reduced easy reward. Every 5th scorpion attack is a ×2 critical sting, and its shell deflects 15% of the heroes’ hits. Every member’s pet buffs the whole squad — the more varied, the better.',
       cyc_race_h: 'Only the Scorpion points of the clan’s 15 best members (in the clan 3+ days); Harvest is a separate ranking. Ash and chests go to everyone with 300+ Scorpion points this week: 1st — ⚱️100, 3 epic chests, Essence, 30 materials IV; 2nd — ⚱️70, 2 epic, 20 IV; 3rd — ⚱️50, 2 rare, 15 III; 4–5 — ⚱️30, a rare, 10 III; others — ⚱️20, 5 materials II. Clan bank — ⚱️1000 / 700 / 500 / 300 / 300.',
       cr_h: 'The clan score counts its {n} best members (in the clan 3+ days) — Scorpion points 🦂 only. ✅ — counts for the clan, 🎁 — {m}+ points: personal Ash for the clan’s place.',
       race_my: 'Your Scorpion points: 🦂 {s}',
       sfx_res_h: 'Points = wounds dealt to the scorpion (a hit ÷ the health of a monster of the scorpion’s stage, at most one per second alive) × difficulty + half the seconds you held on. The difficulty reward goes to those who held 30 s; anyone who fell earlier gets a reduced easy reward, with materials by seconds held; Essence — from dungeon tier 6.',
       cyf_t: 'Your squad fought the Scorpion', cyc_soon: 'The desert is still asleep — the scorpion will come later.',
-      log_sco: '🦂 Scorpion run: 🧰 {n}', lc_cyc: '{n} led a squad of {c} into the Cyclops Cave: 👁️ {p} pts', lc_sco: '{n} led a squad of {c} against the Scorpion: 🦂 {p} pts',
+      log_sco: '🦂 Scorpion run: 🧰 {n}', lc_cyc: '{n} leads a squad 👥{c} into the Cyclops Cave · {d} · points: {p}', lc_sco: '{n} leads a squad 👥{c} against the Sand Scorpion · {d} · points: {p}',
       sfx_skin: '🗿 −{n}% damage from the Scorpion', sfx_strong: '⚠️ {n} stages above you', zala_h: 'Your clan’s relics are kept here — each from a new activity. Cyclops artifacts (head, club, helmet, armour, stone) and Sand Scorpion relics (sting, claw, shell, desert eye, heart of sand) go, for places 1–5, to the 5 best clans of the clan race for their stage; the Seal of Eternity goes to a clan that upgrades all 5 castle buildings to level 15.', sfx_dark: 'The sand swirls into a whirlpool…', sfx_awake: '🦂 The Scorpion burst out of the sand!', sfx_hold: 'hold on for {n} seconds',
       sfx_sting: 'Sting', sfx_crit: '☠️ CRITICAL STING ×2', sfx_tail: '🦂 Tail — hits everyone', sfx_miss: 'miss', sfx_dodge: 'dodged',
       sfx_time: '⏳ Time’s up!', sfx_away: 'The Scorpion dives into the sand', sfx_fall: '💀 The squad fell at {n} s', sfx_fall_s: 'The Scorpion burrows into the sand',
@@ -51,14 +51,17 @@
       sfx_miss_b: 'shell {n}%', sfx_reborn: '🔥 The Phoenix raises the squad!', sfx_reborn_s: 'once per fight, {p}% health', sfx_speed: '⏩ ×{n}', sfx_skip: '⏭ To results' },
   };
   // тексти Скорпіона-only (sfx_*, log_sco) — одразу; тексти Печери (cyc_*) — лише коли Скорпіон у грі (scApply)
-  for (const l of ['uk', 'ru', 'en']) { if (!I18N[l]) continue; for (const k in TX[l]) if (k.startsWith('sfx_') || k.startsWith('rel_') || k.startsWith('lc_') || k === 'log_sco' || k === 'zala_h') I18N[l].t[k] = TX[l][k]; } // реліквії — завжди (Зала показує їх і після етапу)
+  for (const l of ['uk', 'ru', 'en']) { if (!I18N[l]) continue; for (const k in TX[l]) if ((k.startsWith('sfx_') || k.startsWith('rel_') || k.startsWith('lc_') || k === 'log_sco' || k === 'zala_h') && !(k === 'lc_cyc' && I18N[l].t.lc_cyc)) I18N[l].t[k] = TX[l][k]; } // реліквії — завжди (Зала показує їх і після етапу)
   let applied = false;
   window.scApply = function () { if (applied) return; applied = true; for (const l of ['uk', 'ru', 'en']) if (I18N[l]) Object.assign(I18N[l].t, TX[l]); };
   let rcOn = false; // тексти гонки (тиждень від 30.11 — лише очки Скорпіона, як міграція 0089) — game.js кличе за D.wk
   window.scRace = function () { if (rcOn) return; rcOn = true; for (const l of ['uk', 'ru', 'en']) if (I18N[l]) for (const k of ['cyc_race_h', 'cr_h', 'race_my']) I18N[l].t[k] = TX[l][k]; };
   window.scArt = 'assets/scorp/poster.jpg?v=2';
+  let css = false; const putCss = () => { if (css) return; const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); css = true; };
+  window.scTab = () => { try { putCss(); } catch (e) {} return '<div class="dd-art sctab" style="background-image:url(assets/scorp/bg.jpg?v=1)"><img src="assets/scorp/idle.webp?v=1" alt=""></div>'; }; // вкладка клану: скорпіон стоїть на лапах
 
-  const CSS = `.sfx{position:fixed;inset:0;z-index:9000;background:#0d0a07f2;display:flex;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch}
+  const CSS = `.sctab{position:relative;overflow:hidden;height:150px!important;background-size:cover;background-position:50% 70%}.sctab img{position:absolute;left:51%;bottom:3%;height:96%;transform:translateX(-50%);transform-origin:50% 100%;animation:scBr 3.2s ease-in-out infinite;filter:drop-shadow(0 6px 6px #0009)}@keyframes scBr{50%{transform:translateX(-50%) scale(1.025,.985)}}
+.sfx{position:fixed;inset:0;z-index:9000;background:#0d0a07f2;display:flex;justify-content:center;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .sfx .g{width:100%;max-width:460px;margin:auto 0;padding:8px 8px 16px}
 .sfx .top{display:flex;align-items:center;gap:8px;padding:6px 4px}.sfx .top b{flex:1;font-size:16px}.sfx .top small{display:block;font-size:11.5px;opacity:.7;font-weight:600}
 .sfx .pill{background:#0008;border:1px solid #ffffff22;border-radius:999px;padding:4px 10px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -84,8 +87,8 @@
 .sfx .vs{position:absolute;width:12px;height:12px;margin:-6px;border-radius:50%;background:radial-gradient(circle,#d6ff9a,#45d33a 55%,transparent 72%);animation:sfxSp .5s ease-out forwards;z-index:5}
 .sfx .ar::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,transparent 45%,#000a 100%);pointer-events:none;z-index:2}
 .sfx .shk{animation:sfxShake .4s}@keyframes sfxShake{20%{transform:translate(-7px,3px)}40%{transform:translate(6px,-4px)}60%{transform:translate(-4px,3px)}80%{transform:translate(3px,-1px)}}
-.sfx .vx{position:absolute;left:51%;bottom:-48%;width:120%;aspect-ratio:1;transform:translateX(-50%) scaleY(.32);border-radius:50%;background:repeating-conic-gradient(from 0deg,#c9954a33 0 12deg,transparent 12deg 30deg);mix-blend-mode:screen;animation:sfxVx 7s linear infinite;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s}
-.sfx .ar.vxon .vx{opacity:.5} /* вир — лише коли скорпіон вилазить чи зарився: у бою пісок закритий (Влад 29.11) */
+.sfx .vx{position:absolute;left:51%;bottom:-48%;width:120%;aspect-ratio:1;transform:translateX(-50%) scaleY(.32);border-radius:50%;background:radial-gradient(circle,#1a0f06cc 0 16%,transparent 46%),repeating-conic-gradient(from 0deg,#d9a85a77 0 12deg,#2a1a0a44 12deg 30deg);mix-blend-mode:screen;animation:sfxVx 7s linear infinite;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s}
+.sfx .ar.vxon .vx{opacity:.85} /* вир — лише коли скорпіон вилазить чи зарився: у бою пісок закритий (Влад 29.11) */
 @keyframes sfxVx{to{transform:translateX(-50%) scaleY(.32) rotate(360deg)}}
 .sfx .sd{position:absolute;width:3px;height:3px;border-radius:50%;background:#e9c98d;opacity:0;z-index:3;pointer-events:none;animation:sfxSd var(--d) linear infinite;animation-delay:var(--w)}
 @keyframes sfxSd{0%{opacity:0;transform:translate(0,0)}10%{opacity:.8}100%{opacity:0;transform:translate(var(--x),var(--y))}}
@@ -133,14 +136,13 @@
 .sfx .rw .p{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.sfx .rw small{display:block;opacity:.65;font-size:11px}
 .sfx .rs .hint{opacity:.75;font-size:12.5px;margin:8px 0 0}
 @media (prefers-reduced-motion:reduce){.sfx *{animation:none!important;transition:none!important}}`;
-  let css = false;
   const big = (x) => { x = Math.round(+x || 0); const u = [[1e15, 1e15, 'Q'], [1e12, 1e12, 'T'], [1e9, 1e9, 'B'], [1e6, 1e6, 'M'], [1e4, 1e3, 'K']]; for (const [v, dv, n] of u) if (x >= v) return (x / dv).toFixed(x / dv < 100 ? 1 : 0).replace(/\.0$/, '') + n; return String(x); }; // від 10 000 — «K» (÷1000) // великі числа: 2,8T, а не 2814244M
   const n1 = (x) => { x = Math.round((+x || 0) * 10) / 10; const l = document.documentElement.lang; try { return x.toLocaleString(l === 'en' ? 'en-US' : l === 'ru' ? 'ru-RU' : 'uk-UA', { maximumFractionDigits: 1 }); } catch (e) { return String(x); } };
   window.scPlay = function (f, o) {
     const open = document.querySelector('.sfx'); if (open) return open; // подвійне натискання — одне вікно
     const T = o.T, esc = o.esc, fmt = big, L = f.log || [], R = f.res || [], B = f.buf || {}, TIME = 60, mult = [1, 2, 3.5][(f.d || 1) - 1];
     const allDead = R.length > 0 && R.every((x) => x.t < TIME), END = allDead ? Math.max(...R.map((x) => x.t)) : TIME, hpR = R.map(() => 1);
-    if (!css) { const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); css = true; }
+    putCss();
     const pimg = (x) => x.pet ? `assets/pet_${x.pet}${Math.min(3, Math.max(1, x.pf || 1))}.webp` : '';
     const sand = Array.from({ length: 14 }, (_, i) => `<i class="sd" style="left:${(i * 7.3) % 100}%;top:${20 + (i * 13) % 70}%;--x:${-60 - (i % 5) * 25}px;--y:${-10 + (i % 3) * 8}px;--d:${3 + (i % 4)}s;--w:${(i * 0.37) % 3}s"></i>`).join('');
     const el = document.createElement('div'); el.className = 'sfx';
@@ -183,7 +185,7 @@
         later(d0, () => { lunge(i, 320); later(90, () => sting(i, cr)); later(200, () => { hitOn([i, e[3], e[4]], cr); if (cr && e[3] >= 0) { add('fl', 500); ban(T('sfx_crit'), 900, 'cr'); } }); }); }
       else if (kd === 'p') { const cr = e[3] === 1; if (cr) { si.src = 'assets/scorp/rage.webp?v=1'; sc.classList.add('rage'); }
         later(cr ? 160 : 0, () => { sc.classList.remove('idle', 'lunge'); void sc.offsetWidth; sc.classList.add('sweep'); pose('tail', 560); later(140, () => { shake(); add('tw', 700); if (cr) add('fl', 500); ban(T('sfx_tail') + (cr ? '<small>' + T('sfx_crit') + '</small>' : ''), 1000); e[2].forEach((h) => hitOn(h, cr)); }); }); }
-      else if (kd === 'x') { const c = M[e[2]]; if (c) { c.classList.add('dd'); hp(e[2], 0); c.querySelector('.s').textContent = '💀 ' + Math.round(et) + ' ' + T('cyc_s'); } }
+      else if (kd === 'x') { const c = M[e[2]]; if (c) { c.classList.add('dd'); hp(e[2], 0); c.querySelector('.s').textContent = '💀 ' + n1(Math.min(TIME - 0.1, et)) + ' ' + T('cyc_s'); } }
       else if (kd === 'r') { for (const j of e[2]) { const c = M[j]; if (!c) continue; c.classList.remove('dd'); hp(j, e[3] / 100); c.querySelector('.s').textContent = T('stage', { n: R[j].st }); const fi = document.createElement('div'); fi.className = 'fi'; c.appendChild(fi); setTimeout(() => fi.remove(), 1100); }
         ban(`${T('sfx_reborn')}<small>${T('sfx_reborn_s', { p: Math.round(e[3]) })}</small>`, 1600); }
     }
