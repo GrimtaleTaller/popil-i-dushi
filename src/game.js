@@ -1365,6 +1365,38 @@ async function tcWallet(){const ui=await loadTC();if(ui.account&&ui.account.addr
   const off2=ui.onModalStateChange?ui.onModalStateChange(st=>{if(st&&st.status==='closed')setTimeout(()=>fin(ui.account?ui.account.address:null),300)}):()=>{}})} // закрив вікно без підключення — не чекаємо (критик 08.11)
 // 12.11 (Влад): карти на 30 днів — «Дар Хранителя» (60 ⚱️ щодня, 30 разів) і «Клятва Мисливця» (×1,5 досвіду, +25% золота, 5 яєць); забрати — тут і в «Завданнях»
 function sqLine(k){const P=V&&V.cards&&V.cards.p;if(k!=='pets30')return '';const pl=(G&&G.pet&&G.pet.list)||{},n=PETS_ORD.filter(sp=>pl[sp]&&sp!==(G.pet.act||'')).length,w=n?'':`<p class="hint" style="color:#ff8a7a">${T('sq_warn')}</p>`;if(!P||!(P.end>Date.now()))return w;return w+ `<p class="hint" style="color:var(--gold)">${T('sq_left',{d:dt(P.end)})} — ${T('sq_ext',{d:dt(P.end+30*864e5)})}</p>`} // 28.11: Загін діє — покупка продовжить на 30 днів
+// 29.11 (Влад: «чат для відмальовки для магазину загону для петів»): Загін у магазині — картка з банером squad_a і вікно-пропозиція з тим, що дасть саме твій загін
+var SQ_LOOK='a',SQ_DEAL=1;const sqLook=()=>window.__sqLook||SQ_LOOK,sqDeal=()=>window.__sqDeal!=null?window.__sqDeal:SQ_DEAL; // a — банер зверху картки, b — банер на всю картку (вибір Влада; __sqLook — для скрінів)
+const SQ_IC={atk:'⚔️',def:'🛡️',hp:'❤️',gold:'gold',xp:'📈',off:'💤',souls:'souls'},sqIc=(k,sm)=>SQ_IC[k]==='gold'||SQ_IC[k]==='souls'?(sm?RIS:RIC)(SQ_IC[k]):(SQ_IC[k]||'✦');
+function sqShopS(){const P=G&&G.pet,D=V&&V.pet,I=D&&D.info;if(!P||!P.list||!I||!I.sq)return null;return sqData(P,D,I,Date.now())}
+function sqTot(S){return S?Object.keys(S.tot).map(k=>[k,S.tot[k]]).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]):[]}
+function sqTeam(S,cls){const P=(G&&G.pet)||{list:{}},p=Math.round(((S&&S.sh)||0.5)*100),lead=P.act&&P.list[P.act]?[P.act]:[],rest=S?[...S.parts].sort((x,y)=>(y.v||0)-(x.v||0)).map(x=>x.sp):[],all=[...lead,...rest],max=6,show=all.length>max?all.slice(0,max-1):all;
+ if(!all.length)return '';return `<div class="sqw-team ${cls||''}">`+show.map((sp,i)=>{const L=P.list[sp],ld=i===0&&lead.length;return `<div class="sqw-p${ld?' lead':''}"><img src="${petImg(sp,L.l)}" alt="${T('pet_'+sp)}"><b>${ld?'100%':p+'%'}</b></div>`}).join('')+(all.length>max?`<div class="sqw-p more"><span>+${all.length-show.length}</span><b>${p}%</b></div>`:'')+`</div>`}
+function sqShopCard(it,soon,SD){const S=sqShopS(),on=!!(S&&S.on),tt=sqTot(S),p=Math.round(((S&&S.sh)||0.5)*100),n=S?S.parts.length:0,img=`<img class="sqbg" src="assets/offer/squad_a.webp?v=1" alt="" loading="lazy" decoding="async">`;
+ const chips=tt.length?`<div class="sqs-lbl">${T(on?'sqs_now':'sqs_yours',{n})}</div><div class="sqchips">${tt.map(([k,v])=>`<span><i>${sqIc(k,1)}</i>${pctS(v)} ${T(SQK[k])}</span>`).join('')}</div>`:'';
+ const tag=`<span class="sqtag2">🐾 ${T('sqs_tag')}</span>${on?`<span class="sqonb">✅ ${T('sq_left',{d:dt(S.Q.end)})}</span>`:''}`;
+ const head=sqLook()==='b'?`<div class="sqthumb sqbig" data-sqopen>${img}<i class="sqshade"></i><i class="sqsheen"></i>${tag}<div class="sqcap"><h4 class="sqh">${T('sq_t')}</h4>${sqTeam(S,'sm')}</div></div><p class="hint">${T('sqs_pitch',{p})}</p>${chips}`
+  :`<div class="sqthumb" data-sqopen>${img}<i class="sqsheen"></i>${tag}</div><h4 class="shh"><span>${T('sq_t')}</span>${it.pool?`<em>${T('shop_pool_add',{x:Math.max(1,Math.round(it.pool.crypto))})}</em>`:''}</h4><p class="hint">${T('sqs_pitch',{p})}</p>${chips}`;
+ return `<div class="card shopc sqcard${sqLook()==='b'?' sqb':''}">${head}${sqLine(it.k)}<p class="hint sqs-na">🏟️ ${T('sqv_noarena')}</p>
+  <div class="row shopb"><button class="btn pri" data-buy="${it.k}" data-m="stars"${soon?' disabled':''}>⭐ ${it.stars}</button>${it.gram?`<button class="btn" data-buy="${it.k}" data-m="gram"${soon?' disabled':''}>💎 ${it.gram} GRAM</button>`:''}<button class="btn" data-buy="${it.k}" data-m="usdt"${soon?' disabled':''}>💵 ${it.usd.toFixed(2)} USDT</button></div>
+  ${!soon&&(SD.bal||0)>=it.usd?`<button class="btn shbalb" data-bal="${it.k}" style="width:100%;margin-top:6px">💰 ${T('shop_bal_btn',{x:it.usd.toFixed(2)})}</button>`:''}
+  <button class="btn shoth" data-other="${it.k}"${soon?' disabled':''}>${T('shop_other_link')} ›</button><button class="btn shoth" data-sqopen>👁 ${T('sqs_more')} ›</button></div>`}
+function sqOpen(){haptic('medium');const S=sqShopS(),on=!!(S&&S.on),tt=sqTot(S),p=Math.round(((S&&S.sh)||0.5)*100),n=S?S.parts.length:0,it=((shopData&&shopData.items)||[]).find(x=>x.k==='pets30')||{stars:(S&&S.stars)||500,usd:(S&&S.usd)||9.99};
+ const tile=([k,v])=>`<div class="nbt"><span class="nbti">${sqIc(k)}</span><b>${pctS(v)}</b><small>${T(SQK[k])}</small></div>`;
+ modal(`<div class="nbw sqw"><div class="nbart sqart"><img src="assets/offer/squad_a.webp?v=1" alt=""><i class="sqsheen"></i>
+   <div class="nbcap"><span class="nbtag sqtag">🐾 ${T('sqs_tag')}</span><h3 class="nbh">${T('sq_t')}</h3>${on?`<span class="nbdays">✅ ${T('sq_left',{d:dt(S.Q.end)})}</span>`:''}</div></div>
+  ${sqTeam(S)}
+  ${tt.length?`<div class="nbsec">${T(on?'sqs_now':'sqs_yours',{n})}</div><div class="nbg ${tt.length===1?'g1':tt.length===2||tt.length===4?'g2':'g3'}">${tt.map(tile).join('')}</div>`:`<p class="hint sqw-warn">${T('sq_warn')}</p>`}
+  <div class="sqw-pills"><span class="g">👑 ${T('sqv_lead100')}</span>${n?`<span>🐾 ${T('sqv_inzag',{n,p})}</span>`:''}</div>
+  <p class="hint sqw-na">🏟️ ${T('sqv_noarena')}</p>
+  <div class="nbbuy"><button class="btn pri nbmain" data-sqm="stars">⭐ ${it.stars} · ${T(on?'sqs_extend':'sqs_buy')}</button>
+   <div class="nbpay"><button class="btn" data-sqm="usdt">💵 ${Number(it.usd).toFixed(2)}</button><button class="btn" data-sqm="gram">💎 GRAM</button><button class="btn" data-sqm="other">🪙 ${T('nb_other')}</button></div><button class="btn shoth" data-sqm="hall">🏛️ ${T('sqs_hall')} ›</button></div>
+  <p class="nbonce">${T('sqs_note')}</p></div>`,null,null,()=>{
+  document.querySelectorAll('#mbox [data-sqm]').forEach(b=>b.onclick=()=>{const m=b.dataset.sqm;queue.shift();showModal();
+   if(m==='hall'){petView='squad';openTab('pet');return}
+   if(m==='other'){(shopData?Promise.resolve():api('shopInfo').then(r=>{shopData=r.out})).then(()=>shopOther('pets30')).catch(e=>toast(errT(e)));return}
+   shopBuy('pets30',m)})},'sqoffer')}
+window.__sqOpen=sqOpen; // для тестів
 function cardLine(k){const C=V&&V.cards;if(!C||(k!=='ash30'&&k!=='hunt30'&&k!=='newb'))return '';const now=Date.now(),D=k==='newb'||k==='ash30',c=k==='ash30'?C.a:k==='newb'?C.n:C.h;if(!c||!(c.end>now)&&!(k==='hunt30'&&c.eggs>0)||(D&&!(c.n>0)))return '';
  const days=D?(c.n||0):Math.max(0,Math.ceil((c.end-now)/864e5)),st=D?(c.ready?'':`✅ ${T('card_got')}`):(c.ready?'':c.eggs>0?`🥚 ${T('card_egg_next',{d:Math.max(1,Math.ceil((c.next-now)/864e5)),n:c.eggs})}`:'');
  return `<div class="cardst">${c.end>now?`<span>⏳ ${T('card_left',{n:days})}</span>`:''}${st?`<span class="hint" style="margin:0">${st}</span>`:''}${c.ready?`<button class="btn pri" data-cardc="1">${T('card_claim')}</button>`:''}</div>`}
@@ -1392,10 +1424,12 @@ function renderShop(){
  if(ssub!=='deal')h=''; // шапка з пулом — лише на «Вигідне»
  if(ssub==='deal')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_deal_h')}</p>`;
  if(ssub==='deal'&&MP&&!MP.prem)h+=mpShopCard(MP);
+ if(ssub==='deal'&&sqDeal()){const q=S.items.find(x=>x.k==='pets30');if(q)h+=sqShopCard(q,soon,S)} // 29.11: Загін — вітрина й у «Вигідному» (вибір Влада)
  if(ssub==='skin')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_skin_h')}</p>`;
  if(ssub==='ash')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_ash_h',{a:fmt(G.ash||0)})}</p><p class="hint" style="margin:0 4px 10px">🔥 ${T('shop_d_ash')}</p>`;
  if(ssub!=='mine'&&list.length)h+=`<div class="crnote"><span>💱</span><p>${T('shop_cr_rate')}</p></div>`; // 14.11 (Влад): ціна в крипті — за курсом
  for(const it of list){
+  if(it.k==='pets30'){h+=sqShopCard(it,soon,S);continue}
   const done=it.left===0,full=!!it.cap,desc=T(SHOP_DESC[it.k]||'',{s:it.slots||0,r:it.room!=null?it.room:''}),isBest=it===best&&best!==base,perDay=VIP_D[it.k]?T('shop_perday',{n:(pd(it)).toFixed(1)}):'',save=isBest&&base?Math.round((1-pd(it)/pd(base))*100):0;
   h+=`<div class="card shopc${isBest?' shbest':''}">${isBest?`<div class="shtag">${T('shop_best')}${save?` · −${fmtN(save)}%`:''}</div>`:''}${it.k==='starter'?`<div class="shtag shnew">${T('shop_once')}</div>`:''}${it.k==='newb'?`<div class="shtag shnew">🎁 ${T('nb_tag')} · −${Math.round((1-it.usd/(it.old||40))*100)}%</div>`:''}${it.bon>0?`<div class="shtag">🔥 ${T('shop_bon_tag')}</div>`:''}${it.k.startsWith('skin_')?`<div class="shski" style="--c:${skCol(it.k.slice(5))}"><img src="${skImg(it.k.slice(5))}" alt="" loading="lazy"></div>`:''}<h4 class="shh"><span>${T('shop_i_'+it.k)}</span>${it.k!=='test'&&it.pool?`<em>${T('shop_pool_add',{x:Math.max(1,Math.round(it.pool.crypto))})}</em>`:''}</h4>${desc?`<p class="hint">${desc}</p>`:''}${it.k==='newb'?`<p class="shash"><s>$${it.old||40}</s> <b>$${it.usd.toFixed(2)}</b>${it.until>Date.now()?` <em>⏳ ${sbHms(it.until-Date.now())}</em>`:''}</p>`:''}${it.ash?`<p class="shash">${it.bon>0?`<s>⚱️ ${n3(it.ash)}</s> <b>⚱️ ${n3(it.ash+it.bon)}</b> <em>+${n3(it.bon)}</em>`:`<b>⚱️ ${n3(it.ash)}</b>`}</p>${it.bon===0&&ASH_BON[it.k]?`<p class="hint">${T('shop_bon_used')}</p>`:''}`:''}${perDay?`<p class="hint shpd">⭐ ${perDay}</p>`:''}
    ${done?"":vipLine(it.k)}${cardLine(it.k)}${sqLine(it.k)}${it.left!=null&&!done&&!/^skin_/.test(it.k)?`<p class="hint">${T('shop_left',{n:it.left})}</p>`:''}
@@ -1415,6 +1449,7 @@ function renderShop(){
  el.innerHTML=h;
  el.querySelectorAll('[data-cardc]').forEach(b=>b.onclick=cardClaim);
  el.querySelectorAll('[data-mpopen]').forEach(b=>b.onclick=mpOpen);
+ el.querySelectorAll('[data-sqopen]').forEach(b=>b.onclick=sqOpen);
  el.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy,m=b.dataset.m;
   // USDT у мережі TON: перед першою оплатою пояснюємо, що потрібно трохи GRAM на комісію і звідки списуються гроші (08.11, Влад: «А»)
   let seen=false;try{seen=localStorage.getItem('gtUsdtHint')==='1'}catch(e){}
