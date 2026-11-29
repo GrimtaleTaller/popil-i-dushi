@@ -1805,8 +1805,12 @@ let arenaInfo=null,arenaLoaded=false,topKind='stage',topBusy=false;const topData
 // 28.11 (Влад «3.а»): вікно після закриття тижня (нд 19:00 UTC → пн 00:00 UTC) — тижневі рейтинги, Жнива, гонка й арена закриті
 const wGap=()=>{const e=(V&&V.wgap)||0;return e>Date.now()?e-Date.now():0};
 // місцевий час межі тижня (Київ / Москва) — з поясом, тож і влітку правильно (критик 29.11)
-const tzT=(ms,tz,dflt)=>{try{return new Date(ms).toLocaleTimeString('uk-UA',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false})}catch(e){return dflt}};
-const tzK=ms=>LANG==='ru'?tzT(ms,'Europe/Moscow','03:00'):tzT(ms,'Europe/Kyiv','02:00');
+// запасний розрахунок, якщо WebView не знає поясу (старий ICU): Київ — EET/EEST (літо: остання нд березня 01:00 UTC → остання нд жовтня 01:00 UTC), МСК — завжди UTC+3 (критик 29.11)
+const lastSunUTC=(y,m)=>{const d=new Date(Date.UTC(y,m+1,0,1));d.setUTCDate(d.getUTCDate()-d.getUTCDay());return d.getTime()};
+const hhmmUTC=ms=>{const d=new Date(ms);return String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
+const kyivOff=ms=>{const y=new Date(ms).getUTCFullYear();return ms>=lastSunUTC(y,2)&&ms<lastSunUTC(y,9)?3:2};
+const tzT=(ms,tzs,off)=>{for(const tz of tzs){try{return new Date(ms).toLocaleTimeString('uk-UA',{timeZone:tz,hour:'2-digit',minute:'2-digit',hour12:false})}catch(e){}}return hhmmUTC(ms+off(ms)*36e5)};
+const tzK=ms=>LANG==='ru'?tzT(ms,['Europe/Moscow'],()=>3):tzT(ms,['Europe/Kyiv','Europe/Kiev'],kyivOff);
 const wGapCard=()=>{const ms=wGap();return ms?`<div class="card wgap"><b>⏳ ${T('wgap_t')}</b><p class="hint" style="margin:4px 0 0">${T('wgap_tx',{t:tLeft(ms),k:tzK(V.wgap)})}</p></div>`:''};
 function renderArena(){
  const A=V.arena,el=$('p-arena');
