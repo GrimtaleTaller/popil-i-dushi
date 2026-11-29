@@ -1801,8 +1801,8 @@ function zhCard(d){const Z0=V&&V.zh;if(!Z0||!Z0.live)return'';const Z={th:ZH_TH,
  <p class="sub">${T('zh_today',{d:Z.day,c:Z.cap})}${Z.x2?' · '+T('zh_x2',{a:ZH_I[Z.x2]+' '+T('zh_k_'+Z.x2)}):''}</p>
  <div class="zh-th">${Z.th.map((v,i)=>{const got=Z.got&(1<<i),ok=Z.pts>=v;return `<div class="${got?'got':ok?'ok':''}"><b>${got?'✅':ok?'🎁':'🔒'} ${v}</b><span>${zhRew(Z.thR[i])}</span></div>`}).join('')}</div>
  ${can?`<div class="row"><button class="btn pri glow" id="zhClaim" ${busy?'disabled':''}>🎁 ${T('claim_all')}</button></div>`:nx?`<p class="sub">${T('zh_next',{n:fmt(Math.ceil(nx-Z.pts))})}</p>`:''}
- <details class="zh-how"><summary>${T('zh_how')}</summary><p class="hint">${T('zh_how_hint',{c:Z.cap})}</p>${ZH_K.map(k=>{const c=(Z.c&&Z.c[k])||0,[f,hf]=Z.norm[k]||[0,0],dn=c>=f&&!hf,ls=c>=f&&hf; /* 23.11 (Влад «А»): норму дня виконано — видно одразу */
-  return `<div class="zh-k${dn?' zh-done':''}"><span>${ZH_I[k]} ${T('zh_k_'+k)}</span><i>${T('zh_kp_'+k,k==='clan'&&Z.cm?{g:fmt(Z.cm.gold),a:Z.cm.ash,n:Z.cm.mn,m:MATN[Z.cm.m],s:fmt(Z.cm.sh)}:undefined)}${dn?`<em>✅ ${T('zh_k_done')}</em>`:ls?`<em class="ls">⬇ ${T('dzh_over')}</em>`:''}</i><small>${dn?'✅ '+f:c}/${f}</small></div>`}).join('')}</details>
+ <details class="zh-how"><summary>${T('zh_how')}</summary><p class="hint">${T('zh_how_hint',{c:Z.cap})}</p>${ZH_K.filter(k=>k!=='cyc'||(V&&V.cyc)).map(k=>{const c=(Z.c&&Z.c[k])||0,[f,hf]=Z.norm[k]||[0,0],dn=c>=f&&!hf,ls=c>=f&&hf; /* 23.11 (Влад «А»): норму дня виконано — видно одразу */
+  return `<div class="zh-k${dn?' zh-done':''}"><span>${ZH_I[k]} ${T('zh_k_'+k)}</span><i>${T('zh_kp_'+k,k==='clan'&&Z.cm?{g:fmt(Z.cm.gold),a:Z.cm.ash,n:Z.cm.mn,m:MATN[Z.cm.m],s:fmt(Z.cm.sh),k:(Z.norm.clan&&Z.norm.clan[0])||3}:undefined)}${dn?`<em>✅ ${T('zh_k_done')}</em>`:ls?`<em class="ls">⬇ ${T('dzh_over')}</em>`:''}</i><small>${dn?'✅ '+f:c}/${f}</small></div>`}).join('')}</details>
  ${'ok' in Z?`<p class="hint">${Z.ok&&!V.twin?T(Z.one?'zh1_ok':'zh_cash_ok',{l:Z.lv}):T(Z.one?'zh1_no':'zh_cash_no')}</p>`:''}</div>`;
  return h}
 function zhList(d){
@@ -2191,7 +2191,7 @@ function renderColl(){
 }
 let wbData=null,wbBusy=false,wbAt=0;
 const wbArt=()=>V&&V.wb&&V.wb.id==='cerber'?'cerber':'upyr'; // 29.11 (Влад «1.б»): тиждень 30.11–06.12 — Цербер; арт за id боса з сервера
-const wbArtFix=()=>{if(wbArt()!=='upyr')document.querySelectorAll('.sbr-b').forEach(i=>{i.src='assets/boss/'+wbArt()+'_poster.jpg?v=1'})}; // вікно результату удару (wbResult не чіпаємо — його міняє нічна викладка Циклопеняти)
+const wbArtFix=()=>{if(wbArt()==='upyr')return;const a='assets/boss/'+wbArt()+'_poster.jpg';document.querySelectorAll('.sbr-b').forEach(i=>{i.src=a+'?v=1'});for(const q of queue)if(q&&typeof q.html==='string')q.html=q.html.replace('assets/boss/upyr_poster.jpg',a)}; // вікно результату удару (wbResult не чіпаємо — його міняє нічна викладка Циклопеняти)
 // 15.11 (реліз боса, Влад «усе А» попередньо): вікно Боса сервера — Граф Упир (відео-петля), спроби, 4 удари, рейтинги: тиждень / грошова ліга / клани
 let wbTab='week';
 // 22.11 (Влад): Граф утік — вкладка лишається з підсумками: до закриття тижня — рейтинг шкоди й очікувані призи, після — хто скільки отримав (Попіл і гроші)
@@ -2309,7 +2309,7 @@ function rkLoad(){if(document.visibilityState!=='visible')return;for(const k of 
 if($('rkBtn'))$('rkBtn').onclick=()=>{haptic('light');const p=rkPlace('power'),s=rkPlace('stage');topKind=s&&(!p||s<p)?'stage':'power';openTab('top')};
 setTimeout(rkLoad,4000);setInterval(rkLoad,18e4);setInterval(rkPaint,5e3);
 // 15.11 (Влад): анонс боса сервера — хто він, поки таємниця; поява — з новим ігровим днем (00:00 UTC = 02:00 Київ). Сам бос ще неактивний (рішення в Штабі)
-const SBOSS={at:Date.UTC(2026,10,16,0,0,0),on:0};
+const SBOSS={at:Date.UTC(2026,10,30,0,0,0),on:0}; // 29.11: тизер до появи Цербера (пн 00:00 UTC) — з відліком
 // 23.11 (Влад: «плашка Графа ще лишилась»): після закриття тижня 16–22.11 (нд 19:00 UTC) — ні плашки, ні підвкладки боса; призи тижня видно в Рейтингах
 const wbHide=()=>!!(V&&V.wb&&V.wb.gone)&&Date.now()>=(V.wb.id==='cerber'?Date.UTC(2026,11,7,19,0,0):Date.UTC(2026,10,22,19,0,0)); // Цербер іде 06.12 о 19:00 UTC — ще добу видно підсумки
 const sbLeft=()=>Math.max(0,SBOSS.at-Date.now());
