@@ -1593,7 +1593,7 @@ function cycDo(a,args,cb){return act(a,args,r=>{if(r.out&&r.out.live!==undefined
 function cycRes(f,mine){if(!f||!f.res)return;if(f.id)cyfMark(f.id);
  const rows=f.res.map(x=>`<div><span>${PETE[x.pet]||'👤'} ${esc(x.name)} <small style="opacity:.6">${T('stage',{n:x.st})}</small></span><b>${x.t>=60?'✓':'💀'} ${x.t} ${T('cyc_s')} · ${fmt(Math.round(x.pts))}</b></div>`).join('');
  const m=mine?`<p>${T('cyc_mine',{n:mine.n,k:T('chest_'+mine.g),m:MATN[mine.mat],q:mine.matN})}${mine.ess?' · '+T('r_ess')+' +1':''}</p>`:'';
- if(f.sc&&f.log&&f.log.length&&window.scPlay){window.scPlay(f,{T,esc,fmt,mine:m});return} // 29.11: бій зі Скорпіоном — свій повтор (пустеля)
+ if(f.sc&&f.log&&f.log.length&&window.scPlay){window.scPlay(f,{T,esc,fmt,mine:m,skf:typeof SKF==='object'?SKF:null});return} // 29.11: бій зі Скорпіоном — свій повтор (пустеля)
  if(f.log&&f.log.length&&window.cycPlay&&!f.sc){window.cycPlay(f,{T,esc,fmt,mine:m,eye:[54.8,18.7],ver:1});return} // 23.11 (Влад): бій — анімацією за журналом сервера; старі походи без журналу — таблицею
  modal(`<div class="nimg" style="background-image:url(${f.sc?'assets/scorp/poster.jpg?v=1':'assets/cyc/cave.jpg?v=1'})"></div><h3>${T('cyc_t')} · ${T('cyc_d'+f.d)}</h3><div class="rooms cyc-res">${rows}</div><p class="hint">${T('cyc_res_h')}</p>${m}`,T('ok'))}
 // 23.11 (Влад): учасник загону після бою теж бачить, як пройшов похід. Сервер кладе в стан cyf {id, at, rw} (останній бій і нагорода);
@@ -2274,7 +2274,7 @@ function renderWb(){
  $('wbHit').onclick=()=>kind==='ash'?modal(`<div class="big">${RIC('ash')}</div><p>${T('sbx_ash_ask',{p:fmt(W.price),n:W.paidLeft})}</p>`,T('sbx_go_ash',{p:fmt(W.price)}),go):go();
 }
 (function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,D.err)}catch(e){}try{dirty.wboss=1;dirty.log=1;flush()}catch(e){}},go=(r)=>{const s=document.createElement('script');s.src='src/cerfx.js?v=4'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11: модуль і тексти Цербера вантажимо звідси, без рядка в index.html (критик: нічні злиття губили рядок)
-(function(){const s=document.createElement('script');s.src='src/scfx.js?v=1';s.async=true;s.onload=()=>{try{scOn();dirty.clan=1;dirty.log=1;flush()}catch(e){}};document.head.appendChild(s)})(); // 29.11 (Влад): Піщаний скорпіон — модуль і тексти вантажимо звідси, без рядка в index.html
+(function(){const ok=()=>{try{scOn();dirty.clan=1;dirty.log=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/scfx.js?v=1'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11 (Влад): Піщаний скорпіон — модуль і тексти вантажимо звідси, без рядка в index.html
 let cerLv=0;const cerLvOf=W=>{const C=W.cer;if(!cerLv||cerLv<C.min||cerLv>C.max)cerLv=C.lv;return cerLv}; // 29.11: обраний рівень лютості (за замовчуванням — останній з сервера)
 let wbCdT=0;const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1e3));return Math.floor(ms/60)+':'+String(ms%60).padStart(2,'0')};
 function wbResult(o){

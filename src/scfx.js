@@ -14,7 +14,7 @@
       cyc_res_h: 'Очки = рани скорпіону (удар ÷ здоров’я монстра етапу скорпіона, не більше однієї за секунду життя) × складність + половина секунд, які протримався. Нагорода складності — тим, хто протримався 30 с, інакше — на крок нижче; Есенція — з 6 тиру підземель.',
       cyf_t: 'Твій загін бився зі Скорпіоном', cyc_soon: 'Пустеля ще спить — скорпіон з’явиться згодом.',
       log_sco: '🦂 Похід на Скорпіона: 🧰 {n}',
-      sfx_dark: 'Пісок закручується вирвою…', sfx_awake: '🦂 Скорпіон вирвався з піску!', sfx_hold: 'протримайтеся {n} секунд',
+      sfx_skin: '🗿 −{n}% шкоди від Скорпіона', sfx_dark: 'Пісок закручується вирвою…', sfx_awake: '🦂 Скорпіон вирвався з піску!', sfx_hold: 'протримайтеся {n} секунд',
       sfx_sting: 'Жало', sfx_crit: '☠️ КРИТ ЖАЛА ×2', sfx_tail: '🦂 Хвіст — по всіх', sfx_miss: 'мимо', sfx_dodge: 'ухилився',
       sfx_time: '⏳ Час вийшов!', sfx_away: 'Скорпіон пірнає в піски', sfx_fall: '💀 Загін поліг на {n} с', sfx_fall_s: 'Скорпіон зарився в пісок',
       sfx_res: 'Підсумок походу', sfx_tot: 'Шкода загону', sfx_w: 'рани {w} · мимо {m}', sfx_f: 'рани {w} × {k} + {t} с ÷ 2 = {p}', sfx_st: 'бос етапу {n}',
@@ -29,7 +29,7 @@
       cyc_res_h: 'Очки = раны скорпиону (удар ÷ здоровье монстра этапа скорпиона, не больше одной за секунду жизни) × сложность + половина секунд, которые продержался. Награда сложности — тем, кто продержался 30 с, иначе — на шаг ниже; Эссенция — с 6 тира подземелий.',
       cyf_t: 'Твой отряд сражался со Скорпионом', cyc_soon: 'Пустыня ещё спит — скорпион появится позже.',
       log_sco: '🦂 Поход на Скорпиона: 🧰 {n}',
-      sfx_dark: 'Песок закручивается воронкой…', sfx_awake: '🦂 Скорпион вырвался из песка!', sfx_hold: 'продержитесь {n} секунд',
+      sfx_skin: '🗿 −{n}% урона от Скорпиона', sfx_dark: 'Песок закручивается воронкой…', sfx_awake: '🦂 Скорпион вырвался из песка!', sfx_hold: 'продержитесь {n} секунд',
       sfx_sting: 'Жало', sfx_crit: '☠️ КРИТ ЖАЛА ×2', sfx_tail: '🦂 Хвост — по всем', sfx_miss: 'мимо', sfx_dodge: 'увернулся',
       sfx_time: '⏳ Время вышло!', sfx_away: 'Скорпион ныряет в пески', sfx_fall: '💀 Отряд пал на {n} с', sfx_fall_s: 'Скорпион зарылся в песок',
       sfx_res: 'Итог похода', sfx_tot: 'Урон отряда', sfx_w: 'раны {w} · мимо {m}', sfx_f: 'раны {w} × {k} + {t} с ÷ 2 = {p}', sfx_st: 'босс этапа {n}',
@@ -44,7 +44,7 @@
       cyc_res_h: 'Points = wounds dealt to the scorpion (a hit ÷ the health of a monster of the scorpion’s stage, at most one per second alive) × difficulty + half the seconds you held on. The difficulty reward goes to those who held 30 s, otherwise one step lower; Essence — from dungeon tier 6.',
       cyf_t: 'Your squad fought the Scorpion', cyc_soon: 'The desert is still asleep — the scorpion will come later.',
       log_sco: '🦂 Scorpion run: 🧰 {n}',
-      sfx_dark: 'The sand swirls into a whirlpool…', sfx_awake: '🦂 The Scorpion burst out of the sand!', sfx_hold: 'hold on for {n} seconds',
+      sfx_skin: '🗿 −{n}% damage from the Scorpion', sfx_dark: 'The sand swirls into a whirlpool…', sfx_awake: '🦂 The Scorpion burst out of the sand!', sfx_hold: 'hold on for {n} seconds',
       sfx_sting: 'Sting', sfx_crit: '☠️ CRITICAL STING ×2', sfx_tail: '🦂 Tail — hits everyone', sfx_miss: 'miss', sfx_dodge: 'dodged',
       sfx_time: '⏳ Time’s up!', sfx_away: 'The Scorpion dives into the sand', sfx_fall: '💀 The squad fell at {n} s', sfx_fall_s: 'The Scorpion burrows into the sand',
       sfx_res: 'Run results', sfx_tot: 'Squad damage', sfx_w: 'wounds {w} · misses {m}', sfx_f: 'wounds {w} × {k} + {t} s ÷ 2 = {p}', sfx_st: 'stage {n} boss',
@@ -132,7 +132,7 @@
 .sfx .rs .hint{opacity:.75;font-size:12.5px;margin:8px 0 0}
 @media (prefers-reduced-motion:reduce){.sfx *{animation:none!important;transition:none!important}}`;
   let css = false;
-  const big = (x) => { x = Math.round(+x || 0); const u = [[1e15, 'Q'], [1e12, 'T'], [1e9, 'B'], [1e6, 'M'], [1e4, 'K']]; for (const [v, n] of u) if (x >= v) return (x / v).toFixed(x / v < 100 ? 1 : 0).replace(/\.0$/, '') + n; return String(x); }; // великі числа: 2,8T, а не 2814244M
+  const big = (x) => { x = Math.round(+x || 0); const u = [[1e15, 1e15, 'Q'], [1e12, 1e12, 'T'], [1e9, 1e9, 'B'], [1e6, 1e6, 'M'], [1e4, 1e3, 'K']]; for (const [v, dv, n] of u) if (x >= v) return (x / dv).toFixed(x / dv < 100 ? 1 : 0).replace(/\.0$/, '') + n; return String(x); }; // від 10 000 — «K» (÷1000) // великі числа: 2,8T, а не 2814244M
   const n1 = (x) => { x = Math.round((+x || 0) * 10) / 10; const l = document.documentElement.lang; try { return x.toLocaleString(l === 'en' ? 'en-US' : l === 'ru' ? 'ru-RU' : 'uk-UA', { maximumFractionDigits: 1 }); } catch (e) { return String(x); } };
   window.scPlay = function (f, o) {
     const open = document.querySelector('.sfx'); if (open) return open; // подвійне натискання — одне вікно
@@ -144,10 +144,10 @@
     const el = document.createElement('div'); el.className = 'sfx';
     el.innerHTML = `<div class="g"><div class="top"><b>🦂 ${T('cyc_t')} · ${T('cyc_d' + f.d)}<small>${T('sfx_st', { n: f.st || [60, 90, 120][(f.d || 1) - 1] })}</small></b><span class="pill" data-k="ck">⏳ ${TIME} ${T('cyc_s')}</span></div>
 <div class="tb"><i data-k="tb"></i></div>
-<div class="bf">${[B.miss != null && T('sfx_miss_b', { n: Math.round(B.miss) }), B.skin && T('cfx_skin', { n: B.skin }), B.dodge && T('cfx_dodge_b', { n: Math.round(B.dodge) }), B.sight && T('cfx_sight', { n: Math.round(B.sight) }), B.bite && T('cfx_bite', { n: Math.round(B.bite) }), B.rebirth && T('cfx_reb', { n: Math.round(B.rebirth) }), B.loot && T('cfx_loot', { n: Math.round(B.loot) })].filter(Boolean).map((s) => `<span>${s}</span>`).join('')}</div>
+<div class="bf">${[B.miss != null && T('sfx_miss_b', { n: Math.round(B.miss) }), B.skin && T('sfx_skin', { n: B.skin }), B.dodge && T('cfx_dodge_b', { n: Math.round(B.dodge) }), B.sight && T('cfx_sight', { n: Math.round(B.sight) }), B.bite && T('cfx_bite', { n: Math.round(B.bite) }), B.rebirth && T('cfx_reb', { n: Math.round(B.rebirth) }), B.loot && T('cfx_loot', { n: Math.round(B.loot) })].filter(Boolean).map((s) => `<span>${s}</span>`).join('')}</div>
 <div class="ar hide" data-k="ar"><div class="bgi" style="background-image:url(assets/scorp/bg.jpg?v=1)"></div><div class="vx"></div><div class="sc out" data-k="sc"><img data-k="si" src="assets/scorp/idle.webp?v=1" alt=""></div><video class="em" data-k="em" src="assets/scorp/emerge.mp4?v=1" muted playsinline preload="auto"></video>${sand}
 <div class="tot">🩸 ${T('sfx_tot')}<b data-k="tot">0</b></div><div class="fx" data-k="fx"></div><div class="bn" data-k="bn"></div><div class="dk" data-k="dk"></div></div>
-<div class="pt" style="grid-template-columns:repeat(${Math.max(3, R.length)},minmax(0,1fr))">${R.map((x, i) => `<div class="m" data-m="${i}"><span class="tg"></span><div class="pc"><img class="hr" src="assets/hero.webp" alt="" style="filter:hue-rotate(${[0, 40, -35, 150, -90][i % 5]}deg)">${x.pet ? `<img class="pe" src="${pimg(x)}" alt="">` : ''}<span class="sk">💀</span></div><div class="n">${esc(x.name)}</div><div class="hp"><i></i></div><div class="s">${T('stage', { n: x.st })}</div></div>`).join('')}</div>
+<div class="pt" style="grid-template-columns:repeat(${Math.max(3, R.length)},minmax(0,1fr))">${R.map((x, i) => `<div class="m" data-m="${i}"><span class="tg"></span><div class="pc">${x.sk && o.skf && o.skf[x.sk] ? `<img class="hr" src="assets/skins/${o.skf[x.sk]}.webp?v=1" alt="">` : `<img class="hr" src="assets/hero.webp" alt="" style="filter:hue-rotate(${[0, 40, -35, 150, -90][i % 5]}deg)">`}${x.pet ? `<img class="pe" src="${pimg(x)}" alt="">` : ''}<span class="sk">💀</span></div><div class="n">${esc(x.name)}</div><div class="hp"><i></i></div><div class="s">${T('stage', { n: x.st })}</div></div>`).join('')}</div>
 <div class="ct"><button class="btn" data-k="sp">${T('sfx_speed', { n: 4 })}</button><button class="btn" data-k="sk">${T('sfx_skip')}</button></div><div data-k="rs"></div></div>`;
     document.body.appendChild(el);
     const q = (k) => el.querySelector(`[data-k="${k}"]`), M = [...el.querySelectorAll('.m')], ar = q('ar'), fx = q('fx');
