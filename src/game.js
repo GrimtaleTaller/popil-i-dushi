@@ -1026,6 +1026,7 @@ const LOGT={
  igot:a=>`<span style="color:${(RAR[a[1]]||RAR[0]).c}">${T('lg_igot',{w:esc(String(a[0]||'')),r:(RAR[a[1]]||RAR[0]).n})}</span>`,
  offline:a=>T('log_offline',{h:Math.floor(a[0]/3600),m:Math.floor(a[0]%3600/60),g:fmt(a[1]),i:a[2]})+(a[3]?', +'+a[3]+' 🔥':'')+(a[4]?', +'+fmt(a[4])+' 🔩':''),
  boss:a=>T('log_boss',{s:a[0],g:fmt(a[1])}),
+ sco:a=>T('log_sco',{n:a[1]}), // 29.11: похід на Скорпіона
  wb:a=>a[2]&&L.t.log_cer?T('log_cer',{d:fmt(a[0]),l:a[2],f:a[1]?T('log_wb_f'):''}):T('log_wb',{d:fmt(a[0]),f:a[1]?T('log_wb_f'):''}), // 15.11: бос сервера; 29.11: Цербер — очки й рівень
  bossDeath:a=>T('log_bossDeath',{s:a[0]}),
  bossTimeout:a=>T('log_bossTimeout',{s:a[0]}),
@@ -1050,7 +1051,8 @@ function renderLog(){$('p-log').innerHTML='<div class="log">'+(G.log.length?G.lo
 // 15.11 (Влад «гра фрізить»): після кожної відповіді сервера вкладка будувалась наново; якщо розмітка та сама — DOM не чіпаємо (лише обробники кнопок перепризначаються)
 const slp=ms=>new Promise(r=>setTimeout(r,ms)); // пауза перед повтором після помилки (15.11)
 function setH(el,h){if(!el)return;const a=SS.a+SS.t;if(el.__h===h&&el.__a===a&&el.childElementCount)return;el.__h=h;el.__a=a;el.innerHTML=h} // якщо гравець щось натискав — перемальовуємо завжди (кнопки з ⏳ мають відновитись)
-function flush(){if(G&&dirty[tab]){dirty[tab]=0;({tasks:renderTasks,ptn:renderPtn,quest:renderQuest,ach:renderAch,coll:renderColl,wboss:renderWb,pet:renderPet,hero:renderHero,bag:renderBag,forge:renderForge,dng:renderDng,train:renderTrain,log:renderLog,arena:renderArena,top:renderRank,prof:renderProfile,skins:renderSkins,wd:renderWd,shop:renderShop,clan:renderClan,market:renderMarket})[tab]()}}
+function scOn(){try{if(V&&V.scorp&&window.scApply){window.scApply();ZH_I.cyc='🦂'}}catch(e){}} // 29.11: Скорпіон замість Циклопа — тексти й значки
+function flush(){scOn();if(G&&dirty[tab]){dirty[tab]=0;({tasks:renderTasks,ptn:renderPtn,quest:renderQuest,ach:renderAch,coll:renderColl,wboss:renderWb,pet:renderPet,hero:renderHero,bag:renderBag,forge:renderForge,dng:renderDng,train:renderTrain,log:renderLog,arena:renderArena,top:renderRank,prof:renderProfile,skins:renderSkins,wd:renderWd,shop:renderShop,clan:renderClan,market:renderMarket})[tab]()}}
 
 // ---------- профіль ----------
 let profData=null,profBusy=false,adminData=null;
@@ -1671,8 +1673,9 @@ function cycDo(a,args,cb){return act(a,args,r=>{if(r.out&&r.out.live!==undefined
 function cycRes(f,mine){if(!f||!f.res)return;if(f.id)cyfMark(f.id);
  const rows=f.res.map(x=>`<div><span>${PETE[x.pet]||'👤'} ${esc(x.name)} <small style="opacity:.6">${T('stage',{n:x.st})}</small></span><b>${x.t>=60?'✓':'💀'} ${x.t} ${T('cyc_s')} · ${fmt(Math.round(x.pts))}</b></div>`).join('');
  const m=mine?`<p>${T('cyc_mine',{n:mine.n,k:T('chest_'+mine.g),m:MATN[mine.mat],q:mine.matN})}${mine.ess?' · '+T('r_ess')+' +1':''}</p>`:'';
- if(f.log&&f.log.length&&window.cycPlay){window.cycPlay(f,{T,esc,fmt,mine:m,eye:[54.8,18.7],ver:1,skf:SKF});return} // 23.11 (Влад): бій — анімацією за журналом сервера; старі походи без журналу — таблицею
- modal(`<div class="nimg" style="background-image:url(assets/cyc/cave.jpg?v=1)"></div><h3>${T('cyc_t')} · ${T('cyc_d'+f.d)}</h3><div class="rooms cyc-res">${rows}</div><p class="hint">${T('cyc_res_h')}</p>${m}`,T('ok'))}
+ if(f.sc&&f.log&&f.log.length&&window.scPlay){window.scPlay(f,{T,esc,fmt,mine:m});return} // 29.11: бій зі Скорпіоном — свій повтор (пустеля)
+ if(f.log&&f.log.length&&window.cycPlay&&!f.sc){window.cycPlay(f,{T,esc,fmt,mine:m,eye:[54.8,18.7],ver:1,skf:SKF});return} // 23.11 (Влад): бій — анімацією за журналом сервера; старі походи без журналу — таблицею
+ modal(`<div class="nimg" style="background-image:url(${f.sc?'assets/scorp/poster.jpg?v=1':'assets/cyc/cave.jpg?v=1'})"></div><h3>${T('cyc_t')} · ${T('cyc_d'+f.d)}</h3><div class="rooms cyc-res">${rows}</div><p class="hint">${T('cyc_res_h')}</p>${m}`,T('ok'))}
 // 23.11 (Влад): учасник загону після бою теж бачить, як пройшов похід. Сервер кладе в стан cyf {id, at, rw} (останній бій і нагорода);
 // на вкладці Циклопа бій грається одразу, деінде — вікно «Подивитись бій». Переглянуте — у localStorage (gt_cyf), повтор — «Останні походи» → 👁️
 let cyfSeen=0;try{cyfSeen=+(localStorage.getItem('gt_cyf')||0)||0}catch(e){}
@@ -1685,14 +1688,15 @@ function cyfCheck(){
  if(Date.now()<cyfWait||document.hidden||B.rep||$('dngv')||$('boot')||document.body.classList.contains('chfull')||document.querySelector('.modal.show')||document.querySelector('.cfx')||tutCur&&tutCur.block)return;
  if(tab==='clan'&&csub==='cyc'){cyfPlay(c.id,c.rw);return}
  cyfMark(c.id);haptic('medium');
- modal(`<div class="nimg" style="background-image:url(assets/cyc/cave.jpg?v=1)"></div><h3>👁️ ${T('cyf_t')}</h3><p>${T('cyf_h')}</p>`,T('cyf_go'),()=>{cyfPlay(c.id,c.rw,1)},null,'cyf');
+ modal(`<div class="nimg" style="background-image:url(${V&&V.scorp?'assets/scorp/poster.jpg?v=1':'assets/cyc/cave.jpg?v=1'})"></div><h3>${V&&V.scorp?'🦂':'👁️'} ${T('cyf_t')}</h3><p>${T('cyf_h')}</p>`,T('cyf_go'),()=>{cyfPlay(c.id,c.rw,1)},null,'cyf');
 }
 setInterval(cyfCheck,2500);
 function cycHtml(){const D=cycData;
  if(!D){if(!cycBusy){cycBusy=1;api('cycInfo').then(r=>{cycData=r.out;dirty.clan=1;flush()}).catch(e=>toast(errT(e))).finally(()=>{cycBusy=0})}return `<div class="empty">${T('loading')}</div>`}
  if(!D.live)return `<div class="card"><h4>👁️ ${T('cyc_t')}</h4><p class="hint">${Date.now()>=Date.UTC(2026,10,29,19,0,0)?(ERR.cyc_off||T('cyc_soon')):T('cyc_soon')}</p></div>`; // 29.11: Печеру закрито — не «відкриється 23.11»
  if(!D.clan||!D.atk)return `<div class="card"><h4>👁️ ${T('cyc_t')}</h4><p class="hint">${T('cyc_noclan')}</p></div>`; // вийшов з клану при відкритій вкладці (критик 21.11)
- let h=`<div class="card cyc"><div class="dd-art" style="background-image:url(assets/cyc/cave.jpg?v=1)"></div><h4>👁️ ${T('cyc_t')}</h4><p class="hint">${T('cyc_lore')}</p><p class="sub">${T('cyc_me',{l:D.lead,lm:D.leadMax,n:D.dn,nm:D.dayMax,p:fmt(Math.round(D.pts))})}</p>`;
+ const SC=D.sc; // 29.11: Скорпіон — та сама вкладка й загони, інша картинка, значок і тексти (scfx.js)
+ let h=`<div class="card cyc"><div class="dd-art" style="background-image:url(${SC?'assets/scorp/poster.jpg?v=1':'assets/cyc/cave.jpg?v=1'})${SC?';background-position:50% 35%':''}"></div><h4>${SC?'🦂':'👁️'} ${T('cyc_t')}</h4><p class="hint">${T('cyc_lore')}</p><p class="sub">${T('cyc_me',{l:D.lead,lm:D.leadMax,n:D.dn,nm:D.dayMax,p:fmt(Math.round(D.pts))})}</p>`;
  if(D.young)h+=`<p class="dn">${T('cyc_young')}</p>`;
  const inP=(D.open||[]).some(p=>p.me),can=!D.young&&!inP&&D.lead<D.leadMax&&D.dn<D.dayMax;
  h+=`<div class="cyc-d">${[1,2,3].map(d=>`<button class="btn${d===2?' pri':''}" data-cyo="${d}" ${can&&!busy?'':'disabled'}><b>${T('cyc_d'+d)}</b><small>${T('cyc_dh',{a:D.atk[d-1],p:D.ptsMul[d-1]})}</small><small>🧰${D.ch[d-1][0]} ${T('chest_'+D.ch[d-1][1])} · ⛏️${D.mat[d-1]} · ${T('r_ess')} ${Math.round(D.ess[d-1]*100)}%</small></button>`).join('')}</div>
@@ -1931,7 +1935,7 @@ function crHtml(C){
  if(D.err||!D.wk)return `<div class="card"><h4 style="display:flex;align-items:center;gap:8px"><span style="flex:1">🏁 ${T('cyc_race')}</span>${rb}</h4><p class="hint">${T('race_soon')}</p></div>`;
  const p2=n=>String(n).padStart(2,'0'),w0=new Date(D.wk+'T00:00:00Z'),w1=new Date(w0.getTime()+6*864e5),wl=w0.getUTCMonth()===w1.getUTCMonth()?`${p2(w0.getUTCDate())}–${p2(w1.getUTCDate())}.${p2(w1.getUTCMonth()+1)}`:`${p2(w0.getUTCDate())}.${p2(w0.getUTCMonth()+1)}–${p2(w1.getUTCDate())}.${p2(w1.getUTCMonth()+1)}`;
  const ms=Math.max(0,(D.left||0)-(Date.now()-crAt)),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4),dt=t=>{const d=new Date(t);return `${p2(d.getDate())}.${p2(d.getMonth()+1)} ${p2(d.getHours())}:${p2(d.getMinutes())}`};
- const pts=r=>`<small style="opacity:.65">🌾 ${fmt(r.zh)} · 👁️ ${fmt(r.cy)}</small>`;
+ const pts=r=>V&&V.scorp?`<small style="opacity:.65">🦂 ${fmt(r.cy)}</small>`:`<small style="opacity:.65">🌾 ${fmt(r.zh)} · 👁️ ${fmt(r.cy)}</small>`; // 29.11: гонка — лише Скорпіон
  let h=`<div class="card"><h4 style="display:flex;align-items:center;gap:8px"><span style="flex:1">🏁 ${T('cyc_race')} <small class="hint">· ${wl}</small></span>${rb}</h4>`;
  h+=D.place?`<p><b>${T('cr_place',{p:D.place,n:D.n,v:fmt(D.v)})}</b>${D.bank?` · <span style="color:var(--gold)">${T('cr_bank',{a:D.bank})}</span>`:''}</p>${D.pa?`<p class="sub">🎁 ${T(D.place===1?'cr_pa1':D.place<=5?'cr_pa5':'cr_pa',{a:D.pa,m:D.min})}</p>`:''}`:`<p class="hint">${T('cr_noplace')}</p>`;
  h+=`<p class="sub">⏳ ${T('prize_reset',{t:T('dhm',{d:dd,h:hh,m:mm})})}</p><p class="hint">${T('cr_h',{n:D.top,m:D.min})}</p>`;
@@ -1944,7 +1948,7 @@ function crHtml(C){
  if((D.late||[]).length)h+=`<p class="sub" style="margin-top:10px">${T('cr_late_t')}</p><p class="hint">${D.late.map(w=>`${w.me?'<b>':''}${esc(w.name)}${w.me?'</b>':''}`).join(', ')}</p>`;
  return h+'</div>'}
 const RACE_BANK=[1000,700,500,300,300];
-function raceSub(r){return (r.place<=5?` <small style="color:var(--gold)">🏦⚱️${RACE_BANK[r.place-1]}</small>`:'')+`<br><small style="opacity:.65">${r.zh!=null?`🌾 ${fmt(r.zh)} · 👁️ ${fmt(r.cy)} · `:''}👥${r.lvl||0}</small>`}
+function raceSub(r){return (r.place<=5?` <small style="color:var(--gold)">🏦⚱️${RACE_BANK[r.place-1]}</small>`:'')+`<br><small style="opacity:.65">${r.zh!=null?(V&&V.scorp?`🦂 ${fmt(r.cy)} · `:`🌾 ${fmt(r.zh)} · 👁️ ${fmt(r.cy)} · `):''}👥${r.lvl||0}</small>`}
 function raceCard(d){const m=d.my,ms=Math.max(0,d.resetIn||0),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
  let my='';if(m){const sc=m.s!=null?m.s:Math.floor((m.zh||0)+(m.cy||0));my=`<p><b>${T('race_my',{zh:fmt(m.zh||0),cy:fmt(m.cy||0),s:fmt(sc)})}</b></p><p class="hint">${!m.clan?T('race_noclan'):m.late?T('race_late'):!m.ok?T('race_new'):sc>=300?T('race_ok'):T('race_need',{n:fmt(300-sc)})}</p>`}
  const pv=(d.prev||[]).length?`<p class="sub">${T('race_prev')} ${d.prev.map(x=>`${x.place<=3?['🥇','🥈','🥉'][x.place-1]:x.place+'.'} ${esc(x.name)}`).join(' · ')}</p>`:'';
@@ -2352,6 +2356,7 @@ function renderWb(){
  $('wbHit').onclick=()=>kind==='ash'?modal(`<div class="big">${RIC('ash')}</div><p>${T('sbx_ash_ask',{p:fmt(W.price),n:W.paidLeft})}</p>`,T('sbx_go_ash',{p:fmt(W.price)}),go):go();
 }
 (function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,D.err)}catch(e){}try{dirty.wboss=1;dirty.log=1;flush()}catch(e){}},go=(r)=>{const s=document.createElement('script');s.src='src/cerfx.js?v=4'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11: модуль і тексти Цербера вантажимо звідси, без рядка в index.html (критик: нічні злиття губили рядок)
+(function(){const s=document.createElement('script');s.src='src/scfx.js?v=1';s.async=true;s.onload=()=>{try{scOn();dirty.clan=1;dirty.log=1;flush()}catch(e){}};document.head.appendChild(s)})(); // 29.11 (Влад): Піщаний скорпіон — модуль і тексти вантажимо звідси, без рядка в index.html
 let cerLv=0;const cerLvOf=W=>{const C=W.cer;if(!cerLv||cerLv<C.min||cerLv>C.max)cerLv=C.lv;return cerLv}; // 29.11: обраний рівень лютості (за замовчуванням — останній з сервера)
 let wbCdT=0;const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1e3));return Math.floor(ms/60)+':'+String(ms%60).padStart(2,'0')};
 function wbResult(o){
