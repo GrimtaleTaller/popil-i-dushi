@@ -649,3 +649,73 @@ Object.assign(window.I18N.en.t,{rst_btn:'Reset stars and rerolls',rst_why:'Items
 Object.assign(window.I18N.uk.err,{rst_none:'На речі немає ні зірок, ні перекидань',market_upg:'Річ із зірками чи перекинутими властивостями не продається на ринку — спершу скинь їх (кнопка «🔒 На ринок» у Сумці)'});
 Object.assign(window.I18N.ru.err,{rst_none:'На вещи нет ни звёзд, ни перебросов',market_upg:'Вещь со звёздами или переброшенными свойствами не продаётся на рынке — сначала сбрось их (кнопка «🔒 На рынок» в Сумке)'});
 Object.assign(window.I18N.en.err,{rst_none:'The item has no stars or rerolls',market_upg:'Items with stars or rerolled properties can’t be sold on the market — reset them first (the “🔒 To market” button in the Bag)'});
+// 29.11 (Влад): Цербер — бій як у Циклопа: рівень лютості, три голови з головою дня, прийоми; у рейтинг — очки, а не шкода
+Object.assign(window.I18N.uk.t,{cer_head_fire:'Вогняна голова',cer_head_stone:'Кам’яна голова',cer_head_shadow:'Тіньова голова',cer_day:'Голова дня — {h}',
+cer_dec:',',cer_hd_fire:'Пекельний подих на 10-й, 20-й і 30-й секунді — б’є крізь захист. Сьогодні подих лютіший: ×1,5.',
+cer_hd_stone:'Кістяна шкура: звичайні удари слабші на {p}%, сьогодні — на {q}%.',
+cer_hd_shadow:'Потрійний укус: кожен {n}-й удар Цербера — три укуси підряд, сьогодні кожен {m}-й.',
+
+cer_lv_t:'Рівень лютості',cer_lv_rng:'від {a} до {b}',cer_lv_u:'рів.',cer_lv_n:'рівень {n}',
+cer_lv_h:'Вищий рівень — більше очок, але встояти важче. Очки = рівень × (секунди + рани + прийоми) / {p}.',
+cer_skin_b:'🗿 Голем поглинає укусів: {n}',cer_stomp_b:'👊 Тупіт {n}%',cer_reborn:'🔥 Фенікс піднімає героя!',
+cer_pts:'Очки',cer_pts_u:'очок за спробу',cer_wnd:'рани',cer_life:'Протримався',cer_wnds:'Рани',cer_tks:'Прийоми',
+cer_tk_gem:'камені дня',cer_tk_fire:'встояв проти подиху',cer_tk_reb:'Фенікс відродив',cer_tk_crit:'крит крізь шкуру',cer_tk_bite:'укус Вовка',cer_tk_stomp:'Тупіт',cer_tk_dodge:'Привид ухилився',cer_tk_skin:'Голем поглинув',
+cer_tri:'Потрійний укус!',cer_breath:'Пекельний подих!',cer_dark:'Із темряви світяться шість очей…',cer_awake:'Цербер прокинувся · {h}',cer_hold:'Протримайся {n} секунд',
+cer_fall:'Герой упав на {n}-й секунді',cer_fall_s:'Очки — за кожну прожиту секунду',cer_stood:'Встояв усі 30 секунд!',cer_stood_s:'Спробуй рівень вище',
+cer_formula:'{l} × ({t} + {w} + {k}) / {p} = {s}',
+cer_info1:'Бій — до {t} секунд: ти б’єш щосекунди, Цербер кусає у відповідь і щодесять секунд лютішає. Безкоштовних спроб — {f} на день, далі за Попіл (до {p}).',
+cer_info2:'Очки спроби = рівень лютості × (секунди, які протримався + рани + прийоми) / {p}. Рана — удар, що знімає здоров’я монстра цього рівня, не більше однієї за секунду. Очки йдуть у рейтинг тижня і б’ють спільне здоров’я Цербера.',
+cer_info3:'Три голови: Вогняна дихає крізь захист, Кам’яна вкрита шкурою, Тіньова кусає тричі поспіль. Щодня одна з них — голова дня: лютує сильніше, а прийоми проти неї дають удвічі більше ран.',
+cer_info4:'Прийоми — додаткові рани за вдалі дії в бою, а в день голови проти неї — удвічі більше. Що й проти якої голови працює — з’ясовуй сам: після бою видно, що спрацювало.',
+log_cer:'🐾 Цербер: {d} очок · рівень {l}{f}',
+sbx_me:'Ти: {p} місце · {d} очок за тиждень',sbx_res:'Очки: {d}',sbx_res_me:'Твоє місце #{p} · очки {d}',sbx_gone_dmg:'твої очки',sbx_gone_pre:'Рейтинг очок за тиждень заморожено. Нагороди — сьогодні о {t}.',
+
+sbx_phase:'Очки спроб усіх гравців б’ють спільне здоров’я Цербера. Пробили — Цербера повалено! Він відпочиває 30 хвилин і повертається: нова фаза міцніша вчетверо.',
+sbx_cash_hint:'Грошові призи — топ-25 за всіма очками тижня (рахуються і безкоштовні, і платні спроби); у призи потрапляє той, хто зробив щонайменше {n} спроб за тиждень. Суми — якби тиждень закінчився зараз; гроші — на баланс у грі після підсумку тижня.'});
+Object.assign(window.I18N.ru.t,{cer_head_fire:'Огненная голова',cer_head_stone:'Каменная голова',cer_head_shadow:'Теневая голова',cer_day:'Голова дня — {h}',
+cer_dec:',',cer_hd_fire:'Адское дыхание на 10-й, 20-й и 30-й секунде — бьёт сквозь защиту. Сегодня дыхание яростнее: ×1,5.',
+cer_hd_stone:'Костяная шкура: обычные удары слабее на {p}%, сегодня — на {q}%.',
+cer_hd_shadow:'Тройной укус: каждый {n}-й удар Цербера — три укуса подряд, сегодня каждый {m}-й.',
+
+cer_lv_t:'Уровень ярости',cer_lv_rng:'от {a} до {b}',cer_lv_u:'ур.',cer_lv_n:'уровень {n}',
+cer_lv_h:'Выше уровень — больше очков, но выстоять труднее. Очки = уровень × (секунды + раны + приёмы) / {p}.',
+cer_skin_b:'🗿 Голем поглотит укусов: {n}',cer_stomp_b:'👊 Топот {n}%',cer_reborn:'🔥 Феникс поднимает героя!',
+cer_pts:'Очки',cer_pts_u:'очков за попытку',cer_wnd:'раны',cer_life:'Продержался',cer_wnds:'Раны',cer_tks:'Приёмы',
+cer_tk_gem:'камни дня',cer_tk_fire:'выстоял против дыхания',cer_tk_reb:'Феникс возродил',cer_tk_crit:'крит сквозь шкуру',cer_tk_bite:'укус Волка',cer_tk_stomp:'Топот',cer_tk_dodge:'Призрак увернулся',cer_tk_skin:'Голем поглотил',
+cer_tri:'Тройной укус!',cer_breath:'Адское дыхание!',cer_dark:'Из темноты светятся шесть глаз…',cer_awake:'Цербер проснулся · {h}',cer_hold:'Продержись {n} секунд',
+cer_fall:'Герой пал на {n}-й секунде',cer_fall_s:'Очки — за каждую прожитую секунду',cer_stood:'Выстоял все 30 секунд!',cer_stood_s:'Попробуй уровень выше',
+cer_formula:'{l} × ({t} + {w} + {k}) / {p} = {s}',
+cer_info1:'Бой — до {t} секунд: ты бьёшь каждую секунду, Цербер кусает в ответ и каждые десять секунд свирепеет. Бесплатных попыток — {f} в день, дальше за Пепел (до {p}).',
+cer_info2:'Очки попытки = уровень ярости × (секунды, которые продержался + раны + приёмы) / {p}. Рана — удар, снимающий здоровье монстра этого уровня, не больше одной в секунду. Очки идут в рейтинг недели и бьют общее здоровье Цербера.',
+cer_info3:'Три головы: Огненная дышит сквозь защиту, Каменная покрыта шкурой, Теневая кусает трижды подряд. Каждый день одна из них — голова дня: свирепеет сильнее, а приёмы против неё дают вдвое больше ран.',
+cer_info4:'Приёмы — дополнительные раны за удачные действия в бою, а в день головы против неё — вдвое больше. Что и против какой головы работает — выясняй сам: после боя видно, что сработало.',
+log_cer:'🐾 Цербер: {d} очков · уровень {l}{f}',
+sbx_me:'Ты: {p} место · {d} очков за неделю',sbx_res:'Очки: {d}',sbx_res_me:'Твоё место #{p} · очки {d}',sbx_gone_dmg:'твои очки',sbx_gone_pre:'Рейтинг очков за неделю заморожен. Награды — сегодня в {t}.',
+
+sbx_phase:'Очки попыток всех игроков бьют общее здоровье Цербера. Пробили — Цербер повержен! Он отдыхает 30 минут и возвращается: новая фаза крепче вчетверо.',
+sbx_cash_hint:'Денежные призы — топ-25 по всем очкам недели (считаются и бесплатные, и платные попытки); в призы попадает тот, кто сделал не меньше {n} попыток за неделю. Суммы — если бы неделя закончилась сейчас; деньги — на баланс в игре после итогов недели.'});
+Object.assign(window.I18N.en.t,{cer_head_fire:'Fire Head',cer_head_stone:'Stone Head',cer_head_shadow:'Shadow Head',cer_day:'Head of the day — {h}',
+cer_dec:'.',cer_hd_fire:'Hellfire breath at seconds 10, 20 and 30 — it goes through defense. Today the breath is fiercer: ×1.5.',
+cer_hd_stone:'Bone hide: normal hits are {p}% weaker, today {q}%.',
+cer_hd_shadow:'Triple bite: every {n}th Cerberus attack is three bites in a row, today every {m}th.',
+
+cer_lv_t:'Fury level',cer_lv_rng:'from {a} to {b}',cer_lv_u:'lvl',cer_lv_n:'level {n}',
+cer_lv_h:'A higher level gives more points but is harder to survive. Points = level × (seconds + wounds + tricks) / {p}.',
+cer_skin_b:'🗿 Golem absorbs bites: {n}',cer_stomp_b:'👊 Stomp {n}%',cer_reborn:'🔥 The Phoenix raises the hero!',
+cer_pts:'Points',cer_pts_u:'points this attempt',cer_wnd:'wounds',cer_life:'Survived',cer_wnds:'Wounds',cer_tks:'Tricks',
+cer_tk_gem:'gems of the day',cer_tk_fire:'withstood the breath',cer_tk_reb:'Phoenix revived',cer_tk_crit:'crit through the hide',cer_tk_bite:'Wolf’s bite',cer_tk_stomp:'Stomp',cer_tk_dodge:'Ghost dodged',cer_tk_skin:'Golem absorbed',
+cer_tri:'Triple bite!',cer_breath:'Hellfire breath!',cer_dark:'Six eyes glow in the dark…',cer_awake:'Cerberus awakens · {h}',cer_hold:'Hold out for {n} seconds',
+cer_fall:'The hero fell at second {n}',cer_fall_s:'Points come for every second you last',cer_stood:'Held out all 30 seconds!',cer_stood_s:'Try a higher level',
+cer_formula:'{l} × ({t} + {w} + {k}) / {p} = {s}',
+cer_info1:'A fight lasts up to {t} seconds: you strike every second, Cerberus bites back and grows fiercer every ten seconds. {f} free attempts a day, then for Ash (up to {p}).',
+cer_info2:'Attempt points = fury level × (seconds survived + wounds + tricks) / {p}. A wound is a hit that takes a monster of this level’s health, at most one per second. Points go to the weekly ranking and hit Cerberus’s shared health.',
+cer_info3:'Three heads: the Fire Head breathes through defense, the Stone Head is covered in hide, the Shadow Head bites three times in a row. Each day one of them is the head of the day: it rages harder, and tricks against it give double wounds.',
+cer_info4:'Tricks are extra wounds for well-played moments in a fight — double against the head of the day. What works against which head is for you to find out: after the fight you’ll see what worked.',
+log_cer:'🐾 Cerberus: {d} points · level {l}{f}',
+sbx_me:'You: place {p} · {d} points this week',sbx_res:'Points: {d}',sbx_res_me:'Your place #{p} · points {d}',sbx_gone_dmg:'your points',sbx_gone_pre:'The weekly points ranking is frozen. Rewards — today at {t}.',
+
+sbx_phase:'Every player’s attempt points hit Cerberus’s shared health. Break it and Cerberus falls! He rests for 30 minutes and returns: the next phase is four times tougher.',
+sbx_cash_hint:'Cash prizes go to the top 25 by total points of the week (both free and paid attempts count); to qualify you need at least {n} attempts during the week. Amounts are shown as if the week ended now; the money goes to your in-game balance after the week is settled.'});
+Object.assign(window.I18N.uk.err,{cer_lv:'Такий рівень лютості недоступний — онови вкладку'});
+Object.assign(window.I18N.ru.err,{cer_lv:'Такой уровень ярости недоступен — обнови вкладку'});
+Object.assign(window.I18N.en.err,{cer_lv:'This fury level isn’t available — refresh the tab'});
