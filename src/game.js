@@ -189,6 +189,29 @@ function floatNum(txt,cls,side){
  a.appendChild(e);setTimeout(()=>e.remove(),800);
 }
 function anim(id,c){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),c==='hit'?250:130)}
+// 29.11 (Влад, відео: «немає ніякої анімації атаки у циклопа»): активний вихованець б'є разом з героєм, як рахує сервер (biteMul, STOMP):
+// Тупіт Циклопеняти — кожен 4-й удар героя (атака × сила вміння %, наступний удар ворога на 0,5 с пізніше), Укус Вовка — кожен 5-й.
+const PSK={stomp:{n:4,ic:'👁️',stun:.5},bite:{n:5,ic:'🐺'}};
+function petAb(){const a=G&&G.pet&&G.pet.act&&((V&&V.pet&&V.pet.gear)||{}).abil;return a&&PSK[a.k]&&a.v>0?a:null}
+function petDust(x,y,n){const a=$('arena');for(let i=0;i<n;i++){const e=document.createElement('div');e.className='pdust';e.style.left=(x+Math.random()*28-14)+'px';e.style.top=(y+Math.random()*8-4)+'px';e.style.setProperty('--dx',(Math.random()*52-26)+'px');a.appendChild(e);setTimeout(()=>e.remove(),650)}}
+// стрибок вихованця до ворога; cb — у мить удару (число, шкода). Вихованця не видно / ще летить — лише cb.
+function petStrike(k,cb){
+ const e=$('petf'),ms=$('ms'),a=$('arena'),go=()=>{try{cb&&cb()}catch(x){}};
+ if(!e||e.style.display==='none'||!e.animate||!ms||!a||e._pb){go();return}
+ const r=e.getBoundingClientRect(),m=ms.getBoundingClientRect(),ar=a.getBoundingClientRect();
+ if(!r.width||!m.width){go();return}
+ const st=k==='stomp',dur=st?640:470,at=st?.5:.42,tx=Math.max(0,m.left+m.width*.22-(r.left+r.width*.8)),ty=Math.max(-26,Math.min(26,(m.bottom-r.bottom)*.5));
+ e._pb=1;
+ const kf=st?[{transform:'translate(0,0) rotate(0)'},{transform:`translate(${tx*.25}px,${ty-6}px) rotate(-16deg) scale(1.02,.97)`,offset:.22},{transform:`translate(${tx*.7}px,${ty-26}px) rotate(-10deg)`,offset:at*.75},{transform:`translate(${tx}px,${ty}px) rotate(20deg) scale(1.06,.93)`,offset:at},{transform:`translate(${tx}px,${ty}px) rotate(12deg)`,offset:at+.12},{transform:'translate(0,0) rotate(0)'}]
+  :[{transform:'translate(0,0)'},{transform:`translate(${tx*.55}px,${ty-10}px) rotate(-8deg)`,offset:at*.6},{transform:`translate(${tx}px,${ty}px)`,offset:at},{transform:`translate(${tx}px,${ty}px)`,offset:at+.14},{transform:'translate(0,0)'}];
+ try{const an=e.animate(kf,{duration:dur,easing:'ease-in-out'});an.onfinish=an.oncancel=()=>{e._pb=0}}catch(x){e._pb=0;go();return}
+ setTimeout(()=>{e._pb=0},dur+80); // запас, якщо onfinish не прийде (вкладка у фоні)
+ setTimeout(()=>{go();if(st){petDust(m.left-ar.left+m.width*.3,m.bottom-ar.top-6,9);const f=a.querySelector('.fighters');if(f){f.classList.remove('pshake');void f.offsetWidth;f.classList.add('pshake');setTimeout(()=>f.classList.remove('pshake'),340)}}},dur*at);
+}
+// фарм на екрані: лічильник ударів героя → удар вихованця (шкода, як у biteMul сервера)
+// лічильник іде з кожним ударом героя; якщо удар, на який припадає вміння, добив ворога — вихованець б'є наступного з першого ж удару
+function petHit(alive){const pa=petAb();if(!pa){B.ph=0;B.pdue=0;return}const s=PSK[pa.k];B.ph=(B.ph||0)+1;if(B.ph%s.n===0)B.pdue=1;if(!B.pdue||!alive||!B.m)return;B.pdue=0;const m=B.m;
+ petStrike(pa.k,()=>{if(B.rep||!B.m||B.m!==m)return;const d=H.atk*pa.v/100*rnd(.95,1.05);B.m.hp-=d;anim('ms','hit');floatNum(s.ic+fmt(d),'pet p-'+pa.k,'m');if(s.stun)B.mt-=s.stun;if(B.m.hp<=0)killFx()})}
 function haptic(t){const w=tg();try{w&&w.HapticFeedback&&(t==='heavy'?w.HapticFeedback.notificationOccurred('success'):w.HapticFeedback.impactOccurred(t))}catch(e){}}
 function deathFx(){const ms=$('ms');ms.classList.remove('hit','lunge-l');ms.classList.add('die');$('mhp').style.width='0%';
  const a=$('arena');for(let i=0;i<14;i++){const e=document.createElement('div');e.className='ember';e.style.background=Math.random()<.5?'#f2a33a':'#a07bd0';e.style.left=(62+Math.random()*26)+'%';e.style.top=(120+Math.random()*90)+'px';e.style.setProperty('--dx',(Math.random()*40-20)+'px');e.style.animationDelay=(Math.random()*.2)+'s';a.appendChild(e);setTimeout(()=>e.remove(),1200)}}
@@ -206,7 +229,8 @@ function tick(dt){
  if(B.ht>=1){B.ht-=1;
   const cr=Math.random()*100<H.crit,d=H.atk*rnd(0.92,1.08)*(cr?(H.cd||2):1);B.m.hp-=d;
   anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');
-  if(B.m.hp<=0){killFx();return}
+  if(B.m.hp<=0){petHit(0);killFx();return}
+  petHit(1);
  }
  B.mt+=dt;
  if(B.mt>=1.4){B.mt-=1.4;
@@ -234,8 +258,8 @@ function replayTick(dt){
  while(R.i<R.res.ev.length&&R.res.ev[R.i][0]<=R.t){
   const [,who,d,cr]=R.res.ev[R.i++];
   if(who===0){B.m.hp-=d;anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');B.hp=Math.min(R.maxHp,B.hp+R.maxHp*0.02)}
-  else if(who===2){B.m.hp-=d;anim('ms','hit');floatNum('🐺'+fmt(d),'crit','m')}
-  else if(who===6){B.m.hp-=d;anim('ms','hit');floatNum('👁️'+fmt(d),'crit','m')} // 28.11: Тупіт Циклопеняти
+  else if(who===2){B.m.hp-=d;petStrike('bite',()=>{anim('ms','hit');floatNum('🐺'+fmt(d),'crit pet p-bite','m')})} // 29.11: вихованець стрибає до боса
+  else if(who===6){B.m.hp-=d;petStrike('stomp',()=>{anim('ms','hit');floatNum('👁️'+fmt(d),'crit pet p-stomp','m')})} // 28.11: Тупіт Циклопеняти
   else if(who===3){anim('ms','lunge-l');floatNum('👻 '+T('ev_dodge'),'','h')}
   else if(who===4){anim('ms','lunge-l');floatNum('🗿 '+T('ev_skin'),'','h')}
   else if(who===5){B.hp=d;floatNum('🔥 '+T('ev_rebirth'),'crit','h');anim('hs','hit')}
@@ -1138,7 +1162,7 @@ const petFrame=(sp,l,s,big)=>{s=Math.max(1,Math.min(5,s||1));return `<span class
 const petEvoN=l=>l>=20?2:l>=10?1:0,stars=(s,m=5)=>'<span class="stars">'+'★'.repeat(s)+'<i>'+'★'.repeat(m-s)+'</i></span>';
 const dur=ms=>{const m=Math.round(ms/60000);return m%60?hms(ms):T('t_hh',{h:m/60})}; // тривалість без «0 хв»
 const hms=ms=>{const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h?T('t_hm',{h,m:m%60}):T('t_m',{m})};
-function petFighter(){const e=$('petf');if(!e)return;const P=G&&G.pet;if(P&&P.act){const p=P.list[P.act];e.innerHTML=`<img src="${petImg(P.act,p.l)}" alt="">`;e.className='petf evo'+petEvoN(p.l);e.style.display=''}else e.style.display='none'}
+function petFighter(){const e=$('petf');if(!e)return;const P=G&&G.pet;if(P&&P.act){const p=P.list[P.act];e.innerHTML=`<img src="${petImg(P.act,p.l)}" alt="">`;e.className='petf evo'+petEvoN(p.l)+' ps-'+P.act;e.style.display=''}else e.style.display='none'}
 // 15.11 (Влад): Лігво вихованців (15 місць) — повтори виду, який уже на ★5 (раніше пропадали в лічильнику). Продаж з Лігва — пізніше (сервер: PET.storeMax, pet.st)
 const pstMax=()=>(((V.pet||{}).cfg||{}).storeMax)||15;
 function pstCard(P){const st=P.st||[],m=pstMax();if(!st.length)return '';const g={};for(const x of st)g[x.sp]=(g[x.sp]||0)+1;
