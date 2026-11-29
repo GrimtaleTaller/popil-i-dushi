@@ -88,8 +88,8 @@
   };
   window.cerPlay = function (r, o) {
     const open = document.querySelector('.cfx2'); if (open) return open;
-    addCss(); const T = o.T, fmt = o.fmt, esc = o.esc || ((s) => s), L = r.ev || [], TIME = 30, END = Math.min(TIME, r.life || TIME), dead = (r.life || TIME) < TIME, head = r.head || 'fire', lv = r.lv || 1, ref = r.ref || 0;
-    const el = document.createElement('div'); el.className = 'cfx2'; const n1 = (v) => String(Math.round(Number(v) * 10) / 10).replace('.', T('cer_dec'));
+    addCss(); const T = o.T, fmt = o.fmt, esc = o.esc || ((s) => s), L = r.ev || [], TIME = 30, END = Math.min(TIME, r.life || TIME), dead = r.died != null ? !!r.died : (r.life || TIME) < TIME, head = r.head || 'fire', lv = r.lv || 1, ref = r.ref || 0;
+    const el = document.createElement('div'); el.className = 'cfx2'; const n1 = (v) => String(Math.round(Number(v) * 10) / 10).replace('.', T('cer_dec')), n2 = (v) => String(Math.round(Number(v) * 100) / 100).replace('.', T('cer_dec'));
     const ab = o.ab || {}, chips = [ab.skin && T('cer_skin_b', { n: ab.skin }), ab.dodge && T('cfx_dodge_b', { n: Math.round(ab.dodge) }), ab.sight && T('cfx_sight', { n: Math.round(ab.sight) }), ab.bite && T('cfx_bite', { n: Math.round(ab.bite) }), ab.rebirth && T('cfx_reb', { n: Math.round(ab.rebirth) }), ab.stomp && T('cer_stomp_b', { n: Math.round(ab.stomp) })].filter(Boolean);
     el.innerHTML = `<div class="g"><div class="top"><b>🐾 ${T('sbx_name')} · ${T('cer_lv_n', { n: lv })}<br><small style="opacity:.85">${ICON[head]} ${T('cer_head_' + head)}</small></b><span class="pill" data-k="ck">⏳ ${TIME} ${T('cyc_s')}</span></div>
 <div class="tb"><i data-k="tb"></i></div>${chips.length ? `<div class="bf">${chips.map((c) => `<span>${c}</span>`).join('')}</div>` : ''}
@@ -145,7 +145,7 @@ ${EYES.map(([x, y]) => `<div class="ey" style="left:${x}%;top:${y}%"></div>`).jo
       q('rs').innerHTML = `<div class="rs"><div class="big">${fmt(r.pts || 0)}<small>${T('cer_pts_u')}</small></div>
 <div class="row"><span>${T('cer_lv_t')}</span><b>${lv}</b></div><div class="row"><span>${T('cer_life')}</span><b>${dead ? '💀 ' : '✓ '}${n1(END)} ${T('cyc_s')}</b></div>
 <div class="row"><span>${T('cer_wnds')}</span><b>${n1(r.wounds)}</b></div><div class="row"><span>${T('cer_tks')}</span><b>${n1(r.trick)}</b></div>
-<p class="fm">${T('cer_formula', { l: lv, t: n1(END), w: n1(r.wounds), k: n1(r.trick), p: o.pts || 6, s: fmt(r.pts || 0) })}</p>${o.res || ''}</div>
+<p class="fm">${T('cer_formula', { l: lv, t: n2(END), w: n2(r.wounds), k: n2(r.trick), p: o.pts || 6, s: fmt(r.pts || 0) })}</p>${o.res || ''}</div>
 <div class="ct"><button class="btn pri" data-k="ok">${T('ok')}</button></div>`;
       q('ok').onclick = close;
     }

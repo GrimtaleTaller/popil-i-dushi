@@ -2271,6 +2271,7 @@ function renderWb(){
 let cerLv=0;const cerLvOf=W=>{const C=W.cer;if(!cerLv||cerLv<C.min||cerLv>C.max)cerLv=C.lv;return cerLv}; // 29.11: обраний рівень лютості (за замовчуванням — останній з сервера)
 let wbCdT=0;const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1e3));return Math.floor(ms/60)+':'+String(ms%60).padStart(2,'0')};
 function wbResult(o){
+ if(o.cer&&!window.cerPlay){modal(`<h3>${T('sbx_res',{d:fmt(o.pts||o.dmg||0)})}</h3><p class="hint">${T('cer_lv_n',{n:o.lv})} · ${Math.round((o.life||0)*10)/10} ${T('cyc_s')}</p>`,T('ok'));return} // 29.11 (критик): без cerfx.js — простий підсумок, а не повтор Графа
  if(o.cer&&window.cerPlay){const P=G.pet,pl=P&&P.act&&P.list&&P.list[P.act],C=(V.wb&&V.wb.cer)||{},A=o.ab||{}; // 29.11: Цербер — повтор бою анімацією
   const res=`${o.boss&&o.boss.killed?`<p class="kl">☠️ ${T('sbx_kill_me')}</p>`:''}<p class="fm">${chestIc(o.chest&&o.chest.g)} ${T('chest_'+((o.chest&&o.chest.g)||2))}${o.chest&&o.chest.n>1?' ×'+o.chest.n:''} · ${T('lvl',{n:o.chest?o.chest.il:G.lvl})}${o.paid?` · ${RIS('ash')}−${o.paid}`:''}</p>`;
   window.cerPlay(o,{T,fmt,esc,name:G.nick||'',pet:pl?petImg(P.act,pl.l):'',pts:C.pts||6,ab:A,res});haptic('heavy');return}
