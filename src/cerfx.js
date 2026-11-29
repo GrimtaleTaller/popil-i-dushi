@@ -163,6 +163,7 @@ try { if (typeof ERR === 'object' && typeof LANG === 'string' && I18N[LANG] && I
     const rc = el.querySelector('[data-cr]'); if (rc) rc.onclick = () => { set(Math.max(C.min, Math.min(C.max, C.rec))); upd(); }; // рекомендований на сьогодні (голова дня змінює найкращий рівень)
     upd();
   };
+  window.cerF = (n) => { n = Math.round((+n || 0) * 10) / 10; const l = document.documentElement.lang; try { return n.toLocaleString(l === 'en' ? 'en-US' : l === 'ru' ? 'ru-RU' : 'uk-UA', { maximumFractionDigits: 1 }); } catch (e) { return String(n); } }; // очки — повністю, з десятою
   window.cerPlay = function (r, o) {
     const open = document.querySelector('.cfx2'); if (open) return open;
     addCss(); const T = o.T, fmt = o.fmt, esc = o.esc || ((s) => s), L = r.ev || [], TIME = 30, END = Math.min(TIME, r.life || TIME), dead = r.died != null ? !!r.died : (r.life || TIME) < TIME, head = r.head || 'fire', lv = r.lv || 1, ref = r.ref || 0;
@@ -215,14 +216,14 @@ ${EYES.map(([x, y]) => `<div class="ey" style="left:${x}%;top:${y}%"></div>`).jo
       while (k < L.length) { const e = L[k++]; if (e[0] === 'h' && ref > 0) w += Math.min(1, +e[2] / ref); else if (e[0] === 'p') tr += +e[2]; else if ((e[0] === 'b' && +e[2] >= 0) || e[0] === 'f') hpNow = +e[3]; else if (e[0] === 'r') hpNow = +e[2]; }
       fx.innerHTML = ''; q('tk').innerHTML = ''; hc.classList.remove('hit'); q('tg').classList.remove('on');
       setHp(dead ? 0 : Math.max(hpNow, 0.01)); if (dead) hc.classList.add('dd');
-      q('ck').textContent = '⏳ ' + (dead ? Math.max(0, Math.round(TIME - END)) : 0) + ' ' + T('cyc_s'); q('tb').style.width = (END / TIME * 100) + '%'; q('pt').textContent = fmt(r.pts || 0);
+      q('ck').textContent = '⏳ ' + (dead ? Math.max(0, Math.round(TIME - END)) : 0) + ' ' + T('cyc_s'); q('tb').style.width = (END / TIME * 100) + '%'; q('pt').textContent = window.cerF(r.pts);
       q('dk').style.opacity = 0; el.querySelectorAll('.ey').forEach((x) => x.classList.remove('on'));
       ban(dead ? `${T('cer_fall', { n: n1(END) })}<small>${T('cer_fall_s')}</small>` : `${T('cer_stood')}<small>${T('cer_stood_s')}</small>`, 1800);
       q('sk').hidden = true; q('sp').hidden = true;
-      q('rs').innerHTML = `<div class="rs"><div class="big">${fmt(r.pts || 0)}<small>${T('cer_pts_u')}</small></div>
+      q('rs').innerHTML = `<div class="rs"><div class="big">${window.cerF(r.pts)}<small>${T('cer_pts_u')}</small></div>
 <div class="row"><span>${T('cer_lv_t')}</span><b>${lv}</b></div><div class="row"><span>${T('cer_life')}</span><b>${dead ? '💀 ' : '✓ '}${n1(END)} ${T('cyc_s')}</b></div>
 <div class="row"><span>${T('cer_wnds')}</span><b>${n1(r.wounds)}</b></div><div class="row"><span>${T('cer_tks')}</span><b>${n1(r.trick)}</b></div>
-<p class="fm">${T('cer_formula', { l: lv, t: n2(END), w: n2(r.wounds), k: n2(r.trick), p: o.pts || 6, s: fmt(r.pts || 0) })}</p>${o.res || ''}</div>
+<p class="fm">${T('cer_formula', { l: lv, t: n2(END), w: n2(r.wounds), k: n2(r.trick), p: o.pts || 6, s: window.cerF(r.pts) })}</p>${o.res || ''}</div>
 <div class="ct"><button class="btn pri" data-k="ok">${T('ok')}</button></div>`;
       q('ok').onclick = close;
     }
