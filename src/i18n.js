@@ -680,8 +680,8 @@ Object.assign(window.I18N.en.t,{sub_skins:'🎭 Skins',ssub_skin:'🎭 Skins',ss
 window.I18N.uk.err=Object.assign(window.I18N.uk.err||{},{skin_soon:'Скіни відкриються в понеділок 30.11 о 00:00 UTC',skin_own:'Цей скін уже є',skin_locked:'Скін ще закритий — виконай умову',skin_ash:'Не вистачає Попелу'});
 window.I18N.ru.err=Object.assign(window.I18N.ru.err||{},{skin_soon:'Скины откроются в понедельник 30.11 в 00:00 UTC',skin_own:'Этот скин уже есть',skin_locked:'Скин ещё закрыт — выполни условие',skin_ash:'Не хватает Пепла'});
 window.I18N.en.err=Object.assign(window.I18N.en.err||{},{skin_soon:'Skins open on Monday 30.11 at 00:00 UTC',skin_own:'You already have this skin',skin_locked:'This skin is still locked — meet the condition first',skin_ash:'Not enough Ash'});
-// 29.11 (Влад «А, А»): преміум-яйце (Коронне яйце) й Щеня Цербера — у магазині без натяку, хто вилупиться
-Object.assign(window.I18N.uk.t,{pet_cerb:'Щеня Цербера',egg_l:'Коронне яйце',shop_i_egg_leg:'👑 Коронне яйце',
+// 29.11 (Влад): Коронне яйце в магазині та Інкубаторі, анімація вилуплення; вміння й вартовий Загону
+Object.assign(window.I18N.uk.t,{egg_got:'✓ Куплено — одне яйце на гравця.',egg_over:'Твоя оплата прийшла, коли яйця вже скінчились. Яйце не видано — кошти повернемо.',egg_l:'Коронне яйце',shop_i_egg_leg:'👑 Коронне яйце',
  shop_d_egg_leg:'Таємниче яйце в золотій оправі. Вилуплюється 48 годин. Хто з нього з’явиться — дізнаєшся, коли трісне шкаралупа.',
  egg_tag:'Лише {m} штук',egg_left:'Лишилось {n} з {m}',egg_sold:'Розпродано',egg_sold_h:'Усі яйця вже розібрали.',egg_mine:'Яйце вже твоє — воно чекає в Інкубаторі: Вихованці → Яйця.',
  egg_48:'48 год',egg_who:'Хто всередині — таємниця',egg_lim:'1 на гравця',egg_l_h:'Коронне яйце вилуплюється 48 годин. Прискорити можна за Попіл.',
@@ -690,7 +690,7 @@ Object.assign(window.I18N.uk.t,{pet_cerb:'Щеня Цербера',egg_l:'Кор
  pet_guard:'Вартує Загін: бонус і вміння діють завжди, навіть коли активний інший вихованець',pet_prem_only:'не продається',
  guard_line:'Вартує {p}: +{v}% золота й Іскор · Сторож скарбів {c}%',sqv_guard:'{p} вартує — 100% завжди',
  chest2_t:'🐕 Сторож скарбів +{n}',log_chest2:'🐕 Сторож скарбів: ще {n} зі скринь'});
-Object.assign(window.I18N.ru.t,{pet_cerb:'Щенок Цербера',egg_l:'Коронное яйцо',shop_i_egg_leg:'👑 Коронное яйцо',
+Object.assign(window.I18N.ru.t,{egg_got:'✓ Куплено — одно яйцо на игрока.',egg_over:'Твоя оплата пришла, когда яйца уже закончились. Яйцо не выдано — средства вернём.',egg_l:'Коронное яйцо',shop_i_egg_leg:'👑 Коронное яйцо',
  shop_d_egg_leg:'Таинственное яйцо в золотой оправе. Вылупляется 48 часов. Кто из него появится — узнаешь, когда треснет скорлупа.',
  egg_tag:'Всего {m} штук',egg_left:'Осталось {n} из {m}',egg_sold:'Распродано',egg_sold_h:'Все яйца уже разобрали.',egg_mine:'Яйцо уже твоё — оно ждёт в Инкубаторе: Питомцы → Яйца.',
  egg_48:'48 ч',egg_who:'Кто внутри — тайна',egg_lim:'1 на игрока',egg_l_h:'Коронное яйцо вылупляется 48 часов. Ускорить можно за Пепел.',
@@ -699,7 +699,7 @@ Object.assign(window.I18N.ru.t,{pet_cerb:'Щенок Цербера',egg_l:'Ко
  pet_guard:'Охраняет Отряд: бонус и умение действуют всегда, даже когда активен другой питомец',pet_prem_only:'не продаётся',
  guard_line:'Охраняет {p}: +{v}% золота и Искр · Страж сокровищ {c}%',sqv_guard:'{p} охраняет — 100% всегда',
  chest2_t:'🐕 Страж сокровищ +{n}',log_chest2:'🐕 Страж сокровищ: ещё {n} из сундуков'});
-Object.assign(window.I18N.en.t,{pet_cerb:'Cerberus Pup',egg_l:'Crowned Egg',shop_i_egg_leg:'👑 Crowned Egg',
+Object.assign(window.I18N.en.t,{egg_got:'✓ Purchased — one egg per player.',egg_over:'Your payment arrived after the eggs ran out. No egg was issued — we will refund you.',egg_l:'Crowned Egg',shop_i_egg_leg:'👑 Crowned Egg',
  shop_d_egg_leg:'A mysterious egg in a golden setting. Hatches in 48 hours. Who comes out — you’ll find out when the shell cracks.',
  egg_tag:'Only {m} exist',egg_left:'{n} of {m} left',egg_sold:'Sold out',egg_sold_h:'All eggs are gone.',egg_mine:'The egg is yours — it’s waiting in the Incubator: Pets → Eggs.',
  egg_48:'48 h',egg_who:'Who’s inside is a secret',egg_lim:'1 per player',egg_l_h:'The Crowned Egg hatches in 48 hours. You can speed it up with Ash.',
@@ -708,6 +708,10 @@ Object.assign(window.I18N.en.t,{pet_cerb:'Cerberus Pup',egg_l:'Crowned Egg',shop
  pet_guard:'Guards the Squad: its bonus and skill always work, even when another pet is active',pet_prem_only:'not for sale',
  guard_line:'Guarded by {p}: +{v}% gold and Embers · Treasure Keeper {c}%',sqv_guard:'{p} on guard — 100% always',
  chest2_t:'🐕 Treasure Keeper +{n}',log_chest2:'🐕 Treasure Keeper: {n} more from chests'});
+// 29.11: новий вид вихованця
+window.I18N.uk.t.pet_cerb='Щеня Цербера';
+window.I18N.ru.t.pet_cerb='Щенок Цербера';
+window.I18N.en.t.pet_cerb='Cerberus Pup';
 window.I18N.uk.err=Object.assign(window.I18N.uk.err||{},{sold_out:'Усі Коронні яйця вже розібрали',pet_prem:'Цього вихованця не можна продати чи передати'});
 window.I18N.ru.err=Object.assign(window.I18N.ru.err||{},{sold_out:'Все Коронные яйца уже разобрали',pet_prem:'Этого питомца нельзя продать или передать'});
 window.I18N.en.err=Object.assign(window.I18N.en.err||{},{sold_out:'All Crowned Eggs are gone',pet_prem:'This pet can’t be sold or transferred'});

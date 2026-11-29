@@ -31,6 +31,8 @@
 .hfx .cap .n{font-size:24px;font-weight:800;color:#fff;text-shadow:0 0 14px var(--g),0 2px 0 #000}
 .hfx .cap .s{margin-top:4px;font-size:14px;color:var(--g);font-weight:700;letter-spacing:.04em}
 .hfx .cap button{margin-top:16px;min-width:200px;padding:12px 22px;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:16px;color:#1b1206;background:linear-gradient(180deg,#ffe7a0,var(--g));box-shadow:0 0 18px var(--g);cursor:pointer}
+.hfx .x{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));width:34px;height:34px;border:0;border-radius:50%;background:#b3262b;color:#fff;font:800 16px/34px system-ui,sans-serif;padding:0;box-shadow:0 2px 8px #0008;opacity:0;pointer-events:none}
+.hfx .x.on{pointer-events:auto;animation:hfxIn .3s forwards}
 .hfx .skip{position:absolute;right:14px;top:max(14px,env(safe-area-inset-top));font-size:12px;color:#fff9;opacity:0;animation:hfxIn .4s 1s forwards}
 @keyframes hfxIn{to{opacity:1}}
 @keyframes hfxSpin{to{rotate:360deg}}
@@ -76,7 +78,7 @@
 <div class="egg"><div class="wb"><img src="${esc(o.egg)}" alt=""><img class="lit" src="${esc(o.egg)}" alt=""><svg viewBox="0 0 340 340">${CRACKS.map((d) => `<path d="${d}"/>`).join("")}</svg></div></div>
 <div class="pc t" style="clip-path:${TOP}"><img src="${esc(o.egg)}" alt=""></div><div class="pc b" style="clip-path:${BOT}"><img src="${esc(o.egg)}" alt=""></div>
 ${sh}${sp}<div class="pet"><img src="${esc(o.pet)}" alt=""><img class="wh" src="${esc(o.pet)}" alt=""></div></div><div class="fl"></div>
-<div class="cap"><div class="n">${esc(o.name)}</div>${o.sub ? `<div class="s">${esc(o.sub)}</div>` : ""}<button type="button">${esc(o.btn || "OK")}</button></div>${o.skip ? `<div class="skip">${esc(o.skip)}</div>` : ""}`;
+<div class="cap"><div class="n">${esc(o.name)}</div>${o.sub ? `<div class="s">${esc(o.sub)}</div>` : ""}<button type="button">${esc(o.btn || "OK")}</button></div><button class="x" type="button" aria-label="${esc(o.close || "✕")}">✕</button>${o.skip ? `<div class="skip">${esc(o.skip)}</div>` : ""}`;
     document.body.appendChild(W);
     const q = (s) => W.querySelector(s), qa = (s) => W.querySelectorAll(s);
     const egg = q(".egg"), wb = q(".wb"), lit = q(".lit"), halo = q(".halo"), rays = q(".rays"), paths = qa(".egg path");
@@ -84,7 +86,7 @@ ${sh}${sp}<div class="pet"><img src="${esc(o.pet)}" alt=""><img class="wh" src="
     const at = (ms, f) => T.push(setTimeout(f, ms));
     const an = (el, v) => { el.style.animation = "none"; void el.offsetWidth; el.style.animation = v; };
     const glow = (el, o2, k, dur) => { el.style.setProperty("--o", o2); el.style.setProperty("--k", k); an(el, `hfxGlow ${dur}s ease-out forwards`); };
-    let shown = false;
+    let shown = false, tShown = 0;
     function reveal(fast) {
       if (shown) return; shown = true;
       T.forEach(clearTimeout); T.length = 0;
@@ -104,6 +106,7 @@ ${sh}${sp}<div class="pet"><img src="${esc(o.pet)}" alt=""><img class="wh" src="
       q(".prays").classList.add("on");
       an(q(".cap"), `hfxCap .45s ${fast ? 0.1 : 1}s ease-out forwards`);
       const sk = q(".skip"); if (sk) sk.remove();
+      q(".x").classList.add("on"); tShown = Date.now();
     }
     // хронологія: поява → 3 похитування з тріщинами → дрижання й світло → розкол
     at(700, () => { an(wb, "hfxW1 .45s ease-in-out"); hp("light"); glow(halo, 0.25, 0.8, 0.5); });
@@ -111,9 +114,11 @@ ${sh}${sp}<div class="pet"><img src="${esc(o.pet)}" alt=""><img class="wh" src="
     at(2050, () => { an(wb, "hfxW3 .7s ease-in-out"); hp("medium"); an(paths[1], "hfxCrack .3s ease-out forwards"); an(paths[2], "hfxCrack .3s .15s ease-out forwards"); glow(halo, 0.65, 1.1, 0.6); glow(rays, 0.35, 1, 0.6); rays.style.animation += ", hfxSpin 10s linear infinite"; });
     at(2800, () => { an(wb, "hfxBuzz .07s linear infinite alternate"); hp("medium"); an(paths[3], "hfxCrack .45s ease-in forwards"); glow(lit, 0.85, 1, 0.55); glow(halo, 1, 1.3, 0.55); });
     at(3380, () => reveal(false));
+    // правило гри: вікно закривається кнопкою, ✕ і тапом будь-де (після розкриття; 0,4 с запасу, щоб тап «пропустити» не закрив одразу)
+    const close = () => { if (!W.isConnected) return; W.remove(); T.forEach(clearTimeout); o.onDone && o.onDone(); };
     W.addEventListener("click", (e) => {
       if (!shown) { reveal(true); return; }
-      if (e.target.closest(".cap button")) { W.remove(); T.forEach(clearTimeout); o.onDone && o.onDone(); }
+      if (e.target.closest(".cap button, .x") || Date.now() - tShown > 400) close();
     });
     return W;
   };
