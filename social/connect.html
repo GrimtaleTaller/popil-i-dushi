@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Grimtale — підключення соцмереж</title>
+<style>
+body{margin:0;background:#0e0c12;color:#eee2cc;font:17px/1.5 Georgia,serif;display:flex;justify-content:center}
+main{max-width:560px;padding:32px 20px}
+h1{color:#ecba4a;font-size:28px;margin:0 0 12px}
+.code{background:#1b1720;border:2px solid #ecba4a;border-radius:12px;padding:14px;word-break:break-all;font:15px/1.4 monospace;color:#fff}
+button{margin-top:12px;background:#ecba4a;color:#1e1208;border:0;border-radius:10px;padding:12px 20px;font:bold 17px Georgia,serif;cursor:pointer}
+ol{padding-left:22px}a{color:#ecba4a}.muted{opacity:.7;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Grimtale · підключення</h1>
+<div id="box"></div>
+<p class="muted">Ця сторінка лише показує одноразовий код після входу. Вона нічого не зберігає й нікуди не надсилає.</p>
+</main>
+<script>
+const q = new URLSearchParams(location.search), code = q.get('code'), err = q.get('error_description') || q.get('error');
+const box = document.getElementById('box');
+const RUN = 'https://github.com/GrimtaleTaller/grimtale-server/actions/workflows/social.yml';
+if (code) {
+  box.innerHTML = '<p>Код для підключення Threads (живе 1 годину, використовується один раз):</p>' +
+    '<div class="code" id="c"></div><button id="b">Скопіювати код</button>' +
+    '<ol><li>Відкрий <a href="' + RUN + '" target="_blank" rel="noopener">GitHub → Actions → Social</a>.</li>' +
+    '<li>Натисни <b>Run workflow</b>, встав код у поле <b>th_code</b>, режим — <b>check</b>.</li>' +
+    '<li>За хвилину бот «Штаб» напише: «✅ Threads підключено».</li></ol>';
+  document.getElementById('c').textContent = code.split('#')[0];
+  document.getElementById('b').onclick = () => navigator.clipboard.writeText(code.split('#')[0]).then(() => { document.getElementById('b').textContent = 'Скопійовано ✓'; });
+} else if (err) {
+  box.textContent = 'Вхід не вдався: ' + err;
+} else {
+  box.innerHTML = '<p>Коду в адресі немає. Відкрий посилання для входу ще раз.</p>';
+}
+</script>
+</body>
+</html>
