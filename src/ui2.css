@@ -1149,3 +1149,16 @@ details.clogd[open]>summary{margin-bottom:8px}
 .sqw-na{opacity:.75;font-size:11.5px;margin:2px 0 8px}
 .sqw-warn{color:#ff8a7a}
 @media (prefers-reduced-motion:reduce){.sqsheen{animation:none;opacity:0}}
+
+/* 30.11 (Влад): Коронне яйце на головному екрані — кнопка як у Місячної стежки й вікно продажу */
+.egof-ic{background-image:url(../assets/offer/egg_leg_ic.webp)!important;border-color:#ffd36a!important;box-shadow:0 0 14px #ffc24acc,0 0 4px #fff6,0 2px 6px #000a!important}
+.egof-p{left:-6px!important;font-size:12px!important;padding:0 3px!important;background:linear-gradient(135deg,#ffd36a,#c8871a)!important;transform:rotate(-14deg)!important}
+.egof .nbof-c{border-color:#ffd36a99;color:#ffe9b0}
+.egof .nbof-c.low{background:#5a0f18e6;border-color:#ff6b6b;color:#fff;text-shadow:0 0 6px #ff5a5a}
+.egw .nbart{aspect-ratio:800/446}
+.egw .nbart img{object-position:50% 50%;transform-origin:50% 45%}
+.egtag{background:linear-gradient(90deg,#c8871a,#ffd36a)!important;color:#2a1a04!important;border-color:#fff3!important}
+.egleftb{min-width:118px}
+.egbar{height:6px;margin-top:4px;border-radius:4px;background:#0006;overflow:hidden;width:100%}
+.egbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#ffd36a,#ff8a3a);box-shadow:0 0 6px #ffb43a}
+.egd{margin:0 4px 8px;font-size:12.5px;line-height:1.35;opacity:.9}

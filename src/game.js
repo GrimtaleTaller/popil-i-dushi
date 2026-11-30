@@ -2592,6 +2592,36 @@ function nbOpen(){if(!NB)return;haptic('medium');const o=NB,l=o.until-Date.now()
    else if(m==='gram'&&!(shopData.items.find(x=>x.k==='newb')||{}).gram)toast(T('nb_nogram'));
    else shopBuy('newb',m)})},'newb')}
 setInterval(nbPaint,1e3);if($('nbOf'))$('nbOf').onclick=nbOpen;window.__nbOpen=nbOpen; // __nbOpen — для тестів
+// 30.11 (Влад): Коронне яйце на головному екрані — кнопка з лічильником «N/50» і вікно продажу, як у Місячної стежки; без натяку, хто вилупиться.
+// Залишок — з shopInfo (те саме, що в магазині): раз після входу, далі раз на 15 хв, поки яйце в продажі. Вікно саме відкривається раз на добу.
+var egShown=0,egT=0;
+const egItem=()=>((shopData&&shopData.items)||[]).find(x=>x.k==='egg_leg')||null;
+const egOn=()=>{const it=egItem();return !!(it&&it.stock&&it.stock.left>0&&it.left!==0)}; // є в продажі й гравець ще не купив
+function egLoad(){clearTimeout(egT);if(document.hidden){egT=setTimeout(egLoad,6e4);return}
+ api('shopInfo').then(r=>{shopData=r.out;dirty.shop=1}).catch(()=>{}).finally(()=>{egPaint();egAuto(0);egT=setTimeout(egLoad,egOn()?9e5:18e5)})}
+function egPaint(){const b=$('egOf');if(!b)return;const on=egOn();b.style.display=on?'':'none';if(!on)return;
+ const n=[$('nbOf'),$('mpOf')].filter(x=>x&&x.style.display!=='none').length;b.style.right=(6+60*n)+'px'; // ліворуч від пакета новачка й стежки
+ const st=egItem().stock,c=$('egOfC');c.textContent=st.left+'/'+st.cap;c.classList.toggle('low',st.left<=10)}
+function egAuto(n){if(egShown||!egOn())return;const d=new Date().toISOString().slice(0,10);let last='';try{last=localStorage.getItem('gt_egpop')||''}catch(e){}if(last===d)return;
+ if(tutCur||$('boot')||$('modal').classList.contains('show')){if(n<60)setTimeout(()=>egAuto(n+1),5000);return} // не поверх навчання й інших вікон
+ egShown=1;try{localStorage.setItem('gt_egpop',d)}catch(e){}egOpen()}
+function egOpen(){const it=egItem();if(!it)return;haptic('medium');const st=it.stock||{cap:50,left:0},out=st.left<=0,mine=it.left===0,pct=Math.max(0,Math.min(100,Math.round(st.left/st.cap*100))),
+ tile=(ic,v,t)=>`<div class="nbt"><span class="nbti">${ic}</span><b>${v}</b><small>${t}</small></div>`,bal=((shopData&&shopData.bal)||0)>=it.usd;
+ modal(`<div class="nbw egw"><div class="nbart"><img src="assets/offer/egg_leg.webp?v=1" alt=""><i class="nbglow"></i>
+   <div class="nbcap"><span class="nbtag egtag">👑 ${T('mp_tag_new')}</span><h3 class="nbh">${T('egg_pop_t')}</h3><span class="nbdays">${T('egg_tag',{m:st.cap})}</span></div></div>
+  <div class="nbpr"><div class="nbprice"><b>$${it.usd.toFixed(2)}</b></div><div class="nbcd egleftb"><small>${T('egg_pop_left')}</small><b>${out?T('egg_sold'):st.left+' / '+st.cap}</b><div class="egbar"><i style="width:${pct}%"></i></div></div></div>
+  <p class="egd">${T('shop_d_egg_leg')}</p>
+  <div class="nbg g3">${tile('⏳',T('egg_48'),T('egg_pop_h'))}${tile('❔','?',T('egg_pop_who'))}${tile('👤','1',T('egg_pop_one'))}</div>
+  ${mine?`<p class="hint"><b>${T(eggHave()?'egg_mine':'egg_got')}</b></p>`:out?`<p class="hint"><b>${T('egg_sold_h')}</b></p>`:`<div class="nbbuy"><button class="btn pri nbmain" data-egm="stars">⭐ ${it.stars} · ${T('egg_pop_buy')}</button>
+   <div class="nbpay"><button class="btn" data-egm="usdt">💵 USDT</button>${it.gram?`<button class="btn" data-egm="gram">💎 GRAM</button>`:''}<button class="btn" data-egm="other">🪙 ${T('nb_other')}</button></div>${bal?`<button class="btn shbalb" data-egm="bal" style="width:100%;margin-top:6px">💰 ${T('shop_bal_btn',{x:it.usd.toFixed(2)})}</button>`:''}<button class="btn shoth mpsee" data-egm="see">🛒 ${T('egg_pop_shop')} ›</button></div>`}
+  <p class="nbonce">${T('egg_pop_note',{m:st.cap})}</p></div>`,null,null,()=>{
+  document.querySelectorAll('#mbox [data-egm]').forEach(b=>b.onclick=()=>{const m=b.dataset.egm;queue.shift();showModal();
+   if(m==='see'){ssub='deal';dirty.shop=1;document.querySelector(tabBtn('shop')).click();return}
+   if(m==='other'){shopOther('egg_leg');return}
+   if(m==='bal'){shopBal('egg_leg');return}
+   shopBuy('egg_leg',m)})},'egg_leg')}
+setInterval(egPaint,1e3);if($('egOf'))$('egOf').onclick=egOpen;setTimeout(egLoad,5000);window.__egOpen=egOpen;window.__egSt=()=>({shown:egShown,tut:!!tutCur,on:egOn()}); // __egOpen, __egSt — для тестів
+
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const g=b.dataset.t;tab=lastSub[g]||g;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('act',x===b));showPane()});
 $('hs').onclick=()=>document.querySelector(tabBtn('bag')).click();$('lvlw').onclick=()=>{haptic('light');openTab('prof')}; // 23.11: рівень — Профіль · Вивід · Журнал; фігурка — Сумка // рівень і фігурка героя відкривають вікно героя (Сумка й усе про героя)
 $('prev').onclick=()=>{if(G.stage>1)act('stage',{s:G.stage-1},()=>{B.m=null;B.resp=0.1})};
