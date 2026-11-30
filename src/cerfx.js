@@ -148,7 +148,16 @@ try { if (typeof ERR === 'object' && typeof LANG === 'string' && I18N[LANG] && I
   let css = false; const addCss = () => { if (css) return; const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); css = true; };
   const ICON = { fire: '🔥', stone: '🪨', shadow: '🌑' };
   // голови на арті (cerber_poster.jpg, кадр object-position 50% 32%, рамка 39:34): ліва — Вогняна, центральна — Кам'яна, права — Тіньова
-  const HEAD = { fire: [21, 52], stone: [50, 27], shadow: [80, 50] }, EYES = [[13, 49], [20, 49], [44, 26], [56, 26], [80, 47], [87, 47]];
+  const HEAD = { fire: [21, 52], stone: [50, 27], shadow: [80, 50] }, EYES = [[13.3, 52.8, 'fire'], [20.5, 51.7, 'fire'], [45.5, 27.4, 'stone'], [54.8, 27.4, 'stone'], [80.8, 52.2, 'shadow'], [88.5, 53.4, 'shadow']];
+  // 30.11 (Влад: «очі, що світяться, відстають»): голови у відео cerber_idle.mp4 рухаються (центральна опускається на ~15% кадру), а очі, аура голови дня й укуси стояли на місці.
+  // Рух кожної голови знято з самого відео (зсув відносно 1-го кадру = постера, у % рамки 39:34; кожен 2-й кадр, 12,5/с, десяті частки %): очі й аура йдуть за головами за video.currentTime.
+  const TRK = {"fire": "0,0,0,0,0,1,0,2,1,3,1,4,3,5,6,7,11,9,15,11,21,13,26,13,31,14,35,15,38,15,41,15,43,15,45,15,46,15,47,15,48,15,49,15,49,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,16,50,17,49,17,49,17,48,17,45,17,42,17,39,17,37,17,33,17,28,17,22,15,18,13,14,12,11,10,8,8,4,6,3,5,2,3,1,2,0,2,0,1,0,0", "stone": "0,0,0,3,0,8,0,14,0,21,0,28,0,33,0,40,0,48,0,57,0,65,1,74,1,83,2,91,2,99,2,106,2,113,2,119,2,124,2,128,2,131,2,135,2,139,2,141,2,143,2,145,2,146,2,147,2,147,2,147,2,147,2,147,2,146,2,145,2,143,2,141,2,138,2,134,2,127,2,120,2,111,2,101,2,91,2,82,2,75,2,64,1,53,0,42,0,33,0,24,0,17,0,10,0,5,0,1,0,-2,0,-5,0,-6,0,-5,0,-3", "shadow": "0,0,0,-1,0,-2,0,-4,0,-5,0,-7,0,-8,0,-9,0,-11,0,-11,0,-11,0,-11,0,-11,0,-11,4,-15,10,-23,12,-24,10,-20,4,-13,0,-9,4,-12,11,-19,13,-21,12,-19,8,-13,5,-11,11,-18,8,-15,1,-6,0,-2,0,-2,0,-2,0,-1,0,0,0,0,0,2,1,4,2,6,2,8,2,10,1,10,1,11,0,12,0,12,0,12,0,12,0,12,0,11,0,10,0,10,0,8,0,8,0,7,0,6,-1,5,-1,4,0,3,0,2,0,1"};
+  const TRKN = {}; Object.keys(TRK).forEach((h) => { TRKN[h] = TRK[h].split(',').map((v) => +v / 10); });
+  const headOff = (vid) => { // зсув голів для кадру, який зараз показує відео; немає відео — постер (зсув 0)
+    const o = { fire: [0, 0], stone: [0, 0], shadow: [0, 0] }; if (!vid || vid.readyState < 2) return o;
+    const n = TRKN.fire.length / 2, d = vid.duration > 0 ? vid.duration : n * 0.08, x = ((vid.currentTime % d) / d) * n, i = Math.floor(x) % n, j = (i + 1) % n, f = x - Math.floor(x);
+    Object.keys(o).forEach((h) => { const a = TRKN[h]; o[h] = [a[2 * i] + (a[2 * j] - a[2 * i]) * f, a[2 * i + 1] + (a[2 * j + 1] - a[2 * i + 1]) * f]; }); return o;
+  };
   window.cerPanel = function (C, lv, o) {
     addCss(); const T = o.T, h = C.head;
     const desc = h === 'fire' ? T('cer_hd_fire', { a: C.fire.join(', ') }) : h === 'stone' ? T('cer_hd_stone', { p: C.hide, q: C.hideDay }) : T('cer_hd_shadow', { n: C.tri, m: C.triDay });
@@ -172,14 +181,17 @@ try { if (typeof ERR === 'object' && typeof LANG === 'string' && I18N[LANG] && I
     el.innerHTML = `<div class="g"><div class="top"><b>🐾 ${T('sbx_name')} · ${T('cer_lv_n', { n: lv })}<br><small style="opacity:.85">${ICON[head]} ${T('cer_head_' + head)}</small></b><span class="pill" data-k="ck">⏳ ${TIME} ${T('cyc_s')}</span></div>
 <div class="tb"><i data-k="tb"></i></div>${chips.length ? `<div class="bf">${chips.map((c) => `<span>${c}</span>`).join('')}</div>` : ''}
 <div class="ar" data-k="ar"><img class="po" src="assets/boss/cerber_poster.jpg?v=1" alt=""><video src="assets/boss/cerber_idle.mp4?v=1" autoplay muted loop playsinline></video>
-${Object.keys(HEAD).map((k) => `<div class="au ${k}${k === head ? ' on' : ''}" style="left:${HEAD[k][0]}%;top:${HEAD[k][1]}%"></div>`).join('')}
-${EYES.map(([x, y]) => `<div class="ey" style="left:${x}%;top:${y}%"></div>`).join('')}
+${Object.keys(HEAD).map((k) => `<div class="au ${k}${k === head ? ' on' : ''}" data-h="${k}" style="left:${HEAD[k][0]}%;top:${HEAD[k][1]}%"></div>`).join('')}
+${EYES.map(([x, y, h]) => `<div class="ey" data-h="${h}" style="left:${x}%;top:${y}%"></div>`).join('')}
 <div class="sc">${T('cer_pts')}<b data-k="pt">0</b></div><div class="fx" data-k="fx"></div><div class="tk" data-k="tk"></div><div class="bn" data-k="bn"></div><div class="dk" data-k="dk"></div></div>
 <div class="hc" data-k="hc"><span class="tg" data-k="tg"></span><div class="pc"><img class="hr" src="${o.hero || 'assets/hero.webp'}" alt="">${o.pet ? `<img class="pe" src="${o.pet}" alt="">` : ''}</div>
 <div class="in"><div class="n">${esc(o.name || '')}</div><div class="hp"><i data-k="hp"></i></div><div class="s" data-k="hs">❤️ ${fmt(r.hp || 0)}</div></div></div>
 <div class="ct"><button class="btn" data-k="sp">${T('cfx_speed', { n: 2 })}</button><button class="btn" data-k="sk">${T('cfx_skip')}</button></div><div data-k="rs"></div></div>`;
     document.body.appendChild(el);
     const q = (k) => el.querySelector(`[data-k="${k}"]`), ar = q('ar'), fx = q('fx'), hc = q('hc');
+    const vid = ar.querySelector('video'), pin = [...ar.querySelectorAll('[data-h]')].map((e) => [e, e.dataset.h, parseFloat(e.style.left), parseFloat(e.style.top)]);
+    let hoff = headOff(null), trk = 0; const follow = () => { if (!el.isConnected) return; hoff = headOff(vid); pin.forEach(([e, h, x, y]) => { e.style.left = (x + hoff[h][0]) + '%'; e.style.top = (y + hoff[h][1]) + '%'; }); trk = requestAnimationFrame(follow); }; // очі й аура — за головами у відео
+    follow();
     let speed = 2, t = 0, k = 0, raf = 0, last = 0, ph = 'intro', tm = [], w = 0, tr = 0, hpNow = 1, nb = 0;
     const later = (ms, fn) => tm.push(setTimeout(fn, ms));
     const ban = (h, ms) => { const b = q('bn'); b.innerHTML = h; b.classList.add('on'); later(ms || 1400, () => b.classList.remove('on')); };
@@ -191,7 +203,7 @@ ${EYES.map(([x, y]) => `<div class="ey" style="left:${x}%;top:${y}%"></div>`).jo
     const setHp = (x) => { hpNow = Math.max(0, Math.min(1, x)); q('hp').style.width = hpNow * 100 + '%'; hc.classList.toggle('lo', hpNow < 0.3); q('hs').textContent = '❤️ ' + fmt(Math.round((r.hp || 0) * hpNow)); };
     const score = (tt) => { q('pt').textContent = fmt(Math.round(lv * (Math.min(tt, END) + Math.min(w, tt) + Math.min(tr, o.trickMax || 30)) / (o.pts || 6))); }; // прийоми — не більше межі сервера
     const trick = (v, kd) => { tr += v; const d = document.createElement('div'); d.textContent = `+${n1(v)} ${T('cer_wnd')} · ${T('cer_tk_' + kd)}`; q('tk').appendChild(d); setTimeout(() => d.remove(), 1800); };
-    const biteAt = (hd) => { const b = document.createElement('div'); b.className = 'bt'; b.style.left = HEAD[hd][0] + '%'; b.style.top = HEAD[hd][1] + '%'; fx.appendChild(b); setTimeout(() => b.remove(), 430); };
+    const biteAt = (hd) => { const b = document.createElement('div'); b.className = 'bt'; b.style.left = (HEAD[hd][0] + hoff[hd][0]) + '%'; b.style.top = (HEAD[hd][1] + hoff[hd][1]) + '%'; fx.appendChild(b); setTimeout(() => b.remove(), 430); };
     const HD = ['fire', 'stone', 'shadow'];
     function apply(e) {
       const kd = e[0];
@@ -227,7 +239,7 @@ ${EYES.map(([x, y]) => `<div class="ey" style="left:${x}%;top:${y}%"></div>`).jo
 <div class="ct"><button class="btn pri" data-k="ok">${T('ok')}</button></div>`;
       q('ok').onclick = close;
     }
-    function close() { tm.forEach(clearTimeout); cancelAnimationFrame(raf); ph = 'end'; el.remove(); o.onClose && o.onClose(); }
+    function close() { tm.forEach(clearTimeout); cancelAnimationFrame(raf); cancelAnimationFrame(trk); ph = 'end'; el.remove(); o.onClose && o.onClose(); }
     q('sp').onclick = () => { speed = speed === 2 ? 4 : speed === 4 ? 1 : 2; q('sp').textContent = T('cfx_speed', { n: speed }); };
     q('sk').onclick = () => finish();
     setHp(1);
