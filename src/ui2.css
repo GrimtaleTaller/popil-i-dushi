@@ -1162,3 +1162,5 @@ details.clogd[open]>summary{margin-bottom:8px}
 .egbar{height:6px;margin-top:4px;border-radius:4px;background:#0006;overflow:hidden;width:100%}
 .egbar i{display:block;height:100%;border-radius:4px;background:linear-gradient(90deg,#ffd36a,#ff8a3a);box-shadow:0 0 6px #ffb43a}
 .egd{margin:0 4px 8px;font-size:12.5px;line-height:1.35;opacity:.9}
+.cgift .cgh{display:flex;align-items:center;justify-content:space-between;cursor:pointer}.cgift .cgx{font-size:12px;font-weight:600;color:var(--gold,#e8b64c);white-space:nowrap} /* 30.11: згорнути вклади */
+.cgift .cgx2{width:100%;margin-top:8px}
