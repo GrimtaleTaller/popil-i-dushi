@@ -1728,11 +1728,12 @@ function cgCard(C){ // 18.11 (Влад): внески в казну по гра�
  const T0=L.reduce((t,r)=>({g:t.g+r.v.g,a:t.a+r.v.a,sh:t.sh+r.v.sh,m:t.m.map((v,i)=>v+r.v.m[i])}),{g:0,a:0,sh:0,m:[0,0,0,0]});
  const chips=x=>{const o=[];if(x.a)o.push(`<span class="cgv">⚱️ ${fmt(x.a)}</span>`);if(x.g)o.push(`<span class="cgv">💰 ${fmt(x.g)}</span>`);if(x.sh)o.push(`<span class="cgv">🔩 ${fmt(x.sh)}</span>`);x.m.forEach((v,i)=>{if(v)o.push(`<span class="cgv">⛏️ ${MATN[i]} ${fmt(v)}</span>`)});return o.join('')};
  let rk=0;
- return `<div class="card cgift"><h4>📊 ${T('cg_t')}</h4>
+ return `<div class="card cgift"><h4 class="cgh" id="cgClose">📊 ${T('cg_t')}<span class="cgx">▲ ${T('cg_hide')}</span></h4>
   <div class="chips">${['d','w','a'].map(k=>`<button data-cgp="${k}" class="${cgP===k?'act':''}">${T('cg_p_'+k)}</button>`).join('')}</div>
   <div class="chips cgs"><span class="hint">${T('cg_sort')}</span>${[['a','⚱️'],['g','💰'],['sh','🔩'],['m','⛏️']].map(([k,ic])=>`<button data-cgs="${k}" class="${cgS===k?'act':''}">${ic}</button>`).join('')}</div>
   <div class="cgtot"><b>${T('cg_total')}</b> ${emp(T0)?'—':chips(T0)}</div>
   ${L.map(r=>{const e=emp(r.v);if(!e)rk++;return `<div class="cgrow${e?' cg0':''}${r.in?'':' cgout'}"><span class="cgrk">${e?'·':rk}</span><div class="cgnm">${esc(r.name)}${r.id===myId?' ('+T('you')+')':''}${r.in?'':` <small>${T('cg_left')}</small>`}</div><div class="cgvs">${e?`<span class="hint">${T('cg_none')}</span>`:chips(r.v)}</div></div>`}).join('')}
+  <button class="btn cgx2" id="cgClose2">▲ ${T('cg_hide')}</button>
  </div>`}
 // ===== Печера Циклопа (з 23.11): загони клану, гонка кланів =====
 let cycData=null,cycBusy=0;
@@ -1907,6 +1908,7 @@ function renderClan(){
  if($('cResAll'))$('cResAll').onclick=()=>{$('cRes').value=haveRes(resK)};
  if($('cResGo'))$('cResGo').onclick=()=>{const n=Math.floor(+$('cRes').value||0);if(n<1)return;if(n>haveRes(resK)){toast(ERR.no_mats);return}clanAct('clanGiveRes',{k:resK,n},()=>toast(T('res_given')))};
  if($('cAshAll'))$('cAshAll').onclick=()=>{$('cAsh').value=Math.floor(G.ash||0)};
+ ['cgClose','cgClose2'].forEach(k=>{if($(k))$(k).onclick=()=>{cgData=null;renderClan()}}); // 30.11 (Влад): список вкладів можна згорнути — тап по заголовку
  if($('cgOpen'))$('cgOpen').onclick=()=>api('clanGifts').then(r=>{cgData=r.out;renderClan()}).catch(e=>toast(errT(e)));
  el.querySelectorAll('[data-cgp]').forEach(b=>b.onclick=()=>{cgP=b.dataset.cgp;renderClan()});el.querySelectorAll('[data-cgs]').forEach(b=>b.onclick=()=>{cgS=b.dataset.cgs;renderClan()});
  if($('cAshGo'))$('cAshGo').onclick=()=>{const a=Math.floor(+$('cAsh').value||0);if(a<1)return;if(a>(G.ash||0)){toast(ERR.no_ash+': ⚱️'+fmtX(G.ash));return}clanAct('clanGiveAsh',{amt:a})};
