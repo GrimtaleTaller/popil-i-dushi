@@ -2545,7 +2545,7 @@ function eggShopCard(it,soon,S){const st=it.stock||{cap:50,left:0},out=st.left<=
  return `<div class="card shopc mpcard egcard"><div class="mpthumb"><img src="assets/offer/egg_leg.webp?v=1" alt="">${mine?'':`<div class="egleft${out?' out':''}">${out?T('egg_sold'):T('egg_left',{n:st.left,m:st.cap})}</div>`}<span class="mptag2">👑 ${T('egg_tag',{m:st.cap})}</span></div>
   <h4 class="shh"><span>${T('shop_i_egg_leg')}</span></h4><p class="hint">${T('shop_d_egg_leg')}</p>
   <div class="mpchips"><span>⏳ ${T('egg_48')}</span><span>❔ ${T('egg_who')}</span><span>👤 ${T('egg_lim')}</span></div>
-  ${mine?`<p class="hint"><b>${T(eggHave()?'egg_mine':'egg_got')}</b></p>`:out?`<p class="hint"><b>${T(it.over?'egg_over':'egg_sold_h')}</b></p>`:`<p class="shash"><b>$${it.usd.toFixed(2)}</b></p><div class="row shopb"><button class="btn pri" data-buy="egg_leg" data-m="stars"${soon?' disabled':''}>⭐ ${it.stars}</button>${it.gram?`<button class="btn" data-buy="egg_leg" data-m="gram"${soon?' disabled':''}>💎 ${it.gram} GRAM</button>`:''}<button class="btn" data-buy="egg_leg" data-m="usdt"${soon?' disabled':''}>💵 ${it.usd.toFixed(2)} USDT</button></div>${!soon&&(S.bal||0)>=it.usd?`<button class="btn shbalb" data-bal="egg_leg" style="width:100%;margin-top:6px">💰 ${T('shop_bal_btn',{x:it.usd.toFixed(2)})}</button>`:''}<button class="btn shoth" data-other="egg_leg"${soon?' disabled':''}>${T('shop_other_link')} ›</button>`}</div>`}
+  ${mine?`<p class="hint"><b>${T(eggHave()?'egg_mine':'egg_got')}</b></p>`:out?`<p class="hint"><b>${T(it.over?'egg_over':'egg_sold_h')}</b></p>`:`<p class="shash"><b>$${it.usd.toFixed(2)}</b></p><div class="row shopb"><button class="btn pri" data-buy="egg_leg" data-m="usdt"${soon?' disabled':''}>💵 ${it.usd.toFixed(2)} USDT</button><button class="btn" data-buy="egg_leg" data-m="stars"${soon?' disabled':''}>⭐ ${it.stars}</button>${it.gram?`<button class="btn" data-buy="egg_leg" data-m="gram"${soon?' disabled':''}>💎 ${it.gram} GRAM</button>`:''}</div>${!soon&&(S.bal||0)>=it.usd?`<button class="btn shbalb" data-bal="egg_leg" style="width:100%;margin-top:6px">💰 ${T('shop_bal_btn',{x:it.usd.toFixed(2)})}</button>`:''}<button class="btn shoth" data-other="egg_leg"${soon?' disabled':''}>${T('shop_other_link')} ›</button>`}</div>`}
 function mpShopCard(o){const promo=o.until>Date.now(),S=mpSum(o.rw),gr=((shopData&&shopData.items||[]).find(x=>x.k==='mpass')||{}).gram||0; // 18.11 (Влад): у картці стежки — і оплата GRAM, як в інших товарах
  return `<div class="card shopc mpcard"><div class="mpthumb" data-mpopen><img src="assets/offer/mpass.webp?v=1" alt="">${promo?`<div class="mpbadge">−${mpOff(o)}%</div><div class="mpcdp">⏳ <span data-mpcd>${sbHms(o.until-Date.now())}</span></div>`:''}<span class="mptag2">🌙 ${T(promo?'mp_tag':'mp_tag_new')}</span></div>
   <h4 class="shh"><span>${T('mp_t')}</span></h4><p class="hint">${T('mp_d_shop',{l:o.max,d:30})}</p>
@@ -2593,8 +2593,9 @@ function nbOpen(){if(!NB)return;haptic('medium');const o=NB,l=o.until-Date.now()
    else shopBuy('newb',m)})},'newb')}
 setInterval(nbPaint,1e3);if($('nbOf'))$('nbOf').onclick=nbOpen;window.__nbOpen=nbOpen; // __nbOpen — для тестів
 // 30.11 (Влад): Коронне яйце на головному екрані — кнопка з лічильником «N/50» і вікно продажу, як у Місячної стежки; без натяку, хто вилупиться.
-// Залишок — з shopInfo (те саме, що в магазині): раз після входу, далі раз на 15 хв, поки яйце в продажі. Вікно саме відкривається раз на добу.
-var egShown=0,egT=0;
+// Залишок — з shopInfo (те саме, що в магазині): раз після входу, далі раз на 15 хв, поки яйце в продажі.
+// Вікно саме відкривається при кожному вході, але лише перші 3 дні продажу (Влад 30.11 «В, але лише 3 дні»: продаж з 30.11 07:21 UTC → до 03.12 07:21 UTC); далі — лише кнопка над боєм.
+const EG_POP_TO=Date.UTC(2026,11,3,7,21);var egShown=0,egT=0;
 const egItem=()=>((shopData&&shopData.items)||[]).find(x=>x.k==='egg_leg')||null;
 const egOn=()=>{const it=egItem();return !!(it&&it.stock&&it.stock.left>0&&it.left!==0)}; // є в продажі й гравець ще не купив
 function egLoad(){clearTimeout(egT);if(document.hidden){egT=setTimeout(egLoad,6e4);return}
@@ -2602,9 +2603,9 @@ function egLoad(){clearTimeout(egT);if(document.hidden){egT=setTimeout(egLoad,6e
 function egPaint(){const b=$('egOf');if(!b)return;const on=egOn();b.style.display=on?'':'none';if(!on)return;
  const n=[$('nbOf'),$('mpOf')].filter(x=>x&&x.style.display!=='none').length;b.style.right=(6+60*n)+'px'; // ліворуч від пакета новачка й стежки
  const st=egItem().stock,c=$('egOfC');c.textContent=st.left+'/'+st.cap;c.classList.toggle('low',st.left<=10)}
-function egAuto(n){if(egShown||!egOn())return;const d=new Date().toISOString().slice(0,10);let last='';try{last=localStorage.getItem('gt_egpop')||''}catch(e){}if(last===d)return;
+function egAuto(n){if(egShown||!egOn()||Date.now()>=EG_POP_TO)return;
  if(tutCur||$('boot')||$('modal').classList.contains('show')){if(n<60)setTimeout(()=>egAuto(n+1),5000);return} // не поверх навчання й інших вікон
- egShown=1;try{localStorage.setItem('gt_egpop',d)}catch(e){}egOpen()}
+ egShown=1;egOpen()}
 function egOpen(){const it=egItem();if(!it)return;haptic('medium');const st=it.stock||{cap:50,left:0},out=st.left<=0,mine=it.left===0,pct=Math.max(0,Math.min(100,Math.round(st.left/st.cap*100))),
  tile=(ic,v,t)=>`<div class="nbt"><span class="nbti">${ic}</span><b>${v}</b><small>${t}</small></div>`,bal=((shopData&&shopData.bal)||0)>=it.usd;
  modal(`<div class="nbw egw"><div class="nbart"><img src="assets/offer/egg_leg.webp?v=1" alt=""><i class="nbglow"></i>
@@ -2612,8 +2613,8 @@ function egOpen(){const it=egItem();if(!it)return;haptic('medium');const st=it.s
   <div class="nbpr"><div class="nbprice"><b>$${it.usd.toFixed(2)}</b></div><div class="nbcd egleftb"><small>${T('egg_pop_left')}</small><b>${out?T('egg_sold'):st.left+' / '+st.cap}</b><div class="egbar"><i style="width:${pct}%"></i></div></div></div>
   <p class="egd">${T('shop_d_egg_leg')}</p>
   <div class="nbg g3">${tile('⏳',T('egg_48'),T('egg_pop_h'))}${tile('❔','?',T('egg_pop_who'))}${tile('👤','1',T('egg_pop_one'))}</div>
-  ${mine?`<p class="hint"><b>${T(eggHave()?'egg_mine':'egg_got')}</b></p>`:out?`<p class="hint"><b>${T('egg_sold_h')}</b></p>`:`<div class="nbbuy"><button class="btn pri nbmain" data-egm="stars">⭐ ${it.stars} · ${T('egg_pop_buy')}</button>
-   <div class="nbpay"><button class="btn" data-egm="usdt">💵 USDT</button>${it.gram?`<button class="btn" data-egm="gram">💎 GRAM</button>`:''}<button class="btn" data-egm="other">🪙 ${T('nb_other')}</button></div>${bal?`<button class="btn shbalb" data-egm="bal" style="width:100%;margin-top:6px">💰 ${T('shop_bal_btn',{x:it.usd.toFixed(2)})}</button>`:''}<button class="btn shoth mpsee" data-egm="see">🛒 ${T('egg_pop_shop')} ›</button></div>`}
+  ${mine?`<p class="hint"><b>${T(eggHave()?'egg_mine':'egg_got')}</b></p>`:out?`<p class="hint"><b>${T('egg_sold_h')}</b></p>`:`<div class="nbbuy"><button class="btn pri nbmain" data-egm="usdt">💵 ${it.usd.toFixed(2)} USDT · ${T('egg_pop_buy')}</button>
+   <div class="nbpay"><button class="btn" data-egm="stars">⭐ ${it.stars}</button>${it.gram?`<button class="btn" data-egm="gram">💎 GRAM</button>`:''}<button class="btn" data-egm="other">🪙 ${T('nb_other')}</button></div>${bal?`<button class="btn shbalb" data-egm="bal" style="width:100%;margin-top:6px">💰 ${T('shop_bal_btn',{x:it.usd.toFixed(2)})}</button>`:''}<button class="btn shoth mpsee" data-egm="see">🛒 ${T('egg_pop_shop')} ›</button></div>`}
   <p class="nbonce">${T('egg_pop_note',{m:st.cap})}</p></div>`,null,null,()=>{
   document.querySelectorAll('#mbox [data-egm]').forEach(b=>b.onclick=()=>{const m=b.dataset.egm;queue.shift();showModal();
    if(m==='see'){ssub='deal';dirty.shop=1;document.querySelector(tabBtn('shop')).click();return}
