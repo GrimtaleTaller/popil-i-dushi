@@ -1970,10 +1970,10 @@ function zhCard(d){const Z0=V&&V.zh;if(!Z0||!Z0.live)return'';const Z={th:ZH_TH,
  const nx=Z.th.find(v=>Z.pts<v),can=Z.th.some((v,i)=>Z.pts>=v&&!(Z.got&(1<<i)));
  let h=`<div class="card zh"><div class="dd-art" style="background-image:url(assets/news/n11.jpg?v=1)"></div><h4>${RIS('zh')} ${T('zh_t')}</h4><p class="hint">${T('zh_hint')}</p>
  ${Z.quiet?`<p class="hint" style="color:#f2c14e">⏸ ${T('zh_quiet',{t:new Date(Z.quiet).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})})}</p>`:''}
- <div class="zh-pts"><b>${fmt(Math.floor(Z.pts))}</b><span>${T('zh_week_pts')}</span></div>
+ <div class="zh-pts"><b>${fmtX(Math.floor(Z.pts))}</b><span>${T('zh_week_pts')}</span></div>
  <p class="sub">${T('zh_today',{d:Z.day,c:Z.cap})}${Z.x2?' · '+T('zh_x2',{a:ZH_I[Z.x2]+' '+T('zh_k_'+Z.x2)}):''}</p>
  <div class="zh-th">${Z.th.map((v,i)=>{const got=Z.got&(1<<i),ok=Z.pts>=v;return `<div class="${got?'got':ok?'ok':''}"><b>${got?'✅':ok?'🎁':'🔒'} ${v}</b><span>${zhRew(Z.thR[i])}</span></div>`}).join('')}</div>
- ${can?`<div class="row"><button class="btn pri glow" id="zhClaim" ${busy?'disabled':''}>🎁 ${T('claim_all')}</button></div>`:nx?`<p class="sub">${T('zh_next',{n:fmt(Math.ceil(nx-Z.pts))})}</p>`:''}
+ ${can?`<div class="row"><button class="btn pri glow" id="zhClaim" ${busy?'disabled':''}>🎁 ${T('claim_all')}</button></div>`:nx?`<p class="sub">${T('zh_next',{n:fmtX(Math.ceil(nx-Z.pts))})}</p>`:''}
  <details class="zh-how"><summary>${T('zh_how')}</summary><p class="hint">${T('zh_how_hint',{c:Z.cap})}</p>${ZH_K.filter(k=>k!=='cyc'||(V&&V.cyc)).map(k=>{const c=(Z.c&&Z.c[k])||0,[f,hf]=Z.norm[k]||[0,0],dn=c>=f&&!hf,ls=c>=f&&hf; /* 23.11 (Влад «А»): норму дня виконано — видно одразу */
   return `<div class="zh-k${dn?' zh-done':''}"><span>${ZH_I[k]} ${T('zh_k_'+k)}</span><i>${T('zh_kp_'+k,k==='clan'&&Z.cm?{g:fmt(Z.cm.gold),a:Z.cm.ash,n:Z.cm.mn,m:MATN[Z.cm.m],s:fmt(Z.cm.sh),k:(Z.norm.clan&&Z.norm.clan[0])||3}:undefined)}${dn?`<em>✅ ${T('zh_k_done')}</em>`:ls?`<em class="ls">⬇ ${T('dzh_over')}</em>`:''}</i><small>${dn?'✅ '+f:c}/${f}</small></div>`}).join('')}</details>
  ${'ok' in Z?`<p class="hint">${Z.ok&&!V.twin?T(Z.one?'zh1_ok':'zh_cash_ok',{l:Z.lv}):T(Z.one?'zh1_no':'zh_cash_no')}</p>`:''}</div>`;
@@ -1983,13 +1983,13 @@ function zhList(d){
  if(d.one&&dv.length){ // 29.11 (Влад): з тижня 30.11 — один грошовий рейтинг Жнив без дивізіонів, топ-30
   const t=(d.top||[]).filter(r=>r.dv===1);
   h+=`<div class="card"><h4>💵 ${T('zh1_t')}</h4><p class="hint">${T('zh1_hint',{s:usdF(pot)})}</p>`;
-  h+=t.length?'<div class="rank">'+t.map(r=>`<div class="${r.me?'me':''}${rcrC(r.pn)}"><b>${r.place<=3?['🥇','🥈','🥉'][r.place-1]:r.place}</b>${rpenI(r.pn)}<span>${esc(r.name)} <small style="opacity:.6">${T('lvl',{n:r.lvl})}</small>${r.usd?` <small style="color:#7ee08a">${usdF(r.usd)}</small>`:''}</span><i>${fmt(Math.floor(r.v))}</i></div>`).join('')+'</div>':`<p class="hint">${T('zh_div_empty')}</p>`;
+  h+=t.length?'<div class="rank">'+t.map(r=>`<div class="${r.me?'me':''}${rcrC(r.pn)}"><b>${r.place<=3?['🥇','🥈','🥉'][r.place-1]:r.place}</b>${rpenI(r.pn)}<span>${esc(r.name)} <small style="opacity:.6">${T('lvl',{n:r.lvl})}</small>${r.usd?` <small style="color:#7ee08a">${usdF(r.usd)}</small>`:''}</span><i>${fmtX(r.v)}</i></div>`).join('')+'</div>':`<p class="hint">${T('zh_div_empty')}</p>`;
   if(d.me&&d.me.drn)h+=`<p class="sub">${T('zh1_me',{p:d.me.drn})}</p>`;
   return h+'</div>'}
  if(dv.length){if(!zhDv)zhDv=(d.me&&d.me.dv)||1;
   h+=`<div class="card"><h4>💵 ${T('zh_div_t')}</h4><p class="hint">${T('zh_div_hint',{s:usdF(pot)})}</p><div class="chips">${dv.map(x=>`<button data-zdv="${x.dv}" class="${x.dv===zhDv?'act':''}">${ZH_DV[x.dv-1]} · ${T('zh_lv_r',{a:x.lo,b:x.hi})}</button>`).join('')}</div>`;
   const t=(d.top||[]).filter(r=>r.dv===zhDv);
-  h+=t.length?'<div class="rank">'+t.map(r=>`<div class="${r.me?'me':''}${rcrC(r.pn)}"><b>${r.place<=3?['🥇','🥈','🥉'][r.place-1]:r.place}</b>${rpenI(r.pn)}<span>${esc(r.name)} <small style="opacity:.6">${T('lvl',{n:r.lvl})}</small>${r.usd?` <small style="color:#7ee08a">${usdF(r.usd)}</small>`:''}</span><i>${fmt(Math.floor(r.v))}</i></div>`).join('')+'</div>':`<p class="hint">${T('zh_div_empty')}</p>`;
+  h+=t.length?'<div class="rank">'+t.map(r=>`<div class="${r.me?'me':''}${rcrC(r.pn)}"><b>${r.place<=3?['🥇','🥈','🥉'][r.place-1]:r.place}</b>${rpenI(r.pn)}<span>${esc(r.name)} <small style="opacity:.6">${T('lvl',{n:r.lvl})}</small>${r.usd?` <small style="color:#7ee08a">${usdF(r.usd)}</small>`:''}</span><i>${fmtX(r.v)}</i></div>`).join('')+'</div>':`<p class="hint">${T('zh_div_empty')}</p>`;
   if(d.me&&d.me.dv)h+=`<p class="sub">${T('zh_me_dv',{d:ZH_DV[d.me.dv-1],p:d.me.drn})}</p>`;
   h+='</div>'}
  return h}
@@ -2025,7 +2025,7 @@ function raceCard(d){scWk(d.wk);const m=d.my,ms=Math.max(0,d.resetIn||0),dd=Math
  return `<div class="card"><h4>🏰 ${T('cyc_race')}</h4>${my}<p class="hint">${T('cyc_race_h')}</p><p class="sub">⏳ ${T('prize_reset',{t:T('dhm',{d:dd,h:hh,m:mm})})}</p>${pv}${lm}</div>`}
 function renderRank(){
  if(zhFirst&&V&&V.zh&&V.zh.live){zhFirst=0;if(topKind==='stage')topKind='zh'} // з 23.11 рейтинги відкриваються на Жнивах
- const el=$('p-top'),d=topData[topKind],aw=topKind==='rating'&&d&&d.week,val=r=>topKind==='power'||topKind==='clan'||topKind==='zh'||topKind==='race'?fmt(Math.floor(r.v)):aw?(Number(r.v)>0?'+':'')+Number(r.v)+`<small style="opacity:.6"> · ${Number(r.r)}</small>`:r.v; // 16.11: арена — приріст за тиждень · рейтинг
+ const el=$('p-top'),d=topData[topKind],aw=topKind==='rating'&&d&&d.week,val=r=>topKind==='zh'||topKind==='race'?fmtX(r.v):topKind==='power'||topKind==='clan'?fmt(Math.floor(r.v)):aw?(Number(r.v)>0?'+':'')+Number(r.v)+`<small style="opacity:.6"> · ${Number(r.r)}</small>`:r.v; // 16.11: арена — приріст за тиждень · рейтинг
  let h=`<div class="chips">${(V&&V.zh&&V.zh.live?['zh']:[]).concat(['race','stage','power','rating','clan','lvl']).map(k=>`<button data-tk="${k}" class="${k===topKind?'act':''}">${T('top_'+k)}</button>`).join('')}</div>`;
  if(!d){h+=`<div class="empty">${T('loading')}</div>`;
   if(!topBusy){topBusy=true;api('top',{kind:topKind}).then(r=>{topData[r.out.kind]=r.out}).catch(e=>{toast(errT(e));return slp(5000)}).finally(()=>{topBusy=false;dirty.top=1})}}
