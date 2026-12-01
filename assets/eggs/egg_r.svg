@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340" width="340" height="340">
+<!-- 01.12: рідкісне яйце вихованця для анімації вилуплення (кодом, без кредитів): синьо-фіолетове з рунами, що світяться -->
+<defs>
+<radialGradient id="b" cx="40%" cy="32%" r="74%"><stop offset="0" stop-color="#b9cdff"/><stop offset=".38" stop-color="#6f7fe6"/><stop offset=".75" stop-color="#3a2d94"/><stop offset="1" stop-color="#1c1450"/></radialGradient>
+<clipPath id="e"><path d="M170 34C232 34 270 150 270 214C270 279 225 320 170 320C115 320 70 279 70 214C70 150 108 34 170 34Z"/></clipPath>
+<filter id="g" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3.2" result="s"/><feMerge><feMergeNode in="s"/><feMergeNode in="s"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M170 34C232 34 270 150 270 214C270 279 225 320 170 320C115 320 70 279 70 214C70 150 108 34 170 34Z" fill="none" stroke="#dfe6ff" stroke-width="22" stroke-linejoin="round" opacity=".9"/>
+<path d="M170 34C232 34 270 150 270 214C270 279 225 320 170 320C115 320 70 279 70 214C70 150 108 34 170 34Z" fill="url(#b)"/>
+<g clip-path="url(#e)">
+<g fill="none" stroke="#9ff3ff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" filter="url(#g)">
+<path d="M70 168C98 156 124 178 150 166C176 154 196 176 222 164C242 155 258 160 272 166"/>
+<path d="M70 250C98 238 124 260 150 248C176 236 196 258 222 246C242 237 258 242 272 248" opacity=".85"/>
+<path d="M106 196L116 210L106 224L96 210Z"/><path d="M146 200V222M146 200L156 208L146 214"/><path d="M188 198L198 222M198 222L208 198"/><path d="M232 200C240 204 240 216 232 220"/>
+<path d="M168 76L172 90L186 94L172 98L168 112L164 98L150 94L164 90Z" stroke-width="3.5"/>
+</g>
+<g fill="#e9fbff"><circle cx="100" cy="150" r="2.6"/><circle cx="244" cy="150" r="2.2"/><circle cx="150" cy="292" r="2.4"/><circle cx="212" cy="80" r="2"/><circle cx="252" cy="226" r="2.2"/></g>
+<path d="M70 214C70 279 115 320 170 320C225 320 270 279 270 214C258 268 220 300 170 300C120 300 82 268 70 214Z" fill="#0d0830" opacity=".45"/>
+<ellipse cx="132" cy="104" rx="24" ry="42" transform="rotate(24 132 104)" fill="#fff" opacity=".35"/>
+<ellipse cx="122" cy="88" rx="7" ry="13" transform="rotate(24 122 88)" fill="#fff" opacity=".75"/>
+</g>
+<path d="M170 34C232 34 270 150 270 214C270 279 225 320 170 320C115 320 70 279 70 214C70 150 108 34 170 34Z" fill="none" stroke="#120b2e" stroke-width="7" stroke-linejoin="round"/>
+</svg>

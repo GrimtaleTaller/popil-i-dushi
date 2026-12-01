@@ -3,6 +3,8 @@
 // o.pet — картинка вихованця (assets/pet_*.webp); o.name, o.sub — підписи; o.btn — текст кнопки;
 // o.glow — колір сяйва (#ffd36a за замовчуванням); o.haptic(kind) — віддача ('light' | 'medium' | 'heavy');
 // o.onDone() — після кнопки. Тап під час анімації — одразу до вихованця. Анімуються лише transform і opacity.
+// 01.12 (Влад: «аналогічно для яєць», як кування вічної): o.html — панель характеристик під вихованцем (тоді вихованець
+// після розколу піднімається вгору, панель прокручується, кнопка прилипає знизу); o.onBtn() — дія кнопки (напр. «Зробити активним»).
 (function () {
   const CSS = `.hfx{position:fixed;inset:0;z-index:9100;display:flex;align-items:center;justify-content:center;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 .hfx .dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,#2a1f33f2 0,#0b080ef7 62%);opacity:0;animation:hfxIn .45s ease-out forwards}
@@ -51,7 +53,17 @@
 @keyframes hfxOut{to{opacity:0}}
 @keyframes hfxCap{to{opacity:1;transform:none}}
 @keyframes hfxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
-@media (prefers-reduced-motion:reduce){.hfx *{animation-duration:.01s!important;animation-delay:0s!important}}`;
+.hfx.pm{--S:min(62vw,34vh,250px);--top:max(18px,calc(env(safe-area-inset-top) + 12px))}
+.hfx.pm .st{position:absolute;left:50%;top:50%;width:var(--S);height:var(--S);margin:calc(var(--S) / -2) 0 0 calc(var(--S) / -2);transition:transform .65s cubic-bezier(.3,.9,.3,1)}
+.hfx.pm.up .st{transform:translateY(calc(var(--top) + var(--S) * .44 - 50vh)) scale(.88)}
+.hfx.pm .cap{top:calc(var(--top) + var(--S) * .88 + 12px);bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 14px max(10px,env(safe-area-inset-bottom));pointer-events:none;user-select:text;-webkit-user-select:text}
+.hfx.pm .cap.on{pointer-events:auto}
+.hfx.pm .cap .pn{margin:12px auto 0;max-width:420px;text-align:left}
+.hfx.pm .cap .bt{position:sticky;bottom:0;padding:14px 0 4px;background:linear-gradient(#0b080e00,#0b080e 38%)}
+.hfx.pm .cap button{margin-top:0}
+.hfx.pm .dim{background:radial-gradient(ellipse at 50% 42%,#2a1f33fa 0,#0b080efd 64%)}
+.hfx.pm .cap button{min-height:46px;background:linear-gradient(180deg,#fffaf0,var(--g))}
+@media (prefers-reduced-motion:reduce){.hfx *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}`;
   // лінія розколу (у системі 340×340 картинки яйця) і тріщини
   const ZZ = [[0, 150], [50, 150], [75, 138], [95, 155], [120, 136], [145, 152], [170, 134], [195, 153], [220, 137], [245, 151], [268, 139], [292, 150], [340, 150]];
   const pct = (p) => `${(p[0] / 3.4).toFixed(2)}% ${(p[1] / 3.4).toFixed(2)}%`;
@@ -69,7 +81,7 @@
     if (!css) { const s = document.createElement("style"); s.textContent = CSS; document.head.appendChild(s); css = true; }
     const g = o.glow || "#ffd36a", hp = (k) => { try { o.haptic && o.haptic(k); } catch (_) { /* не критично */ } };
     const W = document.createElement("div");
-    W.className = "hfx"; W.style.setProperty("--g", g);
+    W.className = "hfx" + (o.html ? " pm" : ""); W.style.setProperty("--g", g);
     let sh = "", sp = "";
     for (let i = 0; i < 16; i++) { const a = (i / 16) * Math.PI * 2 + Math.random() * 0.4, d = 90 + Math.random() * 110; sh += `<i class="sh" style="--dx:${Math.cos(a) * d | 0}px;--dy:${(Math.sin(a) * d * 0.8 + 40) | 0}px;--r:${(Math.random() * 540 - 270) | 0}deg;--s:${(0.7 + Math.random() * 0.9).toFixed(2)}"></i>`; }
     for (let i = 0; i < 22; i++) { const a = Math.random() * Math.PI * 2, d = 70 + Math.random() * 150; sp += `<i class="sp" style="--dx:${Math.cos(a) * d | 0}px;--dy:${Math.sin(a) * d | 0}px;--r:0deg"></i>`; }
@@ -78,7 +90,7 @@
 <div class="egg"><div class="wb"><img src="${esc(o.egg)}" alt=""><img class="lit" src="${esc(o.egg)}" alt=""><svg viewBox="0 0 340 340">${CRACKS.map((d) => `<path d="${d}"/>`).join("")}</svg></div></div>
 <div class="pc t" style="clip-path:${TOP}"><img src="${esc(o.egg)}" alt=""></div><div class="pc b" style="clip-path:${BOT}"><img src="${esc(o.egg)}" alt=""></div>
 ${sh}${sp}<div class="pet"><img src="${esc(o.pet)}" alt=""><img class="wh" src="${esc(o.pet)}" alt=""></div></div><div class="fl"></div>
-<div class="cap"><div class="n">${esc(o.name)}</div>${o.sub ? `<div class="s">${esc(o.sub)}</div>` : ""}<button type="button">${esc(o.btn || "OK")}</button></div><button class="x" type="button" aria-label="${esc(o.close || "✕")}">✕</button>${o.skip ? `<div class="skip">${esc(o.skip)}</div>` : ""}`;
+<div class="cap"><div class="n">${esc(o.name)}</div>${o.sub ? `<div class="s">${esc(o.sub)}</div>` : ""}${o.html ? `<div class="pn">${o.html}</div><div class="bt">` : ""}<button type="button">${esc(o.btn || "OK")}</button>${o.html ? "</div>" : ""}</div><button class="x" type="button" aria-label="${esc(o.close || "✕")}">✕</button>${o.skip ? `<div class="skip">${esc(o.skip)}</div>` : ""}`;
     document.body.appendChild(W);
     const q = (s) => W.querySelector(s), qa = (s) => W.querySelectorAll(s);
     const egg = q(".egg"), wb = q(".wb"), lit = q(".lit"), halo = q(".halo"), rays = q(".rays"), paths = qa(".egg path");
@@ -104,7 +116,8 @@ ${sh}${sp}<div class="pet"><img src="${esc(o.pet)}" alt=""><img class="wh" src="
       an(pet, `hfxPet ${fast ? 0.35 : 0.8}s ${fast ? 0 : 0.3}s cubic-bezier(.2,.9,.3,1.2) forwards${fast ? "" : ", hfxBob 3s 1.4s ease-in-out infinite"}`);
       an(q(".pet .wh"), `hfxOut ${fast ? 0.2 : 0.6}s ${fast ? 0 : 0.5}s ease-out forwards`);
       q(".prays").classList.add("on");
-      an(q(".cap"), `hfxCap .45s ${fast ? 0.1 : 1}s ease-out forwards`);
+      an(q(".cap"), `hfxCap .45s ${fast ? 0.1 : 1}s ease-out forwards`); q(".cap").classList.add("on");
+      if (o.html) W.classList.add("up");
       const sk = q(".skip"); if (sk) sk.remove();
       q(".x").classList.add("on"); tShown = Date.now();
     }
@@ -116,9 +129,12 @@ ${sh}${sp}<div class="pet"><img src="${esc(o.pet)}" alt=""><img class="wh" src="
     at(3380, () => reveal(false));
     // правило гри: вікно закривається кнопкою, ✕ і тапом будь-де (після розкриття; 0,4 с запасу, щоб тап «пропустити» не закрив одразу)
     const close = () => { if (!W.isConnected) return; W.remove(); T.forEach(clearTimeout); o.onDone && o.onDone(); };
+    // з панеллю (01.12) тап по панелі не закриває — її читають; кнопка з o.onBtn виконує дію після закриття
     W.addEventListener("click", (e) => {
       if (!shown) { reveal(true); return; }
-      if (e.target.closest(".cap button, .x") || Date.now() - tShown > 400) close();
+      const btn = e.target.closest(".cap button");
+      if (btn) { close(); if (o.onBtn) o.onBtn(); return; }
+      if (e.target.closest(".x") || (Date.now() - tShown > 400 && !(o.html && e.target.closest(".pn, .n, .s, .bt")))) close();
     });
     return W;
   };
