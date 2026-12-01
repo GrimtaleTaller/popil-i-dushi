@@ -1134,7 +1134,24 @@ const LOGT={
  myth:a=>a[0]?`<span style="color:${RAR[5].c}">${T('log_myth_ok',{s:SLOT[a[1]].n})}</span>`:T('log_myth_fail',{c:a[2]})
 };
 LOGT.upgrst=a=>T('lg_upgrst',{s:SLOT[a[0]]?SLOT[a[0]].n:a[0]}); // 29.11: скинуто зірки й перекидання
-function renderLog(){$('p-log').innerHTML='<div class="log">'+(G.log.length?G.log.map(e=>{const d=new Date(e.t);return `<div><b>${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</b> ${(LOGT[e.k]||(()=>e.k))(e.a||[])}</div>`}).join(''):`<div class="empty">${T('log_empty')}</div>`)+'</div>'}
+// 02.12 (Влад: «щоб у журналі були дії по фільтру, як у клані, і більше ніж 12 годин… найкраще для гравців»): журнал за 7 днів із сервера (logGet, таблиця player_log),
+// фільтр-чипи, дні з заголовками «Сьогодні / Вчора / дата», «Показати ще» по 100; поки вантажиться — останні записи зі збереження
+const LGF={fight:['boss','bossDeath','bossTimeout','wb','sco','arena','dng','gate','swamp'],loot:['loot','bagfull','offline','lvl','start','scroll','chest2'],forge:['refine','star','ench','astral','myth','dis','upgrst'],pet:['pet','petEvo','pcraft','adEgg'],trade:['mp','mpAuto','igive','igot','skin','skinAsh','skinBuy'],rew:['daily','reward','relic','pass','passAuto','dqAll','bio','ad','adTask','adTaskDup','card','sub','subLost','ptn','ach']};
+let lgF='all',lgRows=null,lgMore=false,lgBusy=false,lgAt=0,lgErr=0;
+const lgOk=e=>lgF==='all'||(LGF[lgF]||[]).includes(e.k);
+function lgLoad(more){if(lgBusy)return;lgBusy=true;const f=lgF,ks=f==='all'?[]:LGF[f],before=more&&lgRows&&lgRows.length?lgRows[lgRows.length-1].t:0;
+ chatApi('logGet',{ks,before}).then(o=>{if(f!==lgF)return;const rw=(o&&Array.isArray(o.rows))?o.rows:[];lgRows=more?(lgRows||[]).concat(rw):rw;lgMore=!!(o&&o.more);lgAt=Date.now();lgErr=0}).catch(()=>{lgErr=Date.now()}).finally(()=>{lgBusy=false;dirty.log=1;flush()})}
+function lgDay(t){const d=new Date(t),n=new Date(),y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);const same=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
+ return same(d,n)?T('log_today'):same(d,y)?T('log_yday'):d.toLocaleDateString(LANG==='en'?'en-GB':LANG==='ru'?'ru-RU':'uk-UA',{weekday:'long',day:'numeric',month:'long'})}
+function renderLog(){if(!lgBusy&&(!lgRows||Date.now()-lgAt>60e3)&&Date.now()-lgErr>15e3)lgLoad(0);
+ const loc=(G.log||[]).filter(lgOk),top=lgRows&&lgRows.length?lgRows[0].t:0,rows=lgRows?loc.filter(e=>e.t>top).concat(lgRows):loc;
+ let h=`<div class="chips clogf lgf">${['all','fight','loot','forge','pet','trade','rew'].map(k=>`<button data-lgf="${k}" class="${lgF===k?'act':''}">${T('lgf_'+k)}</button>`).join('')}</div><p class="hint lghint">${T('log_7d')}</p><div class="log">`,day='';
+ for(const e of rows){const d=new Date(e.t),dl=lgDay(e.t);if(dl!==day){day=dl;h+=`<p class="lgday">${dl}</p>`}let tx='';try{tx=(LOGT[e.k]||(()=>e.k))(e.a||[])}catch(x){tx=e.k}h+=`<div><b>${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</b> ${tx}</div>`}
+ if(!rows.length)h+=`<div class="empty">${lgRows||!lgBusy?T(lgF==='all'?'log_empty':'log_empty_f'):'⏳'}</div>`;
+ h+='</div>'+(lgRows&&lgMore?`<button class="btn lgmore" id="lgMore"${lgBusy?' disabled':''}>${lgBusy?'⏳':T('log_more')}</button>`:'')+(!lgRows&&lgBusy&&rows.length?`<p class="sub">⏳ ${T('log_loading')}</p>`:'');
+ const el=$('p-log');setH(el,h);
+ el.querySelectorAll('[data-lgf]').forEach(b=>b.onclick=()=>{if(lgF===b.dataset.lgf)return;lgF=b.dataset.lgf;lgRows=null;lgMore=false;haptic('light');dirty.log=1;flush();lgLoad(0)});
+ const m=$('lgMore');if(m)m.onclick=()=>{haptic('light');lgLoad(1);dirty.log=1;flush()}}
 // 15.11 (Влад «гра фрізить»): після кожної відповіді сервера вкладка будувалась наново; якщо розмітка та сама — DOM не чіпаємо (лише обробники кнопок перепризначаються)
 const slp=ms=>new Promise(r=>setTimeout(r,ms)); // пауза перед повтором після помилки (15.11)
 function setH(el,h){if(!el)return;const a=SS.a+SS.t;if(el.__h===h&&el.__a===a&&el.childElementCount)return;el.__h=h;el.__a=a;el.innerHTML=h} // якщо гравець щось натискав — перемальовуємо завжди (кнопки з ⏳ мають відновитись)

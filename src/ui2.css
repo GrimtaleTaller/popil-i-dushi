@@ -1205,3 +1205,9 @@ details.clogd[open]>summary{margin-bottom:8px}
 .gtafx .afp-g em,.hfx .afp-g em,.gtafx .afp-af b,.hfx .afp-af b{color:var(--g)}
 .afp .afp-g em.up{color:var(--green,#56c271)}.afp .afp-g em.dn{color:var(--red,#e5484d)}
 .afp-k.dn{color:var(--red,#e5484d)}
+/* 02.12: журнал за 7 днів — фільтр і дні */
+#p-log .lgf{flex-wrap:wrap;margin-bottom:4px}
+#p-log .lghint{margin:2px 0 6px}
+#p-log .lgday{position:sticky;top:0;z-index:1;margin:10px 0 2px;padding:4px 0;font-size:12px;font-weight:700;color:var(--gold,#e8b64c);background:#14111b}
+#p-log .lgday::first-letter{text-transform:uppercase}
+#p-log .lgmore{width:100%;margin:10px 0}
