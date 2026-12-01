@@ -1194,3 +1194,9 @@ details.clogd[open]>summary{margin-bottom:8px}
 .afp-nx{margin-top:10px}
 .afp-nx .cbar{margin-top:6px}
 .afp .up{color:var(--green,#56c271);font-weight:700}.afp .dn{color:var(--red,#e5484d);font-weight:700}
+/* 01.12: та сама панель у вилупленні (hatchfx) і куванні прадавнього — колір за рідкістю/яйцем (--g); color-mix старі WebView пропускають — лишається рамка вище */
+.hfx .afp{background:#120d16e6;border-color:#ffffff2a}
+.gtafx .afp,.hfx .afp{border-color:color-mix(in srgb,var(--g) 36%,transparent)}
+.gtafx .afp-g em,.hfx .afp-g em,.gtafx .afp-af b,.hfx .afp-af b{color:var(--g)}
+.afp .afp-g em.up{color:var(--green,#56c271)}.afp .afp-g em.dn{color:var(--red,#e5484d)}
+.afp-k.dn{color:var(--red,#e5484d)}
