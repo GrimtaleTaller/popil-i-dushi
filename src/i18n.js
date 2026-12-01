@@ -696,7 +696,7 @@ Object.assign(window.I18N.uk.t,{egg_got:'✓ Куплено — одне яйц�
  ab_chest2:'Сторож скарбів',abd_chest2:'З шансом {v}% зі скрині випадає ще одна річ. Діє завжди, навіть коли активний інший вихованець.',
  pet_guard:'Вартує Загін: бонус і вміння діють завжди, навіть коли активний інший вихованець',pet_prem_only:'не продається',
  guard_line:'Вартує {p}: +{v}% золота й Іскор · Сторож скарбів {c}%',sqv_guard:'{p} вартує — 100% завжди',
- chest2_t:'✨ Сторож скарбів +{n}',log_chest2:'✨ Сторож скарбів: ще {n} зі скринь'});
+ pash_t:'Попільна данина',pash_d:'{p} {s} · +{n} Попелу щодня',pash_take:'Забрати +{n}',pash_done:'Забрано · нова через {t}',pash_got:'Попільна данина: +{n} Попелу',log_pash:'⚱️ Попільна данина: +{n} Попелу',abd_pash:'Щодня приносить +{n} Попелу — 10 за кожну зірку (★5 — 50). Забирай раз на день: день, коли не забрав, згорає. Діє завжди, навіть коли активний інший вихованець.',chest2_t:'✨ Сторож скарбів +{n}',log_chest2:'✨ Сторож скарбів: ще {n} зі скринь'});
 Object.assign(window.I18N.ru.t,{egg_got:'✓ Куплено — одно яйцо на игрока.',egg_over:'Твоя оплата пришла, когда яйца уже закончились. Яйцо не выдано — оплату возвращаем.',egg_l:'Коронное яйцо',shop_i_egg_leg:'👑 Коронное яйцо',
  shop_d_egg_leg:'Таинственное яйцо в золотой оправе. Вылупляется 48 часов. Кто из него появится — узнаешь, когда треснет скорлупа.',
  egg_tag:'Всего {m} штук',egg_left:'Осталось {n} из {m}',egg_sold:'Распродано',egg_sold_h:'Все яйца уже разобрали.',egg_mine:'Яйцо уже твоё — оно ждёт в Инкубаторе: Питомцы → Яйца.',
@@ -705,7 +705,7 @@ Object.assign(window.I18N.ru.t,{egg_got:'✓ Куплено — одно яйц�
  ab_chest2:'Страж сокровищ',abd_chest2:'С шансом {v}% из сундука выпадает ещё одна вещь. Действует всегда, даже когда активен другой питомец.',
  pet_guard:'Охраняет Отряд: бонус и умение действуют всегда, даже когда активен другой питомец',pet_prem_only:'не продаётся',
  guard_line:'Охраняет {p}: +{v}% золота и Искр · Страж сокровищ {c}%',sqv_guard:'{p} охраняет — 100% всегда',
- chest2_t:'✨ Страж сокровищ +{n}',log_chest2:'✨ Страж сокровищ: ещё {n} из сундуков'});
+ pash_t:'Пепельная дань',pash_d:'{p} {s} · +{n} Пепла в день',pash_take:'Забрать +{n}',pash_done:'Забрано · новая через {t}',pash_got:'Пепельная дань: +{n} Пепла',log_pash:'⚱️ Пепельная дань: +{n} Пепла',abd_pash:'Каждый день приносит +{n} Пепла — 10 за каждую звезду (★5 — 50). Забирай раз в день: пропущенный день сгорает. Действует всегда, даже когда активен другой питомец.',chest2_t:'✨ Страж сокровищ +{n}',log_chest2:'✨ Страж сокровищ: ещё {n} из сундуков'});
 Object.assign(window.I18N.en.t,{egg_got:'✓ Purchased — one egg per player.',egg_over:'Your payment arrived after the eggs ran out. No egg was issued — your payment is being refunded.',egg_l:'Crowned Egg',shop_i_egg_leg:'👑 Crowned Egg',
  shop_d_egg_leg:'A mysterious egg in a golden setting. Hatches in 48 hours. Who comes out — you’ll find out when the shell cracks.',
  egg_tag:'Only {m} exist',egg_left:'{n} of {m} left',egg_sold:'Sold out',egg_sold_h:'All eggs are gone.',egg_mine:'The egg is yours — it’s waiting in the Incubator: Pets → Eggs.',
@@ -714,7 +714,7 @@ Object.assign(window.I18N.en.t,{egg_got:'✓ Purchased — one egg per player.',
  ab_chest2:'Treasure Keeper',abd_chest2:'With a {v}% chance a chest drops one more item. Always works, even when another pet is active.',
  pet_guard:'Guards the Squad: its bonus and skill always work, even when another pet is active',pet_prem_only:'not for sale',
  guard_line:'Guarded by {p}: +{v}% gold and Embers · Treasure Keeper {c}%',sqv_guard:'{p} on guard — 100% always',
- chest2_t:'✨ Treasure Keeper +{n}',log_chest2:'✨ Treasure Keeper: {n} more from chests'});
+ pash_t:'Ash Tribute',pash_d:'{p} {s} · +{n} Ash a day',pash_take:'Claim +{n}',pash_done:'Claimed · next in {t}',pash_got:'Ash Tribute: +{n} Ash',log_pash:'⚱️ Ash Tribute: +{n} Ash',abd_pash:'Brings +{n} Ash every day — 10 per star (★5 — 50). Claim once a day: a missed day is lost. Always works, even when another pet is active.',chest2_t:'✨ Treasure Keeper +{n}',log_chest2:'✨ Treasure Keeper: {n} more from chests'});
 // 29.11: новий вид вихованця
 window.I18N.uk.t.pet_cerb='Щеня Цербера';
 window.I18N.ru.t.pet_cerb='Щенок Цербера';
