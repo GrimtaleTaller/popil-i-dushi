@@ -320,7 +320,7 @@ function itemVal(it){const x=V&&V.sc;if(!x)return itemScore(it);return itemScore
 // 01.12 (Влад: гравець скував вічну й не помітив — був лише дрібний тост, зрозумів через пів години): результат кування — на весь екран (astfx.js), як вилуплення Коронного яйця
 const itImg=(it,r)=>`assets/items/${it.slot}${(it.nm||0)%SLOT[it.slot].names.length}_${r}.webp?v=2`;
 // 01.12 (Влад «аналогічно для … предметів тиру 4»): так само кування прадавнього — з легендарних (рідкість 4) у прадавній; k: 'ast' | 'myth'
-function forgeShow(k,o0,r){const M=k==='myth',r0=M?4:5,r1=M?5:6,out=(r&&r.out)||{},F=V.forge||{},it=out.win?findItem(M?(out.item&&out.item.id):o0.id):null;let html,name,sub,btn,onBtn=null;
+function forgeShow(k,o0,r){const M=k==='myth',r0=M?4:5,r1=M?5:6,out=(r&&r.out)||{},F=V.forge||{},it=out.win?findItem(M?(out.item&&out.item.id):o0.id):null;let html,name,sub,btn,onBtn=null,onGo=null;
  if(it){const a=stSr(o0.it),b=stSr(it),f=(k,v)=>k==='crit'?(+v).toFixed(1)+'%':fmt(v),cur=G.eq[it.slot],eq=!!(cur&&cur.id===it.id),v1=Math.round(itemVal(it)),gm=(it.gm||[]).length;
   const rows=Object.keys(STATN).filter(k=>M?b[k]:a[k]||b[k]).map(k=>{const x=a[k]||0,y=b[k]||0;const dc=y-x;if(M)return `<span>${STATN[k]}</span><s></s><i></i><b>${f(k,y)}</b><em></em>`;return `<span>${STATN[k]}</span><s>${f(k,x)}</s><i>→</i><b>${f(k,y)}</b><em${k==='crit'&&Math.abs(dc)>=0.05?` class="${dc>0?'up':'dn'}"`:''}>${k!=='crit'?(x&&y?'×'+(y/x).toFixed(1):''):Math.abs(dc)>=0.05?(dc>0?'+':'−')+Math.abs(dc).toFixed(1):''}</em>`}).join(''); // крит нової речі кидається заново (buildItem) — може й зменшитись, показуємо чесно; прадавній — нова річ (друга характеристика випадкова), тож лише його значення, без «було»
   const oa={};if(!M)for(const[k,v]of o0.it.af||[])oa[k]=v; // прадавній кується заново — його властивості не «було → стало», а нові
@@ -329,9 +329,10 @@ function forgeShow(k,o0,r){const M=k==='myth',r0=M?4:5,r1=M?5:6,out=(r&&r.out)||
   html=`<div class="afp"><div class="afp-tag" style="color:${RAR[r1].c}">${RAR[r1].n} · ${T('lvl',{n:it.il})}${it.sr?' · '+'★'.repeat(it.sr):''}${gm?' · ◆'+gm:''}${eq?' · '+T('ast_on'):''}</div>
 <div class="afp-h">${T(M?'afx_stats_m':'afx_stats')}</div><div class="afp-g">${rows}</div>${afs?`<div class="afp-h">${T('afx_af')}</div><div class="afp-af">${afs}</div>`:''}
 <div class="afp-g afp-pw"><span>${T(M?'afx_ipow_m':'afx_ipow')}</span><s>${fmt(o0.v)}</s><i>→</i><b>${fmt(v1)}</b><em>${o0.v>0?'×'+(v1/o0.v).toFixed(1):''}</em>${eq&&o0.hp?`<span>${T('afx_hpow')}</span><s>${fmt(o0.hp)}</s><i>→</i><b>${fmt(V.hero.power)}</b><em class="${V.hero.power>=o0.hp?'up':'dn'}">${(V.hero.power>=o0.hp?'+':'−')+Math.abs(Math.round((V.hero.power/o0.hp-1)*100))}%</em>`:''}</div>
-${!eq?`<p class="afp-k">${cur?`${T('now_eq')}: <b>${fmt(cv)}</b> · <span class="${dv>=0?'up':'dn'}">${dv>=0?'▲':'▼'} ${fmt(Math.abs(dv))}</span>`:T('afx_slot_empty')}</p>`:''}<p class="afp-k">${M?T('afx_keep_m',{n:o0.n||0}):T('afx_keep')}</p></div>`;
+${!eq?`<p class="afp-k">${cur?`${T('now_eq')}: <b>${fmt(cv)}</b> · <span class="${dv>=0?'up':'dn'}">${dv>=0?'▲':'▼'} ${fmt(Math.abs(dv))}</span>`:T('afx_slot_empty')}</p>`:''}<p class="afp-k">${M?T('afx_keep_m',{n:o0.n||0}):T('afx_keep')}</p>${M?'':`<div class="afp-h">⚒ ${T('rf_title')}</div><p class="afp-k afp-ok">${T('rf_forge')}</p><div class="row"><button class="btn" data-afxgo="rf">⚒ ${T('rf_open')} · ${T('rf_from',{n:fmt(rfCost(it).st)})}</button></div>`}</div>`; // 02.12 (Влад «А»): перековка — прямо з вікна кування
   name=itemName(it);sub=T(M?'myth_win':'ast_win');btn=eq?'✦ '+T('afx_great'):'⚔️ '+T('afx_wear');
   if(!eq)onBtn=()=>act('equip',{id:it.id},r2=>{haptic('light');toast(T('afx_worn',{n:itemName(it)}));gemMoveAsk(r2.out&&r2.out.gm)});
+  if(!M)onGo=g=>{if(g==='rf')setTimeout(()=>reforgeDlg(it.id),80)};
  }else if(M){const nc=Math.min(F.myth.cap,F.myth.base+F.myth.fail*(G.mythFails||0)),xb=+out.burned||0;
   html=`<div class="afp"><p class="afp-k afp-ok">${T('afx_fail_keep_m',{n:F.myth.need||3})}</p><div class="afp-h">${T('afx_burned')}</div><div class="afp-burn">${xb?`<div><span class="afp-ic">${gearArt(o0.it.slot,4,o0.it.nm)}</span><span>${T('afx_extra_leg',{n:xb})}</span></div>`:''}<div><span class="afp-ic">${RIS('cat')}</span><span>${T('cats').replace(/^\S+\s+/,'')} ×1</span></div>${out.souls?`<div><span class="afp-ic">${RIS('souls')}</span><span>${T('souls').replace(/^\S+\s+/,'').replace(/:$/,'')} ×${fmt(out.souls)}</span></div>`:''}</div>
 <div class="afp-nx"><div class="chrow"><span>${T('afx_next')}</span><b>${fmtN(nc)}%</b></div><div class="cbar"><i style="width:${Math.min(100,nc)}%"></i></div></div><p class="afp-k">${T('afx_next_m',{n:F.myth.fail,e:F.myth.extra})}</p></div>`;
@@ -341,8 +342,8 @@ ${!eq?`<p class="afp-k">${cur?`${T('now_eq')}: <b>${fmt(cv)}</b> · <span class=
 <div class="afp-nx"><div class="chrow"><span>${T('afx_next')}</span><b>${fmtN(nc)}%</b></div><div class="cbar"><i style="width:${Math.min(100,nc)}%"></i></div></div><p class="afp-k">${T('afx_scr_left',{n:G.scroll||0})}</p></div>`;
   name=T('afx_fail_t');sub=T('afx_fail_s',{c:fmtN(out.chance||0)});btn=T('ok');
  }
- if(window.astFx)window.astFx({win:!!it,from:itImg(o0.it,r0),to:it?itImg(it,r1):'',c0:RAR[r0].c,glow:RAR[r1].c,name,sub,html,btn,onBtn,skip:T('hfx_skip'),close:T('m_close'),haptic});
- else modal(`<div class="big">${gearIc(it||o0.it,1)}</div><h3 style="color:${it?RAR[r1].c:'var(--red)'}">${name}</h3><p class="hint">${sub}</p>${html}`,btn,onBtn); // запасний шлях, якщо astfx.js не завантажився
+ if(window.astFx)window.astFx({win:!!it,from:itImg(o0.it,r0),to:it?itImg(it,r1):'',c0:RAR[r0].c,glow:RAR[r1].c,name,sub,html,btn,onBtn,skip:T('hfx_skip'),close:T('m_close'),haptic,onGo});
+ else modal(`<div class="big">${gearIc(it||o0.it,1)}</div><h3 style="color:${it?RAR[r1].c:'var(--red)'}">${name}</h3><p class="hint">${sub}</p>${html}`,btn,onBtn,()=>document.querySelectorAll('#mbox [data-afxgo]').forEach(b=>b.onclick=()=>{queue.shift();showModal();onGo&&onGo(b.dataset.afxgo)})); // запасний шлях, якщо astfx.js не завантажився
 }
 const astShow=(o0,r)=>forgeShow('ast',o0,r);
 // 01.12 (Влад «А» після макетів): еволюція вихованця — нова форма й картинка на весь екран (astfx.js; false — немає модуля, тоді тост)
@@ -481,6 +482,7 @@ function refineDlg(id){const it=findItem(id);if(!it)return;const R0=V.refine||{}
  else if(it.il>=R.cap)body=`<p class="hint">${T('ref_cap_t',{n:R.cap})}</p>`;
  else{const c=refCost(it),k=1.16,cur=stSr(it),nx={...cur};for(const s of ['atk','hp','def'])if(cur[s])nx[s]=Math.round(cur[s]*k);
   body=`<p>${T('ref_txt',{n:R.cap})}</p><div class="st">${statLine(nx,cur)}</div><p><b>${T('lvl',{n:it.il})} → ${it.il+1}</b> · 💰${fmt(c.gold)} · 🔩${fmt(c.shards)}</p><p class="hint">${T('ref_have',{g:fmt(G.gold),s:fmt(G.shards)})}</p><div class="row"><button class="btn" id="rfMax">${T('ref_max')}</button></div>`}
+ if(it.r===6){const pd=rfPend(it);body+=`<div class="card ipanel"><h4>⚒ ${T('rf_title')}</h4><p class="hint">${T(pd?'rf_pend':'rf_txt')}</p><div class="row"><button class="btn${pd?' pri':''}" id="rfgOpen">⚒ ${pd?T('rf_see'):T('rf_open')+' · '+T('rf_from',{n:fmt(rfCost(it).st)})}</button></div></div>`} // 02.12 (Влад «А/А/А»): перековка вічної за Іскри
  // властивості й зірки (05.11): легендарна й краще
  if(A&&A.n[it.r]){const rc=afCost(it),rr={gold:rc.gold*A.reroll.cost,shards:rc.shards*A.reroll.cost},sc={gold:rc.gold*A.star.cost,shards:rc.shards*A.star.cost},can=c=>G.gold>=c.gold&&G.shards>=c.shards,dup=starDup(it),sr=it.sr||0;shown.rr=rr.gold;shown.sc=sc.gold;shown.dup=dup&&dup.id;
   body+=`<div class="card ipanel"><h4>✦ ${T('af_title')}</h4>`+(it.af||[]).map((a,i)=>`<div class="afrow"><span>${afTxt(a)}</span><button class="btn mini" data-rr="${i}" ${can(rr)?'':'disabled'}>🎲 ${T('af_reroll')}</button></div>`).join('')+`<p class="hint">${T('af_cost',{g:fmt(rr.gold),s:fmt(rr.shards)})}</p></div>`;
@@ -488,13 +490,46 @@ function refineDlg(id){const it=findItem(id);if(!it)return;const R0=V.refine||{}
  if(it.sr||it.rr)body+=`<div class="row"><button class="btn" id="upRst">♻️ ${T('rst_btn')}</button></div><p class="hint">${T('rst_why')}</p>`; // 29.11 (Влад)
  const re=()=>setTimeout(()=>refineDlg(id),60);
  const isEq=G.eq[it.slot]&&G.eq[it.slot].id===it.id; // 14.11 (прохання Хасана): зняти річ у сумку без заміни
- modal(`<div class="big">${gearIc(it,1)}</div><h3 style="color:${RAR[it.r].c}">${itemName(it)} ${starsOf(it)}</h3>${isEq?`<div class="row" style="margin:-2px 0 8px"><button class="btn" id="rfOff">⬇️ ${T('unequip_btn')}</button></div>`:''}${body}`,refOk(it)?'⬆️ '+T('ref_btn')+' +1':null,()=>{if(refOk(it))act('refine',{id:it.id,n:1},r=>{haptic('light');toast(T('ref_done',{n:r.out.il}))})},()=>{{const o=$('rfOff');if(o)o.onclick=()=>{queue.shift();showModal();act('unequip',{slot:it.slot},()=>{haptic('light');toast(T('unequipped'))})}}const b=$('rfMax');if(b)b.onclick=()=>{queue.shift();showModal();refMaxAsk(it)};{const u=$('upRst');if(u)u.onclick=()=>{queue.shift();showModal();upgResetDlg(it.id,re)}}
+ modal(`<div class="big">${gearIc(it,1)}</div><h3 style="color:${RAR[it.r].c}">${itemName(it)} ${starsOf(it)}</h3>${isEq?`<div class="row" style="margin:-2px 0 8px"><button class="btn" id="rfOff">⬇️ ${T('unequip_btn')}</button></div>`:''}${body}`,refOk(it)?'⬆️ '+T('ref_btn')+' +1':null,()=>{if(refOk(it))act('refine',{id:it.id,n:1},r=>{haptic('light');toast(T('ref_done',{n:r.out.il}))})},()=>{{const o=$('rfOff');if(o)o.onclick=()=>{queue.shift();showModal();act('unequip',{slot:it.slot},()=>{haptic('light');toast(T('unequipped'))})}}const b=$('rfMax');if(b)b.onclick=()=>{queue.shift();showModal();refMaxAsk(it)};{const u=$('upRst');if(u)u.onclick=()=>{queue.shift();showModal();upgResetDlg(it.id,re)}}{const o=$('rfgOpen');if(o)o.onclick=()=>{queue.shift();showModal();reforgeDlg(it.id)}}
   document.querySelectorAll('#mbox [data-rr]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rr;queue.shift();showModal();act('reroll',{id:it.id,i,max:shown.rr},r=>{haptic('light');toast(T('af_rolled',{a:afTxt(r.out.old),b:afTxt(r.out.now)}));re()})});
   document.querySelectorAll('#mbox .dupc').forEach(c=>c.onclick=()=>{document.querySelectorAll('#mbox .dupc').forEach(x=>x.classList.toggle('on',x===c))});
   const st=$('stUp');if(st)st.onclick=()=>{const sel=document.querySelector('#mbox .dupc.on'),sid=sel?+sel.dataset.dup:shown.dup,sx=starDups(it).find(x=>x.id===sid),gain=1+Math.floor(((sx&&sx.sr)||0)/2),lost=Math.max(0,(it.sr||0)+gain-A.star.max);
    const go=()=>act('star',{id:it.id,src:sid,max:shown.sc},r=>{haptic('heavy');toast(T('star_done',{n:r.out.sr}));re()});
    queue.shift();showModal();if(lost>0)modal(`<div class="big">★</div><p>${T('star_burn',{n:lost})}</p>`,T('star_btn'),go,null,'starburn');else go()}},'item'); // 21.11: зайві зірки донора понад ★5 згорають — питаємо
 }
+
+// 02.12 (Влад «А/А/А»; скарги «вічна 75 слабша за 74»): перековка вічної за Іскри. 🎲 Розкид і крит — сервер дає пропозицію (G.rfp), гравець бачить «було → стане»
+// і сам лишає нове чи повертає старе; 🔁 друга характеристика — на вибір, величина переходить на шкалу нового типу; ✦ властивості — 🎲 тут же, як у вікні речі.
+// Ціна — від рівня речі: ½ і 2× Іскор кування вічної, ×1,5 / ×2 за кожну наступну на цій речі (сервер — reforgeCost); ринок для перекованих відкритий
+const RF_MAIN={weapon:['atk'],helmet:['hp'],armor:['hp','def'],boots:['def'],ring:['atk','crit'],amulet:['atk','hp']},RF_EB={atk:3,hp:14,def:2};
+const rfSecKeys=s=>['atk','hp','def'].filter(k=>!(RF_MAIN[s]||[]).includes(k)),rfSecOf=it=>rfSecKeys(it.slot).find(k=>(it.st[k]||0)>0),rfPend=it=>!!(G.rfp&&it&&G.rfp.id===it.id);
+function rfCost(it){const R=(V.afx&&V.afx.rf)||{st:.5,stG:1.5,sec:2,secG:2,nMax:40},a=Math.round(400+it.il*12),n=x=>Math.min(R.nMax||40,Math.max(0,Math.floor(+x||0)));return{st:Math.round(a*R.st*Math.pow(R.stG,n(it.rfs))),sec:Math.round(a*R.sec*Math.pow(R.secG,n(it.rfx)))}}
+function rfSecSt(it,to){const cur=rfSecOf(it),o={...it.st};if(!cur||cur===to)return o;const v=(o[cur]||0)/RF_EB[cur];delete o[cur];o[to]=Math.max(1,Math.round(v*RF_EB[to]));return o}
+function rfRows(it,st){const a=stSr(it),b=stSr({...it,st}),f=(k,v)=>k==='crit'?(+v).toFixed(1)+'%':fmt(v),v0=Math.round(itemVal(it)),v1=Math.round(itemVal({...it,st})),dv=v1-v0;
+ const rows=Object.keys(STATN).filter(k=>a[k]||b[k]).map(k=>{const x=a[k]||0,y=b[k]||0,d=y-x,ch=k==='crit'?Math.abs(d)>=0.05:d!==0;
+  return `<span>${STATN[k]}</span><s>${x?f(k,x):'—'}</s><i>→</i><b>${y?f(k,y):'—'}</b><em class="${ch?(d>0?'up':'dn'):''}">${ch&&x&&y?(d>0?'+':'−')+(k==='crit'?Math.abs(d).toFixed(1):Math.abs(Math.round((y/x-1)*100))+'%'):''}</em>`}).join('');
+ return {dv,html:`<div class="afp-g">${rows}</div><div class="afp-g afp-pw"><span>${T('afx_ipow')}</span><s>${fmt(v0)}</s><i>→</i><b>${fmt(v1)}</b><em class="${dv>0?'up':dv<0?'dn':''}">${dv?(dv>0?'+':'−')+Math.abs(Math.round((v1/Math.max(1,v0)-1)*1000)/10)+'%':''}</em></div>`}}
+function reforgeDlg(id){const it=findItem(id);if(!it||it.r!==6)return;const re=()=>setTimeout(()=>reforgeDlg(id),60),c=rfCost(it),A=V.afx;
+ const head=`<div class="big">${gearIc(it,1)}</div><h3 style="color:${RAR[6].c}">${itemName(it)} ${starsOf(it)}</h3><p class="hint rfg-have">${T('lvl',{n:it.il})} · 🔥${fmt(G.souls||0)}</p>`;
+ if(rfPend(it)){const r=rfRows(it,G.rfp.st);
+  modal(`${head}<div class="afp rfg-p"><div class="afp-h" style="margin-top:0">🎲 ${T('rf_new')}</div>${r.html}<p class="afp-k${r.dv<0?' dn':''}">${T(r.dv>=0?'rf_better':'rf_worse')}</p></div><div class="row"><button class="btn" id="rfgBack">↩️ ${T('rf_back')}</button></div><p class="hint">${T('rf_later')}</p>`,
+   '✅ '+T('rf_keep'),()=>{act('reforgeKeep',{id:it.id,keep:1},()=>{haptic('heavy');toast(T('rf_kept'));re()})},
+   ()=>{const b=$('rfgBack');if(b)b.onclick=()=>{queue.shift();showModal();act('reforgeKeep',{id:it.id,keep:0},()=>{haptic('light');toast(T('rf_backed'));re()})}},'rfg');return}
+ const cur=rfSecOf(it),alt=rfSecKeys(it.slot).filter(k=>k!==cur),oth=G.rfp&&G.rfp.id!==it.id&&findItem(G.rfp.id),v0=Math.round(itemVal(it));let rr=null;
+ let h=`${head}<div class="afp rfg-p"><div class="st">${statLine(stSr(it))}</div><p class="afp-k">${T('afx_ipow')}: <b>${fmt(v0)}</b></p></div>`;
+ if(oth)h+=`<div class="row"><button class="btn" id="rfgOth">⚠️ ${T('rf_other',{n:itemName(oth)})}</button></div>`;
+ h+=`<div class="card ipanel"><h4>🎲 ${T('rf_st_h')}</h4><p class="hint">${T('rf_st_t')}</p><div class="row"><button class="btn pri" id="rfgSt" ${G.souls>=c.st?'':'disabled'}>🎲 ${T('rf_go')} · 🔥${fmt(c.st)}</button></div>${G.souls<c.st?`<p class="hint" style="color:var(--red,#e66)">${ERR.no_souls||T('err',{e:'no_souls'})}</p>`:''}<p class="hint">${T('rf_st_n')}</p></div>`;
+ h+=`<div class="card ipanel"><h4>🔁 ${T('rf_sec_h')}</h4>`+(!cur?'':alt.length?`<p class="hint">${T('rf_sec_t',{s:STATN[cur]})}</p><div class="row">${alt.map(k=>`<button class="btn" data-rfgsec="${k}" ${G.souls>=c.sec?'':'disabled'}>→ ${STATN[k]} · 🔥${fmt(c.sec)}</button>`).join('')}</div><p class="hint">${T('rf_sec_n')}</p>`:`<p class="hint">${T('rf_sec_one',{s:STATN[cur]})}</p>`)+`</div>`;
+ if(A&&A.n[6]&&it.af&&it.af.length){const rc=afCost(it),can=G.gold>=rc.gold*A.reroll.cost&&G.shards>=rc.shards*A.reroll.cost;rr={gold:rc.gold*A.reroll.cost,shards:rc.shards*A.reroll.cost};
+  h+=`<div class="card ipanel"><h4>✦ ${T('af_title')}</h4>`+it.af.map((a,i)=>`<div class="afrow"><span>${afTxt(a)}</span><button class="btn mini" data-rfgaf="${i}" ${can?'':'disabled'}>🎲 ${T('af_reroll')}</button></div>`).join('')+`<p class="hint">${T('af_cost',{g:fmt(rr.gold),s:fmt(rr.shards)})}</p><p class="hint">${T('rf_af_mk')}</p></div>`}
+ h+=`<p class="hint">${T('rf_mk')}</p>`;
+ modal(h,null,null,()=>{const s=$('rfgSt');if(s)s.onclick=()=>{queue.shift();showModal();act('reforge',{id:it.id,max:c.st},()=>{haptic('heavy');re()})};
+  const o=$('rfgOth');if(o)o.onclick=()=>{queue.shift();showModal();reforgeDlg(G.rfp.id)};
+  document.querySelectorAll('#mbox [data-rfgsec]').forEach(b=>b.onclick=()=>{const to=b.dataset.rfgsec;queue.shift();showModal();rfSecAsk(it,to,c.sec,re)});
+  document.querySelectorAll('#mbox [data-rfgaf]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rfgaf;queue.shift();showModal();act('reroll',{id:it.id,i,max:rr.gold},r=>{haptic('light');toast(T('af_rolled',{a:afTxt(r.out.old),b:afTxt(r.out.now)}));re()})})},'rfg')}
+function rfSecAsk(it,to,cost,re){const cur=rfSecOf(it),r=rfRows(it,rfSecSt(it,to));
+ modal(`<div class="big">🔁</div><h3>${T('rf_sec_q',{a:STATN[cur],b:STATN[to]})}</h3><div class="afp rfg-p">${r.html}</div><p class="hint">${T('rf_sec_warn')}</p>`,'🔁 '+T('rf_sec_go')+' · 🔥'+fmt(cost),
+  ()=>{if((G.souls||0)<cost){toast(ERR.no_souls||T('err',{e:'no_souls'}));return false}act('reforgeSec',{id:it.id,to,max:cost},()=>{haptic('heavy');toast(T('rf_sec_done',{a:STATN[cur],b:STATN[to]}));re()})},null,'rfgs')}
 
 // 29.11 (Влад: «кнопку, щоб скинути зірки й перекидання, і після цього можна виставляти на ринок»)
 // зірки зникають; перекинуті властивості повертаються до початкових (it.a0; у речей, перекинутих до 29.11, — нові випадкові). Ціна — V.afx.rst (зараз 0, сервер — resetCost)
@@ -1134,9 +1169,10 @@ const LOGT={
  myth:a=>a[0]?`<span style="color:${RAR[5].c}">${T('log_myth_ok',{s:SLOT[a[1]].n})}</span>`:T('log_myth_fail',{c:a[2]})
 };
 LOGT.upgrst=a=>T('lg_upgrst',{s:SLOT[a[0]]?SLOT[a[0]].n:a[0]}); // 29.11: скинуто зірки й перекидання
+LOGT.reforge=a=>`<span style="color:${RAR[6].c}">${T(a[1]===2?'lg_rf2':a[1]?'lg_rf1':'lg_rf0',{s:SLOT[a[0]]?SLOT[a[0]].n:a[0],k:STATN[a[2]]||a[2]||''})}</span>`; // 02.12: перековка вічної (0 — нова пропозиція, 1 — лишено нове, 2 — друга характеристика)
 // 02.12 (Влад: «щоб у журналі були дії по фільтру, як у клані, і більше ніж 12 годин… найкраще для гравців»): журнал за 7 днів із сервера (logGet, таблиця player_log),
 // фільтр-чипи, дні з заголовками «Сьогодні / Вчора / дата», «Показати ще» по 100; поки вантажиться — останні записи зі збереження
-const LGF={fight:['boss','bossDeath','bossTimeout','wb','sco','arena','dng','gate','swamp'],loot:['loot','bagfull','offline','lvl','start','scroll','chest2'],forge:['refine','star','ench','astral','myth','dis','upgrst'],pet:['pet','petEvo','pcraft','adEgg'],trade:['mp','mpAuto','igive','igot','skin','skinAsh','skinBuy'],rew:['daily','reward','relic','pass','passAuto','dqAll','bio','ad','adTask','adTaskDup','card','sub','subLost','ptn','ach']};
+const LGF={fight:['boss','bossDeath','bossTimeout','wb','sco','arena','dng','gate','swamp'],loot:['loot','bagfull','offline','lvl','start','scroll','chest2'],forge:['refine','star','ench','astral','myth','dis','upgrst','reforge'],pet:['pet','petEvo','pcraft','adEgg'],trade:['mp','mpAuto','igive','igot','skin','skinAsh','skinBuy'],rew:['daily','reward','relic','pass','passAuto','dqAll','bio','ad','adTask','adTaskDup','card','sub','subLost','ptn','ach']};
 let lgF='all',lgRows=null,lgMore=false,lgBusy=false,lgAt=0,lgErr=0;
 const lgOk=e=>lgF==='all'||(LGF[lgF]||[]).includes(e.k);
 function lgLoad(more){if(lgBusy)return;lgBusy=true;const f=lgF,ks=f==='all'?[]:LGF[f],before=more&&lgRows&&lgRows.length?lgRows[lgRows.length-1].t:0;
@@ -2529,7 +2565,7 @@ function renderWb(){
 }
 (function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,D.err)}catch(e){}try{dirty.wboss=1;dirty.log=1;flush()}catch(e){}},go=(r)=>{const s=document.createElement('script');s.src='src/cerfx.js?v=5'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11: модуль і тексти Цербера вантажимо звідси, без рядка в index.html (критик: нічні злиття губили рядок)
 (function(){const s=document.createElement('script');s.src='src/hatchfx.js?v=3';s.async=true;document.head.appendChild(s)})();
-(function(){const s=document.createElement('script');s.src='src/astfx.js?v=4';s.async=true;document.head.appendChild(s)})(); // 01.12 (Влад): кування вічної на весь екран — модуль вантажимо так само, як hatchfx // 29.11 (Влад): анімація вилуплення преміум-яйця — модуль вантажимо звідси, без рядка в index.html (як cerfx/scfx)
+(function(){const s=document.createElement('script');s.src='src/astfx.js?v=5';s.async=true;document.head.appendChild(s)})(); // 01.12 (Влад): кування вічної на весь екран — модуль вантажимо так само, як hatchfx // 29.11 (Влад): анімація вилуплення преміум-яйця — модуль вантажимо звідси, без рядка в index.html (як cerfx/scfx)
 (function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err&&D.err.cyc_off)ERR.cyc_off=D.err.cyc_off}catch(e){}try{scOn();dirty.clan=1;dirty.log=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/scfx.js?v=2'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11 (Влад): Піщаний скорпіон — модуль і тексти вантажимо звідси, без рядка в index.html
 let cerLv=0;const cerLvOf=W=>{const C=W.cer;if(!cerLv||cerLv<C.min||cerLv>C.max)cerLv=C.lv;return cerLv}; // 29.11: обраний рівень лютості (за замовчуванням — останній з сервера)
 let wbCdT=0;const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1e3));return Math.floor(ms/60)+':'+String(ms%60).padStart(2,'0')};

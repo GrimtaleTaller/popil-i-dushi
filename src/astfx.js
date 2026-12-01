@@ -5,7 +5,7 @@
 // window.astFx(o): o.from — картинка прадавньої речі, o.to — вічної (assets/items/<слот><n>_5|6.webp);
 // o.win — вдалося чи ні; o.name, o.sub — підписи; o.html — панель характеристик (готовий HTML з game.js);
 // o.btn — текст кнопки, o.onBtn() — дія кнопки (напр. «Надіти»; без неї кнопка просто закриває);
-// o.skip — «тапни, щоб пропустити»; o.close — підпис ✕; o.haptic(kind); o.onDone() — після закриття.
+// o.skip — «тапни, щоб пропустити»; o.close — підпис ✕; o.haptic(kind); o.onDone() — після закриття; o.onGo(g) — кнопка панелі з data-afxgo="g" (02.12).
 // o.c0 — колір рідкості, з якої кують (01.12: кування прадавнього — легендарний → прадавній; без нього — прадавній → вічний).
 // Тап під час анімації — одразу до результату. Закривається ✕, кнопкою або тапом поза панеллю. Анімуються лише transform і opacity.
 (function () {
@@ -130,6 +130,8 @@ ${win ? `<div class="it b"><img src="${esc(o.to)}" alt=""><img class="wh" src="$
     const close = () => { if (!W.isConnected) return; W.remove(); T.forEach(clearTimeout); o.onDone && o.onDone(); };
     q(".cap .go").onclick = (e) => { e.stopPropagation(); close(); if (o.onBtn) o.onBtn(); };
     q(".x").onclick = (e) => { e.stopPropagation(); close(); };
+    // 02.12: кнопки в панелі з data-afxgo (напр. «⚒ Перекувати») — закрити вікно й передати вибір у гру (o.onGo)
+    qa("[data-afxgo]").forEach((b) => { b.onclick = (e) => { e.stopPropagation(); if (!shown) { reveal(true); return; } close(); if (o.onGo) o.onGo(b.dataset.afxgo); }; });
     // правило гри: вікно закривається ✕ і тапом поза панеллю (0,4 с запасу, щоб тап «пропустити» не закрив одразу)
     W.addEventListener("click", (e) => {
       if (!shown) { reveal(true); return; }

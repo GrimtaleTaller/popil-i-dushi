@@ -1211,3 +1211,7 @@ details.clogd[open]>summary{margin-bottom:8px}
 #p-log .lgday{position:sticky;top:0;z-index:1;margin:10px 0 2px;padding:4px 0;font-size:12px;font-weight:700;color:var(--gold,#e8b64c);background:#14111b}
 #p-log .lgday::first-letter{text-transform:uppercase}
 #p-log .lgmore{width:100%;margin:10px 0}
+/* 02.12: перековка вічної — панель «зараз / було → стане» у звичайному вікні */
+.afp.rfg-p{margin:2px 0 10px}
+.afp.rfg-p .st{margin:0;font-size:14px;line-height:1.5}
+.rfg-have{margin-top:-4px}
