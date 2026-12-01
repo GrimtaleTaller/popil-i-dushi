@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340" width="340" height="340">
+<!-- 01.12: звичайне яйце вихованця для анімації вилуплення (кодом, без кредитів; стиль — як у Коронного: контур і світла облямівка) -->
+<defs>
+<radialGradient id="b" cx="40%" cy="34%" r="72%"><stop offset="0" stop-color="#fbf3df"/><stop offset=".45" stop-color="#e6d3ab"/><stop offset=".8" stop-color="#b8996a"/><stop offset="1" stop-color="#7d6243"/></radialGradient>
+<clipPath id="e"><path d="M170 34C232 34 270 150 270 214C270 279 225 320 170 320C115 320 70 279 70 214C70 150 108 34 170 34Z"/></clipPath>
+</defs>
+<path d="M170 34C232 34 270 150 270 214C270 279 225 320 170 320C115 320 70 279 70 214C70 150 108 34 170 34Z" fill="none" stroke="#f4ead6" stroke-width="22" stroke-linejoin="round" opacity=".9"/>
+<path d="M170 34C232 34 270 150 270 214C270 279 225 320 170 320C115 320 70 279 70 214C70 150 108 34 170 34Z" fill="url(#b)"/>
+<g clip-path="url(#e)">
+<g fill="#6b4a2b" opacity=".78">
+<ellipse cx="128" cy="118" rx="13" ry="9" transform="rotate(-20 128 118)"/><ellipse cx="205" cy="96" rx="8" ry="6"/><ellipse cx="226" cy="168" rx="15" ry="10" transform="rotate(25 226 168)"/>
+<ellipse cx="112" cy="206" rx="11" ry="8" transform="rotate(10 112 206)"/><ellipse cx="170" cy="182" rx="7" ry="5"/><ellipse cx="196" cy="250" rx="14" ry="9" transform="rotate(-15 196 250)"/>
+<ellipse cx="134" cy="276" rx="9" ry="6"/><ellipse cx="245" cy="236" rx="7" ry="5"/><ellipse cx="96" cy="160" rx="6" ry="4"/><ellipse cx="160" cy="70" rx="6" ry="4"/>
+</g>
+<g fill="#8c6a45" opacity=".45"><circle cx="150" cy="145" r="4"/><circle cx="214" cy="212" r="5"/><circle cx="118" cy="244" r="4"/><circle cx="238" cy="120" r="3"/><circle cx="180" cy="296" r="4"/></g>
+<path d="M70 214C70 279 115 320 170 320C225 320 270 279 270 214C258 268 220 300 170 300C120 300 82 268 70 214Z" fill="#5a3f26" opacity=".35"/>
+<ellipse cx="132" cy="104" rx="26" ry="44" transform="rotate(24 132 104)" fill="#fff" opacity=".55"/>
+<ellipse cx="122" cy="88" rx="8" ry="14" transform="rotate(24 122 88)" fill="#fff" opacity=".8"/>
+</g>
+<path d="M170 34C232 34 270 150 270 214C270 279 225 320 170 320C115 320 70 279 70 214C70 150 108 34 170 34Z" fill="none" stroke="#2a1c12" stroke-width="7" stroke-linejoin="round"/>
+</svg>

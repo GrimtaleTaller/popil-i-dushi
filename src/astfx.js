@@ -6,6 +6,7 @@
 // o.win — вдалося чи ні; o.name, o.sub — підписи; o.html — панель характеристик (готовий HTML з game.js);
 // o.btn — текст кнопки, o.onBtn() — дія кнопки (напр. «Надіти»; без неї кнопка просто закриває);
 // o.skip — «тапни, щоб пропустити»; o.close — підпис ✕; o.haptic(kind); o.onDone() — після закриття.
+// o.c0 — колір рідкості, з якої кують (01.12: кування прадавнього — легендарний → прадавній; без нього — прадавній → вічний).
 // Тап під час анімації — одразу до результату. Закривається ✕, кнопкою або тапом поза панеллю. Анімуються лише transform і opacity.
 (function () {
   const CSS = `.gtafx{position:fixed;inset:0;z-index:9100;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;--S:min(56vw,32vh,230px);--top:max(18px,calc(env(safe-area-inset-top) + 12px))}
@@ -43,7 +44,7 @@
 .gtafx .cap .pn{margin:12px auto 0;max-width:420px;text-align:left}
 .gtafx .cap .bt{position:sticky;bottom:0;padding:14px 0 4px;background:linear-gradient(#06090b00,#06090b 38%)}
 .gtafx.fail .cap .bt{background:linear-gradient(#0b070800,#0b0708 38%)}
-.gtafx .cap button.go{display:block;margin:0 auto;min-width:210px;min-height:46px;padding:12px 22px;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:16px;color:#08201f;background:linear-gradient(180deg,#b9fbf6,var(--g));box-shadow:0 0 18px var(--g);cursor:pointer}
+.gtafx .cap button.go{display:block;margin:0 auto;min-width:210px;min-height:46px;padding:12px 22px;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:16px;color:#14090b;background:linear-gradient(180deg,#fff6f0,var(--g));box-shadow:0 0 18px var(--g);cursor:pointer}
 .gtafx.fail .cap button.go{color:#1b1206;background:linear-gradient(180deg,#ffe7a0,#e7b54a);box-shadow:0 0 14px #e7b54a88}
 .gtafx .x{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));width:34px;height:34px;border:0;border-radius:50%;background:#b3262b;color:#fff;font:800 16px/34px system-ui,sans-serif;padding:0;box-shadow:0 2px 8px #0008;opacity:0;pointer-events:none;z-index:2}
 .gtafx .x.on{pointer-events:auto;animation:afxIn .3s forwards}
@@ -75,7 +76,9 @@
     const W = document.createElement("div");
     W.className = "gtafx " + (win ? "win" : "fail");
     W.style.setProperty("--g", o.glow || "#3fd0d4"); // колір вічної
-    W.style.setProperty("--c", "#e8455a"); // спершу — колір прадавньої; з ударами переходить у вічну
+    const c0 = o.c0 || "#e8455a", c1 = o.glow || "#3fd0d4";
+    const mix = (t) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const a = h(c0), b = h(c1); return "#" + a.map((v, i) => Math.round(v + (b[i] - v) * t).toString(16).padStart(2, "0")).join(""); };
+    W.style.setProperty("--c", c0); // спершу — колір рідкості, з якої кують; з ударами переходить у нову
     const sparks = (n, up) => { let h = ""; for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 130; h += `<i class="sp" style="--dx:${Math.cos(a) * d | 0}px;--dy:${(up ? Math.sin(a) * d : Math.abs(Math.sin(a)) * d * 0.7 + 50) | 0}px;--s:${(0.6 + Math.random() * 0.8).toFixed(2)}"></i>`; } return h; };
     const esc = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
     W.innerHTML = `<div class="dim"></div><div class="st"><div class="ring"><i></i><i></i></div><div class="rays"></div><div class="halo"></div><div class="prays"></div><div class="smk"></div>
@@ -119,9 +122,9 @@ ${win ? `<div class="it b"><img src="${esc(o.to)}" alt=""><img class="wh" src="$
       q(".x").classList.add("on"); tShown = Date.now();
     }
     // хронологія: поява → 3 удари (колір переходить з прадавньої у вічну) → дрижання й світло → вічна (або тріщини)
-    at(750, () => { hit(0, "light"); W.style.setProperty("--c", "#c86a8f"); glow(halo, 0.3, 0.85, 0.5); });
-    at(1400, () => { hit(1, "light"); W.style.setProperty("--c", "#8a9cc4"); glow(halo, 0.5, 1, 0.5); glow(rays, 0.25, 1, 0.5); rays.style.animation += ", afxSpin 10s linear infinite"; });
-    at(2050, () => { hit(2, "medium"); W.style.setProperty("--c", "#5cc6d0"); glow(halo, 0.7, 1.15, 0.5); glow(rays, 0.4, 1, 0.5); rays.style.animation += ", afxSpin 10s linear infinite"; });
+    at(750, () => { hit(0, "light"); W.style.setProperty("--c", mix(0.3)); glow(halo, 0.3, 0.85, 0.5); });
+    at(1400, () => { hit(1, "light"); W.style.setProperty("--c", mix(0.6)); glow(halo, 0.5, 1, 0.5); glow(rays, 0.25, 1, 0.5); rays.style.animation += ", afxSpin 10s linear infinite"; });
+    at(2050, () => { hit(2, "medium"); W.style.setProperty("--c", mix(0.88)); glow(halo, 0.7, 1.15, 0.5); glow(rays, 0.4, 1, 0.5); rays.style.animation += ", afxSpin 10s linear infinite"; });
     at(2650, () => { an(wb, "afxBuzz .07s linear infinite alternate"); hp("medium"); glow(lit, 0.85, 1, 0.5); glow(halo, 1, 1.3, 0.5); });
     at(3250, () => reveal(false));
     const close = () => { if (!W.isConnected) return; W.remove(); T.forEach(clearTimeout); o.onDone && o.onDone(); };
