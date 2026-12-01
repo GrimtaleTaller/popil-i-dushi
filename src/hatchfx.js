@@ -98,7 +98,7 @@ ${sh}${sp}<div class="pet"><img src="${esc(o.pet)}" alt=""><img class="wh" src="
     const at = (ms, f) => T.push(setTimeout(f, ms));
     const an = (el, v) => { el.style.animation = "none"; void el.offsetWidth; el.style.animation = v; };
     const glow = (el, o2, k, dur) => { el.style.setProperty("--o", o2); el.style.setProperty("--k", k); an(el, `hfxGlow ${dur}s ease-out forwards`); };
-    let shown = false, tShown = 0;
+    let shown = false, tShown = 0; // 01.12: performance.now, не Date.now — гра підправляє Date.now під час сервера (SKEW), і стрибок часу не має блокувати закриття
     function reveal(fast) {
       if (shown) return; shown = true;
       T.forEach(clearTimeout); T.length = 0;
@@ -119,7 +119,7 @@ ${sh}${sp}<div class="pet"><img src="${esc(o.pet)}" alt=""><img class="wh" src="
       an(q(".cap"), `hfxCap .45s ${fast ? 0.1 : 1}s ease-out forwards`); q(".cap").classList.add("on");
       if (o.html) W.classList.add("up");
       const sk = q(".skip"); if (sk) sk.remove();
-      q(".x").classList.add("on"); tShown = Date.now();
+      q(".x").classList.add("on"); tShown = performance.now();
     }
     // хронологія: поява → 3 похитування з тріщинами → дрижання й світло → розкол
     at(700, () => { an(wb, "hfxW1 .45s ease-in-out"); hp("light"); glow(halo, 0.25, 0.8, 0.5); });
@@ -134,7 +134,7 @@ ${sh}${sp}<div class="pet"><img src="${esc(o.pet)}" alt=""><img class="wh" src="
       if (!shown) { reveal(true); return; }
       const btn = e.target.closest(".cap button");
       if (btn) { close(); if (o.onBtn) o.onBtn(); return; }
-      if (e.target.closest(".x") || (Date.now() - tShown > 400 && !(o.html && e.target.closest(".pn, .n, .s, .bt")))) close();
+      if (e.target.closest(".x") || (performance.now() - tShown > 400 && !(o.html && e.target.closest(".pn, .n, .s, .bt")))) close();
     });
     return W;
   };

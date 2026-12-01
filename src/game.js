@@ -345,6 +345,23 @@ ${!eq?`<p class="afp-k">${cur?`${T('now_eq')}: <b>${fmt(cv)}</b> · <span class=
  else modal(`<div class="big">${gearIc(it||o0.it,1)}</div><h3 style="color:${it?RAR[r1].c:'var(--red)'}">${name}</h3><p class="hint">${sub}</p>${html}`,btn,onBtn); // запасний шлях, якщо astfx.js не завантажився
 }
 const astShow=(o0,r)=>forgeShow('ast',o0,r);
+// 01.12 (Влад «А» після макетів): еволюція вихованця — нова форма й картинка на весь екран (astfx.js; false — немає модуля, тоді тост)
+function evoShow(sp,l0,b0,l1){if(!window.astFx)return false;const P=G.pet||{},p=(P.list||{})[sp]||{l:l1,s:1},D=V.pet||{},C=D.cfg||{},df=(D.defs||{})[sp]||{},b1=((D.info||{}).bonus||{})[sp]||0,f0=petEvoN(l0),f1=petEvoN(l1),mx=C.maxStar||5;
+ const pc=v=>v==null?'—':'+'+fmtN(v)+'%',nx=f1<2?(C.evo||[10,20])[f1]:0;
+ const html=`<div class="afp"><div class="afp-tag" style="color:var(--g)">${'★'.repeat(p.s||1)}${'☆'.repeat(Math.max(0,mx-(p.s||1)))} · ${T('lvl',{n:l1})}/${C.maxLvl||30} · ${T('pet_form',{f:ROM[f0]+' → '+ROM[f1]})}</div>
+<div class="afp-h">${T('afx_stats')}</div><div class="afp-g"><span>${T('afx_pb')}</span><s>${pc(b0)}</s><i>→</i><b>${pc(b1)}</b><em>${b0>0&&b1>b0?'×'+(b1/b0).toFixed(1):''}</em><span>${T('afx_pf')}</span><s>${ROM[f0]}</s><i>→</i><b>${ROM[f1]}</b><em class="up">+1</em>${l1-l0>1?`<span>${T('afx_pl')}</span><s>${l0}</s><i>→</i><b>${l1}</b><em class="up">+${l1-l0}</em>`:''}</div>
+<p class="afp-k afp-ok">${T('petb_'+df.b,{v:b1})}${df.b2?' · '+T('petb_'+df.b2,{v:b1}):''}</p><p class="afp-k">${nx?T('afx_evo_next',{n:nx}):T('afx_evo_last')}</p></div>`;
+ window.astFx({win:true,from:petImg(sp,l0),to:petImg(sp,l1),c0:'#9a8cc7',glow:'#ffd36a',name:T('pet_'+sp),sub:'✦ '+T('afx_evo_sub',{f:ROM[f1]}),html,btn:'✦ '+T('afx_great'),skip:T('hfx_skip'),close:T('m_close'),haptic});return true}
+// 01.12 (Влад «А» після макетів): скриня з легендарною чи кращою — вікно на весь екран (hatchfx.js: скриня розколюється, як яйце).
+// Показуємо лише рідкісне: прадавню й кращу — завжди, легендарну — лише коли вона сильніша за надіту (інакше в топів вікно було б після кожної партії) — решта лишається тостом.
+function chestShow(out,g0){if(!window.hatchFx)return;const k=(out.n||0)+(out.x2||0),got=(G.inv||[]).slice(0,k).filter(i=>i&&i.r>=4);if(!got.length)return;
+ got.sort((a,b)=>b.r-a.r||itemVal(b)-itemVal(a));const it=got[0],cur=G.eq[it.slot],v1=Math.round(itemVal(it)),cv=cur?Math.round(itemVal(cur)):0,up=v1>cv;
+ if(it.r<5&&!up)return;
+ const f=(k,v)=>k==='crit'?(+v).toFixed(1)+'%':fmt(v),b=stSr(it),rows=Object.keys(STATN).filter(k=>b[k]).map(k=>`<span>${STATN[k]}</span><s></s><i></i><b>${f(k,b[k])}</b><em></em>`).join(''),afs=(it.af||[]).map(x=>`<div><span>${afTxt(x)}</span></div>`).join(''),dv=v1-cv,lock=it.il>G.lvl;
+ const html=`<div class="afp"><div class="afp-tag" style="color:${RAR[it.r].c}">${RAR[it.r].n} · ${T('lvl',{n:it.il})}</div><div class="afp-h">${T('afx_stats')}</div><div class="afp-g">${rows}</div>${afs?`<div class="afp-h">${T('afx_af')}</div><div class="afp-af">${afs}</div>`:''}
+<div class="afp-g afp-pw"><span>${T('afx_ipow')}</span><s></s><i></i><b>${fmt(v1)}</b><em></em></div><p class="afp-k">${cur?`${T('now_eq')}: <b>${fmt(cv)}</b> · <span class="${dv>=0?'up':'dn'}">${dv>=0?'▲':'▼'} ${fmt(Math.abs(dv))}</span>`:T('afx_slot_empty')}</p>${lock?`<p class="afp-k dn">🔒 ${T('need_lvl',{n:it.il})}</p>`:''}<p class="afp-k">${T('afx_chest_n',{n:out.n||0})}${got.length>1?' · '+T('afx_chest_more',{n:got.length-1}):''}</p></div>`;
+ const wear=up&&!lock;window.hatchFx({egg:`assets/res/chest${g0||1}.webp?v=1`,pet:itImg(it,it.r),glow:RAR[it.r].c,name:itemName(it),sub:T('afx_chest_sub',{r:RAR[it.r].n}),html,btn:wear?'⚔️ '+T('afx_wear'):'✦ '+T('afx_great'),
+  onBtn:wear?()=>act('equip',{id:it.id},r2=>{haptic('light');toast(T('afx_worn',{n:itemName(it)}));gemMoveAsk(r2.out&&r2.out.gm)}):null,skip:T('hfx_skip'),close:T('m_close'),haptic})}
 // 13.11 (Влад): вимпел клану біля ніку (src/pen.js малює з назви; p = [назва клану, ступінь рамки])
 function penI(p,w=24){if(!(p&&p[0]&&window.penSvg))return '';let s=window.penSvg(p[0],p[1],w);if(p[2]>=1&&p[2]<=5&&window.raceIns)s=window.raceIns(s,p[2],w);return `<span class="pen">${s}</span>`}
 // 21.11 (Влад): відзнака гонки кланів (топ-5 тижня) — корона / вінець на вимпелі; у рядках рейтингу вимпел — окремим елементом, щоб не обрізався
@@ -565,7 +582,7 @@ function renderBag(){
  $('p-bag').querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>refineDlg(+b.dataset.rf));
  if($('vTake'))$('vTake').onclick=()=>act('vault',{},r=>toast(T('vault_took',{n:r.out.n})));
  if($('bagUp'))$('bagUp').onclick=()=>act('bag',{},r=>{toast(T('bag_up',{n:r.out.max}));haptic('light')});
- if(cc)$('openC').onclick=()=>act('openChests',{},r=>{toast(T('opened',{n:r.out.n})+(r.out.x2?' · '+T('chest2_t',{n:r.out.x2}):'')+(r.out.best>=3?' · '+RAR[r.out.best].n+'!':''));if(r.out.best>=3)haptic('heavy')});
+ if(cc)$('openC').onclick=()=>{const g0=Math.max(1,...Object.keys(G.chests||{}).map(k=>Math.min(3,+k.split(':')[1]||1)));act('openChests',{},r=>{toast(T('opened',{n:r.out.n})+(r.out.x2?' · '+T('chest2_t',{n:r.out.x2}):'')+(r.out.best>=3?' · '+RAR[r.out.best].n+'!':''));if(r.out.best>=3)haptic('heavy');if(r.out.best>=4)chestShow(r.out,g0)})}; // 01.12 (Влад «А»): легендарна чи краща зі скрині — вікно на весь екран (chestShow вирішує, чи показувати)
  if(G.inv.some(i=>i.nw)){G.inv.forEach(i=>delete i.nw);api('seen').catch(()=>{})}
  $('p-bag').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{bagFilter=b.dataset.f;renderBag()});$('p-bag').querySelectorAll('[data-bh]').forEach(b=>b.onclick=()=>{const r=+b.dataset.bh,H=bagF.show;bagF.show=H.includes(r)?H.filter(x=>x!==r):[...H,r];bagFSave();haptic('light');renderBag()});$('p-bag').querySelectorAll('[data-bsel]').forEach(sl=>sl.onchange=()=>{bagF[sl.dataset.bsel]=sl.value;bagFSave();renderBag()});{const rb=$('bagRst');if(rb)rb.onclick=()=>{bagF={show:[],sort:'def'};bagFilter='all';bagFSave();haptic('light');renderBag()}}
  $('p-bag').querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>act('equip',{id:+b.dataset.eq},r=>{haptic('light');gemMoveAsk(r.out&&r.out.gm)}));
@@ -1295,7 +1312,7 @@ function renderPet(){const P=G.pet||{list:{},act:null,eggs:{c:0,r:0},inc:null,fn
  h+='<!--T:lair-->'+pstCard(P)+'<!--T:end-->'; // 28.11 (Влад «А»): новий вигляд — вкладки, колекція стрічкою (petLayout), Загін — банер і підекран
  const intro=!a&&!P.inc&&!(P.eggs.c||P.eggs.r||P.eggs.l)?`<p class="hint pintro">${T('pet_intro')}</p>`:''; // новачок: пояснення під вітриною, без другої шапки (критик 28.11)
  $('p-pet').innerHTML=petLayout(h,P,D,I,C,a,now,intro);const E=$('p-pet');petLayoutBind(E);
- const fd=n=>act('petFeed',{n},r=>{toast(T('pet_fed',{l:r.out.l}));haptic('light')});
+ const fd=n=>{const sp=G.pet.act,l0=(G.pet.list[sp]||{}).l||1,b0=(((V.pet||{}).info||{}).bonus||{})[sp];act('petFeed',{n},r=>{if(petEvoN(r.out.l)>petEvoN(l0)&&evoShow(sp,l0,b0,r.out.l))return;toast(T('pet_fed',{l:r.out.l}));haptic('light')})}; // 01.12 (Влад «А»): нова форма (10 і 20 рівень) — вікно на весь екран
  const fdAsk=n=>{const b=$('pFeed');if(n===1)return matAsk(+b.dataset.m,+b.dataset.n,()=>fd(n));const a=(G.pet.list[G.pet.act]||{}).l||1,hi=feedHi(a,n);if(!hi.length)return fd(n);
   modal(`<div class="big">⛏️</div><p>${T('mat_hi_ask',{m:MATN[Math.min(2,Math.floor(a/10))],u:hi.map(x=>MATN[x[0]]+'×'+fmt(x[1])).join(', ')})}</p>`,T('mat_hi_ok'),()=>fd(n),null,'matask')};
  // 14.11 (Влад): «Нагодувати на все» — спершу вікно: рівень «до → після», скільки піде і що лишиться
@@ -2494,8 +2511,8 @@ function renderWb(){
  $('wbHit').onclick=()=>kind==='ash'?modal(`<div class="big">${RIC('ash')}</div><p>${T('sbx_ash_ask',{p:fmt(W.price),n:W.paidLeft})}</p>`,T('sbx_go_ash',{p:fmt(W.price)}),go):go();
 }
 (function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,D.err)}catch(e){}try{dirty.wboss=1;dirty.log=1;flush()}catch(e){}},go=(r)=>{const s=document.createElement('script');s.src='src/cerfx.js?v=5'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11: модуль і тексти Цербера вантажимо звідси, без рядка в index.html (критик: нічні злиття губили рядок)
-(function(){const s=document.createElement('script');s.src='src/hatchfx.js?v=2';s.async=true;document.head.appendChild(s)})();
-(function(){const s=document.createElement('script');s.src='src/astfx.js?v=3';s.async=true;document.head.appendChild(s)})(); // 01.12 (Влад): кування вічної на весь екран — модуль вантажимо так само, як hatchfx // 29.11 (Влад): анімація вилуплення преміум-яйця — модуль вантажимо звідси, без рядка в index.html (як cerfx/scfx)
+(function(){const s=document.createElement('script');s.src='src/hatchfx.js?v=3';s.async=true;document.head.appendChild(s)})();
+(function(){const s=document.createElement('script');s.src='src/astfx.js?v=4';s.async=true;document.head.appendChild(s)})(); // 01.12 (Влад): кування вічної на весь екран — модуль вантажимо так само, як hatchfx // 29.11 (Влад): анімація вилуплення преміум-яйця — модуль вантажимо звідси, без рядка в index.html (як cerfx/scfx)
 (function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err&&D.err.cyc_off)ERR.cyc_off=D.err.cyc_off}catch(e){}try{scOn();dirty.clan=1;dirty.log=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/scfx.js?v=2'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11 (Влад): Піщаний скорпіон — модуль і тексти вантажимо звідси, без рядка в index.html
 let cerLv=0;const cerLvOf=W=>{const C=W.cer;if(!cerLv||cerLv<C.min||cerLv>C.max)cerLv=C.lv;return cerLv}; // 29.11: обраний рівень лютості (за замовчуванням — останній з сервера)
 let wbCdT=0;const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1e3));return Math.floor(ms/60)+':'+String(ms%60).padStart(2,'0')};
