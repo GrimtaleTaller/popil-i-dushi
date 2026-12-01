@@ -1110,6 +1110,11 @@ details.clogd[open]>summary{margin-bottom:8px}
 .egcard .egleft{position:absolute;right:8px;top:8px;padding:3px 9px;border-radius:999px;background:#120c06d9;border:1px solid #ffd36a88;color:#ffe08a;font-weight:800;font-size:12px;letter-spacing:.02em}
 .egcard .egleft.out{color:#ff9a8a;border-color:#ff8a7a88}
 .pshow-gd{margin-top:4px;font-size:12px;color:#ffe08a;text-shadow:0 1px 0 #000}
+/* 02.12: «Попільна данина» щеняти-вартового — рядок під вітриною вихованця */
+.pash{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;padding:9px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.pash.on{border-color:rgba(255,200,90,.55);box-shadow:0 0 0 1px rgba(255,200,90,.18) inset,0 0 14px rgba(255,170,60,.12)}
+.pash-tx{display:flex;flex-direction:column;gap:2px;min-width:0}.pash-tx b{font-size:14px}.pash-tx small{font-size:12px;color:var(--mut,#a99)}
+.pash .btn{margin:0;flex:none;height:38px;padding:0 14px}.pash-ok{flex:none;font-size:12px;color:#7fe0b0}
 /* 29.11 (Влад): Загін вихованців у магазині — картка з банером squad_a (A — банер зверху, B — на всю картку) і вікно-пропозиція */
 .sqcard{position:relative;overflow:hidden;padding-top:0;border:1.5px solid #e2b04aaa;box-shadow:0 0 22px #e2b04a30,inset 0 0 0 1px #7a3cd633;background:radial-gradient(ellipse at 85% 0,#7a3cd62e,transparent 60%),linear-gradient(170deg,#1d1524,#110d14)}
 .sqthumb{position:relative;overflow:hidden;margin:0 -10px 10px;border-radius:13px 13px 0 0;cursor:pointer}
@@ -1194,8 +1199,3 @@ details.clogd[open]>summary{margin-bottom:8px}
 .afp-nx{margin-top:10px}
 .afp-nx .cbar{margin-top:6px}
 .afp .up{color:var(--green,#56c271);font-weight:700}.afp .dn{color:var(--red,#e5484d);font-weight:700}
-/* 02.12: «Попільна данина» щеняти-вартового — рядок під вітриною вихованця */
-.pash{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0;padding:9px 12px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
-.pash.on{border-color:rgba(255,200,90,.55);box-shadow:0 0 0 1px rgba(255,200,90,.18) inset,0 0 14px rgba(255,170,60,.12)}
-.pash-tx{display:flex;flex-direction:column;gap:2px;min-width:0}.pash-tx b{font-size:14px}.pash-tx small{font-size:12px;color:var(--mut,#a99)}
-.pash .btn{margin:0;flex:none;height:38px;padding:0 14px}.pash-ok{flex:none;font-size:12px;color:#7fe0b0}
