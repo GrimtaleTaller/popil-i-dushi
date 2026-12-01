@@ -731,3 +731,8 @@ Object.assign(window.I18N.en.t,{sqs_tag:'New',sqs_month:'For 30 days only',sqs_u
 Object.assign(window.I18N.uk.t,{egg_pop_t:'Коронне яйце',egg_pop_left:'Лишилось',egg_pop_h:'вилуплення',egg_pop_who:'хто всередині',egg_pop_one:'на гравця',egg_pop_buy:'Купити',egg_pop_shop:'У магазині',egg_pop_note:'Одне на гравця. Оплата — Stars, USDT, GRAM або іншим способом.'});
 Object.assign(window.I18N.ru.t,{egg_pop_t:'Коронное яйцо',egg_pop_left:'Осталось',egg_pop_h:'вылупление',egg_pop_who:'кто внутри',egg_pop_one:'на игрока',egg_pop_buy:'Купить',egg_pop_shop:'В магазине',egg_pop_note:'Одно на игрока. Оплата — Stars, USDT, GRAM или другим способом.'});
 Object.assign(window.I18N.en.t,{egg_pop_t:'Crowned Egg',egg_pop_left:'Left',egg_pop_h:'to hatch',egg_pop_who:'who’s inside',egg_pop_one:'per player',egg_pop_buy:'Buy',egg_pop_shop:'In the shop',egg_pop_note:'One per player. Pay with Stars, USDT, GRAM or another method.'});
+
+// 01.12 (Влад): ринок малюється порціями — кнопка внизу списку (сама спрацьовує, коли догортаєш)
+Object.assign(window.I18N.uk.t,{mkt_more:'Показати ще {n} (лишилось {m})'});
+Object.assign(window.I18N.ru.t,{mkt_more:'Показать ещё {n} (осталось {m})'});
+Object.assign(window.I18N.en.t,{mkt_more:'Show {n} more ({m} left)'});

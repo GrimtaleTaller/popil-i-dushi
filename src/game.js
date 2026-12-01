@@ -602,9 +602,19 @@ function lotView(l){const it=l.item||{};
  return {c:RAR[it.r].c,ic:gearIc(it),nm:`<span style="color:${RAR[it.r].c}">${itemName(it)}</span>`,sub:RAR[it.r].n+' · '+T('lvl',{n:it.il})+powTag(it),st:statLine(it.st,eq?fullSt(eq):{},gemSum(it))}}
 let mktMatOpen=false,mktTab=(()=>{try{const t=localStorage.getItem('gt_mkt_tab');return t==='mat'||t==='pet'?t:'it'}catch(e){return 'it'}})(); // 19.11 (Влад): підвкладки ринку — речі й матеріали; 24.11 — і вихованці
 if(mktTab==='mat'||mktTab==='pet')mktF.slot=mktTab;
+// 01.12: ринок малюється порціями — mktN лотів на екрані; нові фільтри чи вкладка (mktData=null) знову з MKT_STEP, автооновлення раз на 30 с і купівля — кількість не скидають
+const MKT_STEP=30;let mktN=MKT_STEP,mktIO=null;
+const mktMoreBtn=n=>`<div class="mmore"><button class="btn" data-mmore>⏬ ${T('mkt_more',{n:Math.min(n,MKT_STEP),m:n})}</button></div>`;
+function mktScroller(e){for(let p=e&&e.parentElement;p&&p!==document.body;p=p.parentElement){const o=getComputedStyle(p).overflowY;if((o==='auto'||o==='scroll')&&p.scrollHeight>p.clientHeight)return p}return null}
+// кнопка «Показати ще» внизу списку; поки вона за 600 px від краю екрана — дописуємо наступну порцію самі (IntersectionObserver), без перемальовування вкладки
+function mktMoreOn(el,more){if(mktIO){mktIO.disconnect();mktIO=null}
+ const hook=()=>{const box=el.querySelector('.mmore');if(!box)return;const go=()=>{if(!box.isConnected)return;if(mktIO){mktIO.disconnect();mktIO=null}const w=more();if(!w){box.remove();return}box.replaceWith(...w.childNodes);hook()};
+  box.querySelector('[data-mmore]').onclick=go;
+  if(typeof IntersectionObserver==='function'){mktIO=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))go()},{root:mktScroller(el),rootMargin:'600px 0px'});mktIO.observe(box)}};
+ hook()}
 function renderMarket(){
  const el=$('p-market');
- if(!mktData){el.innerHTML=`<div class="empty">${T('loading')}</div>`;mktLoad();return}
+ if(!mktData){mktN=MKT_STEP;if(mktIO){mktIO.disconnect();mktIO=null}el.innerHTML=`<div class="empty">${T('loading')}</div>`;mktLoad();return}
  const M=mktData;
  live('mkt',()=>api('market',mkQ()).then(r=>r.out),o=>{if(same(o,mktData))return false;mktData=o;return true},3e4);
  let h=`<div class="chestbar" style="background:var(--panel);border-color:var(--line)">⚱️<span>${fmt(G.ash||0)} · 💰${fmt(G.gold)}</span><button class="btn" id="mMine">📦 ${M.mine.length}/${M.maxLots}</button><button class="btn" id="mHist">📜 ${T('mkt_hist')}</button><button class="btn" id="mRef">🔄</button></div><p class="hint">${T('mkt_hint',{p:Math.round(M.fee*100),r:RAR[M.minR].n})}</p>`;
@@ -619,11 +629,13 @@ function renderMarket(){
  h+=isPet?`<div class="mbar"><label class="msel"><select data-msel="sort">${['price','new'].map(k=>`<option value="${k}" ${mktF.sort===k?'selected':''}>↕ ${T('mkt_sort_'+k)}</option>`).join('')}</select></label></div>`:`<div class="mbar">${isMat?'':`<label class="msel"><select data-msel="slot">${['',...SLOTS].map(f=>`<option value="${f}" ${mktF.slot===f?'selected':''}>${f==='mat'?T('mkt_mats'):f?SLOT[f].n:T('mkt_all_slots')}</option>`).join('')}</select></label>`}
   <label class="msel"><select data-msel="cur">${['','ash','gold'].map(c=>`<option value="${c}" ${mktF.cur===c?'selected':''}>${c?T('cur_'+c):T('mkt_all_cur')}</option>`).join('')}</select></label>
   <label class="msel"><select data-msel="sort">${['price','lvl','new'].map(k=>`<option value="${k}" ${mktF.sort===k?'selected':''}>↕ ${T((isMat?({price:'mkt_sort_unit',lvl:'mkt_sort_qty'})[k]:0)||'mkt_sort_'+k)}</option>`).join('')}</select></label><button class="btn bfreset" id="mRst" ${mktShow.length||(mktF.slot&&!isMat)||(isMat&&mktF.t)||mktF.cur||mktF.sort!=='price'?'':'disabled'}>✕ ${T('bag_reset')}</button></div>`;
- let n=0;
- for(const l of M.lots){const kd=(l.item||{}).kind;if(isPet?kd!=='pet':isMat?kd!=='mat':kd==='mat'||kd==='pet')continue; // 19.11: сервер не віддає slot у лоті — вид лота видно з item.kind; 24.11 — вихованці окремо
-const v=lotView(l);if(!v)continue;n++;
-  h+=`<div class="item" style="border-left-color:${v.c}"><div class="ic">${v.ic}</div><div class="info"><div class="nm">${v.nm}</div><div class="sub">${v.sub?v.sub+' · ':''}${esc(l.seller||'')}</div>${v.st?`<div class="st">${v.st}</div>`:''}</div><div class="acts"><button class="btn pri" data-mb="${l.id}" ${curHave(l.cur)>=l.price?'':'disabled'}>${curIc(l.cur)} ${fmt(l.price)}</button></div></div>`}
- if(!n)h+=`<div class="empty">${T('mkt_empty')}</div>`;
+ // 01.12 (Влад: «вкладка ринку довго грузиться… щоб по трохи список вигружався»): спершу MKT_STEP лотів, далі ще по MKT_STEP, коли гравець догортає до кінця.
+ // Сервер віддає ті самі до 200 лотів (~45 КБ) — довго було малювати 200 карток на телефоні (замір, CPU ×4: 670 мс → ~230 мс).
+ const LL=M.lots.filter(l=>{const it=l.item||{},kd=it.kind;return isPet?kd==='pet':isMat?kd==='mat':kd!=='mat'&&kd!=='pet'&&!!SLOT[it.slot]}); // 19.11: сервер не віддає slot у лоті — вид лота видно з item.kind; 24.11 — вихованці окремо; річ без відомого слота lotView не малює
+ const mRow=l=>{const v=lotView(l);if(!v)return '';return `<div class="item" style="border-left-color:${v.c}"><div class="ic">${v.ic}</div><div class="info"><div class="nm">${v.nm}</div><div class="sub">${v.sub?v.sub+' · ':''}${esc(l.seller||'')}</div>${v.st?`<div class="st">${v.st}</div>`:''}</div><div class="acts"><button class="btn pri" data-mb="${l.id}" ${curHave(l.cur)>=l.price?'':'disabled'}>${curIc(l.cur)} ${fmt(l.price)}</button></div></div>`};
+ mktN=Math.max(MKT_STEP,Math.min(mktN,LL.length));
+ h+=LL.slice(0,mktN).map(mRow).join('')+(LL.length>mktN?mktMoreBtn(LL.length-mktN):'');
+ if(!LL.length)h+=`<div class="empty">${T('mkt_empty')}</div>`;
  el.innerHTML=h;
  $('mRef').onclick=()=>{mktData=null;renderMarket()};$('mHist').onclick=mktHist;$('mMine').onclick=()=>mktMine();
  el.querySelectorAll('[data-mtt]').forEach(b=>b.onclick=()=>{mktF.t=+b.dataset.mtt;haptic('light');mktData=null;renderMarket()});el.querySelectorAll('[data-mh]').forEach(b=>b.onclick=()=>{const r=+b.dataset.mh;mktShowSet(mktShow.includes(r)?mktShow.filter(x=>x!==r):[...mktShow,r]);haptic('light');mktData=null;renderMarket()});{const rb=$('mRst');if(rb)rb.onclick=()=>{Object.assign(mktF,{slot:isMat?'mat':'',r:0,t:0,cur:'',sort:'price'});mktShowSet([]);haptic('light');mktData=null;renderMarket()}}
@@ -633,11 +645,13 @@ const v=lotView(l);if(!v)continue;n++;
  el.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{mktMat=+b.dataset.mm;renderMarket()});
  bindCur('mmCur',c=>mktCur=c);
  if($('mmGo'))$('mmGo').onclick=()=>{const q=Math.floor(+$('mmQty').value||0),p=Math.floor(+$('mmPrice').value||0);if(q<1||q>((G.mats||[])[mktMat]||0)){toast(ERR.no_mats);return}if(p<1){toast(T('mkt_price_bad'));return}if(p>MKT_MAX[mktCur]){toast(T('mkt_price_max',{n:fmt(MKT_MAX[mktCur]),c:curIc(mktCur)}));return}mktAct('marketSell',{kind:'mat',m:mktMat,n:q,price:p,cur:mktCur},()=>toast(T('mkt_listed')))};
- el.querySelectorAll('[data-mb]').forEach(b=>b.onclick=()=>{const l=M.lots.find(x=>x.id===+b.dataset.mb),it=l&&l.item||{},buy=()=>mktAct('marketBuy',{lot:+b.dataset.mb},r=>{const g=r.out&&r.out.bought;toast(g&&g.kind==='pet'?(g.to==='star'?T(g.d?'mkt_pet_got_dup':'mkt_pet_got_up',{p:T('pet_'+g.sp),s:g.s,d:g.d}):T(g.to==='st'?'mkt_pet_got_st':'mkt_pet_got_list',{p:T('pet_'+g.sp)})):T('mkt_bought'));haptic('medium');if(g&&g.kind==='pet')dirty.pet=1});
+ const mBuy=b=>b.onclick=()=>{const l=M.lots.find(x=>x.id===+b.dataset.mb),it=l&&l.item||{},buy=()=>mktAct('marketBuy',{lot:+b.dataset.mb},r=>{const g=r.out&&r.out.bought;toast(g&&g.kind==='pet'?(g.to==='star'?T(g.d?'mkt_pet_got_dup':'mkt_pet_got_up',{p:T('pet_'+g.sp),s:g.s,d:g.d}):T(g.to==='st'?'mkt_pet_got_st':'mkt_pet_got_list',{p:T('pet_'+g.sp)})):T('mkt_bought'));haptic('medium');if(g&&g.kind==='pet')dirty.pet=1});
   if(it.kind!=='pet')return buy(); // 24.11: вихованець — підтвердження: куди він піде
   const hv=G.pet&&G.pet.list&&G.pet.list[it.sp],up=!!hv&&hv.s<5,st=(G.pet&&G.pet.st)||[];if(hv&&!up&&st.length>=pstMax()){toast(errT({message:'pet_store_full'}));return} // 24.11 (Влад «В»): у Лігво — лише вид на ★5
   const s0=up?hv.s:0,d0=up?(hv.d||0):0,d1=d0+1,s2=d1>=2?s0+1:s0,d2=d1>=2?d1-2:d1,nm=T('pet_'+it.sp);
-  modal(`<div class="big">${petIc(it.sp,1,1)}</div><h3>${T('mkt_pet_buy_q',{p:nm,n:fmt(l.price)})}</h3><p class="hint">${up?T(s2>=5?'mkt_pet_up_h5':'mkt_pet_up_h',{p:nm,s:s0,d:d0,s2,d2}):hv?T('mkt_pet_have_h',{p:nm,n:st.length,m:pstMax()}):T('mkt_pet_new_h')}</p>`,`⚱️ ${fmt(l.price)}`,buy)});
+  modal(`<div class="big">${petIc(it.sp,1,1)}</div><h3>${T('mkt_pet_buy_q',{p:nm,n:fmt(l.price)})}</h3><p class="hint">${up?T(s2>=5?'mkt_pet_up_h5':'mkt_pet_up_h',{p:nm,s:s0,d:d0,s2,d2}):hv?T('mkt_pet_have_h',{p:nm,n:st.length,m:pstMax()}):T('mkt_pet_new_h')}</p>`,`⚱️ ${fmt(l.price)}`,buy)};
+ el.querySelectorAll('[data-mb]').forEach(mBuy);
+ mktMoreOn(el,()=>{const add=LL.slice(mktN,mktN+MKT_STEP);if(!add.length)return;mktN+=add.length;const w=document.createElement('div');w.innerHTML=add.map(mRow).join('')+(LL.length>mktN?mktMoreBtn(LL.length-mktN):'');w.querySelectorAll('[data-mb]').forEach(mBuy);return w});
  el.querySelectorAll('[data-mc]').forEach(b=>b.onclick=()=>mktAct('marketCancel',{lot:+b.dataset.mc},()=>toast(T('mkt_cancelled'))));
 }
 function disMsg(o){return T('dismantled',{n:o.n})+(o.shards?' · +🔩'+fmt(o.shards):'')+(o.xp?' · +✨'+fmt(o.xp):'')}
