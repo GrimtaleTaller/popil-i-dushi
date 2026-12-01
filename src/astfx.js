@@ -96,7 +96,7 @@ ${win ? `<div class="it b"><img src="${esc(o.to)}" alt=""><img class="wh" src="$
     const glow = (el, o2, k, dur) => { el.style.setProperty("--o", o2); el.style.setProperty("--k", k); an(el, `afxGlow ${dur}s ease-out forwards`); };
     // удар молота: річ стискається, хвиля, сніп іскор
     const hit = (i, kind) => { an(wb, "afxHit .38s cubic-bezier(.2,.8,.3,1)"); an(wv, "afxWave .55s ease-out forwards"); hs[i].querySelectorAll(".sp").forEach((e) => an(e, `afxFly ${(0.45 + Math.random() * 0.4).toFixed(2)}s ease-out forwards`)); hp(kind); };
-    let shown = false, tShown = 0;
+    let shown = false, tShown = 0; // 01.12: performance.now, не Date.now — гра підправляє Date.now під час сервера (SKEW), і стрибок часу не має блокувати закриття
     function reveal(fast) {
       if (shown) return; shown = true;
       T.forEach(clearTimeout); T.length = 0;
@@ -119,7 +119,7 @@ ${win ? `<div class="it b"><img src="${esc(o.to)}" alt=""><img class="wh" src="$
       W.classList.add("up");
       const cap = q(".cap"); an(cap, `afxCap .45s ${fast ? 0.15 : win ? 0.9 : 0.6}s ease-out forwards`); cap.classList.add("on");
       const sk = q(".skip"); if (sk) sk.remove();
-      q(".x").classList.add("on"); tShown = Date.now();
+      q(".x").classList.add("on"); tShown = performance.now();
     }
     // хронологія: поява → 3 удари (колір переходить з прадавньої у вічну) → дрижання й світло → вічна (або тріщини)
     at(750, () => { hit(0, "light"); W.style.setProperty("--c", mix(0.3)); glow(halo, 0.3, 0.85, 0.5); });
@@ -133,7 +133,7 @@ ${win ? `<div class="it b"><img src="${esc(o.to)}" alt=""><img class="wh" src="$
     // правило гри: вікно закривається ✕ і тапом поза панеллю (0,4 с запасу, щоб тап «пропустити» не закрив одразу)
     W.addEventListener("click", (e) => {
       if (!shown) { reveal(true); return; }
-      if (Date.now() - tShown > 400 && !e.target.closest(".pn, .n, .s, .bt")) close();
+      if (performance.now() - tShown > 400 && !e.target.closest(".pn, .n, .s, .bt")) close();
     });
     return W;
   };
