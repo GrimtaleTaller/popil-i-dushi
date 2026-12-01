@@ -1171,7 +1171,7 @@ details.clogd[open]>summary{margin-bottom:8px}
 
 /* 01.12 (Влад: гравець скував вічну й не помітив) — панель результату кування вічної (astfx.js і запасне вікно) */
 .afp{background:#0d1518e6;border:1px solid #3fd0d455;border-radius:14px;padding:10px 12px;font-size:14px;color:#e9eef0;text-align:left}
-.afx.fail .afp{border-color:#ff4d3d44;background:#160c0ee6}
+.gtafx.fail .afp{border-color:#ff4d3d44;background:#160c0ee6}
 .afp-tag{text-align:center;font-weight:800;font-size:13px;letter-spacing:.02em}
 .afp-h{margin:10px 0 4px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#9fb3b8}
 .afp-g{display:grid;grid-template-columns:auto 1fr auto auto auto;gap:5px 8px;align-items:baseline;font-variant-numeric:tabular-nums}

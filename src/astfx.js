@@ -1,4 +1,6 @@
 // 01.12 (Влад: гравець скував вічну й не помітив — був лише дрібний тост, зрозумів через пів години):
+// 01.12 ввечері: корінь вікна — клас gtafx, не afx: у грі .st.afx — рядок властивостей речі, і стилі вікна (fixed, на весь екран, z 9100)
+// після першого кування перекривали всю гру — тапи не проходили, поки гру не перезапустити.
 // кування вічної на весь екран, як вилуплення Коронного яйця (hatchfx.js) — лише кодом, без відео й кредитів.
 // window.astFx(o): o.from — картинка прадавньої речі, o.to — вічної (assets/items/<слот><n>_5|6.webp);
 // o.win — вдалося чи ні; o.name, o.sub — підписи; o.html — панель характеристик (готовий HTML з game.js);
@@ -6,46 +8,46 @@
 // o.skip — «тапни, щоб пропустити»; o.close — підпис ✕; o.haptic(kind); o.onDone() — після закриття.
 // Тап під час анімації — одразу до результату. Закривається ✕, кнопкою або тапом поза панеллю. Анімуються лише transform і opacity.
 (function () {
-  const CSS = `.afx{position:fixed;inset:0;z-index:9100;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;--S:min(56vw,32vh,230px);--top:max(18px,calc(env(safe-area-inset-top) + 12px))}
-.afx .dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#17262bfa 0,#06090bfd 64%);opacity:0;animation:afxIn .45s ease-out forwards}
-.afx.fail .dim{background:radial-gradient(ellipse at 50% 42%,#2a1a1efa 0,#0b0708fd 64%)}
-.afx .st{position:absolute;left:50%;top:50%;width:var(--S);height:var(--S);margin:calc(var(--S) / -2) 0 0 calc(var(--S) / -2);transition:transform .65s cubic-bezier(.3,.9,.3,1)}
-.afx.up .st{transform:translateY(calc(var(--top) + var(--S) * .44 - 50vh)) scale(.88)}
-.afx .ring{position:absolute;left:-14%;right:-14%;bottom:-20%;height:42%;transform:scaleY(.34);opacity:0;animation:afxIn .6s .2s ease-out forwards}
-.afx .ring i{position:absolute;inset:0;border-radius:50%;border:3px dashed var(--c);box-shadow:0 0 20px var(--c),inset 0 0 20px var(--c);animation:afxSpin 9s linear infinite}
-.afx .ring i+i{inset:13%;border-style:dotted;border-width:4px;animation-duration:6s;animation-direction:reverse;opacity:.8}
-.afx .halo{position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(circle,var(--c) 0,#0000 62%);opacity:0;transform:scale(.6)}
-.afx .rays{position:absolute;inset:-60%;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--g) 0deg 5deg,#0000 5deg 22deg);-webkit-mask:radial-gradient(circle,#000 18%,#0000 66%);mask:radial-gradient(circle,#000 18%,#0000 66%);opacity:0}
-.afx .prays{position:absolute;inset:-52%;border-radius:50%;background:repeating-conic-gradient(var(--g) 0deg 7deg,#0000 7deg 24deg);-webkit-mask:radial-gradient(circle,#000 10%,#0000 64%);mask:radial-gradient(circle,#000 10%,#0000 64%);opacity:0}
-.afx .prays.on{animation:afxIn .6s forwards,afxSpin 14s linear infinite}
-.afx .wv{position:absolute;inset:6%;border-radius:50%;border:3px solid #fff;box-shadow:0 0 16px var(--c),inset 0 0 16px var(--c);opacity:0}
-.afx .it{position:absolute;inset:6%}
-.afx .it img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-.afx .it.a{opacity:0;animation:afxDrop .55s .15s cubic-bezier(.2,1.4,.45,1) forwards}
-.afx .it.a .wb{position:absolute;inset:0}
-.afx .it .lit{opacity:0;filter:brightness(2.6) saturate(.5)}
-.afx .it.b{opacity:0;transform:scale(.25)}
-.afx .it.b .wh{filter:brightness(0) invert(1) drop-shadow(0 0 14px var(--g))}
-.afx svg.crk{position:absolute;inset:6%;width:88%;height:88%;overflow:visible;pointer-events:none}
-.afx svg.crk path{fill:none;stroke:#ffb08a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #ff4d3d) drop-shadow(0 0 8px #ff4d3d);stroke-dasharray:160;stroke-dashoffset:160}
-.afx .sp{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff6d8;box-shadow:0 0 8px var(--c),0 0 16px var(--c);opacity:0}
-.afx .fl{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#fffbe8 0,var(--g) 32%,#0000 72%);opacity:0;pointer-events:none}
-.afx.fail .fl{background:radial-gradient(circle at 50% 42%,#ffd2c2 0,#ff4d3d 30%,#0000 70%)}
-.afx .smk{position:absolute;inset:-10%;border-radius:50%;background:radial-gradient(circle,#ff4d3d55 0,#3a101400 66%);opacity:0}
-.afx .cap{position:absolute;left:0;right:0;top:calc(var(--top) + var(--S) * .88 + 12px);bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 14px max(10px,env(safe-area-inset-bottom));text-align:center;opacity:0;transform:translateY(18px);pointer-events:none;user-select:text;-webkit-user-select:text}
-.afx .cap.on{pointer-events:auto}
-.afx .cap .n{font-size:23px;font-weight:800;color:#fff;text-shadow:0 0 14px var(--g),0 2px 0 #000;line-height:1.2}
-.afx.fail .cap .n{text-shadow:0 0 14px #ff4d3d,0 2px 0 #000}
-.afx .cap .s{margin-top:4px;font-size:14px;color:var(--g);font-weight:700;letter-spacing:.03em}
-.afx.fail .cap .s{color:#ff8f7d}
-.afx .cap .pn{margin:12px auto 0;max-width:420px;text-align:left}
-.afx .cap .bt{position:sticky;bottom:0;padding:14px 0 4px;background:linear-gradient(#06090b00,#06090b 38%)}
-.afx.fail .cap .bt{background:linear-gradient(#0b070800,#0b0708 38%)}
-.afx .cap button.go{display:block;margin:0 auto;min-width:210px;min-height:46px;padding:12px 22px;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:16px;color:#08201f;background:linear-gradient(180deg,#b9fbf6,var(--g));box-shadow:0 0 18px var(--g);cursor:pointer}
-.afx.fail .cap button.go{color:#1b1206;background:linear-gradient(180deg,#ffe7a0,#e7b54a);box-shadow:0 0 14px #e7b54a88}
-.afx .x{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));width:34px;height:34px;border:0;border-radius:50%;background:#b3262b;color:#fff;font:800 16px/34px system-ui,sans-serif;padding:0;box-shadow:0 2px 8px #0008;opacity:0;pointer-events:none;z-index:2}
-.afx .x.on{pointer-events:auto;animation:afxIn .3s forwards}
-.afx .skip{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#fff9;opacity:0;animation:afxIn .4s 1s forwards}
+  const CSS = `.gtafx{position:fixed;inset:0;z-index:9100;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;--S:min(56vw,32vh,230px);--top:max(18px,calc(env(safe-area-inset-top) + 12px))}
+.gtafx .dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#17262bfa 0,#06090bfd 64%);opacity:0;animation:afxIn .45s ease-out forwards}
+.gtafx.fail .dim{background:radial-gradient(ellipse at 50% 42%,#2a1a1efa 0,#0b0708fd 64%)}
+.gtafx .st{position:absolute;left:50%;top:50%;width:var(--S);height:var(--S);margin:calc(var(--S) / -2) 0 0 calc(var(--S) / -2);transition:transform .65s cubic-bezier(.3,.9,.3,1)}
+.gtafx.up .st{transform:translateY(calc(var(--top) + var(--S) * .44 - 50vh)) scale(.88)}
+.gtafx .ring{position:absolute;left:-14%;right:-14%;bottom:-20%;height:42%;transform:scaleY(.34);opacity:0;animation:afxIn .6s .2s ease-out forwards}
+.gtafx .ring i{position:absolute;inset:0;border-radius:50%;border:3px dashed var(--c);box-shadow:0 0 20px var(--c),inset 0 0 20px var(--c);animation:afxSpin 9s linear infinite}
+.gtafx .ring i+i{inset:13%;border-style:dotted;border-width:4px;animation-duration:6s;animation-direction:reverse;opacity:.8}
+.gtafx .halo{position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(circle,var(--c) 0,#0000 62%);opacity:0;transform:scale(.6)}
+.gtafx .rays{position:absolute;inset:-60%;border-radius:50%;background:repeating-conic-gradient(from 0deg,var(--g) 0deg 5deg,#0000 5deg 22deg);-webkit-mask:radial-gradient(circle,#000 18%,#0000 66%);mask:radial-gradient(circle,#000 18%,#0000 66%);opacity:0}
+.gtafx .prays{position:absolute;inset:-52%;border-radius:50%;background:repeating-conic-gradient(var(--g) 0deg 7deg,#0000 7deg 24deg);-webkit-mask:radial-gradient(circle,#000 10%,#0000 64%);mask:radial-gradient(circle,#000 10%,#0000 64%);opacity:0}
+.gtafx .prays.on{animation:afxIn .6s forwards,afxSpin 14s linear infinite}
+.gtafx .wv{position:absolute;inset:6%;border-radius:50%;border:3px solid #fff;box-shadow:0 0 16px var(--c),inset 0 0 16px var(--c);opacity:0}
+.gtafx .it{position:absolute;inset:6%}
+.gtafx .it img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.gtafx .it.a{opacity:0;animation:afxDrop .55s .15s cubic-bezier(.2,1.4,.45,1) forwards}
+.gtafx .it.a .wb{position:absolute;inset:0}
+.gtafx .it .lit{opacity:0;filter:brightness(2.6) saturate(.5)}
+.gtafx .it.b{opacity:0;transform:scale(.25)}
+.gtafx .it.b .wh{filter:brightness(0) invert(1) drop-shadow(0 0 14px var(--g))}
+.gtafx svg.crk{position:absolute;inset:6%;width:88%;height:88%;overflow:visible;pointer-events:none}
+.gtafx svg.crk path{fill:none;stroke:#ffb08a;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px #ff4d3d) drop-shadow(0 0 8px #ff4d3d);stroke-dasharray:160;stroke-dashoffset:160}
+.gtafx .sp{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3px 0 0 -3px;border-radius:50%;background:#fff6d8;box-shadow:0 0 8px var(--c),0 0 16px var(--c);opacity:0}
+.gtafx .fl{position:absolute;inset:0;background:radial-gradient(circle at 50% 42%,#fffbe8 0,var(--g) 32%,#0000 72%);opacity:0;pointer-events:none}
+.gtafx.fail .fl{background:radial-gradient(circle at 50% 42%,#ffd2c2 0,#ff4d3d 30%,#0000 70%)}
+.gtafx .smk{position:absolute;inset:-10%;border-radius:50%;background:radial-gradient(circle,#ff4d3d55 0,#3a101400 66%);opacity:0}
+.gtafx .cap{position:absolute;left:0;right:0;top:calc(var(--top) + var(--S) * .88 + 12px);bottom:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 14px max(10px,env(safe-area-inset-bottom));text-align:center;opacity:0;transform:translateY(18px);pointer-events:none;user-select:text;-webkit-user-select:text}
+.gtafx .cap.on{pointer-events:auto}
+.gtafx .cap .n{font-size:23px;font-weight:800;color:#fff;text-shadow:0 0 14px var(--g),0 2px 0 #000;line-height:1.2}
+.gtafx.fail .cap .n{text-shadow:0 0 14px #ff4d3d,0 2px 0 #000}
+.gtafx .cap .s{margin-top:4px;font-size:14px;color:var(--g);font-weight:700;letter-spacing:.03em}
+.gtafx.fail .cap .s{color:#ff8f7d}
+.gtafx .cap .pn{margin:12px auto 0;max-width:420px;text-align:left}
+.gtafx .cap .bt{position:sticky;bottom:0;padding:14px 0 4px;background:linear-gradient(#06090b00,#06090b 38%)}
+.gtafx.fail .cap .bt{background:linear-gradient(#0b070800,#0b0708 38%)}
+.gtafx .cap button.go{display:block;margin:0 auto;min-width:210px;min-height:46px;padding:12px 22px;border:0;border-radius:12px;font:inherit;font-weight:800;font-size:16px;color:#08201f;background:linear-gradient(180deg,#b9fbf6,var(--g));box-shadow:0 0 18px var(--g);cursor:pointer}
+.gtafx.fail .cap button.go{color:#1b1206;background:linear-gradient(180deg,#ffe7a0,#e7b54a);box-shadow:0 0 14px #e7b54a88}
+.gtafx .x{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));width:34px;height:34px;border:0;border-radius:50%;background:#b3262b;color:#fff;font:800 16px/34px system-ui,sans-serif;padding:0;box-shadow:0 2px 8px #0008;opacity:0;pointer-events:none;z-index:2}
+.gtafx .x.on{pointer-events:auto;animation:afxIn .3s forwards}
+.gtafx .skip{position:absolute;left:0;right:0;bottom:max(22px,env(safe-area-inset-bottom));text-align:center;font-size:12px;color:#fff9;opacity:0;animation:afxIn .4s 1s forwards}
 @keyframes afxIn{to{opacity:1}}
 @keyframes afxSpin{to{rotate:360deg}}
 @keyframes afxDrop{0%{opacity:0;transform:translateY(-30%) scale(.7)}100%{opacity:1;transform:none}}
@@ -62,7 +64,7 @@
 @keyframes afxCrack{to{stroke-dashoffset:0}}
 @keyframes afxCap{to{opacity:1;transform:none}}
 @keyframes afxBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3%)}}
-@media (prefers-reduced-motion:reduce){.afx *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}`;
+@media (prefers-reduced-motion:reduce){.gtafx *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}}`;
   // тріщини невдачі (у системі 100×100 картинки речі)
   const CRK = ["M50 8 L56 26 L45 38 L58 52 L47 66 L55 84 L50 96", "M56 26 L72 30 L80 22", "M45 38 L30 42 L22 36", "M58 52 L74 60 L82 74", "M47 66 L30 72 L24 84"];
   let css = false;
@@ -71,7 +73,7 @@
     if (!css) { const s = document.createElement("style"); s.textContent = CSS; document.head.appendChild(s); css = true; }
     const win = !!o.win, hp = (k) => { try { o.haptic && o.haptic(k); } catch (_) { /* не критично */ } };
     const W = document.createElement("div");
-    W.className = "afx " + (win ? "win" : "fail");
+    W.className = "gtafx " + (win ? "win" : "fail");
     W.style.setProperty("--g", o.glow || "#3fd0d4"); // колір вічної
     W.style.setProperty("--c", "#e8455a"); // спершу — колір прадавньої; з ударами переходить у вічну
     const sparks = (n, up) => { let h = ""; for (let i = 0; i < n; i++) { const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 130; h += `<i class="sp" style="--dx:${Math.cos(a) * d | 0}px;--dy:${(up ? Math.sin(a) * d : Math.abs(Math.sin(a)) * d * 0.7 + 50) | 0}px;--s:${(0.6 + Math.random() * 0.8).toFixed(2)}"></i>`; } return h; };
