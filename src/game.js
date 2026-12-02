@@ -318,6 +318,9 @@ function setK(it){if(it.r==null)return 1;const cur=setPowWith(null,-1);return(1+
 function rarEst(it,r){const k=RAR[r].m/RAR[it.r].m,st={...it.st};for(const x of ['atk','hp','def'])if(st[x])st[x]=Math.round(st[x]*k);return Math.round(itemVal({...it,r,st}))}
 function itemVal(it){const x=V&&V.sc;if(!x)return itemScore(it);return itemScore(it,1)-itemScore({slot:it.slot,st:{},il:it.il,gm:[]},1)}
 // 01.12 (Влад: гравець скував вічну й не помітив — був лише дрібний тост, зрозумів через пів години): результат кування — на весь екран (astfx.js), як вилуплення Коронного яйця
+// 02.12 (гравець @makaronka2015: «сделай выключатель анимации крафта — с интернетом проблемы, анимация безумно тормозит»): Профіль → «✨ Анімації» вимикає вікна на весь екран
+// (кування вічної й прадавнього, яйця, еволюція, скриня) — замість них звичайне вікно гри з тим самим результатом. Зберігається на цьому пристрої.
+const fxOn=()=>{try{return localStorage.getItem('gt_fx')!=='0'}catch(e){return true}};
 const itImg=(it,r)=>`assets/items/${it.slot}${(it.nm||0)%SLOT[it.slot].names.length}_${r}.webp?v=2`;
 // 01.12 (Влад «аналогічно для … предметів тиру 4»): так само кування прадавнього — з легендарних (рідкість 4) у прадавній; k: 'ast' | 'myth'
 function forgeShow(k,o0,r){const M=k==='myth',r0=M?4:5,r1=M?5:6,out=(r&&r.out)||{},F=V.forge||{},it=out.win?findItem(M?(out.item&&out.item.id):o0.id):null;let html,name,sub,btn,onBtn=null,onGo=null;
@@ -342,12 +345,12 @@ ${!eq?`<p class="afp-k">${cur?`${T('now_eq')}: <b>${fmt(cv)}</b> · <span class=
 <div class="afp-nx"><div class="chrow"><span>${T('afx_next')}</span><b>${fmtN(nc)}%</b></div><div class="cbar"><i style="width:${Math.min(100,nc)}%"></i></div></div><p class="afp-k">${T('afx_scr_left',{n:G.scroll||0})}</p></div>`;
   name=T('afx_fail_t');sub=T('afx_fail_s',{c:fmtN(out.chance||0)});btn=T('ok');
  }
- if(window.astFx)window.astFx({win:!!it,from:itImg(o0.it,r0),to:it?itImg(it,r1):'',c0:RAR[r0].c,glow:RAR[r1].c,name,sub,html,btn,onBtn,skip:T('hfx_skip'),close:T('m_close'),haptic,onGo});
+ if(window.astFx&&fxOn())window.astFx({win:!!it,from:itImg(o0.it,r0),to:it?itImg(it,r1):'',c0:RAR[r0].c,glow:RAR[r1].c,name,sub,html,btn,onBtn,skip:T('hfx_skip'),close:T('m_close'),haptic,onGo});
  else modal(`<div class="big">${gearIc(it||o0.it,1)}</div><h3 style="color:${it?RAR[r1].c:'var(--red)'}">${name}</h3><p class="hint">${sub}</p>${html}`,btn,onBtn,()=>document.querySelectorAll('#mbox [data-afxgo]').forEach(b=>b.onclick=()=>{queue.shift();showModal();onGo&&onGo(b.dataset.afxgo)})); // запасний шлях, якщо astfx.js не завантажився
 }
 const astShow=(o0,r)=>forgeShow('ast',o0,r);
 // 01.12 (Влад «А» після макетів): еволюція вихованця — нова форма й картинка на весь екран (astfx.js; false — немає модуля, тоді тост)
-function evoShow(sp,l0,b0,l1){if(!window.astFx)return false;const P=G.pet||{},p=(P.list||{})[sp]||{l:l1,s:1},D=V.pet||{},C=D.cfg||{},df=(D.defs||{})[sp]||{},b1=((D.info||{}).bonus||{})[sp]||0,f0=petEvoN(l0),f1=petEvoN(l1),mx=C.maxStar||5;
+function evoShow(sp,l0,b0,l1){if(!window.astFx||!fxOn())return false;const P=G.pet||{},p=(P.list||{})[sp]||{l:l1,s:1},D=V.pet||{},C=D.cfg||{},df=(D.defs||{})[sp]||{},b1=((D.info||{}).bonus||{})[sp]||0,f0=petEvoN(l0),f1=petEvoN(l1),mx=C.maxStar||5;
  const pc=v=>v==null?'—':'+'+fmtN(v)+'%',nx=f1<2?(C.evo||[10,20])[f1]:0;
  const html=`<div class="afp"><div class="afp-tag" style="color:var(--g)">${'★'.repeat(p.s||1)}${'☆'.repeat(Math.max(0,mx-(p.s||1)))} · ${T('lvl',{n:l1})}/${C.maxLvl||30} · ${T('pet_form',{f:ROM[f0]+' → '+ROM[f1]})}</div>
 <div class="afp-h">${T('afx_stats')}</div><div class="afp-g"><span>${T('afx_pb')}</span><s>${pc(b0)}</s><i>→</i><b>${pc(b1)}</b><em>${b0>0&&b1>b0?'×'+(b1/b0).toFixed(1):''}</em><span>${T('afx_pf')}</span><s>${ROM[f0]}</s><i>→</i><b>${ROM[f1]}</b><em class="up">+1</em>${l1-l0>1?`<span>${T('afx_pl')}</span><s>${l0}</s><i>→</i><b>${l1}</b><em class="up">+${l1-l0}</em>`:''}</div>
@@ -355,7 +358,7 @@ function evoShow(sp,l0,b0,l1){if(!window.astFx)return false;const P=G.pet||{},p=
  window.astFx({win:true,from:petImg(sp,l0),to:petImg(sp,l1),c0:'#9a8cc7',glow:'#ffd36a',name:T('pet_'+sp),sub:'✦ '+T('afx_evo_sub',{f:ROM[f1]}),html,btn:'✦ '+T('afx_great'),skip:T('hfx_skip'),close:T('m_close'),haptic});return true}
 // 01.12 (Влад «А» після макетів): скриня з легендарною чи кращою — вікно на весь екран (hatchfx.js: скриня розколюється, як яйце).
 // Показуємо лише рідкісне: прадавню й кращу — завжди, легендарну — лише коли вона сильніша за надіту (інакше в топів вікно було б після кожної партії) — решта лишається тостом.
-function chestShow(out,g0){if(!window.hatchFx)return;const k=(out.n||0)+(out.x2||0),got=(G.inv||[]).slice(0,k).filter(i=>i&&i.r>=4);if(!got.length)return;
+function chestShow(out,g0){if(!window.hatchFx||!fxOn())return;const k=(out.n||0)+(out.x2||0),got=(G.inv||[]).slice(0,k).filter(i=>i&&i.r>=4);if(!got.length)return;
  got.sort((a,b)=>b.r-a.r||itemVal(b)-itemVal(a));const it=got[0],cur=G.eq[it.slot],v1=Math.round(itemVal(it)),cv=cur?Math.round(itemVal(cur)):0,up=v1>cv;
  if(it.r<5&&!up)return;
  const f=(k,v)=>k==='crit'?(+v).toFixed(1)+'%':fmt(v),b=stSr(it),rows=Object.keys(STATN).filter(k=>b[k]).map(k=>`<span>${STATN[k]}</span><s></s><i></i><b>${f(k,b[k])}</b><em></em>`).join(''),afs=(it.af||[]).map(x=>`<div><span>${afTxt(x)}</span></div>`).join(''),dv=v1-cv,lock=it.il>G.lvl;
@@ -1381,7 +1384,7 @@ function renderPet(){const P=G.pet||{list:{},act:null,eggs:{c:0,r:0},inc:null,fn
  if($('pSpeed'))$('pSpeed').onclick=()=>act('petSpeed',{},()=>haptic('light'));if($('pSpeed2'))$('pSpeed2').onclick=()=>act('petSpeed',{slot:2},()=>haptic('light'));if($('pRent'))$('pRent').onclick=()=>{haptic('light');ssub='conv';shopData=null;document.querySelector(tabBtn('shop')).click()};if($('pSq'))$('pSq').onclick=()=>{haptic('light');ssub='vip';shopData=null;document.querySelector(tabBtn('shop')).click()};if($('pAd'))$('pAd').onclick=()=>act('adIntent',{k:'egg'},()=>{adEggAt=Date.now();adEggK='egg';watchAd()});if($('pAd2'))$('pAd2').onclick=()=>act('adIntent',{k:'egg2'},()=>{adEggAt=Date.now();adEggK='egg2';watchAd()});
  const claimFx=slot=>r=>{const o=r.out;modal(`<div class="big">${petFrame(o.sp,(G.pet.list[o.sp]||{}).l,(G.pet.list[o.sp]||{}).s,1)}</div><h3>${T(o.isNew?'pet_new':'pet_dup',{p:T('pet_'+o.sp)})}</h3>${o.star?`<p>${T('pet_star_up',{s:o.star})}</p>`:''}${o.sid?`<p class="hint">🐾 ${T('pst_got',{p:T('pet_'+o.sp),n:(G.pet.st||[]).length,m:pstMax()})}</p>`:''}${o.lost?`<p class="hint">${T('pst_lost',{p:T('pet_'+o.sp)})}</p>`:''}`,T('ok'));haptic('heavy')}; /* 15.11: повтор ★5 — у Лігво */const claimGo=slot=>{const I=slot===2?(G.pet||{}).inc2:(G.pet||{}).inc,e=I&&I.e; // 29.11 (Влад): анімація вилуплення — лише для преміум-яйця; 01.12 (Влад «аналогічно для яєць»): для всіх яєць, з характеристиками вихованця
   const b0=Object.assign({},(((V.pet||{}).info||{}).bonus)||{}),l0=JSON.parse(JSON.stringify((G.pet||{}).list||{})); // знімок до вилуплення — для «було → стало»
-  act('petClaim',slot===2?{slot:2}:{},r=>{const o=r.out;if(!window.hatchFx||!o||!o.sp){claimFx(slot)(r);return}
+  act('petClaim',slot===2?{slot:2}:{},r=>{const o=r.out;if(!window.hatchFx||!fxOn()||!o||!o.sp){claimFx(slot)(r);return}
    const sp=o.sp,P=G.pet||{},p1=(P.list||{})[sp]||{l:1,s:1},p0=l0[sp],D=V.pet||{},C=D.cfg||{},df=(D.defs||{})[sp]||{},bv1=((D.info||{}).bonus||{})[sp]||0,bv0=p0?b0[sp]:null,mx=C.maxStar||5;
    const pc=v=>v==null?'—':'+'+fmtN(v)+'%',dst=p0&&p1.s!==p0.s;
    const rows=`<span>${T('afx_pb')}</span><s>${pc(bv0)}</s><i>→</i><b>${pc(bv1)}</b><em>${bv0==null?'✦':bv0>0&&bv1>bv0?'×'+(bv1/bv0).toFixed(1):''}</em>`+(p0?`<span>${T('afx_ps')}</span><s>★${p0.s}</s><i>→</i><b>★${p1.s}</b><em class="${dst?'up':''}">${dst?'+'+(p1.s-p0.s):''}</em>`:'');
@@ -1425,6 +1428,7 @@ function renderProfile(){
  if(V.isAdmin)h+=adminHtml();
  h+=`<div class="card"><h4>📢 ${T('comm')}</h4><div class="row" style="margin:0"><button class="btn" id="pCh">📣 ${T('lnch_ch')}</button><button class="btn" id="pChat">💬 ${T('chat_pl')}</button></div><button class="btn" id="pBot" style="margin-top:8px;width:100%">🤖 ${T('chat_bot')}</button><button class="btn" id="pRules" style="margin-top:8px;width:100%">📜 ${T('rules_t')}</button></div>`;
  h+=`<div class="card"><h4>🔔 ${T('ntf')}</h4><div class="row" style="align-items:center;margin:0"><span class="hint" style="flex:2;margin:0">${T('ntf_hint')}</span><button class="btn" id="pNtf">${G.ntf===0?T('ntf_off'):T('ntf_on')}</button></div></div>`;
+ h+=`<div class="card"><h4>✨ ${T('fx_t')}</h4><div class="row" style="align-items:center;margin:0"><span class="hint" style="flex:2;margin:0">${T('fx_hint')}</span><button class="btn" id="pFx">${fxOn()?T('fx_on'):T('fx_off')}</button></div></div>`; // 02.12: вимикач анімацій
  {let na=[];try{na=Object.keys(localStorage).filter(k=>k.indexOf('gt_noask_')===0)}catch(e){} // 14.11 (Влад): повернути вікна «Більше не питати»
   h+=`<div class="card"><h4>❓ ${T('ask_t')}</h4><div class="row" style="align-items:center;margin:0"><span class="hint" style="flex:2;margin:0">${na.length?T('ask_off',{n:na.length}):T('ask_on')}</span><button class="btn" id="pAsk" ${na.length?'':'disabled'}>${T('ask_reset')}</button></div></div>`}
  h+=`<div class="row"><button class="btn" id="pRef">🔄 ${T('refresh')}</button><button class="btn" id="pTut">${T('tut_restart')}</button></div>`;
@@ -1434,6 +1438,7 @@ function renderProfile(){
  $('pTut').onclick=tutRestart;
  $('pCh').onclick=openCh;$('pChat').onclick=openChat;$('pBot').onclick=()=>{const w=tg();if(V&&V.pm===0&&w&&typeof w.requestWriteAccess==='function'){try{w.requestWriteAccess(ok=>{if(ok)api('botHello').catch(()=>{});openBot()});return}catch(e){}}openBot()};
  $('pNtf').onclick=()=>act('notify',{on:G.ntf===0},()=>{dirty.prof=1});
+ $('pFx').onclick=()=>{const on=!fxOn();try{localStorage.setItem('gt_fx',on?'1':'0')}catch(e){}toast(T(on?'fx_t_on':'fx_t_off'));haptic('light');dirty.prof=1;flush()};
  $('cpId').onclick=e=>{e.preventDefault();copyText(String(P.id))};
  $('pInv').onclick=invite;$('pCopy').onclick=()=>copyText(link);
  $('pRef').onclick=()=>{profData=null;adminData=null;renderProfile()};
