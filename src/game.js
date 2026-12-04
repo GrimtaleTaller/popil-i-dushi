@@ -2504,11 +2504,13 @@ function shareStory(){
  if(w&&w.openTelegramLink){w.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(link)+'&text='+encodeURIComponent(txt));done();return}
  copyText(link);done();
 }
+// 04.12 (Влад «Б», набір 2): намальовані значки досягнень у медальйоні (Higgsfield, 4 кредити); золота рамка — усі зірки зібрано. Нове досягнення без картинки — емодзі achi_*
+const ACH_IMG=['kills','stage','lvl','bosses','dng','arena','chests','leg','myth','mythF','ast','astF','pets','coll','wb','wbk'];
 function renderAch(){
  const A=V.ach||[],el=$('p-ach'),can=A.some(x=>x.done>x.got);
  let h=`<div class="row" style="align-items:center"><span class="hint" style="flex:2;margin:0">${T('ach_hint')}</span><button class="btn pri" id="achC" ${can&&!busy?'':'disabled'}>🎁 ${T('claim_all')}</button></div>`;
  h+=A.map(x=>{const i=Math.min(x.done,x.t.length-1),nx=x.done<x.t.length?x.t[x.done]:x.t[x.t.length-1],full=x.done>=x.t.length;
-  return `<div class="item" style="border-left-color:${x.done>x.got?'#f2c14e':full?'#56c271':'#3a3340'}"><div class="ic">${T('achi_'+x.id)}</div><div class="info"><div class="nm">${T('ach_'+x.id,{n:fmt(nx)})} <span style="color:var(--mut)">${x.t.length>8?'★ '+x.done+'/'+x.t.length:'★'.repeat(x.done)+'☆'.repeat(x.t.length-x.done)}</span></div><div class="bar"><i style="width:${full?100:Math.min(100,x.v/nx*100)}%;background:#f2c14e"></i></div><div class="sub">${fmt(Math.min(x.v,nx))}/${fmt(nx)}${full?'':' · ⚱️'+x.a[x.done]}${x.done>x.got?' · <b style="color:var(--gold)">'+T('ach_ready',{n:x.done-x.got})+'</b>':''}</div></div></div>`}).join('');
+  return `<div class="item" style="border-left-color:${x.done>x.got?'#f2c14e':full?'#56c271':'#3a3340'}"><div class="ic achic${full?' gold':''}">${ACH_IMG.includes(x.id)?`<img src="assets/ach/${x.id}.webp?v=1" alt="" loading="lazy">`:T('achi_'+x.id)}</div><div class="info"><div class="nm">${T('ach_'+x.id,{n:fmt(nx)})} <span style="color:var(--mut)">${x.t.length>8?'★ '+x.done+'/'+x.t.length:'★'.repeat(x.done)+'☆'.repeat(x.t.length-x.done)}</span></div><div class="bar"><i style="width:${full?100:Math.min(100,x.v/nx*100)}%;background:#f2c14e"></i></div><div class="sub">${fmt(Math.min(x.v,nx))}/${fmt(nx)}${full?'':' · ⚱️'+x.a[x.done]}${x.done>x.got?' · <b style="color:var(--gold)">'+T('ach_ready',{n:x.done-x.got})+'</b>':''}</div></div></div>`}).join('');
  el.innerHTML=h;
  $('achC').onclick=()=>act('achClaim',{},r=>{toast('🏅 ×'+r.out.n+' +⚱️'+r.out.ash);haptic('medium')});
 }
