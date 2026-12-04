@@ -1341,3 +1341,5 @@ details.clogd[open]>summary{margin-bottom:8px}
 .top .bar.xpbar{position:absolute;left:0;right:0;bottom:0;height:15px;margin:0;border-radius:0}
 #wcBtn{margin:0}
 @media (max-width:400px){.wdchip{font-size:0;padding:3px 7px}.wdchip img{display:none}.wdchip b{font-size:12px}.top .xpl{font-size:11.5px}}
+/* 04.12 (Влад «А»): намальовані значки в рядку Героя замість емодзі (у гравця на планшеті 🎒 був синій) */
+.qb .qbi{display:block;height:30px;line-height:0}.qb .qbi img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 2px 3px #0009)}
