@@ -801,3 +801,5 @@ Object.assign(window.I18N.en.t,{pf_my:'My player card',pf_view:'See it as others
 Object.assign(window.I18N.uk.err,{card_no:'Картку гравця не знайдено',prof_bad:'Це ще не відкрито',slow:'Забагато запитів — зачекай хвилинку'});
 Object.assign(window.I18N.ru.err,{card_no:'Карточка игрока не найдена',prof_bad:'Это ещё не открыто',slow:'Слишком много запросов — подожди минутку'});
 Object.assign(window.I18N.en.err,{card_no:'Player card not found',prof_bad:'This isn’t unlocked yet',slow:'Too many requests — wait a minute'});
+Object.assign(window.I18N.uk.t,{pf_card:'Картка'});Object.assign(window.I18N.ru.t,{pf_card:'Карточка'});Object.assign(window.I18N.en.t,{pf_card:'Card'});
+Object.assign(window.I18N.uk.err,{card_bot:'Картка цього суперника недоступна'});Object.assign(window.I18N.ru.err,{card_bot:'Карточка этого соперника недоступна'});Object.assign(window.I18N.en.err,{card_bot:'This opponent’s card isn’t available'});

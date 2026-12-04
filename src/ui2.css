@@ -1291,3 +1291,8 @@ details.clogd[open]>summary{margin-bottom:8px}
 .pfgrid.md .m{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a2e3e,#15101a 70%);box-shadow:inset 0 0 0 2px #6b5a4a}
 .pfgrid.md .pfo.on .m{box-shadow:inset 0 0 0 2px #f2c14e,inset 0 0 0 4px #5a4320}
 .pfgrid.md .m img{width:33px;height:33px}
+/* 04.12: аватари в «Учасниках», чаті клану; картка з Арени */
+.item .ic.cav{display:grid;place-items:center;cursor:pointer}.item .ic.cav .pav{pointer-events:none}
+.cmcard{cursor:pointer;white-space:nowrap}
+.chav.hasp{border:0;background:none;overflow:visible}.chav .pav{pointer-events:none}
+.acts .btn.arcard{padding:6px 9px;margin-right:6px;background:none;border-color:#ffffff1f}
