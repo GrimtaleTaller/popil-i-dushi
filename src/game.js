@@ -159,7 +159,7 @@ function zhZero(o,n){if(!o||!n||!n.live||!n.c||!n.norm)return;for(const k in n.c
 function apply(v){
  {const zo=V&&V.zh&&V.zh.live&&V.zh.c;if(zo&&v&&v.zh)zhZero(zo,v.zh)}
  if(v&&v.now){const d=v.now-__now0();SKEW=Math.abs(d)>6e4?d:0}
- V=v;G=v.s;H=v.hero;if(v&&'cu' in v)chatU=+v.cu||0;if(v&&'hum' in v)humF=+v.hum||0;if(v&&'cu' in v)nbSet(v.newb);if(v&&'mp' in v){MP=v.mp||null;if(MP&&!MP.prem&&MP.until>Date.now()&&!mpShown){mpShown=1;if(!NB)mpAuto(0)}}if(v&&v.pjoin)pjoinShow(v.pjoin);if(v&&v.cinv)cinvShow(v.cinv);heroPen();raceWinChk();if(!afkAgain)afkLoc=0;afkPill();wdChip(v.usd);giftShow(v.gmsg);twinShow(v.twin);lnchSet(v.launch);{const lv=$('lvl');if(lv)lv.classList.toggle('vip',(G.vip||0)>Date.now())}pend={gold:0,xp:0,kills:0};
+ V=v;G=v.s;H=v.hero;if(v&&'cu' in v)chatU=+v.cu||0;try{wcBtnSet()}catch(e){}if(v&&'hum' in v)humF=+v.hum||0;if(v&&'cu' in v)nbSet(v.newb);if(v&&'mp' in v){MP=v.mp||null;if(MP&&!MP.prem&&MP.until>Date.now()&&!mpShown){mpShown=1;if(!NB)mpAuto(0)}}if(v&&v.pjoin)pjoinShow(v.pjoin);if(v&&v.cinv)cinvShow(v.cinv);heroPen();raceWinChk();if(!afkAgain)afkLoc=0;afkPill();wdChip(v.usd);giftShow(v.gmsg);twinShow(v.twin);lnchSet(v.launch);{const lv=$('lvl');if(lv)lv.classList.toggle('vip',(G.vip||0)>Date.now())}pend={gold:0,xp:0,kills:0};
  Object.keys(dirty).forEach(k=>dirty[k]=1);renderBoss();paintArena();petFighter();
 }
 const ERR={dng_locked:'Цей данж ще закритий',bag_full:'Сумка повна',no_chests:'Скринь немає',not_mythic:'Потрібен міфічний предмет',no_essence:'Потрібна Астральна есенція (з глибоких данжів)',no_shards:'Не вистачає уламків',no_legendary:'Потрібна легендарка в сумці',no_catalyst:'Потрібен каталізатор (падає з босів)',no_souls:'Не вистачає Душ',no_junk:'Нема непотрібних речей',not_legendary:'Потрібні лише легендарки',mixed_slots:'Легендарки мають бути одного слота',no_item:'Предмет не знайдено',no_gold:'Не вистачає золота',max:'Максимальний рівень',boss_locked:'Спершу переможи 10 ворогів',daily_taken:'Нагороду вже забрано',net:'Немає зв’язку з сервером',auth:'Відкрий гру через Telegram',server:'Помилка сервера, спробуй ще раз',busy:'Сервер зайнятий, спробуй ще раз'};
@@ -1755,13 +1755,13 @@ const CHQ=['chq_dng','chq_keys','chq_help','chq_hi'];
 async function chatApi(action,args){const body={action,args:args||{},fp:devFp(),ss:{i:SS.i,v:MYV||0,t:SS.t,a:SS.a}};const headers={'content-type':'application/json'};const w=tg();if(w)body.initData=w.initData;else if(DEV){body.dev=DEV.user;headers['x-dev-key']=DEV.key}
  let r;try{r=await fetch(API,{method:'POST',headers,body:JSON.stringify(body)})}catch(e){throw new Error('net')}const j=await r.json().catch(()=>({ok:false,err:'bad'}));if(!j.ok)throw new Error(j.err||'err');return j.out}
 // 14.11 (Влад: «незручно читати») — чат клану на весь екран: шапка з «назад», назвою клану й онлайном; системна «Назад» Telegram теж закриває
-function chShell(){const cn=(clanData&&clanData.clan&&clanData.clan.name)||'';return `<div id="chatRoot" class="chat full"><div class="chhead"><button class="chb chback" id="chBack" aria-label="back">←</button><div class="chht"><b>💬 ${esc(cn)}</b><span id="chOn"></span></div></div><div class="chtop"><span class="sub">${T('chat_hint')}</span></div><div id="chPin"></div><div class="chwrap"><div id="chFeed" class="chfeed"><p class="hint" style="text-align:center">${T('loading')}</p></div><button id="chDown" class="chdown" style="display:none">↓</button></div><div id="chTyping" class="chtyping"></div><div id="chReply"></div>
+function chShell(){const cn=(clanData&&clanData.clan&&clanData.clan.name)||'';return `<div id="chatRoot" class="chat full"><div class="chhead"><button class="chb chback" id="chBack" aria-label="back">←</button><div class="chht"><b>💬 ${esc(cn)}</b><span id="chOn"></span></div></div>${wcTabs('clan')}<div class="chtop"><span class="sub">${T('chat_hint')}</span></div><div id="chPin"></div><div class="chwrap"><div id="chFeed" class="chfeed"><p class="hint" style="text-align:center">${T('loading')}</p></div><button id="chDown" class="chdown" style="display:none">↓</button></div><div id="chTyping" class="chtyping"></div><div id="chReply"></div>
  <div class="chqp">${CHQ.map(k=>`<button data-chq="${k}">${T(k)}</button>`).join('')}</div><div class="chin" id="chIn"><button class="chb" id="chMem" title="${T('ch_mem')}">👥</button><button class="chb" id="chItem" title="${T('ch_item')}">🎒</button><textarea id="chText" rows="1" maxlength="300" placeholder="${T('ch_ph')}"></textarea><button class="chb chsend" id="chSend">➤</button></div></div>`}
 function chExit(){if(csub!=='chat')return;csub=chFrom||'castle';dirty.clan=1;showPane()} // 27.11: із чату — туди, звідки прийшов
 function chFull(on){document.body.classList.toggle('chfull',!!on);try{const b=tg()&&tg().BackButton;if(b){if(on){b.onClick(chExit);b.show()}else{b.offClick(chExit);b.hide()}}}catch(e){}}
 function chStop(){clearTimeout(CH.t);CH.t=null;if(document.body.classList.contains('chfull'))chFull(0)}
 function chMount(C){if(CH.clan!==C.clan.id){Object.assign(CH,{clan:C.clan.id,msgs:[],sys:[],pin:null,after:0,since:0,logAfter:0,first:1,reply:null,bottom:1})}
- const F=$('chFeed'),fit=()=>{if(!document.body.contains(F))return;const r=F.getBoundingClientRect(),vh=(tg()&&tg().viewportHeight)||innerHeight;const R=$('chatRoot');if(R&&R.classList.contains('full')){R.style.height=vh+'px';F.style.height='';return}F.style.height=Math.max(180,vh-r.top-176)+'px'};fit();CH.fit=fit;chFull(1);if($('chBack'))$('chBack').onclick=chExit;
+ const F=$('chFeed'),fit=()=>{if(!document.body.contains(F))return;const r=F.getBoundingClientRect(),vh=(tg()&&tg().viewportHeight)||innerHeight;const R=$('chatRoot');if(R&&R.classList.contains('full')){R.style.height=vh+'px';F.style.height='';return}F.style.height=Math.max(180,vh-r.top-176)+'px'};fit();CH.fit=fit;chFull(1);if($('chBack'))$('chBack').onclick=chExit;if($('chatRoot'))wcTabsBind($('chatRoot'));
  if(!CH.fitOn){CH.fitOn=1;addEventListener('resize',()=>CH.fit&&CH.fit());try{const w=tg();if(w&&w.onEvent)w.onEvent('viewportChanged',()=>CH.fit&&CH.fit())}catch(e){}}
  F.onscroll=()=>{CH.bottom=F.scrollHeight-F.scrollTop-F.clientHeight<40;$('chDown').style.display=CH.bottom?'none':'';if(F.scrollTop<30&&CH.msgs.length>=60&&!CH.old)chOlder()};
  $('chDown').onclick=()=>{F.scrollTop=F.scrollHeight};
@@ -2555,6 +2555,72 @@ function profPick(k){const p=V&&V.prof;if(!p)return;const o=p.opts||{},done=Obje
  if(k==='md'){let sel=(p.set&&p.set.md||[]).filter(x=>o.md.includes(x));const max=6;
   const h=`<h3>🏅 ${T('pf_meds')}</h3><p class="hint">${T('pf_meds_h',{n:max})}</p><div class="pfgrid md">${o.md.map(a=>`<button class="pfo${sel.includes(a)?' on':''}" data-pm="${a}"><span class="m"><img src="assets/ach/${a}.webp?v=1" alt=""></span><small>${done[a]?done[a].done+'/'+done[a].t.length+'★':''}</small></button>`).join('')||`<p class="hint">${T('pf_meds_0')}</p>`}</div><p class="sub" id="pfMdN" style="text-align:center">${sel.length}/${max}</p>`;
   modal(h,T('save'),()=>{set({md:sel},T('pf_saved'))},()=>document.querySelectorAll('#mbox [data-pm]').forEach(b=>b.onclick=()=>{const a=b.dataset.pm,i=sel.indexOf(a);if(i>=0)sel.splice(i,1);else if(sel.length<max)sel.push(a);else{toast(T('pf_meds_max',{n:max}));return}b.classList.toggle('on',sel.includes(a));$('pfMdN').textContent=sel.length+'/'+max}),'pfpick')}}
+// ===== 04.12 (Влад «А / А / Б») глобальний чат «Світ»: кнопка 💬 угорі, писати з 10 рівня, переклад — кнопкою «Перекласти» =====
+// Окреме вікно поверх гри (#wcRoot, як чат клану на весь екран). Вкладка «Клан» веде в чат клану; там — вкладка назад у «Світ».
+const WC={open:0,msgs:[],after:0,at:0,me:null,online:0,tr:0,t:null,busy:0,sending:0,reply:null,trs:{},orig:{},older:1,first:1};
+const wcLang=()=>LANG==='uk'||LANG==='ru'||LANG==='en'?LANG:'en';
+function wcBtnSet(){let b=$('wcBtn');const top=document.querySelector('.top .cur');if(!top)return;
+ if(!b){b=document.createElement('button');b.id='wcBtn';b.className='chatbtn';b.type='button';b.setAttribute('aria-label',T('wc_t'));b.onclick=()=>wcOpen();top.before(b)}
+ const n=chatU>0?Math.min(99,chatU):0;b.innerHTML='💬'+(n?`<b>${n}</b>`:V&&V.wu?'<b class="dot"></b>':'')}
+function wcTabs(on){const cn=clanData&&clanData.clan&&clanData.clan.name;return `<div class="wtabs"><button data-wct="world" class="${on==='world'?'on':''}">🌍 ${T('wc_world')}${on==='world'&&WC.online?`<i>● ${WC.online}</i>`:''}</button><button data-wct="clan" class="${on==='clan'?'on':''}">🛡️ ${esc(cn||T('wc_clan'))}${on!=='clan'&&chatU>0?`<b class="dot">${Math.min(99,chatU)}</b>`:''}</button></div>`}
+function wcTabsBind(root){root.querySelectorAll('[data-wct]').forEach(b=>b.onclick=()=>{const t=b.dataset.wct;if(t==='world'){if(WC.open)return;if(csub==='chat'&&$('chatRoot'))chExit();wcOpen();return}
+ if(!WC.open)return;wcClose();chFrom='';openTab('clan');csub='chat';dirty.clan=1;showPane();if(clanData&&!clanData.clan)toast(T('wc_noclan'))})} // без клану рендер клану показує список кланів, вкладка чату ігнорується
+function wcOpen(){if(WC.open)return;WC.open=1;haptic('light');const R=document.createElement('div');R.id='wcRoot';R.className='chat full wchat';
+ R.innerHTML=`<div class="chhead"><button class="chb chback" id="wcBack" aria-label="back">←</button><div class="chht"><b>💬 ${T('wc_t')}</b></div></div>${wcTabs('world')}<div class="chtop"><span class="sub">${T('wc_rules')}</span></div><div class="chwrap"><div id="wcFeed" class="chfeed"><p class="hint" style="text-align:center">${T('loading')}</p></div></div><div id="wcReply"></div><div id="wcIn"></div><div class="wnote">${T('wc_note')}</div>`;
+ document.body.appendChild(R);document.body.classList.add('chfull');wcTabsBind(R);$('wcBack').onclick=()=>wcClose();
+ try{const b=tg()&&tg().BackButton;if(b){b.onClick(wcBackTg);b.show()}}catch(e){}
+ $('wcFeed').onclick=wcFeedClick;$('wcFeed').onscroll=()=>{const F=$('wcFeed');WC.bottom=F.scrollHeight-F.scrollTop-F.clientHeight<60};WC.bottom=1;
+ wcInput();wcPoll(1)}
+function wcBackTg(){wcClose()}
+function wcClose(keep){if(!WC.open)return;WC.open=0;clearTimeout(WC.t);WC.t=null;const R=$('wcRoot');if(R)R.remove();if(!keep)document.body.classList.remove('chfull');
+ try{const b=tg()&&tg().BackButton;if(b){b.offClick(wcBackTg);if(!keep)b.hide()}}catch(e){}if(V)V.wu=0;wcBtnSet()}
+async function wcPoll(first){if(!WC.open)return;clearTimeout(WC.t);
+ if(document.visibilityState==='visible'&&!WC.busy){WC.busy=1;try{const o=await chatApi('worldChat',first||WC.first?{me:1,l:wcLang()}:{after:WC.after,since:WC.at,l:wcLang()});wcMerge(o,first||WC.first);WC.first=0}catch(e){if(first)toast(errT(e))}finally{WC.busy=0}}
+ WC.t=setTimeout(()=>wcPoll(0),4000)}
+function wcMerge(o,full){if(!o)return;WC.online=o.online||0;WC.tr=o.tr?1:0;if(o.me){WC.me=o.me;wcInput()}if(o.at)WC.at=o.at-5000;
+ let add=0;const ix=new Map(WC.msgs.map((m,i)=>[m.id,i]));
+ for(const m of o.msgs||[]){if(ix.has(m.id))WC.msgs[ix.get(m.id)]=m;else{WC.msgs.push(m);add++}if(m.id>WC.after)WC.after=m.id}
+ if((o.dels||[]).length){const d=new Set(o.dels);WC.msgs=WC.msgs.filter(m=>!d.has(m.id))}
+ WC.msgs=WC.msgs.filter(m=>!m.del).sort((a,b)=>a.id-b.id);if(WC.msgs.length>300)WC.msgs=WC.msgs.slice(-300);
+ if(full&&(o.msgs||[]).length<60)WC.older=0;
+ const tb=document.querySelector('#wcRoot .wtabs');if(tb){tb.outerHTML=wcTabs('world');wcTabsBind($('wcRoot'))}
+ if(add||full||(o.dels||[]).length)wcPaint(full)}
+function wcPaint(force){const F=$('wcFeed');if(!F)return;const day=t=>new Date(t).toDateString();let h='',pd='',prev=null;
+ if(WC.older&&WC.msgs.length>=60)h+=`<button class="btn wcmore" data-wcold>${T('wc_more')}</button>`;
+ for(const m of WC.msgs){const t=Date.parse(m.at),d=day(t);if(d!==pd){pd=d;const td=new Date().toDateString(),yd=new Date(Date.now()-864e5).toDateString();h+=`<div class="chday">${d===td?T('today'):d===yd?T('yesterday'):new Date(t).toLocaleDateString()}</div>`;prev=null}
+  const mine=!!m.mine,grp=prev&&prev.ck===m.ck&&t-prev.t<300e3,tm=(x=>String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0'))(new Date(t)),pf=m.pf||{};
+  const trd=WC.trs[m.id]&&!WC.orig[m.id],txt=trd?WC.trs[m.id]:m.text,can=!mine&&m.lang&&m.lang!=='x'&&m.lang!==wcLang();
+  h+=`<div class="chm ${mine?'me':''} ${grp?'grp':''}" data-wm="${m.id}">${mine?'':`<div class="chav hasp" data-wck="${m.ck}">${grp?'':pAva(pf.av,pf.fr,30)}</div>`}<div class="chbb">${!mine&&!grp?`<div class="chnm" data-wck="${m.ck}">${esc(m.name)}<span class="wlv">${m.lvl||1}</span>${pf.tt?pTitle(pf.tt,1):''}</div>`:''}${m.reply?`<div class="chq"><b>${esc(m.reply.name)}</b>${esc(m.reply.text||'')}</div>`:''}<span class="cht">${chTxtW(txt)}</span><span class="chtm">${tm}</span>${can?(WC.trs[m.id]?`<div class="wtr">🌐 ${trd?T('wc_trd'):T('wc_origv')} · <u data-wto="${m.id}">${trd?T('wc_orig'):T('wc_showtr')}</u></div>`:`<div class="wtr"><u data-wtr="${m.id}">🌐 ${T('wc_tr')}</u></div>`):''}</div></div>`;
+  prev={ck:m.ck,t}}
+ if(!WC.msgs.length)h=`<div class="chempty">🌍<p>${T('wc_empty')}</p></div>`;
+ const keep=!force&&!WC.bottom?F.scrollTop:null;F.innerHTML=h;if(keep===null)F.scrollTop=F.scrollHeight;else F.scrollTop=keep}
+function chTxtW(t){return esc(t||'').replace(/\n/g,'<br>')}
+async function wcFeedClick(e){const ck=e.target.closest('[data-wck]');if(ck){openCard({k:ck.dataset.wck});return}
+ const tr=e.target.closest('[data-wtr]');if(tr){const id=+tr.dataset.wtr;tr.textContent='⏳';try{const o=await chatApi('worldTr',{id,l:wcLang()});WC.trs[id]=o.text;delete WC.orig[id]}catch(x){toast(errT(x))}wcPaint();return}
+ const to=e.target.closest('[data-wto]');if(to){const id=+to.dataset.wto;WC.orig[id]=!WC.orig[id];wcPaint();return}
+ if(e.target.closest('[data-wcold]')){wcOlder();return}
+ const mm=e.target.closest('[data-wm]');if(mm)wcMenu(+mm.dataset.wm)}
+async function wcOlder(){const first=WC.msgs[0];if(!first)return;try{const o=await chatApi('worldChat',{before:first.id,l:wcLang()});const n=(o.msgs||[]).filter(m=>!m.del);if(n.length<60)WC.older=0;WC.msgs=[...n,...WC.msgs].filter((m,i,a)=>a.findIndex(x=>x.id===m.id)===i).sort((a,b)=>a.id-b.id);const F=$('wcFeed'),h0=F.scrollHeight;wcPaint();F.scrollTop=F.scrollHeight-h0}catch(e){toast(errT(e))}}
+function wcMenu(id){const m=WC.msgs.find(x=>x.id===id);if(!m)return;const adm=WC.me&&WC.me.admin,cw=WC.me&&WC.me.can;
+ const bt=[cw?['reply','↩️ '+T('wc_reply')]:null,!m.mine&&WC.me&&WC.me.lvl>=WC.me.need?['rep','🚩 '+T('wc_rep')]:null,m.mine||adm?['del','🗑 '+T('wc_del')]:null,...(adm&&!m.mine?[['m1','🔇 '+T('wc_mute',{h:T('wc_h1')})],['m24','🔇 '+T('wc_mute',{h:T('wc_h24')})],['m168','🔇 '+T('wc_mute',{h:T('wc_d7')})]]:[])].filter(Boolean);
+ if(!bt.length)return;
+ modal(`<div class="wmenu"><p class="hint" style="margin:0 0 8px">${esc(m.name)}: «${esc(String(m.text).slice(0,80))}»</p>${bt.map(([k,t])=>`<button class="btn" data-wma="${k}">${t}</button>`).join('')}</div>`,null,null,()=>document.querySelectorAll('#mbox [data-wma]').forEach(b=>b.onclick=async()=>{const k=b.dataset.wma;modalDrop('wcmenu');
+  if(k==='reply'){WC.reply={id:m.id,name:m.name,text:String(m.text).slice(0,80)};wcInput();const ta=$('wcText');if(ta)ta.focus();return}
+  try{if(k==='rep'){const o=await chatApi('worldRep',{id});toast(T(o.hid?'wc_rep_hid':'wc_rep_ok'))}
+   else if(k==='del'){await chatApi('worldDel',{id});WC.msgs=WC.msgs.filter(x=>x.id!==id);wcPaint()}
+   else{await chatApi('worldMute',{id,h:+k.slice(1)});WC.msgs=WC.msgs.filter(x=>x.id!==id);wcPaint();toast(T('wc_muted_ok'))}}catch(e){toast(errT(e))}}),'wcmenu')}
+function wcInput(){const el=$('wcIn');if(!el)return;const me=WC.me,rp=$('wcReply');
+ if(rp)rp.innerHTML=WC.reply?`<div class="chrep"><div><b>↩️ ${esc(WC.reply.name)}</b>${esc(WC.reply.text)}</div><button id="wcRpX">✕</button></div>`:'';
+ if($('wcRpX'))$('wcRpX').onclick=()=>{WC.reply=null;wcInput()};
+ if(!me){el.innerHTML='';return}
+ if(!me.can){el.innerHTML=`<p class="hint wclock">🔒 ${me.muted?T('wc_muted',{t:new Date(me.muted).toLocaleString([], {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}):me.lvl<me.need?T('wc_lvl',{n:me.need,l:me.lvl}):T('wc_cant')}</p>`;return}
+ if($('wcText'))return;
+ el.innerHTML=`<div class="chin"><textarea id="wcText" rows="1" maxlength="300" placeholder="${T('wc_ph')}"></textarea><button class="chb chsend" id="wcSend">➤</button></div>`;
+ const ta=$('wcText');ta.oninput=()=>{ta.style.height='auto';ta.style.height=Math.min(110,ta.scrollHeight)+'px'};$('wcSend').onclick=wcSend;
+ ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!('ontouchstart' in window)){e.preventDefault();wcSend()}}}
+async function wcSend(){const ta=$('wcText');if(!ta||WC.sending)return;const text=ta.value.trim();if(!text)return;WC.sending=1;$('wcSend').disabled=true;
+ try{await chatApi('worldSay',{text,l:wcLang(),...(WC.reply?{reply:WC.reply.id}:{})});ta.value='';ta.style.height='';WC.reply=null;wcInput();WC.bottom=1;haptic('light');clearTimeout(WC.t);WC.busy=0;await wcPoll(0)}
+ catch(e){toast(errT(e))}finally{WC.sending=0;const s=$('wcSend');if(s)s.disabled=false}}
 function renderAch(){
  const A=V.ach||[],el=$('p-ach'),can=A.some(x=>x.done>x.got);
  let h=`<div class="row" style="align-items:center"><span class="hint" style="flex:2;margin:0">${T('ach_hint')}</span><button class="btn pri" id="achC" ${can&&!busy?'':'disabled'}>🎁 ${T('claim_all')}</button></div>`;
