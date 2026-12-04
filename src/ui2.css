@@ -1218,6 +1218,7 @@ details.clogd[open]>summary{margin-bottom:8px}
 /* 04.12: картка речі (тап по речі в чаті клану) */
 .chit{position:relative;cursor:pointer}
 .chit[data-ci]{padding-right:26px}
+[data-ic],[data-mi]{cursor:pointer} /* 04.12: картка речі в Сумці й на Ринку */
 .chit .chit-i{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;opacity:.55}
 .icard{text-align:left}
 .icard .ich{display:flex;gap:10px;align-items:center;padding-right:28px;margin-bottom:10px}
