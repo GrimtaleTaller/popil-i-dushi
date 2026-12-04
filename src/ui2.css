@@ -1237,3 +1237,57 @@ details.clogd[open]>summary{margin-bottom:8px}
 .ic.achic{width:52px;height:52px;flex-shrink:0;display:flex;align-items:center;justify-content:center;border-radius:50%;background:radial-gradient(circle at 50% 40%,#3a2e3e,#15101a 70%);box-shadow:inset 0 0 0 2px #8a6a3a,inset 0 0 0 4px #2a2024,0 2px 6px #0008;font-size:24px}
 .ic.achic img{width:40px;height:40px;object-fit:contain;filter:drop-shadow(0 2px 3px #000a)}
 .ic.achic.gold{box-shadow:inset 0 0 0 2px #f2c14e,inset 0 0 0 4px #5a4320,0 0 10px #f2c14e55}
+/* 04.12 (Влад) «Профіль гравця»: аватар у рамці, титул, картка гравця, налаштування */
+.pav{position:relative;display:inline-block;flex-shrink:0;vertical-align:middle}
+.pav .ava{position:absolute;z-index:1;border-radius:50%;background-repeat:no-repeat!important;background-color:#2a2030!important;box-shadow:inset 0 0 0 1px #0008}
+.pav .frm{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.pav.f-bronze .ava{left:17%;top:17%;width:66%;height:66%}
+.pav.f-silver .ava{left:20%;top:19%;width:60%;height:60%}
+.pav.f-gold .ava{left:21%;top:25%;width:58%;height:58%}
+.pav.f-vip .ava,.pav.f-moon .ava,.pav.f-winter .ava,.pav.f-champ .ava{left:22%;top:22%;width:56%;height:56%;z-index:0}
+.pav.f-vip .frm,.pav.f-moon .frm,.pav.f-winter .frm,.pav.f-champ .frm{z-index:1}
+.pav.f-none .ava{left:4%;top:4%;width:92%;height:92%;box-shadow:0 0 0 2px #6b5a4a}
+.ptitle{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#f2c14e;font-weight:600;letter-spacing:.2px;line-height:1.2}
+.ptitle img{width:20px;height:20px;flex-shrink:0}
+.ptitle.sm{display:flex;font-size:11px;gap:3px;margin-top:1px}.ptitle.sm img{width:15px;height:15px}
+.pname{font-size:18px;font-weight:800;color:#fff;overflow-wrap:anywhere}
+.pab{text-align:left}
+.pab .ph{display:flex;gap:12px;align-items:center;padding-right:26px}
+.pab .ph .pclan{font-size:12.5px;opacity:.85;display:flex;align-items:center;gap:4px;margin-top:3px;flex-wrap:wrap}
+.pab .pstat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0 8px}
+.pab .pstat div{background:#00000040;border:1px solid #ffffff14;border-radius:10px;padding:6px 4px;text-align:center}
+.pab .pstat b{display:block;font-size:15px;color:#fff;white-space:nowrap}.pab .pstat span{font-size:11px;opacity:.7}
+.pab .stg{position:relative;height:240px;border-radius:14px;overflow:hidden;background:#000 url(../assets/bg7.webp) center/cover;box-shadow:inset 0 0 0 1px #f2c14e55}
+.pab .stg:after{content:'';position:absolute;inset:0;background:linear-gradient(#0000 55%,#000b);pointer-events:none}
+.pab .stg .hero{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:196px;z-index:1;filter:drop-shadow(0 6px 10px #000)}
+.pab .stg .hero.h2{left:40%;width:172px}
+.pab .stg .petv{position:absolute;right:58px;bottom:2px;width:122px;z-index:1;transform:scaleX(-1);filter:drop-shadow(0 6px 10px #000)}
+.pab .stg .pettag{position:absolute;right:62px;bottom:6px;z-index:3;font-size:10.5px;padding:1px 6px;border-radius:8px;background:#000b;color:#f2c14e}
+.pab .stg .sl{position:absolute;inset:10px 8px;z-index:2;display:flex;justify-content:space-between;pointer-events:none}
+.pab .stg .sl .col{display:flex;flex-direction:column;gap:8px}
+.pab .stg .gs{width:54px;height:54px;border-radius:10px;border:1.5px solid var(--rc);background:#000a;display:grid;place-items:center;pointer-events:auto;cursor:pointer}
+.pab .stg .gs .gic{width:46px;height:46px}
+.pab .hint2{font-size:11px;opacity:.6;text-align:center;margin:5px 0 2px}
+.pab .psec{margin:10px 0 4px;font-size:12px;color:var(--gold);font-weight:600;text-align:center}
+.pab .pmed6{display:flex;flex-wrap:nowrap;gap:6px;justify-content:center;margin-top:6px}
+.pab .pmed6 .m{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a2e3e,#15101a 70%);box-shadow:inset 0 0 0 2px #f2c14e,inset 0 0 0 4px #5a4320,0 0 8px #f2c14e44}
+.pab .pmed6 .m img{width:31px;height:31px}
+.pab .pmed6 .m em{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9.5px;line-height:1;padding:1px 4px;border-radius:6px;background:#140f18;color:#f2c14e;white-space:nowrap}
+.rank>div.pck{cursor:pointer}.rank .pav{flex:0 0 auto;margin:-5px 0;overflow:visible}.rank .pav .ava{flex:none}.rank .ptitle.sm{flex:none;overflow:hidden;text-overflow:ellipsis}.rank>div>span{min-width:0}
+.chnm[data-pc]{cursor:pointer}
+.pfset .pfrow{display:flex;gap:12px;align-items:center}
+.pfset .pfbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.pfset .pfsw{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;cursor:pointer}
+.pfset .pfsw input{width:20px;height:20px;accent-color:#f2c14e}
+.pfgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px;max-height:56vh;overflow:auto}
+.pfgrid .pfo,.pflist .pfo{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:12px;border:1.5px solid #ffffff14;background:#00000030;color:inherit;font:inherit;cursor:pointer}
+.pfgrid .pfo small{font-size:10.5px;opacity:.85;line-height:1.15;text-align:center}
+.pfo.on{border-color:#f2c14e;box-shadow:0 0 10px #f2c14e44}
+.pfo.off{opacity:.55;cursor:default}
+.pfo .lk{font-size:10px!important;opacity:.8;display:flex;align-items:center;gap:2px;justify-content:center;flex-wrap:wrap}
+.pfo .lk img{width:14px;height:14px}
+.pflist{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:58vh;overflow:auto}
+.pflist .pfo.row{flex-direction:row;justify-content:space-between;padding:9px 10px;text-align:left}
+.pfgrid.md .m{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#3a2e3e,#15101a 70%);box-shadow:inset 0 0 0 2px #6b5a4a}
+.pfgrid.md .pfo.on .m{box-shadow:inset 0 0 0 2px #f2c14e,inset 0 0 0 4px #5a4320}
+.pfgrid.md .m img{width:33px;height:33px}

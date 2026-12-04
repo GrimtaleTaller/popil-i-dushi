@@ -1415,7 +1415,7 @@ function renderProfile(){
   if(!profBusy){profBusy=true;api('profile').then(r=>{profData=r.out}).catch(e=>{toast(errT(e));return slp(5000)}).finally(()=>{profBusy=false;dirty.prof=1})}return}
  const P=profData,R=P.refs,link=inviteLink();
  live('prof',()=>api('profile').then(r=>r.out),o=>{if(same(o,profData))return false;profData=o;return true},3e4);
- let h=`<div class="card"><h4>👤 ${T('profile')}</h4><div class="resg">
+ let h=profSetHtml()+`<div class="card"><h4>👤 ${T('profile')}</h4><div class="resg">
   <div><span>ID</span><b>${P.id} <a href="#" id="cpId">📋</a></b></div><div><span>${T('joined')}</span><b>${dt(P.joined)}</b></div>
   <div><span>${T('act_days')}</span><b>${P.days}</b></div><div><span>${T('lvl_word')}</span><b>${G.lvl}</b></div>
   <div><span>${T('clan')}</span><b>${P.clan?penI([P.clan,P.clanT,P.clanR],20)+esc(P.clan):'—'}</b></div><div><span>🏆 ${T('top_rating')}</span><b>${P.arena.rating} (${P.arena.w}/${P.arena.l})</b></div></div></div>`;
@@ -1443,7 +1443,7 @@ function renderProfile(){
  $('pFx').onclick=()=>{const on=!fxOn();try{localStorage.setItem('gt_fx',on?'1':'0')}catch(e){}toast(T(on?'fx_t_on':'fx_t_off'));haptic('light');dirty.prof=1;flush()};
  $('cpId').onclick=e=>{e.preventDefault();copyText(String(P.id))};
  $('pInv').onclick=invite;$('pCopy').onclick=()=>copyText(link);
- $('pRef').onclick=()=>{profData=null;adminData=null;renderProfile()};
+ $('pRef').onclick=()=>{profData=null;adminData=null;renderProfile()};profSetBind();
  if(V.isAdmin&&!adminData)api('admin').then(r=>{adminData=r.out;dirty.prof=1}).catch(e=>toast(errT(e)));
 }
 // 28.11 (Влад): скіни героя — колекція, «Забрати» безкоштовні (30-й рівень, етап 50, Місячна стежка, зимова подія), за Попіл, платні (магазин → «🎭 Скіни»), надіти / зняти. Бонус рахує сервер (V.sk)
@@ -1773,7 +1773,7 @@ function chMount(C){if(CH.clan!==C.clan.id){Object.assign(CH,{clan:C.clan.id,msg
  let pt=null;F.onpointerdown=e=>{const m=e.target.closest('[data-mid]');if(!m||e.target.closest('[data-rx],[data-av],[data-rq]'))return;clearTimeout(pt);pt=setTimeout(()=>{haptic('medium');CH.menuAt=Date.now();chMenu(+m.dataset.mid)},450)};
  F.onpointerup=F.onpointerleave=F.onpointercancel=()=>clearTimeout(pt);F.addEventListener('scroll',()=>clearTimeout(pt),{passive:true});
  F.oncontextmenu=e=>{const m=e.target.closest('[data-mid]');if(m){e.preventDefault();if(Date.now()-(CH.menuAt||0)>900)chMenu(+m.dataset.mid)}};
- F.onclick=e=>{const rx=e.target.closest('[data-rx]');if(rx){chReact(+rx.dataset.rx,rx.dataset.e);return}const av=e.target.closest('[data-av]');if(av){chMention(av.dataset.av,+av.dataset.ap);return}const rq=e.target.closest('[data-rq]');if(rq){chJump(+rq.dataset.rq);return}const ci=e.target.closest('[data-ci]');if(ci&&Date.now()-(CH.menuAt||0)>900){const m=CH.msgs.find(x=>x.id===+ci.dataset.ci);if(m&&m.item)itemCard(m.item,m.pid===CH.me?'':m.name)}};
+ F.onclick=e=>{const rx=e.target.closest('[data-rx]');if(rx){chReact(+rx.dataset.rx,rx.dataset.e);return}const pc=e.target.closest('[data-pc]');if(pc&&Date.now()-(CH.menuAt||0)>900){openCard({p:+pc.dataset.pc});return}const av=e.target.closest('[data-av]');if(av){chMention(av.dataset.av,+av.dataset.ap);return}const rq=e.target.closest('[data-rq]');if(rq){chJump(+rq.dataset.rq);return}const ci=e.target.closest('[data-ci]');if(ci&&Date.now()-(CH.menuAt||0)>900){const m=CH.msgs.find(x=>x.id===+ci.dataset.ci);if(m&&m.item)itemCard(m.item,m.pid===CH.me?'':m.name)}};
  chPaint();chPoll(1)}
 function chMention(n,pid){const ta=$('chText');if(!ta)return;if(pid){CH.to=CH.to||{};CH.to[pid]=n} // 20.11 (гравець): згадка саме цього гравця, навіть якщо ніки збігаються
 ta.value=(ta.value&&!/\s$/.test(ta.value)?ta.value+' ':ta.value)+'@'+n+' ';ta.focus()}
@@ -1816,7 +1816,7 @@ function chPaint(force){const F=$('chFeed');if(!F)return;chPaintSide();
   const m=it.m,mine=m.pid===CH.me,r=chRole(m.pid),grp=prev&&prev.pid===m.pid&&it.t-prev.t<300e3,tm=(d0=>String(d0.getHours()).padStart(2,'0')+':'+String(d0.getMinutes()).padStart(2,'0'))(new Date(it.t));
   if(m.del){h+=`<div class="chm ${mine?'me':''}"><div class="chbb del">🗑️ ${T('ch_deleted')}</div></div>`;prev={pid:m.pid,t:it.t};continue}
   const rx=Object.entries(m.rx||{}).filter(([,a])=>a&&a.length),men=(m.ment||[]).includes(CH.me);
-  h+=`<div class="chm ${mine?'me':''} ${grp?'grp':''}" data-mid="${m.id}">${mine?'':`<div class="chav" data-av="${esc0(m.name)}" data-ap="${m.pid}" style="--rc:${chCol(r)}">${grp?'':esc(Array.from(m.name||'?')[0]||'?')}</div>`}<div class="chbb ${men?'men':''}">${!mine&&!grp?`<div class="chnm" style="color:${chCol(r)}">${esc(m.name)}${r==='leader'?' <em>👑 '+T('role_leader')+'</em>':r==='officer'?' <em>⭐ '+T('role_officer')+'</em>':''}</div>`:''}${m.reply?`<div class="chq" data-rq="${m.reply.id}"><b>${esc(m.reply.name)}</b>${m.reply.del||(CH.msgs.find(x=>x.id===m.reply.id)||{}).del?`<i>${T('ch_deleted')}</i>`:esc(m.reply.text||'')}</div>`:''}${m.item?chItem(m.item,m.id):''}${m.text?`<span class="cht">${chTxt(m.text)}</span>`:''}<span class="chtm">${tm}</span>${rx.length?`<div class="chrx">${rx.map(([e,a])=>`<span data-rx="${m.id}" data-e="${e}" class="${a.includes(CH.me)?'mine':''}">${e} ${a.length}</span>`).join('')}</div>`:''}</div></div>`;
+  h+=`<div class="chm ${mine?'me':''} ${grp?'grp':''}" data-mid="${m.id}">${mine?'':`<div class="chav" data-av="${esc0(m.name)}" data-ap="${m.pid}" style="--rc:${chCol(r)}">${grp?'':esc(Array.from(m.name||'?')[0]||'?')}</div>`}<div class="chbb ${men?'men':''}">${!mine&&!grp?`<div class="chnm" data-pc="${m.pid}" style="color:${chCol(r)}">${esc(m.name)}${r==='leader'?' <em>👑 '+T('role_leader')+'</em>':r==='officer'?' <em>⭐ '+T('role_officer')+'</em>':''}</div>`:''}${m.reply?`<div class="chq" data-rq="${m.reply.id}"><b>${esc(m.reply.name)}</b>${m.reply.del||(CH.msgs.find(x=>x.id===m.reply.id)||{}).del?`<i>${T('ch_deleted')}</i>`:esc(m.reply.text||'')}</div>`:''}${m.item?chItem(m.item,m.id):''}${m.text?`<span class="cht">${chTxt(m.text)}</span>`:''}<span class="chtm">${tm}</span>${rx.length?`<div class="chrx">${rx.map(([e,a])=>`<span data-rx="${m.id}" data-e="${e}" class="${a.includes(CH.me)?'mine':''}">${e} ${a.length}</span>`).join('')}</div>`:''}</div></div>`;
   prev={pid:m.pid,t:it.t}}
  if(!items.length)h=`<div class="chempty">💬<p>${T('ch_empty')}</p></div>`;
  const keep=!force&&!CH.bottom?F.scrollTop:null;F.innerHTML=h;if(keep===null)F.scrollTop=F.scrollHeight;else F.scrollTop=keep;$('chDown').style.display=CH.bottom?'none':''}
@@ -2135,13 +2135,13 @@ function zhList(d){
  if(d.one&&dv.length){ // 29.11 (Влад): з тижня 30.11 — один грошовий рейтинг Жнив без дивізіонів, топ-30
   const t=(d.top||[]).filter(r=>r.dv===1);
   h+=`<div class="card"><h4>💵 ${T('zh1_t')}</h4><p class="hint">${T('zh1_hint',{s:usdF(pot)})}</p>`;
-  h+=t.length?'<div class="rank">'+t.map(r=>`<div class="${r.me?'me':''}${rcrC(r.pn)}"><b>${r.place<=3?['🥇','🥈','🥉'][r.place-1]:r.place}</b>${rpenI(r.pn)}<span>${esc(r.name)} <small style="opacity:.6">${T('lvl',{n:r.lvl})}</small>${r.usd?` <small style="color:#7ee08a">${usdF(r.usd)}</small>`:''}</span><i>${fmtX(r.v)}</i></div>`).join('')+'</div>':`<p class="hint">${T('zh_div_empty')}</p>`;
+  h+=t.length?'<div class="rank">'+t.map(r=>`<div class="${r.me?'me':''}${rcrC(r.pn)}${r.ck?' pck':''}"${r.ck?` data-ck="${r.ck}"`:''}><b>${r.place<=3?['🥇','🥈','🥉'][r.place-1]:r.place}</b>${r.pf?pAva(r.pf.av,r.pf.fr,32):''}${rpenI(r.pn)}<span>${esc(r.name)}${r.pf&&r.pf.tt?pTitle(r.pf.tt,1):''} <small style="opacity:.6">${T('lvl',{n:r.lvl})}</small>${r.usd?` <small style="color:#7ee08a">${usdF(r.usd)}</small>`:''}</span><i>${fmtX(r.v)}</i></div>`).join('')+'</div>':`<p class="hint">${T('zh_div_empty')}</p>`;
   if(d.me&&d.me.drn)h+=`<p class="sub">${T('zh1_me',{p:d.me.drn})}</p>`;
   return h+'</div>'}
  if(dv.length){if(!zhDv)zhDv=(d.me&&d.me.dv)||1;
   h+=`<div class="card"><h4>💵 ${T('zh_div_t')}</h4><p class="hint">${T('zh_div_hint',{s:usdF(pot)})}</p><div class="chips">${dv.map(x=>`<button data-zdv="${x.dv}" class="${x.dv===zhDv?'act':''}">${ZH_DV[x.dv-1]} · ${T('zh_lv_r',{a:x.lo,b:x.hi})}</button>`).join('')}</div>`;
   const t=(d.top||[]).filter(r=>r.dv===zhDv);
-  h+=t.length?'<div class="rank">'+t.map(r=>`<div class="${r.me?'me':''}${rcrC(r.pn)}"><b>${r.place<=3?['🥇','🥈','🥉'][r.place-1]:r.place}</b>${rpenI(r.pn)}<span>${esc(r.name)} <small style="opacity:.6">${T('lvl',{n:r.lvl})}</small>${r.usd?` <small style="color:#7ee08a">${usdF(r.usd)}</small>`:''}</span><i>${fmtX(r.v)}</i></div>`).join('')+'</div>':`<p class="hint">${T('zh_div_empty')}</p>`;
+  h+=t.length?'<div class="rank">'+t.map(r=>`<div class="${r.me?'me':''}${rcrC(r.pn)}${r.ck?' pck':''}"${r.ck?` data-ck="${r.ck}"`:''}><b>${r.place<=3?['🥇','🥈','🥉'][r.place-1]:r.place}</b>${r.pf?pAva(r.pf.av,r.pf.fr,32):''}${rpenI(r.pn)}<span>${esc(r.name)}${r.pf&&r.pf.tt?pTitle(r.pf.tt,1):''} <small style="opacity:.6">${T('lvl',{n:r.lvl})}</small>${r.usd?` <small style="color:#7ee08a">${usdF(r.usd)}</small>`:''}</span><i>${fmtX(r.v)}</i></div>`).join('')+'</div>':`<p class="hint">${T('zh_div_empty')}</p>`;
   if(d.me&&d.me.dv)h+=`<p class="sub">${T('zh_me_dv',{d:ZH_DV[d.me.dv-1],p:d.me.drn})}</p>`;
   h+='</div>'}
  return h}
@@ -2189,7 +2189,7 @@ function renderRank(){
   else if(d.prizes){const ms=Math.max(0,d.resetIn||0),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
    h+=`<div class="card"><h4>🏆 ${T('prize_t')}</h4><p class="hint">${T('prize_hint')}</p>${hasPrize?`<div class="chips">${P.map(q=>`<span class="chip">${q.from===q.to?q.from:q.from+'–'+q.to}: ⚱️${q.ash}</span>`).join('')}</div>`:`<p class="hint">${T('prize_none')}</p>`}
    ${aw?`<p class="hint">${T('top_rating_w',{n:d.arenaMin||20})}</p><p class="hint">${T('top_rating_f',{f:d.me?Number(d.me.f)||0:0,n:d.arenaMin||20})}</p>`:''}${d.pot>0&&topKind!=='zh'?`<p class="hint">${T('cash_rank',{s:usdF(d.pot),n:d.cn||20})}</p>`:''}<p class="sub">⏳ ${T('prize_reset',{t:T('dhm',{d:dd,h:hh,m:mm})})}</p>${(d.last||[]).length?`<p class="sub">${T('prize_last')} ${(d.last||[]).map(x=>x.kind==='racem'?'🏰 '+T('cyc_race')+' #'+x.place+' ⚱️'+x.ash:x.kind==='race'?'':/^zh\d$/.test(x.kind)?(String(x.week||'')>='2026-12-07'?T('top_zh'):'🌾 '+T('zh_dv_n',{d:ZH_DV[+x.kind[2]-1]}))+' #'+x.place:T('top_'+(x.kind==='max_stage'?'stage':x.kind))+' #'+x.place+' ⚱️'+x.ash).filter(Boolean).join(', ')}</p>`:''}</div>`}
-  const row=r=>{const pl=aw?(r.cp||0):r.place;return `<div class="${r.me?'me':''}${rcrC(r.pn)}"${aw&&!r.cp?' style="opacity:.55"':''}><b>${!pl?'—':pl<=3?['🥇','🥈','🥉'][pl-1]:pl}</b>${rpenI(r.pn)}<span>${r.frm==='moon'?FRM_MOON:''}${r.sb?skBdg(r.sb):''}${esc(r.name)}${hasPrize&&(aw?r.cp&&prizeOf(r.cp):prizeOf(r.place))?` <small style="color:var(--gold)">⚱️${prizeOf(aw?r.cp:r.place)}</small>`:''}${topKind==='zh'&&r.dv&&!d.one?` <small style="opacity:.6">· ${ZH_DV[r.dv-1]}</small>`:''}${topKind==='race'?raceSub(r):''}${r.usd?` <small style="color:#7ee08a">${usdF(r.usd)}</small>`:''}</span><i>${val(r)}</i></div>`};
+  const row=r=>{const pl=aw?(r.cp||0):r.place;return `<div class="${r.me?'me':''}${rcrC(r.pn)}${r.ck?' pck':''}"${r.ck?` data-ck="${r.ck}"`:''}${aw&&!r.cp?' style="opacity:.55"':''}><b>${!pl?'—':pl<=3?['🥇','🥈','🥉'][pl-1]:pl}</b>${r.pf?pAva(r.pf.av,r.pf.fr,32):''}${rpenI(r.pn)}<span>${r.frm==='moon'&&!r.pf?FRM_MOON:''}${r.sb?skBdg(r.sb):''}${esc(r.name)}${r.pf&&r.pf.tt?pTitle(r.pf.tt,1):''}${hasPrize&&(aw?r.cp&&prizeOf(r.cp):prizeOf(r.place))?` <small style="color:var(--gold)">⚱️${prizeOf(aw?r.cp:r.place)}</small>`:''}${topKind==='zh'&&r.dv&&!d.one?` <small style="opacity:.6">· ${ZH_DV[r.dv-1]}</small>`:''}${topKind==='race'?raceSub(r):''}${r.usd?` <small style="color:#7ee08a">${usdF(r.usd)}</small>`:''}</span><i>${val(r)}</i></div>`};
   if(topKind==='zh'){let zc='',zl='';try{zc=zhCard(d)}catch(e){console.error('zhCard',e)}try{zl=zhList(d)}catch(e){console.error('zhList',e)}h=h.replace('<div class="card">',zc+'<div class="card">')+zl} // 24.11: збій картки Жнив не ламає всю вкладку й кнопки
   if(topKind==='race'&&(!('my' in d)||d.err)){el.innerHTML=h.replace(raceCard(d),'')+`<div class="empty">${T('race_soon')}</div>`;el.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{topKind=b.dataset.tk;renderRank()});return} // 23.11: сервер ще без гонки / збій
   h+=(topKind==='zh'?`<h4 class="zh-all">🏆 ${T('zh_all')}</h4>`:'')+'<div class="rank">'+(d.rows.length?d.rows.map(row).join(''):`<div class="empty">${T('zh_empty')}</div>`)+'</div>';
@@ -2198,6 +2198,7 @@ function renderRank(){
  el.innerHTML=h;
  el.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{topKind=b.dataset.tk;renderRank()});
  el.querySelectorAll('[data-zdv]').forEach(b=>b.onclick=()=>{zhDv=+b.dataset.zdv;renderRank()});
+ el.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>openCard({k:b.dataset.ck})); // 04.12: картка гравця
  if($('zhClaim'))$('zhClaim').onclick=()=>act('zhClaim',{},r=>{haptic('heavy');toast(T('zh_got',{a:((r.out||{}).got||[]).reduce((a,x)=>a+x.ash,0)}));delete topData.zh;dirty.top=1});
  const tr=$('tRef');if(tr)tr.onclick=()=>{delete topData[topKind];renderRank()};
 }
@@ -2506,6 +2507,52 @@ function shareStory(){
 }
 // 04.12 (Влад «Б», набір 2): намальовані значки досягнень у медальйоні (Higgsfield, 4 кредити); золота рамка — усі зірки зібрано. Нове досягнення без картинки — емодзі achi_*
 const ACH_IMG=['kills','stage','lvl','bosses','dng','arena','chests','leg','myth','mythF','ast','astF','pets','coll','wb','wbk'];
+// ===== 04.12 (Влад) «Профіль гравця»: аватар у рамці, титул, картка гравця (шапка «Паспорт» + вітрина героя з вихованцем), вітрина до 6 медалей =====
+// Обране зберігає й перевіряє сервер (profSet); картку інших дає playerCard за ключем ck (рейтинги) або id співклановця (чат).
+const AVC={sk:[.5,.22,.42],d:[.5,.22,.42],wolf:[.74,.38,.5],owl:[.5,.32,.56],golem:[.5,.30,.56],raven:[.5,.40,.62],ghost:[.5,.32,.56],phoenix:[.5,.28,.56],cerb:[.58,.36,.52],cyc:[.52,.32,.56]}; // центр і частка кадру — обличчя
+const avaBg=a=>{a=String(a||'d');let src='',c=null;if(a.indexOf('sk:')===0&&SKF[a.slice(3)]){src=skImg(a.slice(3));c=AVC.sk}else if(a.indexOf('pet:')===0&&AVC[a.slice(4)]){src=IMG('pet_'+a.slice(4)+'3');c=AVC[a.slice(4)]}
+ if(!c)return 'url(assets/icon-ava.png) center/cover';const s=c[2],p=v=>((v-s/2)/(1-s)*100).toFixed(1)+'%';return `url(${src}) ${p(c[0])} ${p(c[1])}/${(100/s).toFixed(1)}%`};
+const FRMI={bronze:'skins/badge_bronze',silver:'skins/badge_silver',gold:'skins/badge_gold',vip:'frm/vip',moon:'frm/moon',winter:'frm/winter',champ:'frm/champ'},FRM_ALL=['bronze','silver','gold','vip','moon','winter','champ'];
+const pAva=(a,f,sz)=>`<span class="pav f-${FRMI[f]?f:'none'}" style="width:${sz}px;height:${sz}px"><span class="ava" style="background:${avaBg(a)}"></span>${FRMI[f]?`<img class="frm" src="assets/${FRMI[f]}.webp?v=1" alt="">`:''}</span>`;
+const TTL_A={horde:['kills',4],abyss:['stage',11],vet:['lvl',8],bhunt:['bosses',4],dlord:['dng',5],glad:['arena',3],tres:['chests',5],legend:['leg',5],mythm:['myth',5],stub:['mythF',4],esmith:['ast',4],eappr:['astF',3],tamer:['pets',3],collr:['coll',5],bscourge:['wb',3],slayer:['wbk',1],arenaw:['arena'],zhw:['chests']};
+const pTitle=(id,sm)=>id&&TTL_A[id]?`<span class="ptitle${sm?' sm':''}"><img src="assets/ach/${TTL_A[id][0]}.webp?v=1" alt="">${esc(T('ttl_'+id))}</span>`:'';
+// вікно поверх відкритого (річ із картки гравця): після ✕ знову видно картку
+function modalOver(fn){const q=queue.shift();const n=queue.length;fn();if(queue.length>n){const it=queue.pop();queue.unshift(it);if(q)queue.splice(1,0,q)}else if(q)queue.unshift(q);showModal()}
+function modalDrop(tag){if(queue[0]&&queue[0].tag===tag){queue.shift();showModal()}}
+let pcBusy=0;
+function openCard(a){if(pcBusy||!a)return;pcBusy=1;haptic('light');chatApi('playerCard',a).then(o=>showCard(o)).catch(e=>toast(errT(e))).finally(()=>{pcBusy=0})}
+function showCard(c){if(!c)return;const eq=(c.eq||[]).filter(it=>it&&RAR[it.r]&&SLOT[it.slot]),pn=c.pn,md=c.md||[],mds=c.mds||{};
+ const gs=(it,i)=>`<div class="gs" data-pi="${i}" style="--rc:${RAR[it.r].c}">${gearIc(it)}</div>`;
+ const pet=c.pet&&c.pet.sp?`<img class="petv" src="${petImg(c.pet.sp,c.pet.l)}" alt=""><span class="pettag">${esc(T('pet_'+c.pet.sp))} ★${c.pet.s||0}</span>`:'';
+ const h=`<div class="pab"><div class="ph">${pAva(c.av,c.fr,96)}<div><div class="pname">${esc(c.name)}</div>${pTitle(c.tt)}<div class="pclan">${pn&&pn[0]?penI(pn,20)+' '+esc(pn[0])+' · ':''}🏆 ${fmt(c.rating||0)}</div></div></div>
+ <div class="pstat"><div><b>${c.lvl||1}</b><span>${T('pf_lvl')}</span></div><div><b>${c.stage||1}</b><span>${T('pf_stage')}</span></div><div><b>💪 ${fmt(c.pow||0)}</b><span>${T('pf_pow')}</span></div></div>
+ <div class="stg"><img class="hero${pet?' h2':''}" src="${skImg(c.sk)}" alt="">${pet}<div class="sl"><div class="col">${eq.slice(0,3).map((it,i)=>gs(it,i)).join('')}</div><div class="col">${eq.slice(3).map((it,i)=>gs(it,i+3)).join('')}</div></div></div>
+ ${eq.length?`<div class="hint2">${T('pf_tap')}</div>`:''}
+ ${md.length?`<div class="psec">${T('pf_meds')}</div><div class="pmed6">${md.map(k=>`<div class="m" title="★${mds[k]||0}"><img src="assets/ach/${k}.webp?v=1" alt=""><em>${mds[k]||0}★</em></div>`).join('')}</div>`:''}</div>`;
+ modal(h,null,null,()=>document.querySelectorAll('#mbox [data-pi]').forEach(b=>b.onclick=()=>{const it=eq[+b.dataset.pi];if(it)modalOver(()=>itemCard(it,c.me?'':c.name))}),'pcard')}
+// налаштування в Профілі: аватар, рамка, титул, вітрина медалей, показ вихованця
+function profSetHtml(){const p=V&&V.prof;if(!p)return '';const nm=G.nick||((tg()&&tg().initDataUnsafe&&tg().initDataUnsafe.user)||{}).first_name||'Hero';
+ return `<div class="card pfset"><h4>🪪 ${T('pf_my')}</h4><div class="pfrow">${pAva(p.av,p.fr,76)}<div style="min-width:0"><div class="pname">${esc(nm)}</div>${pTitle(p.tt)||`<span class="hint" style="margin:0">${T('pf_nott')}</span>`}<div class="hint" style="margin:3px 0 0">${T('pf_stars',{n:p.stars||0})}</div></div></div>
+ <div class="pfbtns"><button class="btn" data-pfe="av">🖼 ${T('pf_ava')}</button><button class="btn" data-pfe="fr">🔲 ${T('pf_frm')}</button><button class="btn" data-pfe="tt">🏷️ ${T('pf_ttl')}</button><button class="btn" data-pfe="md">🏅 ${T('pf_meds')}</button></div>
+ <label class="pfsw"><input type="checkbox" id="pfPet" ${p.np?'':'checked'}><span>${T('pf_pet')}</span></label>
+ <button class="btn pri" id="pfView" style="width:100%;margin-top:8px">👁 ${T('pf_view')}</button></div>`}
+function profSetBind(){if(!$('pfView'))return;const p=V.prof;
+ $('pfView').onclick=()=>openCard({p:profData&&profData.id||0});
+ $('pfPet').onchange=e=>act('profSet',{np:e.target.checked?0:1},()=>{dirty.prof=1;toast(T(e.target.checked?'pf_pet_on':'pf_pet_off'))});
+ document.querySelectorAll('[data-pfe]').forEach(b=>b.onclick=()=>profPick(b.dataset.pfe))}
+function profPick(k){const p=V&&V.prof;if(!p)return;const o=p.opts||{},done=Object.fromEntries((V.ach||[]).map(x=>[x.id,x]));
+ const set=(a,t)=>act('profSet',a,()=>{modalDrop('pfpick');dirty.prof=1;haptic('light');toast(t||T('pf_saved'))});
+ if(k==='av'){const h=`<h3>🖼 ${T('pf_ava')}</h3><p class="hint">${T('pf_ava_h')}</p><div class="pfgrid">${o.av.map(a=>`<button class="pfo${p.av===a?' on':''}" data-pv="${esc0(a)}">${pAva(a,'',58)}</button>`).join('')}</div>`;
+  modal(h,null,null,()=>document.querySelectorAll('#mbox [data-pv]').forEach(b=>b.onclick=()=>set({av:b.dataset.pv})),'pfpick');return}
+ if(k==='fr'){const lock=f=>p.thr&&p.thr[f]?T('pf_fr_need',{n:p.thr[f]}):T('pf_fr_'+f+'_h');
+  const h=`<h3>🔲 ${T('pf_frm')}</h3><p class="hint">${T('pf_frm_h',{n:p.stars||0})}</p><div class="pfgrid">${['',...FRM_ALL].map(f=>{const ok=!f||o.fr.includes(f);return `<button class="pfo${(p.fr||'')===f?' on':''}${ok?'':' off'}" data-pf="${f}" ${ok?'':'disabled'}>${pAva(p.av,f,58)}<small>${f?T('pf_fr_'+f):T('pf_none')}</small>${ok?'':`<small class="lk">🔒 ${lock(f)}</small>`}</button>`}).join('')}</div>`;
+  modal(h,null,null,()=>document.querySelectorAll('#mbox [data-pf]:not([disabled])').forEach(b=>b.onclick=()=>set({fr:b.dataset.pf})),'pfpick');return}
+ if(k==='tt'){const need=id=>{const a=TTL_A[id];return a[1]?`<img src="assets/ach/${a[0]}.webp?v=1" alt="">★${a[1]}${done[a[0]]?' ('+done[a[0]].done+'/'+done[a[0]].t.length+')':''}`:T('pf_tt_'+id+'_h')};
+  const h=`<h3>🏷️ ${T('pf_ttl')}</h3><p class="hint">${T('pf_ttl_h')}</p><div class="pflist"><button class="pfo row${!p.tt?' on':''}" data-pt="">${T('pf_nott2')}</button>${Object.keys(TTL_A).map(id=>{const ok=o.tt.includes(id);return `<button class="pfo row${p.tt===id?' on':''}${ok?'':' off'}" data-pt="${id}" ${ok?'':'disabled'}>${pTitle(id)}${ok?'':`<small class="lk">🔒 ${need(id)}</small>`}</button>`}).join('')}</div>`;
+  modal(h,null,null,()=>document.querySelectorAll('#mbox [data-pt]:not([disabled])').forEach(b=>b.onclick=()=>set({tt:b.dataset.pt})),'pfpick');return}
+ if(k==='md'){let sel=(p.set&&p.set.md||[]).filter(x=>o.md.includes(x));const max=6;
+  const h=`<h3>🏅 ${T('pf_meds')}</h3><p class="hint">${T('pf_meds_h',{n:max})}</p><div class="pfgrid md">${o.md.map(a=>`<button class="pfo${sel.includes(a)?' on':''}" data-pm="${a}"><span class="m"><img src="assets/ach/${a}.webp?v=1" alt=""></span><small>${done[a]?done[a].done+'/'+done[a].t.length+'★':''}</small></button>`).join('')||`<p class="hint">${T('pf_meds_0')}</p>`}</div><p class="sub" id="pfMdN" style="text-align:center">${sel.length}/${max}</p>`;
+  modal(h,T('save'),()=>{set({md:sel},T('pf_saved'))},()=>document.querySelectorAll('#mbox [data-pm]').forEach(b=>b.onclick=()=>{const a=b.dataset.pm,i=sel.indexOf(a);if(i>=0)sel.splice(i,1);else if(sel.length<max)sel.push(a);else{toast(T('pf_meds_max',{n:max}));return}b.classList.toggle('on',sel.includes(a));$('pfMdN').textContent=sel.length+'/'+max}),'pfpick')}}
 function renderAch(){
  const A=V.ach||[],el=$('p-ach'),can=A.some(x=>x.done>x.got);
  let h=`<div class="row" style="align-items:center"><span class="hint" style="flex:2;margin:0">${T('ach_hint')}</span><button class="btn pri" id="achC" ${can&&!busy?'':'disabled'}>🎁 ${T('claim_all')}</button></div>`;
