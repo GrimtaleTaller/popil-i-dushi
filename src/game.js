@@ -2527,11 +2527,11 @@ function showCard(c){if(!c)return;const eq=(c.eq||[]).filter(it=>it&&RAR[it.r]&&
  const gs=(it,i)=>`<div class="gs" data-pi="${i}" style="--rc:${RAR[it.r].c}">${gearIc(it)}</div>`;
  const pet=c.pet&&c.pet.sp?`<img class="petv" src="${petImg(c.pet.sp,c.pet.l)}" alt=""><span class="pettag">${esc(T('pet_'+c.pet.sp))} ★${c.pet.s||0}</span>`:'';
  const h=`<div class="pab"><div class="ph">${pAva(c.av,c.fr,96)}<div><div class="pname">${esc(c.name)}</div>${pTitle(c.tt)}<div class="pclan">${pn&&pn[0]?penI(pn,20)+' '+esc(pn[0])+' · ':''}🏆 ${fmt(c.rating||0)}</div></div></div>
- <div class="pstat"><div><b>${c.lvl||1}</b><span>${T('pf_lvl')}</span></div><div><b>${c.stage||1}</b><span>${T('pf_stage')}</span></div><div><b>💪 ${fmt(c.pow||0)}</b><span>${T('pf_pow')}</span></div></div>
+ ${!c.me&&c.ck?`<div class="pmbtns pcw"><button class="btn pri" data-pcw="1">✉️ ${T('pm_write')}</button></div>`:''}<div class="pstat"><div><b>${c.lvl||1}</b><span>${T('pf_lvl')}</span></div><div><b>${c.stage||1}</b><span>${T('pf_stage')}</span></div><div><b>💪 ${fmt(c.pow||0)}</b><span>${T('pf_pow')}</span></div></div>
  <div class="stg"><img class="hero${pet?' h2':''}" src="${skImg(c.sk)}" alt="">${pet}<div class="sl"><div class="col">${eq.slice(0,3).map((it,i)=>gs(it,i)).join('')}</div><div class="col">${eq.slice(3).map((it,i)=>gs(it,i+3)).join('')}</div></div></div>
  ${eq.length?`<div class="hint2">${T('pf_tap')}</div>`:''}
  ${md.length?`<div class="psec">${T('pf_meds')}</div><div class="pmed6">${md.map(k=>`<div class="m" title="★${mds[k]||0}"><img src="assets/ach/${k}.webp?v=1" alt=""><em>${mds[k]||0}★</em></div>`).join('')}</div>`:''}</div>`;
- modal(h,null,null,()=>document.querySelectorAll('#mbox [data-pi]').forEach(b=>b.onclick=()=>{const it=eq[+b.dataset.pi];if(it)modalOver(()=>itemCard(it,c.me?'':c.name))}),'pcard')}
+ modal(h,null,null,()=>{document.querySelectorAll('#mbox [data-pi]').forEach(b=>b.onclick=()=>{const it=eq[+b.dataset.pi];if(it)modalOver(()=>itemCard(it,c.me?'':c.name))});const w=document.querySelector('#mbox [data-pcw]');if(w)w.onclick=()=>{modalDrop('pcard');pmStart({k:c.ck})}},'pcard')}
 // налаштування в Профілі: аватар, рамка, титул, вітрина медалей, показ вихованця
 function profSetHtml(){const p=V&&V.prof;if(!p)return '';const nm=G.nick||((tg()&&tg().initDataUnsafe&&tg().initDataUnsafe.user)||{}).first_name||'Hero';
  return `<div class="card pfset"><h4>🪪 ${T('pf_my')}</h4><div class="pfrow">${pAva(p.av,p.fr,76)}<div style="min-width:0"><div class="pname">${esc(nm)}</div>${pTitle(p.tt)||`<span class="hint" style="margin:0">${T('pf_nott')}</span>`}<div class="hint" style="margin:3px 0 0">${T('pf_stars',{n:p.stars||0})}</div></div></div>
@@ -2557,24 +2557,24 @@ function profPick(k){const p=V&&V.prof;if(!p)return;const o=p.opts||{},done=Obje
   modal(h,T('save'),()=>{set({md:sel},T('pf_saved'))},()=>document.querySelectorAll('#mbox [data-pm]').forEach(b=>b.onclick=()=>{const a=b.dataset.pm,i=sel.indexOf(a);if(i>=0)sel.splice(i,1);else if(sel.length<max)sel.push(a);else{toast(T('pf_meds_max',{n:max}));return}b.classList.toggle('on',sel.includes(a));$('pfMdN').textContent=sel.length+'/'+max}),'pfpick')}}
 // ===== 04.12 (Влад «А / А / Б») глобальний чат «Світ»: кнопка 💬 угорі, писати з 10 рівня, переклад — кнопкою «Перекласти» =====
 // Окреме вікно поверх гри (#wcRoot, як чат клану на весь екран). Вкладка «Клан» веде в чат клану; там — вкладка назад у «Світ».
-const WC={open:0,msgs:[],after:0,at:0,me:null,online:0,tr:0,t:null,busy:0,sending:0,reply:null,trs:{},orig:{},older:1,first:1};
+const WC={tab:'world',open:0,msgs:[],after:0,at:0,me:null,online:0,tr:0,t:null,busy:0,sending:0,reply:null,trs:{},orig:{},older:1,first:1};
 const wcLang=()=>LANG==='uk'||LANG==='ru'||LANG==='en'?LANG:'en';
 function wcBtnSet(){let b=$('wcBtn');const top=document.querySelector('.top .cur');if(!top)return;
  if(!b){b=document.createElement('button');b.id='wcBtn';b.className='chatbtn';b.type='button';b.setAttribute('aria-label',T('wc_t'));b.onclick=()=>wcOpen();top.before(b)}
- const n=chatU>0?Math.min(99,chatU):0;b.innerHTML='💬'+(n?`<b>${n}</b>`:V&&V.wu?'<b class="dot"></b>':'')}
-function wcTabs(on){const cn=clanData&&clanData.clan&&clanData.clan.name;return `<div class="wtabs"><button data-wct="world" class="${on==='world'?'on':''}">🌍 ${T('wc_world')}${on==='world'&&WC.online?`<i>● ${WC.online}</i>`:''}</button><button data-wct="clan" class="${on==='clan'?'on':''}">🛡️ ${esc(cn||T('wc_clan'))}${on!=='clan'&&chatU>0?`<b class="dot">${Math.min(99,chatU)}</b>`:''}</button></div>`}
-function wcTabsBind(root){root.querySelectorAll('[data-wct]').forEach(b=>b.onclick=()=>{const t=b.dataset.wct;if(t==='world'){if(WC.open)return;if(csub==='chat'&&$('chatRoot'))chExit();wcOpen();return}
+ const n=Math.min(99,(chatU>0?chatU:0)+(V&&V.pu||0));b.innerHTML='💬'+(n?`<b>${n}</b>`:V&&V.wu?'<b class="dot"></b>':'')}
+function wcTabs(on){const cn=clanData&&clanData.clan&&clanData.clan.name;return `<div class="wtabs"><button data-wct="world" class="${on==='world'?'on':''}">🌍 ${T('wc_world')}${on==='world'&&WC.online?`<i>● ${WC.online}</i>`:''}</button><button data-wct="clan" class="${on==='clan'?'on':''}">🛡️ ${esc(cn||T('wc_clan'))}${on!=='clan'&&chatU>0?`<b class="dot">${Math.min(99,chatU)}</b>`:''}</button><button data-wct="pm" class="${on==='pm'?'on':''}">✉️ ${T('pm_t')}${on!=='pm'&&V&&V.pu?`<b class="dot">${Math.min(99,V.pu)}</b>`:''}</button></div>`}
+function wcTabsBind(root){root.querySelectorAll('[data-wct]').forEach(b=>b.onclick=()=>{const t=b.dataset.wct;if(t==='world'||t==='pm'){if(WC.open){if(t==='pm')pmShow();else if(WC.tab!=='world')wcShowWorld();return}if(csub==='chat'&&$('chatRoot'))chExit();wcOpen(t);return}
  if(!WC.open)return;wcClose();chFrom='';openTab('clan');csub='chat';dirty.clan=1;showPane();if(clanData&&!clanData.clan)toast(T('wc_noclan'))})} // без клану рендер клану показує список кланів, вкладка чату ігнорується
-function wcOpen(){if(WC.open)return;WC.open=1;haptic('light');const R=document.createElement('div');R.id='wcRoot';R.className='chat full wchat';
+function wcOpen(tab){if(WC.open)return;WC.open=1;WC.tab=tab==='pm'?'pm':'world';haptic('light');const R=document.createElement('div');R.id='wcRoot';R.className='chat full wchat';
  R.innerHTML=`<div class="chhead"><button class="chb chback" id="wcBack" aria-label="back">←</button><div class="chht"><b>💬 ${T('wc_t')}</b></div></div>${wcTabs('world')}<div class="chtop"><span class="sub">${T('wc_rules')}</span></div><div class="chwrap"><div id="wcFeed" class="chfeed"><p class="hint" style="text-align:center">${T('loading')}</p></div></div><div id="wcReply"></div><div id="wcIn"></div><div class="wnote">${T('wc_note')}</div>`;
  document.body.appendChild(R);document.body.classList.add('chfull');wcTabsBind(R);$('wcBack').onclick=()=>wcClose();
  try{const b=tg()&&tg().BackButton;if(b){b.onClick(wcBackTg);b.show()}}catch(e){}
  $('wcFeed').onclick=wcFeedClick;$('wcFeed').onscroll=()=>{const F=$('wcFeed');WC.bottom=F.scrollHeight-F.scrollTop-F.clientHeight<60};WC.bottom=1;
- wcInput();wcPoll(1)}
-function wcBackTg(){wcClose()}
-function wcClose(keep){if(!WC.open)return;WC.open=0;clearTimeout(WC.t);WC.t=null;const R=$('wcRoot');if(R)R.remove();if(!keep)document.body.classList.remove('chfull');
+ if(WC.tab==='pm'){pmShow();return}wcInput();wcPoll(1)}
+function wcBackTg(){if(WC.tab==='pm'&&PMS.view==='dlg')pmShow();else wcClose()}
+function wcClose(keep){if(!WC.open)return;WC.open=0;clearTimeout(WC.t);WC.t=null;clearTimeout(PMS.timer);PMS.timer=null;const R=$('wcRoot');if(R)R.remove();if(!keep)document.body.classList.remove('chfull');
  try{const b=tg()&&tg().BackButton;if(b){b.offClick(wcBackTg);if(!keep)b.hide()}}catch(e){}if(V)V.wu=0;wcBtnSet()}
-async function wcPoll(first){if(!WC.open)return;clearTimeout(WC.t);
+async function wcPoll(first){if(!WC.open||WC.tab!=='world')return;clearTimeout(WC.t);
  if(document.visibilityState==='visible'&&!WC.busy){WC.busy=1;try{const o=await chatApi('worldChat',first||WC.first?{me:1,l:wcLang()}:{after:WC.after,since:WC.at,l:wcLang()});wcMerge(o,first||WC.first);WC.first=0}catch(e){if(first)toast(errT(e))}finally{WC.busy=0}}
  WC.t=setTimeout(()=>wcPoll(0),4000)}
 function wcMerge(o,full){if(!o)return;WC.online=o.online||0;WC.tr=o.tr?1:0;if(o.me){WC.me=o.me;wcInput()}if(o.at)WC.at=o.at-5000;
@@ -2583,7 +2583,7 @@ function wcMerge(o,full){if(!o)return;WC.online=o.online||0;WC.tr=o.tr?1:0;if(o.
  if((o.dels||[]).length){const d=new Set(o.dels);WC.msgs=WC.msgs.filter(m=>!d.has(m.id))}
  WC.msgs=WC.msgs.filter(m=>!m.del).sort((a,b)=>a.id-b.id);if(WC.msgs.length>300)WC.msgs=WC.msgs.slice(-300);
  if(full&&(o.msgs||[]).length<60)WC.older=0;
- const tb=document.querySelector('#wcRoot .wtabs');if(tb){tb.outerHTML=wcTabs('world');wcTabsBind($('wcRoot'))}
+ if(WC.tab!=='world')return;const tb=document.querySelector('#wcRoot .wtabs');if(tb){tb.outerHTML=wcTabs('world');wcTabsBind($('wcRoot'))}
  if(add||full||(o.dels||[]).length)wcPaint(full)}
 function wcPaint(force){const F=$('wcFeed');if(!F)return;const day=t=>new Date(t).toDateString();let h='',pd='',prev=null;
  if(WC.older&&WC.msgs.length>=60)h+=`<button class="btn wcmore" data-wcold>${T('wc_more')}</button>`;
@@ -2602,10 +2602,11 @@ async function wcFeedClick(e){const ck=e.target.closest('[data-wck]');if(ck){ope
  const mm=e.target.closest('[data-wm]');if(mm)wcMenu(+mm.dataset.wm)}
 async function wcOlder(){const first=WC.msgs[0];if(!first)return;try{const o=await chatApi('worldChat',{before:first.id,l:wcLang()});const n=(o.msgs||[]).filter(m=>!m.del);if(n.length<60)WC.older=0;WC.msgs=[...n,...WC.msgs].filter((m,i,a)=>a.findIndex(x=>x.id===m.id)===i).sort((a,b)=>a.id-b.id);const F=$('wcFeed'),h0=F.scrollHeight;wcPaint();F.scrollTop=F.scrollHeight-h0}catch(e){toast(errT(e))}}
 function wcMenu(id){const m=WC.msgs.find(x=>x.id===id);if(!m)return;const adm=WC.me&&WC.me.admin,cw=WC.me&&WC.me.can;
- const bt=[cw?['reply','↩️ '+T('wc_reply')]:null,!m.mine&&WC.me&&WC.me.lvl>=WC.me.need?['rep','🚩 '+T('wc_rep')]:null,m.mine||adm?['del','🗑 '+T('wc_del')]:null,...(adm&&!m.mine?[['m1','🔇 '+T('wc_mute',{h:T('wc_h1')})],['m24','🔇 '+T('wc_mute',{h:T('wc_h24')})],['m168','🔇 '+T('wc_mute',{h:T('wc_d7')})]]:[])].filter(Boolean);
+ const bt=[cw?['reply','↩️ '+T('wc_reply')]:null,!m.mine?['pm','✉️ '+T('pm_write2')]:null,!m.mine&&WC.me&&WC.me.lvl>=WC.me.need?['rep','🚩 '+T('wc_rep')]:null,m.mine||adm?['del','🗑 '+T('wc_del')]:null,...(adm&&!m.mine?[['m1','🔇 '+T('wc_mute',{h:T('wc_h1')})],['m24','🔇 '+T('wc_mute',{h:T('wc_h24')})],['m168','🔇 '+T('wc_mute',{h:T('wc_d7')})]]:[])].filter(Boolean);
  if(!bt.length)return;
  modal(`<div class="wmenu"><p class="hint" style="margin:0 0 8px">${esc(m.name)}: «${esc(String(m.text).slice(0,80))}»</p>${bt.map(([k,t])=>`<button class="btn" data-wma="${k}">${t}</button>`).join('')}</div>`,null,null,()=>document.querySelectorAll('#mbox [data-wma]').forEach(b=>b.onclick=async()=>{const k=b.dataset.wma;modalDrop('wcmenu');
   if(k==='reply'){WC.reply={id:m.id,name:m.name,text:String(m.text).slice(0,80)};wcInput();const ta=$('wcText');if(ta)ta.focus();return}
+  if(k==='pm'){pmStart({wm:id});return}
   try{if(k==='rep'){const o=await chatApi('worldRep',{id});toast(T(o.hid?'wc_rep_hid':'wc_rep_ok'))}
    else if(k==='del'){await chatApi('worldDel',{id});WC.msgs=WC.msgs.filter(x=>x.id!==id);wcPaint()}
    else{await chatApi('worldMute',{id,h:+k.slice(1)});WC.msgs=WC.msgs.filter(x=>x.id!==id);wcPaint();toast(T('wc_muted_ok'))}}catch(e){toast(errT(e))}}),'wcmenu')}
@@ -2621,6 +2622,71 @@ function wcInput(){const el=$('wcIn');if(!el)return;const me=WC.me,rp=$('wcReply
 async function wcSend(){const ta=$('wcText');if(!ta||WC.sending)return;const text=ta.value.trim();if(!text)return;WC.sending=1;$('wcSend').disabled=true;
  try{await chatApi('worldSay',{text,l:wcLang(),...(WC.reply?{reply:WC.reply.id}:{})});ta.value='';ta.style.height='';WC.reply=null;wcInput();WC.bottom=1;haptic('light');clearTimeout(WC.t);WC.busy=0;await wcPoll(0)}
  catch(e){toast(errT(e))}finally{WC.sending=0;const s=$('wcSend');if(s)s.disabled=false}}
+// ===== 04.12 (Влад «А + Б з можливістю прийняти і заблокувати») особисті повідомлення: вкладка «✉️ Особисті» у вікні 💬 =====
+// Почати — з картки гравця («✉️ Написати») або з повідомлення у «Світі». Перше повідомлення — запит: Прийняти / Відхилити / Заблокувати.
+const PMS={view:'list',list:[],me:null,t:0,meta:null,msgs:[],after:0,trs:{},orig:{},timer:null,busy:0,sending:0};
+function wcHead(){const h=document.querySelector('#wcRoot .chhead');if(!h)return;h.innerHTML=`<button class="chb chback" id="wcBack" aria-label="back">←</button><div class="chht"><b>💬 ${T('wc_t')}</b></div>`;$('wcBack').onclick=()=>wcClose()}
+function wcSetTabs(on){const R=$('wcRoot'),tb=R&&R.querySelector('.wtabs');if(tb){tb.outerHTML=wcTabs(on);wcTabsBind(R)}else if(R){R.querySelector('.chhead').insertAdjacentHTML('afterend',wcTabs(on));wcTabsBind(R)}}
+function wcTopTxt(t){const e=document.querySelector('#wcRoot .chtop');if(e)e.innerHTML=t?`<span class="sub">${t}</span>`:''}
+function wcNote(t){const e=document.querySelector('#wcRoot .wnote');if(e)e.textContent=t||''}
+function wcShowWorld(){clearTimeout(PMS.timer);PMS.timer=null;WC.tab='world';wcHead();wcSetTabs('world');wcTopTxt(T('wc_rules'));wcNote(T('wc_note'));$('wcReply').innerHTML='';$('wcIn').innerHTML='';$('wcFeed').onclick=wcFeedClick;WC.bottom=1;wcInput();wcPaint(1);wcPoll(0)}
+function pmShow(){clearTimeout(WC.t);WC.t=null;clearTimeout(PMS.timer);WC.tab='pm';PMS.view='list';PMS.t=0;wcHead();wcSetTabs('pm');wcTopTxt(T('pm_rules'));wcNote(T('pm_note'));$('wcReply').innerHTML='';$('wcIn').innerHTML='';
+ const F=$('wcFeed');F.onclick=pmFeedClick;if(!PMS.list.length)F.innerHTML=`<p class="hint" style="text-align:center">${T('loading')}</p>`;else pmPaintList();pmLoadList()}
+async function pmLoadList(){if(!WC.open||WC.tab!=='pm'||PMS.view!=='list')return;clearTimeout(PMS.timer);
+ if(document.visibilityState==='visible'&&!PMS.busy){PMS.busy=1;try{const o=await chatApi('pmList');PMS.list=o.list||[];PMS.me=o.me||null;if(WC.tab==='pm'&&PMS.view==='list')pmPaintList()}catch(e){}finally{PMS.busy=0}}
+ PMS.timer=setTimeout(pmLoadList,6000)}
+const pmTime=at=>{const d=new Date(at),n=new Date();return d.toDateString()===n.toDateString()?String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'):d.toDateString()===new Date(Date.now()-864e5).toDateString()?T('yesterday'):d.toLocaleDateString([], {day:'2-digit',month:'2-digit'})};
+function pmPaintList(){const F=$('wcFeed');if(!F)return;const L=PMS.list,rq=L.filter(x=>x.req),cv=L.filter(x=>!x.req),pf=x=>x.pf||{};
+ const row=x=>`<div class="pmrow" data-pmt="${x.t}">${pAva(pf(x).av,pf(x).fr,42)}<div class="pmt"><b>${esc(x.name)} <span class="wlv">${x.lvl||1}</span></b><span>${x.no?'🚫 '+T('pm_no'):x.wait?'⏳ '+T('pm_waiting'):''}${x.mine?T('pm_you')+': ':''}${esc(x.last||'')}</span></div><div class="pmr">${pmTime(x.at)}${x.un?`<i>${x.un}</i>`:''}</div></div>`;
+ let h='';if(PMS.me&&!PMS.me.can)h+=`<p class="hint wclock">🔒 ${T('pm_lvl_h',{n:PMS.me.need,l:PMS.me.lvl})}</p>`;
+ if(rq.length)h+=`<div class="pmsec">${T('pm_req_sec')} · ${rq.length}</div>`+rq.map(x=>`<div class="pmrow pmreq" data-pmt="${x.t}"><div class="pmrq1">${pAva(pf(x).av,pf(x).fr,42)}<div class="pmt"><b>${esc(x.name)} <span class="wlv">${x.lvl||1}</span></b><span>${T('pm_wants')}</span></div><div class="pmr">${pmTime(x.at)}</div></div><div class="pmq">«${esc(x.last||'')}»</div><div class="pmbtns"><button class="btn pri" data-pma="acc" data-pmx="${x.t}">✅ ${T('pm_acc')}</button><button class="btn" data-pma="rej" data-pmx="${x.t}">✖ ${T('pm_rej')}</button><button class="btn" data-pma="blk" data-pmx="${x.t}" title="${T('pm_block')}">🚫</button></div></div>`).join('');
+ if(cv.length)h+=(rq.length?`<div class="pmsec">${T('pm_conv')}</div>`:'')+cv.map(row).join('');
+ if(!L.length)h+=`<div class="chempty">✉️<p>${T('pm_empty')}</p></div>`;
+ F.innerHTML=`<div class="pmlist">${h}</div>`;F.scrollTop=0}
+async function pmAnswer(k,t){try{if(k==='acc'){await chatApi('pmAns',{t,ok:1});toast(T('pm_acc_ok'))}else if(k==='rej'){await chatApi('pmAns',{t,ok:0})}else if(k==='blk'){await chatApi('pmBlock',{t,on:1});toast(T('pm_blocked_ok'))}else if(k==='unb'){await chatApi('pmBlock',{t,on:0})}haptic('light')}catch(e){toast(errT(e))}}
+async function pmFeedClick(e){const a=e.target.closest('[data-pma]');if(a){e.stopPropagation();const k=a.dataset.pma,t=+(a.dataset.pmx||PMS.t);await pmAnswer(k,t);if(PMS.view==='list'){PMS.busy=0;pmLoadList()}else if(k==='acc'||k==='unb')pmLoadMsgs(1);else pmShow();return}
+ if(PMS.view==='list'){const r=e.target.closest('[data-pmt]');if(r)pmOpenDlg(+r.dataset.pmt);return}
+ const tr=e.target.closest('[data-ptr]');if(tr){const id=+tr.dataset.ptr;tr.textContent='⏳';try{const o=await chatApi('pmTr',{id,l:wcLang()});PMS.trs[id]=o.text;delete PMS.orig[id]}catch(x){toast(errT(x))}pmPaintDlg();return}
+ const to=e.target.closest('[data-pto]');if(to){const id=+to.dataset.pto;PMS.orig[id]=!PMS.orig[id];pmPaintDlg();return}
+ const it=e.target.closest('[data-pmi]');if(it){const m=PMS.msgs.find(x=>x.id===+it.dataset.pmi);if(m&&m.item)itemCard(m.item,m.mine?'':(PMS.meta&&PMS.meta.name)||'')}}
+async function pmStart(a){if(!WC.open)wcOpen('pm');else if(WC.tab!=='pm')pmShow();
+ try{const o=await chatApi('pmOpen',a);if(o.t)pmOpenDlg(o.t,o);else if(!o.can){toast(T('pm_lvl_h',{n:o.need,l:o.lvl}))}else if(o.closed){toast(errT(new Error('pm_blocked')))}else pmOpenDlg(0,o)}catch(e){toast(errT(e))}}
+function pmOpenDlg(t,meta){clearTimeout(PMS.timer);PMS.view='dlg';PMS.t=t;PMS.msgs=[];PMS.after=0;if(meta)PMS.meta=meta;else{const x=PMS.list.find(y=>y.t===t);PMS.meta=x?{t,ck:x.ck,name:x.name,lvl:x.lvl,pf:x.pf,req:x.req,wait:x.wait}:{t,name:''}}
+ const tb=document.querySelector('#wcRoot .wtabs');if(tb)tb.remove();pmHead();wcTopTxt('');wcNote(T('pm_note2'));$('wcFeed').innerHTML=`<p class="hint" style="text-align:center">${t?T('loading'):T('pm_first')}</p>`;pmPaintDlg();if(t)pmLoadMsgs(1)}
+function pmHead(){const h=document.querySelector('#wcRoot .chhead'),m=PMS.meta||{},pf=m.pf||{};if(!h)return;
+ h.innerHTML=`<button class="chb chback" id="wcBack" aria-label="back">←</button><div class="pmhead" data-pmc="1">${pAva(pf.av,pf.fr,36)}<div class="pmhn"><b>${esc(m.name||'')}</b><span>${T('lvl',{n:m.lvl||1})}${pf.tt?' · '+pTitle(pf.tt,1):''}</span></div></div><button class="pmdots" id="pmDots" aria-label="menu">⋮</button>`;
+ $('wcBack').onclick=()=>pmShow();h.querySelector('[data-pmc]').onclick=()=>{if(m.ck)openCard({k:m.ck})};$('pmDots').onclick=pmMenu}
+async function pmLoadMsgs(first){if(!WC.open||WC.tab!=='pm'||PMS.view!=='dlg'||!PMS.t)return;clearTimeout(PMS.timer);
+ if(document.visibilityState==='visible'&&!PMS.busy){PMS.busy=1;try{const o=await chatApi('pmMsgs',first?{t:PMS.t,meta:1}:{t:PMS.t,after:PMS.after,meta:1});if(o.meta){PMS.meta=o.meta;if(first)pmHead()}
+  let add=0;for(const m of o.msgs||[]){if(!PMS.msgs.some(x=>x.id===m.id)){PMS.msgs.push(m);add++}if(m.id>PMS.after)PMS.after=m.id}PMS.msgs.sort((a,b)=>a.id-b.id);if(add||first)pmPaintDlg()}catch(e){if(first)toast(errT(e))}finally{PMS.busy=0}}
+ PMS.timer=setTimeout(()=>pmLoadMsgs(0),3000)}
+function pmPaintDlg(){const F=$('wcFeed');if(!F||PMS.view!=='dlg')return;const m0=PMS.meta||{};let h='',pd='';
+ for(const m of PMS.msgs){const t=Date.parse(m.at),d=new Date(t).toDateString();if(d!==pd){pd=d;h+=`<div class="chday">${d===new Date().toDateString()?T('today'):d===new Date(Date.now()-864e5).toDateString()?T('yesterday'):new Date(t).toLocaleDateString()}</div>`}
+  const tm=(x=>String(x.getHours()).padStart(2,'0')+':'+String(x.getMinutes()).padStart(2,'0'))(new Date(t)),trd=PMS.trs[m.id]&&!PMS.orig[m.id],can=!m.mine&&m.text&&m.lang&&m.lang!=='x'&&m.lang!==wcLang();
+  h+=`<div class="chm ${m.mine?'me':''}"><div class="chbb">${m.item?`<div data-pmi="${m.id}">${chItem(m.item,0)}</div>`:''}${m.text?`<span class="cht">${chTxtW(trd?PMS.trs[m.id]:m.text)}</span>`:''}<span class="chtm">${tm}</span>${can?(PMS.trs[m.id]?`<div class="wtr">🌐 ${trd?T('wc_trd'):T('wc_origv')} · <u data-pto="${m.id}">${trd?T('wc_orig'):T('wc_showtr')}</u></div>`:`<div class="wtr"><u data-ptr="${m.id}">🌐 ${T('wc_tr')}</u></div>`):''}</div></div>`}
+ if(!PMS.msgs.length)h=`<p class="hint" style="text-align:center">${PMS.t?'':T('pm_first')}</p>`;
+ const keep=F.scrollHeight-F.scrollTop-F.clientHeight>80?F.scrollTop:null;F.innerHTML=h;F.scrollTop=keep===null?F.scrollHeight:keep;
+ const el=$('wcIn'),rp=$('wcReply');let bar='';
+ if(m0.req)bar=`<div class="pmbar"><p>✉️ ${T('pm_wants2',{n:esc(m0.name||'')})}</p><div class="pmbtns"><button class="btn pri" data-pma="acc">✅ ${T('pm_acc')}</button><button class="btn" data-pma="rej">✖ ${T('pm_rej')}</button><button class="btn" data-pma="blk">🚫 ${T('pm_block')}</button></div></div>`;
+ else if(m0.ib)bar=`<div class="pmbar"><p>🚫 ${T('pm_ib')}</p><div class="pmbtns"><button class="btn" data-pma="unb">${T('pm_unblock')}</button></div></div>`;
+ else if(m0.closed)bar=`<div class="pmbar"><p>🔒 ${T('pm_closed')}</p></div>`;
+ else if(m0.wait)bar=`<div class="pmbar sm"><p>⏳ ${T('pm_wait_h',{n:esc(m0.name||'')})}</p></div>`;
+ if(rp){rp.innerHTML=bar;rp.onclick=pmFeedClick}
+ if(!el)return;if(m0.closed||m0.ib){el.innerHTML='';return}
+ if(!$('pmText')){el.innerHTML=`<div class="chin"><button class="chb" id="pmItem" title="${T('ch_item')}">🎒</button><textarea id="pmText" rows="1" maxlength="300" placeholder="${T('pm_ph',{n:esc(m0.name||'')})}"></textarea><button class="chb chsend" id="pmSend">➤</button></div>`;
+  const ta=$('pmText');ta.oninput=()=>{ta.style.height='auto';ta.style.height=Math.min(110,ta.scrollHeight)+'px'};$('pmSend').onclick=()=>pmSend();$('pmItem').onclick=pmPickItem;
+  ta.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!('ontouchstart' in window)){e.preventDefault();pmSend()}}}}
+async function pmSend(item){const ta=$('pmText');if(!ta||PMS.sending)return;const text=ta.value.trim();if(!text&&item==null)return;PMS.sending=1;$('pmSend').disabled=true;
+ try{const o=await chatApi('pmSay',{...(PMS.t?{t:PMS.t}:{k:PMS.meta.ck}),text,l:wcLang(),...(item!=null?{item}:{})});ta.value='';ta.style.height='';haptic('light');if(!PMS.t){PMS.t=o.t}PMS.busy=0;await pmLoadMsgs(1)}
+ catch(e){toast(errT(e))}finally{PMS.sending=0;const s=$('pmSend');if(s)s.disabled=false}}
+function pmPickItem(){const its=[...Object.values(G.eq||{}).filter(Boolean),...(G.inv||[]).filter(i=>i.r>=2)].sort((a,b)=>b.r-a.r||b.il-a.il).slice(0,40);if(!its.length){toast(T('ch_noitems'));return}
+ modal(`<h3>🎒 ${T('ch_item')}</h3><div class="chpick">${its.map(i=>`<button data-pmpi="${i.id}" style="--rc:${RAR[i.r].c}">${gearIc(i)}<span><b style="color:${RAR[i.r].c}">${esc(itemName(i))}</b><small>${RAR[i.r].n} · ${T('lvl',{n:i.il})}</small></span></button>`).join('')}</div>`,null,null,()=>document.querySelectorAll('[data-pmpi]').forEach(b=>b.onclick=()=>{modalDrop('pmpick');pmSend(+b.dataset.pmpi)}),'pmpick')}
+function pmMenu(){const m=PMS.meta||{};if(!PMS.t&&!m.ck)return;
+ const bt=[m.ck?['card','🪪 '+T('pm_card')]:null,PMS.t?['quiet','🔕 '+T(m.quiet?'pm_loud':'pm_quiet')]:null,PMS.t?[m.ib?'unb':'blk','🚫 '+T(m.ib?'pm_unblock':'pm_block')]:null,PMS.t&&PMS.msgs.some(x=>!x.mine)?['rep','🚩 '+T('pm_rep')]:null,PMS.t?['hide','🗑 '+T('pm_hide')]:null].filter(Boolean);
+ modal(`<div class="wmenu"><p class="hint" style="margin:0 0 8px">${esc(m.name||'')}</p>${bt.map(([k,t])=>`<button class="btn" data-pmm="${k}">${t}</button>`).join('')}</div>`,null,null,()=>document.querySelectorAll('#mbox [data-pmm]').forEach(b=>b.onclick=async()=>{const k=b.dataset.pmm;modalDrop('pmmenu');
+  try{if(k==='card'){openCard({k:m.ck});return}if(k==='quiet'){await chatApi('pmQuiet',{t:PMS.t,on:m.quiet?0:1});m.quiet=m.quiet?0:1;toast(T(m.quiet?'pm_quiet_ok':'pm_loud_ok'));return}
+   if(k==='blk'||k==='unb'){await pmAnswer(k,PMS.t);PMS.busy=0;pmLoadMsgs(1);return}if(k==='rep'){await chatApi('pmRep',{t:PMS.t});toast(T('wc_rep_ok'));return}
+   if(k==='hide'){await chatApi('pmHide',{t:PMS.t});PMS.list=PMS.list.filter(x=>x.t!==PMS.t);pmShow()}}catch(e){toast(errT(e))}}),'pmmenu')}
 function renderAch(){
  const A=V.ach||[],el=$('p-ach'),can=A.some(x=>x.done>x.got);
  let h=`<div class="row" style="align-items:center"><span class="hint" style="flex:2;margin:0">${T('ach_hint')}</span><button class="btn pri" id="achC" ${can&&!busy?'':'disabled'}>🎁 ${T('claim_all')}</button></div>`;
