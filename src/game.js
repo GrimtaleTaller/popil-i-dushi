@@ -2117,9 +2117,9 @@ function pvpResult(o){
 }
 const usdF=x=>'$'+(LANG==='en'?Number(x).toFixed(2):Number(x).toFixed(2).replace('.',',')); // 16.11: сума призу з пулу
 // ===== Жнива (з 23.11): тижневий рейтинг активності — очки за дії, пороги для всіх, гроші топ-10 у 3 дивізіонах =====
-const ZH_TH=[300,1000,2000,3000],ZH_THR=[{ash:30,ch:[2,2]},{ash:80,ch:[3,3]},{ash:150,egg:'c'},{ash:250,egg:'r'}],ZH_X2D=['dng','arena','dq','sw','chest','ad','find']; // 24.11: копія ZH.th/thR/x2 сервера на випадок неповних даних
+const ZH_TH=[300,1000,2000,3000,4500,6000,8000,10000],ZH_THR=[{ash:30,ch:[2,2]},{ash:80,ch:[3,3]},{ash:150,egg:'c'},{ash:250,egg:'r'},{ash:100,ch:[3,4],tmk:30},{ash:150,egg:'r',tmk:40},{ash:200,ess:2,tmk:50},{ash:250,scroll:1,tmk:60}],ZH_X2D=['dng','arena','dq','sw','chest','ad','find']; // 24.11: копія ZH.th/thR/x2 сервера на випадок неповних даних
 const ZH_K=['dng','ddng','cyc','dq','arena','sw','chest','find','ad','clan'],ZH_I={dng:'🕳️',ddng:'📅',cyc:'👁️',dq:'📜',arena:'⚔️',sw:'🐸',chest:'🧰',find:'🐾',ad:'📺',clan:'🏰'},ZH_DV=['I','II','III'];let zhDv=0;
-function zhRew(r){return ['⚱️'+r.ash,r.ch?'🧰'+r.ch[1]+' '+T(r.ch[0]>=3?'zh_ch_e':'zh_ch_r'):'',r.egg?'🥚 '+T('egg_'+r.egg):''].filter(Boolean).join(' · ')}
+function zhRew(r){return ['⚱️'+r.ash,r.ch?'🧰'+r.ch[1]+' '+T(r.ch[0]>=3?'zh_ch_e':'zh_ch_r'):'',r.egg?'🥚 '+T('egg_'+r.egg):'',r.tmk?RIS('tmk')+r.tmk:'',r.ess?RIS('ess')+r.ess:'',r.scroll?RIS('scroll')+r.scroll:''].filter(Boolean).join(' · ')} // 05.12: з тижня 07.12 — пороги 4 500–10 000 з Мітками, Есенцією, Сувоєм
 function zhCard(d){const Z0=V&&V.zh;if(!Z0||!Z0.live)return'';const Z={th:ZH_TH,thR:ZH_THR,got:0,x2:ZH_X2D[(new Date().getUTCDay()+6)%7],norm:{},c:{},...Z0}; // 24.11: запасні пороги/нагороди — якщо сервер не прислав (збій f253bc2), вкладка не падає
  const nx=Z.th.find(v=>Z.pts<v),can=Z.th.some((v,i)=>Z.pts>=v&&!(Z.got&(1<<i)));
  let h=`<div class="card zh"><div class="dd-art" style="background-image:url(assets/news/n11.jpg?v=1)"></div><h4>${RIS('zh')} ${T('zh_t')}</h4><p class="hint">${T('zh_hint')}</p>
