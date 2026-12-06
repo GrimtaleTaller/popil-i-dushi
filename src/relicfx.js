@@ -10,11 +10,11 @@
   const FROM = Date.UTC(2026, 11, 6, 19, 0), TO = Date.UTC(2026, 11, 13, 19, 0);
   const RK = ['sting', 'claw', 'shell', 'eye', 'heart'];
   const TX = {
-    uk: { tag: '🦂 Етап Піщаного скорпіона · 30.11–06.12', ttl: '🏆 {p} в гонці кланів!', sub: 'Реліквія клану', got: 'Клан «{c}» поставив її у Залу реліквій.', bon: '+{n}% золота й +{n}% досвіду кожному учаснику клану — назавжди', ins: '«{i}» на вимпелі клану — на тиждень', go: '🏛️ До Зали реліквій', ok: 'Чудово', skip: 'торкнись, щоб пропустити',
+    uk: { tag: '🦂 Етап Піщаного скорпіона · 30.11–06.12', ttl: '🏆 {p} в гонці кланів!', sub: 'Реліквія клану', got: 'Клан «{c}» поставив її у Залу реліквій.', bon: '+{n}% золота з ворогів і +{n}% досвіду кожному учаснику клану — назавжди', ins: '«{i}» на вимпелі клану — на тиждень', go: '🏛️ До Зали реліквій', ok: 'Чудово', skip: 'торкнись, щоб пропустити',
       pl: ['1-ше місце', '2-ге місце', '3-тє місце', '4-те місце', '5-те місце'], rel: ['Жало Скорпіона', 'Клешня Скорпіона', 'Панцир Скорпіона', 'Око пустелі', 'Серце піску'] },
-    ru: { tag: '🦂 Этап Песчаного скорпиона · 30.11–06.12', ttl: '🏆 {p} в гонке кланов!', sub: 'Реликвия клана', got: 'Клан «{c}» поставил её в Зал реликвий.', bon: '+{n}% золота и +{n}% опыта каждому участнику клана — навсегда', ins: '«{i}» на вымпеле клана — на неделю', go: '🏛️ В Зал реликвий', ok: 'Отлично', skip: 'коснись, чтобы пропустить',
+    ru: { tag: '🦂 Этап Песчаного скорпиона · 30.11–06.12', ttl: '🏆 {p} в гонке кланов!', sub: 'Реликвия клана', got: 'Клан «{c}» поставил её в Зал реликвий.', bon: '+{n}% золота с врагов и +{n}% опыта каждому участнику клана — навсегда', ins: '«{i}» на вымпеле клана — на неделю', go: '🏛️ В Зал реликвий', ok: 'Отлично', skip: 'коснись, чтобы пропустить',
       pl: ['1-е место', '2-е место', '3-е место', '4-е место', '5-е место'], rel: ['Жало Скорпиона', 'Клешня Скорпиона', 'Панцирь Скорпиона', 'Око пустыни', 'Сердце песка'] },
-    en: { tag: '🦂 Sand Scorpion stage · 30.11–06.12', ttl: '🏆 {p} in the clan race!', sub: 'Clan relic', got: 'Clan «{c}» placed it in the Hall of Relics.', bon: '+{n}% gold and +{n}% XP for every clan member — forever', ins: '«{i}» on the clan banner — for a week', go: '🏛️ To the Hall of Relics', ok: 'Great', skip: 'tap to skip',
+    en: { tag: '🦂 Sand Scorpion stage · 30.11–06.12', ttl: '🏆 {p} in the clan race!', sub: 'Clan relic', got: 'Clan «{c}» placed it in the Hall of Relics.', bon: '+{n}% gold from enemies and +{n}% XP for every clan member — forever', ins: '«{i}» on the clan banner — for a week', go: '🏛️ To the Hall of Relics', ok: 'Great', skip: 'tap to skip',
       pl: ['1st place', '2nd place', '3rd place', '4th place', '5th place'], rel: ['Scorpion’s Sting', 'Scorpion’s Claw', 'Scorpion’s Shell', 'Eye of the Desert', 'Heart of Sand'] }
   };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
