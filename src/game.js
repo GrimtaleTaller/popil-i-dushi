@@ -402,7 +402,7 @@ function renderTop(){
  if(!G)return;
  const gold=G.gold+pend.gold;let xp=G.xp+pend.xp;
  $('lvl').textContent=G.lvl;$('lvl').classList.toggle('frm-moon',G.frm==='moon');skHead();$('gold').textContent=fmt(gold);$('souls').textContent=fmt(G.souls||0);$('ashv').textContent=fmt(G.ash||0);$('pw').textContent=T('power',{n:fmt(power(H))});
- {const xn=xpNeed(G.lvl);$('xpt').textContent=fmt(Math.min(xp,xn))+' / '+fmt(xn)+' · '+Math.min(100,Math.floor(xp/xn*100))+'%'}$('xpb').style.width=Math.min(100,xp/xpNeed(G.lvl)*100)+'%';
+ {const xn=xpNeed(G.lvl);$('xpt').textContent=fmt(Math.min(xp,xn))+' / '+fmt(xn)+' · '+Math.min(100,Math.floor(xp/xn*100))+'%'}xpbPaint();$('xpb').style.width=Math.min(100,xp/xpNeed(G.lvl)*100)+'%';
  if(xp>=xpNeed(G.lvl)&&Date.now()-lvlSyncAt>8000){lvlSyncAt=Date.now();setTimeout(()=>sync(true),300)} // 13.11 (Влад): смуга повна, а рівень чекав синхронізації до хвилини — тепер одразу
  const mhp=B.rep?B.rep.maxHp:H.hp;
  $('hhp').style.width=Math.max(0,B.hp/mhp*100)+'%';$('hhpt').textContent=fmt(Math.max(0,B.hp))+' / '+fmt(mhp);
@@ -1577,8 +1577,36 @@ function shopPaid(){haptic('heavy');sync();setTimeout(shopReload,800)}
 // 12.11 (Влад): підкатегорії магазину — Вигідне / VIP / Зручність / Покупки; новий товар без категорії — у «Зручність»
 let ssub='deal';
 const n3=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'); // 1 500 — точна сума пакета без «K»
-const ASH_BON={ash100:1,ash500:1,ash1000:1,ash5000:1}; // пакети з бонусом +50% на першу покупку за добу (сервер — SHOP.bon)
-const SHOP_CAT={egg_leg:'vip',skin_sailor:'skin',skin_candle:'skin',skin_abyss:'skin',skin_lamplighter:'skin',newb:'deal',inc12:'conv',inc24:'conv',ash100:'ash',ash250:'ash',ash500:'ash',ash750:'ash',ash1000:'ash',ash2000:'ash',ash5000:'ash',ash30:'vip',hunt30:'vip',pets30:'vip',starter:'deal',vip1:'vip',vip3:'vip',vip6:'vip',pass:'vip',bag:'conv',bag50:'conv',bag75:'conv',bag100:'conv',rename:'conv',test:'conv'},VIP_D={vip1:30,vip3:90,vip6:180};
+const ASH_BON={ash100:1,ash250:1,ash500:1,ash1000:1,ash2000:1,ash5000:1}; // пакети з бонусом +50% на першу покупку за добу (сервер — SHOP.bon); 06.12 (Влад): на кожному, крім преміум ash20000
+const SHOP_CAT={egg_leg:'vip',skin_sailor:'skin',skin_candle:'skin',skin_abyss:'skin',skin_lamplighter:'skin',newb:'deal',inc12:'conv',inc24:'conv',ash100:'ash',ash250:'ash',ash500:'ash',ash750:'ash',ash1000:'ash',ash2000:'ash',ash5000:'ash',ash20000:'ash',ash30:'vip',hunt30:'vip',pets30:'vip',starter:'deal',vip1:'vip',vip3:'vip',vip6:'vip',pass:'vip',bag:'conv',bag50:'conv',bag75:'conv',bag100:'conv',rename:'conv',test:'conv'},VIP_D={vip1:30,vip3:90,vip6:180};
+// 06.12 (Влад): пакети Попелу — яскрава картка з банером: скільки Попелу одразу (+50% за першу покупку дня), буст досвіду на 3/7 днів; преміум 20 000 — ×2
+const XPB=()=>((V&&V.xpb)||[]).filter(x=>x.end>Date.now()).sort((a,b)=>b.p-a.p);
+function shopPayBtns(it,soon,S,main){const dis=soon?' disabled':'';
+ return `<div class="nbbuy sqbuy"><button class="btn pri nbmain" data-buy="${it.k}" data-m="usdt"${dis}>💵 ${it.usd.toFixed(2)} USDT · ${main}</button>
+   <div class="nbpay"><button class="btn" data-buy="${it.k}" data-m="stars"${dis}>⭐ ${it.stars}</button><button class="btn" data-buy="${it.k}" data-m="gram"${dis}>💎 ${it.gram?it.gram+' ':''}GRAM</button><button class="btn" data-other="${it.k}"${dis}>🪙 ${T('nb_other')}</button></div>
+   ${!soon&&(S.bal||0)>=it.usd?`<button class="btn shbalb" data-bal="${it.k}" style="width:100%">💰 ${T('shop_bal_btn',{x:it.usd.toFixed(2)})}</button>`:''}</div>`}
+function ashShopCard(it,soon,S){const b=it.bon||0,tot=it.ash+b,xb=it.xb||0,xd=it.xd||0,pr=!!it.prem,bs=XPB(),mine=bs.find(x=>x.p===xb),top=bs[0];
+ const weak=xb&&top&&top.p>xb?`<p class="hint ashinfo">⚡ ${T('ash_xp_weak',{p:top.p,t:tLeft(top.end-Date.now())})}</p>`:'',ext=mine?`<p class="hint ashinfo on">⚡ ${T('ash_xp_on',{p:xb,t:tLeft(mine.end-Date.now()),d:xd})}</p>`:'';
+ return `<div class="card shopc sqcard ashcard${pr?' ashprem':''}"><div class="sqthumb ashthumb"><img class="sqbg" src="assets/offer/ash_${it.ash}.webp?v=1" alt="" loading="lazy" decoding="async"><i class="sqshade"></i><i class="sqsheen"></i>
+   ${pr?`<span class="sqtag2 ashtagp">👑 ${T('ash_prem_tag')}</span>`:b>0?`<span class="sqtag2 ashtagb">🔥 ${T('shop_bon_tag')}</span>`:''}${xb?`<span class="ashxpbadge">${RIS('xp')} +${xb}%</span>`:''}
+   <div class="sqcap"><div class="ashamt">${RIC('ash')}<b>${n3(tot)}</b></div>${b>0?`<div class="ashsub"><s>${n3(it.ash)}</s><em>+${n3(b)} ${T('ash_today')}</em></div>`:pr&&it.base?`<div class="ashsub"><s>${n3(it.base)}</s><em>×2</em></div>`:''}</div></div>
+  <div class="ashrows"><div class="ashrow"><span class="ashk">${T('ash_now')}</span><span class="ashv">${RIS('ash')} ${n3(tot)} ${T('ash_word')}</span></div>
+   ${xb?`<div class="ashrow xp"><span class="ashk">${T(xd>=5?'ash_for5':'ash_for',{d:xd})}</span><span class="ashv">${RIS('xp')} +${xb}% ${T('ash_xp')}</span></div>`:''}</div>
+  ${ext}${weak}${b===0&&ASH_BON[it.k]?`<p class="hint">${T('shop_bon_used')}</p>`:''}
+  ${shopPayBtns(it,soon,S,T('ash_buy'))}</div>`}
+// 06.12 (Влад): VIP — «чітко видно, що отримаєш одразу і на час дії»: одразу +500 Попелу й 👑; усі N днів — офлайн 16 год і +50 Попелу щодня; разом
+function vipShopCard(it,soon,S,isBest,save,perDay){const d=VIP_D[it.k],va=it.va||0,vd=it.vd||50,on=vipActive();
+ return `<div class="card shopc sqcard vipcard${isBest?' vipbest':''}"><div class="sqthumb vipthumb"><img class="sqbg" src="assets/offer/vip_${d}.webp?v=1" alt="" loading="lazy" decoding="async"><i class="sqshade"></i><i class="sqsheen"></i>
+   ${isBest?`<span class="sqtag2 vipbtag">${T('shop_best')}${save?` · −${fmtN(save)}%`:''}</span>`:''}
+   <div class="sqcap"><h4 class="sqh viph">👑 VIP</h4><div class="vipdays">${T('vip_days',{d})}</div></div></div>
+  <div class="ashrows"><div class="ashrow"><span class="ashk">${T('ash_now')}</span><span class="ashv">${va?`${RIS('ash')} +${n3(va)} ${T('ash_word')} · `:''}👑 ${T('vip_badge')}</span></div>
+   <div class="ashrow vipdur"><span class="ashk">${T('vip_during',{d})}</span><span class="ashv vipl"><span><i class="vipi">🌙</i><span>${T('vip_off')}</span></span><span>${RIS('ash')}<span>+${vd} ${T('vip_daily')}</span></span></span></div>
+   <div class="ashrow viptot"><span class="ashk">${T('vip_total')}</span><span class="ashv">${RIS('ash')} ${n3(va+vd*d)} ${T('ash_word')}</span></div></div>
+  ${perDay?`<p class="hint shpd">⭐ ${perDay}</p>`:''}${vipLine(it.k)}
+  ${shopPayBtns(it,soon,S,T(on?'vip_ext':'vip_buy'))}</div>`}
+// 06.12: буст досвіду з пакетів Попелу — значок біля Сили (діє найсильніший), тап — усі таймери
+function xpbPaint(){const c=$('xpBst');if(!c)return;const b=XPB()[0];c.hidden=!b;const bar=document.querySelector('.top .xpbar');if(bar)bar.classList.toggle('boost',!!b);if(!b)return;c.textContent=`⚡+${b.p}%`}
+function xpbOpen(){const bs=XPB();if(!bs.length)return;haptic('light');modal(`<div class="big">⚡</div><h3>${T('xpb_t')}</h3><div class="xpbl">${bs.map((x,i)=>`<div class="${i?'off':'on'}"><b>+${x.p}%</b><span>${T('xpb_left',{t:tLeft(x.end-Date.now())})}</span>${i?'':`<em>${T('xpb_now')}</em>`}</div>`).join('')}</div><p class="hint">${T('xpb_note')}</p>`,null,null,null,'xpb')}
 function renderShop(){
  const el=$('p-shop');if(!el)return;
  if(!shopData){el.innerHTML=`<div class="empty">${T('loading')}</div>`;
@@ -1601,6 +1629,8 @@ function renderShop(){
   if(it.k==='egg_leg'){h+=eggShopCard(it,soon,S);continue} // 29.11: преміум-яйце — своя картка з банером і «лишилось N з 50»
   if(it.k==='pets30'){h+=sqShopCard(it,soon,S);continue}
   const done=it.left===0,full=!!it.cap,desc=T(SHOP_DESC[it.k]||'',{s:it.slots||0,r:it.room!=null?it.room:''}),isBest=it===best&&best!==base,perDay=VIP_D[it.k]?T('shop_perday',{n:(pd(it)).toFixed(1)}):'',save=isBest&&base?Math.round((1-pd(it)/pd(base))*100):0;
+  if(it.ash){h+=ashShopCard(it,soon,S);continue} // 06.12 (Влад): пакети Попелу — банер, «одразу» і буст досвіду
+  if(VIP_D[it.k]){h+=vipShopCard(it,soon,S,isBest,save,perDay);continue} // 06.12 (Влад): VIP — банер, «одразу», «усі N днів», «разом»
   h+=`<div class="card shopc${isBest?' shbest':''}">${isBest?`<div class="shtag">${T('shop_best')}${save?` · −${fmtN(save)}%`:''}</div>`:''}${it.k==='starter'?`<div class="shtag shnew">${T('shop_once')}</div>`:''}${it.k==='newb'?`<div class="shtag shnew">🎁 ${T('nb_tag')} · −${Math.round((1-it.usd/(it.old||40))*100)}%</div>`:''}${it.bon>0?`<div class="shtag">🔥 ${T('shop_bon_tag')}</div>`:''}${it.k.startsWith('skin_')?`<div class="shski" style="--c:${skCol(it.k.slice(5))}"><img src="${skImg(it.k.slice(5))}" alt="" loading="lazy"></div>`:''}<h4 class="shh"><span>${T('shop_i_'+it.k)}</span>${it.k!=='test'&&it.pool?`<em>${T('shop_pool_add',{x:Math.max(1,Math.round(it.pool.crypto))})}</em>`:''}</h4>${desc?`<p class="hint">${desc}</p>`:''}${it.k==='newb'?`<p class="shash"><s>$${it.old||40}</s> <b>$${it.usd.toFixed(2)}</b>${it.until>Date.now()?` <em>⏳ ${sbHms(it.until-Date.now())}</em>`:''}</p>`:''}${it.ash?`<p class="shash">${it.bon>0?`<s>⚱️ ${n3(it.ash)}</s> <b>⚱️ ${n3(it.ash+it.bon)}</b> <em>+${n3(it.bon)}</em>`:`<b>⚱️ ${n3(it.ash)}</b>`}</p>${it.bon===0&&ASH_BON[it.k]?`<p class="hint">${T('shop_bon_used')}</p>`:''}`:''}${perDay?`<p class="hint shpd">⭐ ${perDay}</p>`:''}
    ${done?"":vipLine(it.k)}${cardLine(it.k)}${sqLine(it.k)}${it.left!=null&&!done&&!/^skin_/.test(it.k)?`<p class="hint">${T('shop_left',{n:it.left})}</p>`:''}
    ${done?`<p class="hint"><b>${T('shop_done')}</b></p>`:full?`<p class="hint"><b>🎒 ${T('bag_cap_t',{r:it.room})}</b></p>`:`<div class="row shopb">
@@ -2966,7 +2996,7 @@ function egOpen(){const it=egItem();if(!it)return;haptic('medium');const st=it.s
 setInterval(egPaint,1e3);if($('egOf'))$('egOf').onclick=egOpen;setTimeout(egLoad,5000);window.__egOpen=egOpen;window.__egSt=()=>({shown:egShown,tut:!!tutCur,on:egOn()}); // __egOpen, __egSt — для тестів
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const g=b.dataset.t;tab=lastSub[g]||g;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('act',x===b));showPane()});
-$('hs').onclick=()=>document.querySelector(tabBtn('bag')).click();$('lvlw').onclick=()=>{haptic('light');openTab('prof')}; // 23.11: рівень — Профіль · Вивід · Журнал; фігурка — Сумка // рівень і фігурка героя відкривають вікно героя (Сумка й усе про героя)
+$('hs').onclick=()=>document.querySelector(tabBtn('bag')).click();$('lvlw').onclick=()=>{haptic('light');openTab('prof')};if($('xpBst'))$('xpBst').onclick=e=>{e.stopPropagation();xpbOpen()}; // 23.11: рівень — Профіль · Вивід · Журнал; фігурка — Сумка // рівень і фігурка героя відкривають вікно героя (Сумка й усе про героя)
 $('prev').onclick=()=>{if(G.stage>1)act('stage',{s:G.stage-1},()=>{B.m=null;B.resp=0.1})};
 $('next').onclick=()=>{if(G.stage<G.maxStage)act('stage',{s:G.stage+1},()=>{B.m=null;B.resp=0.1})};
 $('bossBtn').onclick=()=>{if(G.kills>=WAVES&&!B.rep){
