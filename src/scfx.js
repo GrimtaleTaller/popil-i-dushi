@@ -140,7 +140,7 @@
 .sfx .rs .hint{opacity:.75;font-size:12.5px;margin:8px 0 0}
 @media (prefers-reduced-motion:reduce){.sfx *{animation:none!important;transition:none!important}}`;
   const big = (x) => { x = Math.round(+x || 0); const u = [[1e15, 1e15, 'Q'], [1e12, 1e12, 'T'], [1e9, 1e9, 'B'], [1e6, 1e6, 'M'], [1e4, 1e3, 'K']]; for (const [v, dv, n] of u) if (x >= v) return (x / dv).toFixed(x / dv < 100 ? 1 : 0).replace(/\.0$/, '') + n; return String(x); }; // від 10 000 — «K» (÷1000) // великі числа: 2,8T, а не 2814244M
-  const n1 = (x) => { x = Math.round((+x || 0) * 10) / 10; const l = document.documentElement.lang; try { return x.toLocaleString(l === 'en' ? 'en-US' : l === 'ru' ? 'ru-RU' : 'uk-UA', { maximumFractionDigits: 1 }); } catch (e) { return String(x); } };
+  const n1 = (x) => { x = Math.round((+x || 0) * 10) / 10; const l = document.documentElement.lang; try { return x.toLocaleString(l === 'en' ? 'en-US' : l === 'ru' ? 'ru-RU' : l === 'es' ? 'es-ES' : 'uk-UA', { maximumFractionDigits: 1 }); } catch (e) { return String(x); } };
   window.scPlay = function (f, o) {
     const open = document.querySelector('.sfx'); if (open) return open; // подвійне натискання — одне вікно
     const T = o.T, esc = o.esc, fmt = big, L = f.log || [], R = f.res || [], B = f.buf || {}, TIME = 60, mult = [1, 2, 3.5][(f.d || 1) - 1];

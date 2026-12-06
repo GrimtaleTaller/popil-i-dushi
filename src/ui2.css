@@ -1377,3 +1377,8 @@ details.clogd[open]>summary{margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){.ashprem{animation:none}}
 .vipi{font-style:normal;flex:none;width:18px;text-align:center}
 .xpbst::after{content:'';position:absolute;inset:-12px -8px}
+/* 06.12 (Влад «А»): журнал клану за 7 днів — дні й «Показати ще», як у журналі гравця */
+.clogd .lgday{margin:10px 0 2px;padding:4px 0;font-size:12px;font-weight:700;color:var(--gold,#e8b64c)}
+.clogd .lgday::first-letter{text-transform:uppercase}
+.clogd .lghint{margin:0 0 4px}
+.clogd .lgmore{width:100%;margin:10px 0 2px}

@@ -172,7 +172,7 @@ try { if (typeof ERR === 'object' && typeof LANG === 'string' && I18N[LANG] && I
     const rc = el.querySelector('[data-cr]'); if (rc) rc.onclick = () => { set(Math.max(C.min, Math.min(C.max, C.rec))); upd(); }; // рекомендований на сьогодні (голова дня змінює найкращий рівень)
     upd();
   };
-  window.cerF = (n) => { n = Math.round((+n || 0) * 10) / 10; const l = document.documentElement.lang; try { return n.toLocaleString(l === 'en' ? 'en-US' : l === 'ru' ? 'ru-RU' : 'uk-UA', { maximumFractionDigits: 1 }); } catch (e) { return String(n); } }; // очки — повністю, з десятою
+  window.cerF = (n) => { n = Math.round((+n || 0) * 10) / 10; const l = document.documentElement.lang; try { return n.toLocaleString(l === 'en' ? 'en-US' : l === 'ru' ? 'ru-RU' : l === 'es' ? 'es-ES' : 'uk-UA', { maximumFractionDigits: 1 }); } catch (e) { return String(n); } }; // очки — повністю, з десятою
   window.cerPlay = function (r, o) {
     const open = document.querySelector('.cfx2'); if (open) return open;
     addCss(); const T = o.T, fmt = o.fmt, esc = o.esc || ((s) => s), L = r.ev || [], TIME = 30, END = Math.min(TIME, r.life || TIME), dead = r.died != null ? !!r.died : (r.life || TIME) < TIME, head = r.head || 'fire', lv = r.lv || 1, ref = r.ref || 0;
