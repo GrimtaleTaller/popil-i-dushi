@@ -1757,6 +1757,9 @@ function adminHtml(){
   <div class="rank">${A.top.map((t,i)=>`<div><b>${i+1}</b><span>${esc(t.name)}</span><i>${T('stage',{n:t.stage})}</i></div>`).join('')}</div></div>`;
 }
 // ---------- клан ----------
+let clgRows=null,clgMore=false,clgBusy=false,clgAt=0,clgErr=0,clgCid=0; // 06.12 (Влад «А»): журнал клану за 7 днів
+function clgLoad(more){if(clgBusy||!clanData||!clanData.clan)return;clgBusy=true;const f=clogF,cid=clanData.clan.id,LF={gold:['give'],ash:['giveash','rating'],keys:['craft','kbuy','take','givekey','keygift'],bld:['build','proj','giveres','relic'],ppl:['igive','join','leave','kick','accept','apply','reject','role','create','settings','tg','desc','mute']},ks=f==='all'?[]:LF[f]||[],before=more&&clgRows&&clgRows.length?clgRows[clgRows.length-1].id:0;
+ chatApi('clanLogGet',{ks,before}).then(o=>{if(f!==clogF)return;const rw=(o&&Array.isArray(o.rows))?o.rows:[];clgRows=more&&clgCid===cid?(clgRows||[]).concat(rw):rw;clgCid=cid;clgMore=!!(o&&o.more);clgAt=Date.now();clgErr=0}).catch(()=>{clgErr=Date.now()}).finally(()=>{clgBusy=false;dirty.clan=1;flush()})}
 let clanAt=0,clogF='all';let csub='castle',clanData=null,clanBusy=false,craftT=1,kbT=0,clanModeSel=null,resK='m0',cfLast='',clogOpen=false,chFrom=''; // 27.11 (Влад «А»): 5 вкладок клану — Замок (із Залою реліквій) першою; cfLast — остання з «Битв» (race / cyc)
 // 27.11 (Влад «А», «7»): Зала реліквій — 7 однакових постаментів; реліквії клану стають по черзі від середини (кожна — з нової активності, перша — артефакт Циклопа для топ-5 гонки)
 const RELK=['head','helm','armor','club','stone','seal','sting','claw','shell','eye','heart'],RELX=[9.6,22.2,35.2,49.9,65,78,90.9],RELY=[65.5,65.5,65.3,64.9,65.5,65.3,65.5],RELS=[3,2,4,1,5,0,6];
@@ -2040,8 +2043,10 @@ function renderClan(){
    <div class="acts">${canRole&&m.role!=='officer'?`<button class="btn" data-cr="${m.id}" data-r="${m.role==='member'?'knight':'officer'}" title="${T('role_'+(m.role==='member'?'knight':'officer'))}">⬆️</button>`:''}${canRole&&m.role!=='member'?`<button class="btn" data-cr="${m.id}" data-r="${m.role==='officer'?'knight':'member'}" title="${T('role_'+(m.role==='officer'?'knight':'bearer'))}">⬇️</button>`:''}${canKick?`<button class="btn" data-ck="${m.id}" data-cn="${esc(m.name)}">✖</button>`:''}</div></div>`}).join('')+'</div>';
  // 14.11 (гравці): фільтри журналу клану за типом подій
  const LOGF={gold:['give'],ash:['giveash','rating'],keys:['craft','kbuy','take','givekey','keygift'],bld:['build','proj','giveres','relic'],ppl:['igive','join','leave','kick','accept','apply','reject','role','create','settings','tg','desc','mute']};
- const LG=(C.log||[]).filter(x=>clogF==='all'||(LOGF[clogF]||[]).includes(x.kind));
- S.log+=`<details class="card clogd" id="cLogD"${clogOpen?' open':''}><summary><h4>📜 ${T('clan_log')}</h4></summary><div class="chips clogf">${['all','gold','ash','keys','bld','ppl'].map(k=>`<button data-clf="${k}" class="${clogF===k?'act':''}">${T('clf_'+k)}</button>`).join('')}</div>`+(LG.length?LG.map(x=>`<div class="logl"><span>${logTime(x.at)}</span> ${esc(clogTxt(x))}</div>`).join(''):`<p class="hint">${T('clan_log_empty')}</p>`)+'</details>';
+ const LG0=(C.log||[]).filter(x=>clogF==='all'||(LOGF[clogF]||[]).includes(x.kind)); // 06.12 (Влад «А»): 7 днів — з сервера (clanLogGet), поки вантажиться — 24 год з клану
+ if(clogOpen&&!clgBusy&&(!clgRows||clgCid!==C.clan.id||Date.now()-clgAt>60e3)&&Date.now()-clgErr>15e3)setTimeout(()=>clgLoad(0),0);
+ const LG=clgRows&&clgCid===C.clan.id?clgRows:LG0;let cday='';
+ S.log+=`<details class="card clogd" id="cLogD"${clogOpen?' open':''}><summary><h4>📜 ${T('clan_log')}</h4></summary><div class="chips clogf">${['all','gold','ash','keys','bld','ppl'].map(k=>`<button data-clf="${k}" class="${clogF===k?'act':''}">${T('clf_'+k)}</button>`).join('')}</div>`+`<p class="hint lghint">${T('clan_log_7d')}</p>`+(LG.length?LG.map(x=>{const t=Date.parse(x.at),dd=lgDay(t),hd=dd!==cday?`<div class="lgday">${esc(dd)}</div>`:'';cday=dd;const d=new Date(t),p=n=>String(n).padStart(2,'0');return hd+`<div class="logl"><span>${p(d.getHours())}:${p(d.getMinutes())}</span> ${esc(clogTxt(x))}</div>`}).join(''):`<p class="hint">${clgBusy&&!clgRows?'⏳ '+T('log_loading_c'):T(clgRows?'clan_log_empty_7':'clan_log_empty')}</p>`)+(clgRows&&clgMore&&clgCid===C.clan.id?`<button class="btn lgmore" id="clgMore"${clgBusy?' disabled':''}>${clgBusy?'⏳':T('log_more')}</button>`:'')+'</details>';
  ftH+=`<div class="row"><button class="btn" id="cRef">🔄 ${T('refresh')}</button><button class="btn" id="cLeave">🚪 ${T('leave')}</button></div>`;
  if(C.role==='leader')ftH+=`<p class="hint">${T('clan_leader_hint')}</p>`;
  if(csub==='chat'){if($('chatRoot')&&CH.clan===C.clan.id){chPaint();renderSub();if(!CH.t&&!CH.busy)chPoll(1);return}S.chat=chShell()} // 14.11: чат клану — сам оновлюється, введене не губиться
@@ -2058,7 +2063,7 @@ function renderClan(){
  {const rf=$('crRf');if(rf)rf.onclick=()=>{if(crBusy)return;if(Date.now()-crAt<3e4){toast(T('cr_wait30'));return}haptic('light');crGo=1;dirty.clan=1;flush()}} // 24.11: оновити «🏁 Гонку» — не частіше 30 с (сервер усе одно кешує 30 с)
  el.querySelectorAll('[data-cfs]').forEach(b=>b.onclick=()=>{const k=b.dataset.cfs;if(k===csub)return;haptic('light');csub=cfLast=k;if(k==='race'&&Date.now()-crAt>3e4)crGo=1;dirty.clan=1;window.scrollTo(0,0);showPane()}); // 27.11: перемикач усередині «Битв»
  el.querySelectorAll('[data-zr]').forEach(b=>b.onclick=()=>{const r=relOf(C).find(q=>q.k===b.dataset.zr);if(!r)return;haptic('light');relWin(r)}); // 27.11 (Влад): тап по реліквії — вікно «що дає, коли й за що»
- {const d=$('cLogD');if(d)d.ontoggle=()=>{clogOpen=d.open}} // 27.11: журнал лишається розгорнутим після автооновлення клану
+ {const d=$('cLogD');if(d)d.ontoggle=()=>{const o=clogOpen;clogOpen=d.open;if(d.open&&!o&&(!clgRows||Date.now()-clgAt>60e3))clgLoad(0)}} // 27.11: журнал лишається розгорнутим після автооновлення клану
  el.querySelectorAll('[data-cyo]').forEach(b=>b.onclick=()=>cycDo('cycOpen',{d:+b.dataset.cyo}));
  el.querySelectorAll('[data-cyj]').forEach(b=>b.onclick=()=>cycDo('cycJoin',{id:+b.dataset.cyj}));
  el.querySelectorAll('[data-cyl]').forEach(b=>b.onclick=()=>cycDo('cycLeave',{id:+b.dataset.cyl}));
@@ -2067,7 +2072,8 @@ function renderClan(){
  el.querySelectorAll('[data-cys]').forEach(b=>b.onclick=()=>cycDo('cycStart',{id:+b.dataset.cys},r=>cycRes(r.out.fight,r.out.mine)));
  el.querySelectorAll('[data-cyr]').forEach(b=>b.onclick=()=>{const x=(cycData.done||[]).find(q=>q.id===+b.dataset.cyr);if(!x)return;api('cycLog',{id:x.id}).then(r=>cycRes(r.out&&r.out.fight||x.res)).catch(()=>{if(x.res)cycRes(x.res)})}); // 23.11: повтор бою з журналом
  if(csub==='cyc')live('cyc',()=>api('cycInfo').then(r=>r.out),o=>{if(same(o,cycData))return false;const was=(cycData&&cycData.open||[]).find(p=>p.me&&!p.mine);cycData=o;if(was){const dn=(o.done||[]).find(x=>x.id===was.id&&x.me&&x.res);if(dn&&dn.id>cyfSeen&&!document.querySelector('.cfx,.sfx'))setTimeout(()=>cyfPlay(dn.id,G&&G.cyf&&G.cyf.id===dn.id?G.cyf.rw:null),200)}return true},8000); // 23.11: учасник, що чекав у загоні, бачить бій одразу
- el.querySelectorAll('[data-clf]').forEach(b=>b.onclick=()=>{clogF=b.dataset.clf;haptic('light');dirty.clan=1;flush()});
+ el.querySelectorAll('[data-clf]').forEach(b=>b.onclick=()=>{if(clogF===b.dataset.clf)return;clogF=b.dataset.clf;clgRows=null;clgMore=false;haptic('light');dirty.clan=1;flush();clgLoad(0)});
+ {const m=$('clgMore');if(m)m.onclick=()=>{haptic('light');clgLoad(1);dirty.clan=1;flush()}}
  el.querySelectorAll('[data-pj]').forEach(b=>b.onclick=()=>{const P=clanData.proj,go=()=>clanAct('clanProj',{s:P.done,cost:P.cost},()=>{toast(T('pj_done'));haptic('medium')}).then(r=>{if(!r){clanData=null;dirty.clan=1}}); // 10.11: підтвердження; після помилки — свіжі дані клану
   modal(`<div class="big">🎯</div><p>${T('pj_ask',{p:fmt(P.cost),n:P.done+1})}</p>`,T('pj_pay'),go)});
  el.querySelectorAll('[data-bk]').forEach(b=>b.onclick=()=>clanAct('clanBuild',{k:b.dataset.bk},()=>{toast(T('bld_done'));haptic('medium')}));
