@@ -2545,7 +2545,7 @@ const ACH_IMG=['kills','stage','lvl','bosses','dng','arena','chests','leg','myth
 // ===== 04.12 (Влад) «Профіль гравця»: аватар у рамці, титул, картка гравця (шапка «Паспорт» + вітрина героя з вихованцем), вітрина до 6 медалей =====
 // Обране зберігає й перевіряє сервер (profSet); картку інших дає playerCard за ключем ck (рейтинги) або id співклановця (чат).
 const AVC={sk:[.5,.22,.42],d:[.5,.22,.42],wolf:[.74,.38,.5],owl:[.5,.32,.56],golem:[.5,.30,.56],raven:[.5,.40,.62],ghost:[.5,.32,.56],phoenix:[.5,.28,.56],cerb:[.58,.36,.52],cyc:[.52,.32,.56]}; // центр і частка кадру — обличчя
-const avaBg=a=>{a=String(a||'d');let src='',c=null;if(a.indexOf('sk:')===0&&SKF[a.slice(3)]){src=skImg(a.slice(3));c=AVC.sk}else if(a.indexOf('pet:')===0&&AVC[a.slice(4)]){src=IMG('pet_'+a.slice(4)+'3');c=AVC[a.slice(4)]}
+const avaBg=a=>{a=String(a||'d');let src='',c=null;if(a.indexOf('sk:')===0&&SKF[a.slice(3)]){src=skImg(a.slice(3));c=AVC.sk}else if(a.indexOf('pet:')===0&&AVC[a.slice(4)]){src=IMG('pet_'+a.slice(4)+'3')+'?v=3';c=AVC[a.slice(4)]}
  if(!c)return 'url(assets/icon-ava.png) center/cover';const s=c[2],p=v=>((v-s/2)/(1-s)*100).toFixed(1)+'%';return `url(${src}) ${p(c[0])} ${p(c[1])}/${(100/s).toFixed(1)}%`};
 const FRMI={bronze:'skins/badge_bronze',silver:'skins/badge_silver',gold:'skins/badge_gold',vip:'frm/vip',moon:'frm/moon',winter:'frm/winter',champ:'frm/champ'},FRM_ALL=['bronze','silver','gold','vip','moon','winter','champ'];
 const pAva=(a,f,sz)=>`<span class="pav f-${FRMI[f]?f:'none'}" style="width:${sz}px;height:${sz}px"><span class="ava" style="background:${avaBg(a)}"></span>${FRMI[f]?`<img class="frm" src="assets/${FRMI[f]}.webp?v=1" alt="">`:''}</span>`;
