@@ -17,13 +17,18 @@ const fmtX=n=>Math.floor(n||0).toLocaleString('uk-UA'); // точне число
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
-const LANGS=['uk','en','ru'];
+// 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
+// (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=1'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
- try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v))return v}catch(e){}
+ try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
  const c=String((u&&u.language_code)||navigator.language||'').slice(0,2).toLowerCase();
- return c==='uk'?'uk':['ru','be','kk','uz','ky','tg','hy','az'].includes(c)?'ru':'en';
+ return c==='uk'?'uk':['ru','be','kk','uz','ky','tg','hy','az'].includes(c)?'ru':(XL[c]&&I18N[c])?c:'en';
 }
+const LOC=()=>({en:'en-GB',ru:'ru-RU',es:'es-ES'})[LANG]||'uk-UA'; // локаль дат
+const latinPl=()=>LANG!=='uk'&&LANG!=='ru'; // множина як в англійській: 1 — форма [0], інше — [2]
+function langErr(){const o={};if(LANG!=='uk'&&LANG!=='ru')Object.assign(o,I18N.en.err);return Object.assign(o,L.err)} // es.err успадковує en.err прототипом — Object.assign їх не бачить
 let LANG=detectLang(),L=I18N[LANG];
 function T(k,o){let s=L.t[k]!=null?L.t[k]:(I18N.uk.t[k]!=null?I18N.uk.t[k]:k);if(o)s=s.replace(/\{(\w+)\}/g,(m,x)=>o[x]==null?m:(typeof o[x]==='number'&&!Number.isInteger(o[x])?fmtN(o[x]):o[x]));return s}
 // 14.11 (Хасан: «+29.5999999999998%»): дробові числа в текстах — не більше 2 знаків після коми
@@ -455,7 +460,7 @@ function renderHero(){
  for(const s of SLOTS){const it=G.eq[s];
   h+=`<div class="slot" ${it?`data-rf="${it.id}" style="border-color:${RAR[it.r].c}66"`:''}><div class="ic">${it?gearIc(it,1):SLOT[s].ic}</div><div class="sn">${SLOT[s].n}</div>`+
    (it?`<div class="it" style="color:${RAR[it.r].c}">${itemName(it)} ${starsOf(it)}</div><div class="sn">${T('lvl',{n:it.il})} ${sockView(it)}</div>${refOk(it)?`<div class="sn ref">⬆️ ${T('ref_btn')}</div>`:''}`:`<div class="sn" style="margin-top:6px">${T('empty_slot')}</div>`)+'</div>'}
- h+=`</div><div class="card"><h4>🌐 ${T('lang')}</h4><div class="chips">${LANGS.map(l=>`<button data-lang="${l}" class="${l===LANG?'act':''}">${{uk:'Українська',en:'English',ru:'Русский'}[l]}</button>`).join('')}</div></div>
+ h+=`</div><div class="card"><h4>🌐 ${T('lang')}</h4><div class="chips">${LANGS.map(l=>`<button data-lang="${l}" class="${l===LANG?'act':''}">${LNAME[l]||l}</button>`).join('')}</div></div>
  <details class="hstats" id="hStats"${statsOpen?' open':''}><summary>📊 ${T('hero_stats')}</summary><div class="stats">
   <div><span>${STATN.atk}</span><b>${fmt(H.atk)}</b></div><div><span>${STATN.hp}</span><b>${fmt(H.hp)}</b></div>
   <div><span>${STATN.def}</span><b>${fmt(H.def)}</b></div><div><span>${T('crit_chance')}</span><b>${H.crit.toFixed(1)}%</b></div><div><span>${T('crit_dmg')}</span><b>+${Math.round(((H.cd||2)-1)*100)}%</b></div>
@@ -788,7 +793,7 @@ const gmMat=m=>'⛏️'+MATN[m]; // 12.11: лише свій рівень
 const gmPrice=c=>c.matN||c.sh?`${gmMat(c.mat)}×${fmt(c.matN)}<br>🔩${fmt(c.sh)}${c.gold?'<br>💰'+fmt(c.gold):''}`:'';
 const gmLack=x=>x.k==='gem'?T('gem_lack',{n:x.v}):x.k==='mat'?gmMat(x.m)+' −'+fmt(x.v):x.k==='g'?'💰 −'+fmt(x.v):'🔩 −'+fmt(x.v);
 // множина «1 злиття / 2 злиття / 5 злиттів»: форми через | у перекладі
-const plT=(k,n)=>{const f=T(k).split('|');let i;if(LANG==='en')i=n===1?0:2;else{const m=n%10,h=n%100;i=m===1&&h!==11?0:m>=2&&m<=4&&(h<12||h>14)?1:2}return(f[i]||f[f.length-1]).replace('{n}',fmt(n))};
+const plT=(k,n)=>{const f=T(k).split('|');let i;if(latinPl())i=n===1?0:2;else{const m=n%10,h=n%100;i=m===1&&h!==11?0:m>=2&&m<=4&&(h<12||h>14)?1:2}return(f[i]||f[f.length-1]).replace('{n}',fmt(n))};
 const gmSpend=A=>[...A.mats.map((v,i)=>v?`⛏️${MATN[i]}×${fmt(v)}`:'').filter(Boolean),A.sh?'🔩'+fmt(A.sh):'',A.gold?'💰'+fmt(A.gold):''].filter(Boolean).join(' · ');
 const gmAllPlan=()=>{const M=gmCfg(),A=M.all,H=M.allHi;return H&&A&&H.n>A.n?{A:H,hi:true}:{A,hi:false}}; // 10.11: allHi — legacy; з 12.11 сервер не шле allHi, вищі матеріали не підходять
 function gemMergeCard(){const M=gmCfg(),{A,hi:gHi}=gmAllPlan(),Mt=G.mats||[],mx=gemCfg().max;
@@ -1183,7 +1188,7 @@ const lgOk=e=>lgF==='all'||(LGF[lgF]||[]).includes(e.k);
 function lgLoad(more){if(lgBusy)return;lgBusy=true;const f=lgF,ks=f==='all'?[]:LGF[f],before=more&&lgRows&&lgRows.length?lgRows[lgRows.length-1].t:0;
  chatApi('logGet',{ks,before}).then(o=>{if(f!==lgF)return;const rw=(o&&Array.isArray(o.rows))?o.rows:[];lgRows=more?(lgRows||[]).concat(rw):rw;lgMore=!!(o&&o.more);lgAt=Date.now();lgErr=0}).catch(()=>{lgErr=Date.now()}).finally(()=>{lgBusy=false;dirty.log=1;flush()})}
 function lgDay(t){const d=new Date(t),n=new Date(),y=new Date(n.getFullYear(),n.getMonth(),n.getDate()-1);const same=(a,b)=>a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate();
- return same(d,n)?T('log_today'):same(d,y)?T('log_yday'):d.toLocaleDateString(LANG==='en'?'en-GB':LANG==='ru'?'ru-RU':'uk-UA',{weekday:'long',day:'numeric',month:'long'})}
+ return same(d,n)?T('log_today'):same(d,y)?T('log_yday'):d.toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})}
 function renderLog(){if(!lgBusy&&(!lgRows||Date.now()-lgAt>60e3)&&Date.now()-lgErr>15e3)lgLoad(0);
  const loc=(G.log||[]).filter(lgOk),top=lgRows&&lgRows.length?lgRows[0].t:0,rows=lgRows?loc.filter(e=>e.t>top).concat(lgRows):loc;
  let h=`<div class="chips clogf lgf">${['all','fight','loot','forge','pet','trade','rew'].map(k=>`<button data-lgf="${k}" class="${lgF===k?'act':''}">${T('lgf_'+k)}</button>`).join('')}</div><p class="hint lghint">${T('log_7d')}</p><div class="log">`,day='';
@@ -2019,7 +2024,7 @@ function renderClan(){
  const PJ=C.proj; // 10.11 (Влад): проєкт тижня клану
  if(PJ&&PJ.bon){const ms=Math.max(0,(PJ.end||0)-Date.now()),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
   const ON=PJ.on||[],bt=b=>[b.xp?T('pj_xp',{n:b.xp}):'',b.atk?T('pj_atk',{n:b.atk}):'',b.gold?T('pj_gold',{n:b.gold}):''].filter(Boolean).join(', ');
-  S.castle+=`<div class="card"><h4>🎯 ${T('pj_t')}</h4><p class="hint">${T('pj_hint')}</p>`+PJ.bon.map((b,i)=>`<div class="item" style="border-left-color:${ON.includes(i)?'#5a9a4a':'#c0563a'}"><div class="ic">${i<PJ.done?'✅':ON.includes(i)?'🟢':'🎯'}</div><div class="info"><div class="nm">${T('pj_st',{n:i+1})} · ${bt(b)}</div>${i===PJ.done&&PJ.cost!=null?`<div class="st">${T('bld_cost')}: 🏦${fmt(PJ.cost)}</div>`:''}${ON.includes(i)&&(PJ.till||[])[i]?`<div class="sub">${T('pj_till',{t:new Date(PJ.till[i]).toLocaleString(LANG==='en'?'en-GB':LANG==='ru'?'ru-RU':'uk-UA',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})})}</div>`:i<PJ.done&&!ON.includes(i)?`<div class="sub">${T('pj_late')}</div>`:''}</div><div class="acts">${i===PJ.done&&PJ.cost!=null&&lead?`<button class="btn pri" data-pj="1" ${(C.clan.bank||0)>=PJ.cost?'':'disabled'}>⬆️</button>`:''}</div></div>`).join('')+`<p class="sub">⏳ ${T('pj_left',{t:T('dhm',{d:dd,h:hh,m:mm})})}</p></div>`}
+  S.castle+=`<div class="card"><h4>🎯 ${T('pj_t')}</h4><p class="hint">${T('pj_hint')}</p>`+PJ.bon.map((b,i)=>`<div class="item" style="border-left-color:${ON.includes(i)?'#5a9a4a':'#c0563a'}"><div class="ic">${i<PJ.done?'✅':ON.includes(i)?'🟢':'🎯'}</div><div class="info"><div class="nm">${T('pj_st',{n:i+1})} · ${bt(b)}</div>${i===PJ.done&&PJ.cost!=null?`<div class="st">${T('bld_cost')}: 🏦${fmt(PJ.cost)}</div>`:''}${ON.includes(i)&&(PJ.till||[])[i]?`<div class="sub">${T('pj_till',{t:new Date(PJ.till[i]).toLocaleString(LOC(),{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})})}</div>`:i<PJ.done&&!ON.includes(i)?`<div class="sub">${T('pj_late')}</div>`:''}</div><div class="acts">${i===PJ.done&&PJ.cost!=null&&lead?`<button class="btn pri" data-pj="1" ${(C.clan.bank||0)>=PJ.cost?'':'disabled'}>⬆️</button>`:''}</div></div>`).join('')+`<p class="sub">⏳ ${T('pj_left',{t:T('dhm',{d:dd,h:hh,m:mm})})}</p></div>`}
  if(BL.length)S.castle+=`<div class="card"><h4>🏗️ ${T('clan_builds')}</h4><p class="hint">${T('clan_builds_hint')}</p>${relOf(C).some(r=>r.k==='seal')?'':`<p class="sub sealh">${T('seal_h')}</p>`}`+BL.map(b=>`<div class="item" style="border-left-color:#c0563a"><div class="ic bic">${cIc(b.k)}</div><div class="info"><div class="nm">${T('bld_'+b.k)} · ${T('lvl',{n:b.lvl})}/${b.max}</div><div class="bpr"><i style="width:${Math.round(Math.min(1,(b.lvl||0)/(b.max||1))*100)}%"></i></div><div class="sub">${T('bld_'+b.k+'_d',{n:b.nx!=null&&b.cost?b.nx:b.step,t:b.cur!=null?b.cur:b.step*b.lvl})}</div>${b.cost?`<div class="st">${T('bld_cost')}: 🏦${fmt(b.cost.gold)} · ⛏️${MATN[b.cost.mat]}×${fmt(b.cost.matN)} · 🔩${fmt(b.cost.sh)}</div>`:''}</div><div class="acts">${b.cost==null?`<span class="sub">${T('max_reached')}</span>`:lead?`<button class="btn pri" data-bk="${b.k}" ${bldOk(b.cost)?'':'disabled'}>⬆️</button>`:''}</div></div>`).join('')+'</div>';
  const AP=C.apps||[];
  if(lead&&AP.length)S.members+=`<div class="card"><h4>📨 ${T('clan_apps')} (${AP.length})</h4>`+AP.map(a=>`<div class="item" style="border-left-color:#4f93f2"><div class="ic">👤</div><div class="info"><div class="nm">${esc(a.name)}</div><div class="sub">${T('lvl',{n:a.lvl})} · ${T('stage',{n:a.stage})} · ${T('power',{n:fmt(a.power)})}</div></div><div class="acts"><button class="btn pri" data-ay="${a.id}">✓</button><button class="btn" data-an="${a.id}">✖</button></div></div>`).join('')+'</div>';
@@ -2283,14 +2288,16 @@ function applyLang(){
  Object.keys(STATN).forEach(k=>STATN[k]=L.stat[k]);
  UPG.forEach(u=>{u.n=L.upg[u.k][0];u.d=L.upg[u.k][1]});
  DNG.forEach((d,i)=>d.n=L.dng[i]);
- Object.assign(ERR,L.err);
+ Object.assign(ERR,langErr());
  document.documentElement.lang=LANG;
  document.querySelectorAll('.tabs button').forEach(b=>{if(b.dataset.t==='shop')b.querySelector('span').textContent=T('shop_t');else b.firstChild.nodeValue=T('tab_'+b.dataset.t)}); // магазин — кругла кнопка з 💎 і підписом
  heroPen();
  $('dead').textContent=T('dead');
 }
 function setLang(l){
- if(!LANGS.includes(l)||l===LANG)return;LANG=l;try{localStorage.setItem('gt_lang',l)}catch(e){}
+ if(!LANGS.includes(l)||l===LANG)return;
+ if(!I18N[l]){if(!XL[l])return;const s=document.createElement('script');s.src=XL[l];s.onload=()=>{if(I18N[l])setLang(l)};s.onerror=()=>toast(T('err',{e:'net'}));document.head.appendChild(s);return} // 06.12: файл мови вантажимо при першому виборі
+ LANG=l;try{localStorage.setItem('gt_lang',l)}catch(e){}
  applyLang();Object.keys(dirty).forEach(k=>dirty[k]=1);
  if(B.m&&!B.m.boss){B.m=null;B.resp=0.1}else if(B.m)$('mn').textContent='👑 '+B.m.n;
  renderBoss();paintArena();flush();renderSub();
@@ -2802,10 +2809,10 @@ function renderWb(){
  const go=()=>act('wbAttack',{pay:kind==='ash',...(kind==='ash'?{p:W.price}:{}),...(W.cer?{lv:cerLvOf(W)}:{})},r=>{const o=r.out;wbResult(o);wbArtFix();setTimeout(()=>{wbData=null;dirty.wboss=1;flush()},1800)}); // 29.11: Цербер — з рівнем лютості
  $('wbHit').onclick=()=>kind==='ash'?modal(`<div class="big">${RIC('ash')}</div><p>${T('sbx_ash_ask',{p:fmt(W.price),n:W.paidLeft})}</p>`,T('sbx_go_ash',{p:fmt(W.price)}),go):go();
 }
-(function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,D.err)}catch(e){}try{dirty.wboss=1;dirty.log=1;flush()}catch(e){}},go=(r)=>{const s=document.createElement('script');s.src='src/cerfx.js?v=5'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11: модуль і тексти Цербера вантажимо звідси, без рядка в index.html (критик: нічні злиття губили рядок)
+(function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,langErr())}catch(e){}try{dirty.wboss=1;dirty.log=1;flush()}catch(e){}},go=(r)=>{const s=document.createElement('script');s.src='src/cerfx.js?v=6'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11: модуль і тексти Цербера вантажимо звідси, без рядка в index.html (критик: нічні злиття губили рядок)
 (function(){const s=document.createElement('script');s.src='src/hatchfx.js?v=3';s.async=true;document.head.appendChild(s)})();
 (function(){const s=document.createElement('script');s.src='src/astfx.js?v=5';s.async=true;document.head.appendChild(s)})(); // 01.12 (Влад): кування вічної на весь екран — модуль вантажимо так само, як hatchfx // 29.11 (Влад): анімація вилуплення преміум-яйця — модуль вантажимо звідси, без рядка в index.html (як cerfx/scfx)
-(function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err&&D.err.cyc_off)ERR.cyc_off=D.err.cyc_off}catch(e){}try{scOn();dirty.clan=1;dirty.log=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/scfx.js?v=2'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11 (Влад): Піщаний скорпіон — модуль і тексти вантажимо звідси, без рядка в index.html
+(function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err&&D.err.cyc_off)ERR.cyc_off=D.err.cyc_off}catch(e){}try{scOn();dirty.clan=1;dirty.log=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/scfx.js?v=3'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11 (Влад): Піщаний скорпіон — модуль і тексти вантажимо звідси, без рядка в index.html
 let cerLv=0;const cerLvOf=W=>{const C=W.cer;if(!cerLv||cerLv<C.min||cerLv>C.max)cerLv=C.lv;return cerLv}; // 29.11: обраний рівень лютості (за замовчуванням — останній з сервера)
 let wbCdT=0;const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1e3));return Math.floor(ms/60)+':'+String(ms%60).padStart(2,'0')};
 function wbResult(o){
