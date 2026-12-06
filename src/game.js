@@ -1275,7 +1275,7 @@ const SVG_SADDLE='<svg class="svi" viewBox="0 0 32 32"><path d="M4 13.5c3.5-4.5 
 const PGSLOTS=['saddle','parmor','phelmet'],PGIC={saddle:SLOTIMG('saddle'),parmor:SLOTIMG('parmor'),phelmet:SLOTIMG('phelmet')};let pgCat=false,pgLv=0,pgLvFor='';const pgCost=l=>({mat:Math.min(2,Math.floor(l/10)),matN:10+l,shards:30*l}); // як pgearCost на сервері
 
 const pgSt=it=>[['ab','pg_ab'],['atk','pg_atk'],['hp','pg_hp'],['def','pg_def'],['crit','pg_crit'],['xp','pg_xp'],['gold','pg_gold']].filter(([k])=>it.st[k]).map(([k,t])=>T(t,{v:it.st[k]})).join(' · ');
-const petImg=(sp,l)=>IMG('pet_'+sp+(1+petEvoN(l||1)));
+const petImg=(sp,l)=>IMG('pet_'+sp+(1+petEvoN(l||1)))+'?v=2';
 const petIc=(sp,big,l)=>PETIC[sp]?`<img class="pet-ic${big?' big':''}" src="${petImg(sp,l)}" alt="">`:`<span class="pet-ic${big?' big':''}">❔</span>`,eggIc=e=>e==='l'?`<img class="egg-l" src="assets/pet_egg_leg.webp?v=1" alt="🥚">`:`<span class="egg ${e==='r'?'r':''}">🥚</span>`,eggN=e=>T(e==='r'?'egg_r':e==='l'?'egg_l':'egg_c'); // 29.11: преміум-яйце (l)
 // рамка вихованця за зірками (картка 3, варіант B, 08.11): товста градієнтна рамка, ромби в кутах, стрічка з зірками внизу.
 // ★1 сіра · ★2 зелена · ★3 синя · ★4 фіолетова · ★5 золота з м'яким сяйвом; колір — CSS-змінна --pf у класі .s1…s5
