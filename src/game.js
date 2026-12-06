@@ -242,7 +242,7 @@ function tick(dt){
 let bsAt=0;function bossSoon(){if(G.stage!==G.maxStage||G.kills>=WAVES||G.kills+pend.kills<WAVES||Date.now()-bsAt<8000)return;bsAt=Date.now();sync(true)}
 function killFx(){
  // нагороду дає сервер; тут лише показ
- if(V.canFarm){pend.gold+=B.m.gold;pend.xp+=B.m.xp;pend.kills++;bossSoon()}
+ if(V.canFarm){pend.gold+=B.m.gold;pend.xp+=B.m.xp*(1+((XPB()[0]||{}).p||0)/100);pend.kills++;bossSoon()}
  B.hp=Math.min(H.hp,B.hp+H.hp*0.15);B.m=null;deathFx();B.resp=0.45;renderBoss();
 }
 
@@ -1605,7 +1605,7 @@ function vipShopCard(it,soon,S,isBest,save,perDay){const d=VIP_D[it.k],va=it.va|
   ${perDay?`<p class="hint shpd">⭐ ${perDay}</p>`:''}${vipLine(it.k)}
   ${shopPayBtns(it,soon,S,T(on?'vip_ext':'vip_buy'))}</div>`}
 // 06.12: буст досвіду з пакетів Попелу — значок біля Сили (діє найсильніший), тап — усі таймери
-function xpbPaint(){const c=$('xpBst');if(!c)return;const b=XPB()[0];c.hidden=!b;const bar=document.querySelector('.top .xpbar');if(bar)bar.classList.toggle('boost',!!b);if(!b)return;c.textContent=`⚡+${b.p}%`}
+let xpbLast=null;function xpbPaint(){const c=$('xpBst');if(!c)return;const b=XPB()[0],k=b?b.p:0;if(k===xpbLast)return;xpbLast=k;c.hidden=!b;const bar=c.parentNode;if(bar)bar.classList.toggle('boost',!!b);if(b)c.textContent=`⚡+${b.p}%`} // критик 06.12: перемальовувати лише при зміні
 function xpbOpen(){const bs=XPB();if(!bs.length)return;haptic('light');modal(`<div class="big">⚡</div><h3>${T('xpb_t')}</h3><div class="xpbl">${bs.map((x,i)=>`<div class="${i?'off':'on'}"><b>+${x.p}%</b><span>${T('xpb_left',{t:tLeft(x.end-Date.now())})}</span>${i?'':`<em>${T('xpb_now')}</em>`}</div>`).join('')}</div><p class="hint">${T('xpb_note')}</p>`,null,null,null,'xpb')}
 function renderShop(){
  const el=$('p-shop');if(!el)return;
