@@ -125,6 +125,8 @@ try { if (typeof ERR === 'object' && typeof LANG === 'string' && I18N[LANG] && I
 .cfx2 .dk{position:absolute;inset:0;background:#000;z-index:4;transition:opacity 1.4s}
 .cfx2 .ey{position:absolute;z-index:5;width:16px;height:9px;margin:-4px 0 0 -8px;border-radius:50%;background:radial-gradient(circle,#eaffd9 0,#7dff9a 45%,#2bff6a00 75%);opacity:0;transition:opacity .4s;box-shadow:0 0 12px #6dff8c}
 .cfx2 .ey.on{opacity:1}
+.cfx2.starmaw .ey{width:14px;height:14px;margin:-7px 0 0 -7px;background:radial-gradient(circle,#fbf3ff 0,#c08bff 45%,#7a3dff00 75%);box-shadow:0 0 14px #a66bff}
+.cfx2.starmaw .au.fire{background:radial-gradient(circle,#ffd27a99,#ff7a2a44 45%,transparent 70%)}.cfx2.starmaw .au.shadow{background:radial-gradient(circle,#c79bff99,#5a2dff44 45%,transparent 70%)}
 .cfx2 .hc{position:relative;display:flex;align-items:center;gap:10px;margin-top:8px;background:#140f19;border:1px solid #ffffff1c;border-radius:14px;padding:8px 10px}
 .cfx2 .hc .pc{position:relative;width:64px;height:64px;flex:none}.cfx2 .hc .hr{height:64px;display:block;margin:0 auto}
 .cfx2 .hc .pe{position:absolute;right:-8px;bottom:-4px;width:34px;filter:drop-shadow(0 2px 2px #000)}
@@ -146,9 +148,14 @@ try { if (typeof ERR === 'object' && typeof LANG === 'string' && I18N[LANG] && I
 .cfx2 .rs .kl{color:#ffb36b;font-weight:800;text-align:center;margin:6px 0 0}
 @media (prefers-reduced-motion:reduce){.cfx2 *{animation:none!important;transition:none!important}}`;
   let css = false; const addCss = () => { if (css) return; const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); css = true; };
-  const ICON = { fire: '🔥', stone: '🪨', shadow: '🌑' };
+  const ICON0 = { fire: '🔥', stone: '🪨', shadow: '🌑' };
+  // 06.12 (Влад «підготуй а і б вже»): «Зоряний Пожирач» (starmaw) — той самий бій, інші арт і точки ефектів; режими дня замість голів:
+  // fire — Метеоритний дощ, stone — Астероїдний панцир, shadow — Щупальця Пустоти. Тему обирає game.js: o.bid = V.wb.id.
+  const SM = { icon: '☄️', ICON: { fire: '☄️', stone: '🪨', shadow: '🌀' }, HEAD: { fire: [28, 10], stone: [50, 24], shadow: [20, 46] },
+    EYES: [[36.5, 33.5, 'stone'], [41, 37.5, 'stone'], [58.5, 34.5, 'stone'], [63, 36.5, 'stone']], poster: 'assets/boss/starmaw_poster.jpg?v=1', vid: 'assets/boss/starmaw_idle.mp4?v=1', track: false };
+  // 06.12 (Влад «анімація так»): цикл starmaw_idle.mp4 (Seedance 2.5, вирівняний під постер; постер = 1-й кадр циклу). Голова майже не рухається (до 1,2% висоти), тож очі й аури стоять на місці (track: false).
   // голови на арті (cerber_poster.jpg, кадр object-position 50% 32%, рамка 39:34): ліва — Вогняна, центральна — Кам'яна, права — Тіньова
-  const HEAD = { fire: [21, 52], stone: [50, 27], shadow: [80, 50] }, EYES = [[13.3, 52.8, 'fire'], [20.5, 51.7, 'fire'], [45.5, 27.4, 'stone'], [54.8, 27.4, 'stone'], [80.8, 52.2, 'shadow'], [88.5, 53.4, 'shadow']];
+  const HEAD0 = { fire: [21, 52], stone: [50, 27], shadow: [80, 50] }, EYES0 = [[13.3, 52.8, 'fire'], [20.5, 51.7, 'fire'], [45.5, 27.4, 'stone'], [54.8, 27.4, 'stone'], [80.8, 52.2, 'shadow'], [88.5, 53.4, 'shadow']];
   // 30.11 (Влад: «очі, що світяться, відстають»): голови у відео cerber_idle.mp4 рухаються (центральна опускається на ~15% кадру), а очі, аура голови дня й укуси стояли на місці.
   // Рух кожної голови знято з самого відео (зсув відносно 1-го кадру = постера, у % рамки 39:34; кожен 2-й кадр, 12,5/с, десяті частки %): очі й аура йдуть за головами за video.currentTime.
   const TRK = {"fire": "0,0,0,0,0,1,0,2,1,3,1,4,3,5,6,7,11,9,15,11,21,13,26,13,31,14,35,15,38,15,41,15,43,15,45,15,46,15,47,15,48,15,49,15,49,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,15,50,16,50,17,49,17,49,17,48,17,45,17,42,17,39,17,37,17,33,17,28,17,22,15,18,13,14,12,11,10,8,8,4,6,3,5,2,3,1,2,0,2,0,1,0,0", "stone": "0,0,0,3,0,8,0,14,0,21,0,28,0,33,0,40,0,48,0,57,0,65,1,74,1,83,2,91,2,99,2,106,2,113,2,119,2,124,2,128,2,131,2,135,2,139,2,141,2,143,2,145,2,146,2,147,2,147,2,147,2,147,2,147,2,146,2,145,2,143,2,141,2,138,2,134,2,127,2,120,2,111,2,101,2,91,2,82,2,75,2,64,1,53,0,42,0,33,0,24,0,17,0,10,0,5,0,1,0,-2,0,-5,0,-6,0,-5,0,-3", "shadow": "0,0,0,-1,0,-2,0,-4,0,-5,0,-7,0,-8,0,-9,0,-11,0,-11,0,-11,0,-11,0,-11,0,-11,4,-15,10,-23,12,-24,10,-20,4,-13,0,-9,4,-12,11,-19,13,-21,12,-19,8,-13,5,-11,11,-18,8,-15,1,-6,0,-2,0,-2,0,-2,0,-1,0,0,0,0,0,2,1,4,2,6,2,8,2,10,1,10,1,11,0,12,0,12,0,12,0,12,0,12,0,11,0,10,0,10,0,8,0,8,0,7,0,6,-1,5,-1,4,0,3,0,2,0,1"};
@@ -159,7 +166,7 @@ try { if (typeof ERR === 'object' && typeof LANG === 'string' && I18N[LANG] && I
     Object.keys(o).forEach((h) => { const a = TRKN[h]; o[h] = [a[2 * i] + (a[2 * j] - a[2 * i]) * f, a[2 * i + 1] + (a[2 * j + 1] - a[2 * i + 1]) * f]; }); return o;
   };
   window.cerPanel = function (C, lv, o) {
-    addCss(); const T = o.T, h = C.head;
+    addCss(); const T = o.T, h = C.head, ICON = o.bid === 'starmaw' ? SM.ICON : ICON0;
     const desc = h === 'fire' ? T('cer_hd_fire', { a: C.fire.join(', ') }) : h === 'stone' ? T('cer_hd_stone', { p: C.hide, q: C.hideDay }) : T('cer_hd_shadow', { n: C.tri, m: C.triDay });
     return `<div class="cerd ${h}"><div class="ic">${ICON[h]}</div><div><b>${T('cer_day', { h: T('cer_head_' + h) })}</b><p>${desc}</p></div></div>
 <div class="cerl"><div class="h"><b>${T('cer_lv_t')}</b>${C.rec ? `<button class="rc" data-cr="1">${T('cer_rec', { n: C.rec })}</button>` : `<span>${T('cer_lv_rng', { a: C.min, b: C.max })}</span>`}</div>
@@ -175,12 +182,13 @@ try { if (typeof ERR === 'object' && typeof LANG === 'string' && I18N[LANG] && I
   window.cerF = (n) => { n = Math.round((+n || 0) * 10) / 10; const l = document.documentElement.lang; try { return n.toLocaleString(l === 'en' ? 'en-US' : l === 'ru' ? 'ru-RU' : l === 'es' ? 'es-ES' : 'uk-UA', { maximumFractionDigits: 1 }); } catch (e) { return String(n); } }; // очки — повністю, з десятою
   window.cerPlay = function (r, o) {
     const open = document.querySelector('.cfx2'); if (open) return open;
-    addCss(); const T = o.T, fmt = o.fmt, esc = o.esc || ((s) => s), L = r.ev || [], TIME = 30, END = Math.min(TIME, r.life || TIME), dead = r.died != null ? !!r.died : (r.life || TIME) < TIME, head = r.head || 'fire', lv = r.lv || 1, ref = r.ref || 0;
-    const el = document.createElement('div'); el.className = 'cfx2'; const n1 = (v) => String(Math.round(Number(v) * 10) / 10).replace('.', T('cer_dec')), n2 = (v) => String(Math.round(Number(v) * 100) / 100).replace('.', T('cer_dec'));
+    addCss(); const sm = o.bid === 'starmaw', ICON = sm ? SM.ICON : ICON0, HEAD = sm ? SM.HEAD : HEAD0, EYES = sm ? SM.EYES : EYES0; // 06.12: тема боса
+    const T = o.T, fmt = o.fmt, esc = o.esc || ((s) => s), L = r.ev || [], TIME = 30, END = Math.min(TIME, r.life || TIME), dead = r.died != null ? !!r.died : (r.life || TIME) < TIME, head = r.head || 'fire', lv = r.lv || 1, ref = r.ref || 0;
+    const el = document.createElement('div'); el.className = 'cfx2' + (sm ? ' starmaw' : ''); const n1 = (v) => String(Math.round(Number(v) * 10) / 10).replace('.', T('cer_dec')), n2 = (v) => String(Math.round(Number(v) * 100) / 100).replace('.', T('cer_dec'));
     const ab = o.ab || {}, chips = [ab.skin && T('cer_skin_b', { n: ab.skin }), ab.dodge && T('cfx_dodge_b', { n: Math.round(ab.dodge) }), ab.sight && T('cfx_sight', { n: Math.round(ab.sight) }), ab.bite && T('cfx_bite', { n: Math.round(ab.bite) }), ab.rebirth && T('cfx_reb', { n: Math.round(ab.rebirth) }), ab.stomp && T('cer_stomp_b', { n: Math.round(ab.stomp) })].filter(Boolean);
-    el.innerHTML = `<div class="g"><div class="top"><b>🐾 ${T('sbx_name')} · ${T('cer_lv_n', { n: lv })}<br><small style="opacity:.85">${ICON[head]} ${T('cer_head_' + head)}</small></b><span class="pill" data-k="ck">⏳ ${TIME} ${T('cyc_s')}</span></div>
+    el.innerHTML = `<div class="g"><div class="top"><b>${sm ? SM.icon : '🐾'} ${T('sbx_name')} · ${T('cer_lv_n', { n: lv })}<br><small style="opacity:.85">${ICON[head]} ${T('cer_head_' + head)}</small></b><span class="pill" data-k="ck">⏳ ${TIME} ${T('cyc_s')}</span></div>
 <div class="tb"><i data-k="tb"></i></div>${chips.length ? `<div class="bf">${chips.map((c) => `<span>${c}</span>`).join('')}</div>` : ''}
-<div class="ar" data-k="ar"><img class="po" src="assets/boss/cerber_poster.jpg?v=1" alt=""><video src="assets/boss/cerber_idle.mp4?v=1" autoplay muted loop playsinline></video>
+<div class="ar" data-k="ar"><img class="po" src="${sm ? SM.poster : 'assets/boss/cerber_poster.jpg?v=1'}" alt="">${sm ? (SM.vid ? `<video src="${SM.vid}" autoplay muted loop playsinline></video>` : '') : '<video src="assets/boss/cerber_idle.mp4?v=1" autoplay muted loop playsinline></video>'}
 ${Object.keys(HEAD).map((k) => `<div class="au ${k}${k === head ? ' on' : ''}" data-h="${k}" style="left:${HEAD[k][0]}%;top:${HEAD[k][1]}%"></div>`).join('')}
 ${EYES.map(([x, y, h]) => `<div class="ey" data-h="${h}" style="left:${x}%;top:${y}%"></div>`).join('')}
 <div class="sc">${T('cer_pts')}<b data-k="pt">0</b></div><div class="fx" data-k="fx"></div><div class="tk" data-k="tk"></div><div class="bn" data-k="bn"></div><div class="dk" data-k="dk"></div></div>
@@ -190,7 +198,7 @@ ${EYES.map(([x, y, h]) => `<div class="ey" data-h="${h}" style="left:${x}%;top:$
     document.body.appendChild(el);
     const q = (k) => el.querySelector(`[data-k="${k}"]`), ar = q('ar'), fx = q('fx'), hc = q('hc');
     const vid = ar.querySelector('video'), pin = [...ar.querySelectorAll('[data-h]')].map((e) => [e, e.dataset.h, parseFloat(e.style.left), parseFloat(e.style.top)]);
-    let hoff = headOff(null), trk = 0; const follow = () => { if (!el.isConnected) return; hoff = headOff(vid); pin.forEach(([e, h, x, y]) => { e.style.left = (x + hoff[h][0]) + '%'; e.style.top = (y + hoff[h][1]) + '%'; }); trk = requestAnimationFrame(follow); }; // очі й аура — за головами у відео
+    let hoff = headOff(null), trk = 0; const follow = () => { if (!el.isConnected) return; hoff = sm && !SM.track ? headOff(null) : headOff(vid); pin.forEach(([e, h, x, y]) => { e.style.left = (x + hoff[h][0]) + '%'; e.style.top = (y + hoff[h][1]) + '%'; }); trk = requestAnimationFrame(follow); }; // очі й аура — за головами у відео
     follow();
     let speed = 2, t = 0, k = 0, raf = 0, last = 0, ph = 'intro', tm = [], w = 0, tr = 0, hpNow = 1, nb = 0;
     const later = (ms, fn) => tm.push(setTimeout(fn, ms));
@@ -278,4 +286,68 @@ ${EYES.map(([x, y, h]) => `<div class="ey" data-h="${h}" style="left:${x}%;top:$
     const em = [[-10, -6, 0], [6, 10, .6], [-4, -14, 1.2], [12, 4, 1.8], [0, 16, 2.4]].map(([o, dx, d]) => `<i class="sbem" style="--o:${o}px;--dx:${dx}px;--d:${d}s"></i>`).join('');
     return `<div class="sbart sbq2" style="--x:${p.x};--y:${p.y};--w:${p.w};--h:${p.h}"><img src="assets/boss_quake_${v}.webp?v=1" alt=""><i class="sbhot"></i>${rk}${em}<i class="sbfog a"></i><i class="sbfog b"></i><i class="sbbat b1"></i><i class="sbbat b2"></i></div>`;
   };
+})();
+// 06.12 (Влад «підготуй а і б вже»): «Зоряний Пожирач» — бос тижня 14–20.12 на рушії Цербера; тексти замість Цербера (з 07.12 19:00 UTC вкладку Цербера сховано,
+// тож раніше цих текстів ніхто не побачить). Режими дня замість голів: fire — Метеоритний дощ, stone — Астероїдний панцир, shadow — Щупальця Пустоти. Грошових призів немає — лише Попіл.
+(function () { const I18N = window.I18N; if (!I18N || Date.now() < Date.UTC(2026, 11, 6, 19)) return; // 06.12 (Влад «усе з 07.12»): Пожирач з 07.12 00:00 UTC — тексти одразу після втечі Цербера
+  Object.assign(I18N.uk.t, { sbx_name: 'Зоряний Пожирач', sbx_rage: '☄️ Пожирач лютує', sbx_down: 'Пожирача повалено!', sbx_back_btn: 'Пожирач повернеться через',
+    sbx_kill_me: 'Твій удар повалив Пожирача! Через 30 хвилин він повернеться вчетверо сильнішим.', sbx_phase: 'Очки спроб усіх гравців б’ють спільне здоров’я Пожирача. Пробили — Пожирача повалено! Він відпочиває 30 хвилин і повертається: нова фаза міцніша вчетверо.',
+    sbx_gone_t: '☄️ Пожирач відлетів', sbx_gone_pill: 'Пожирач відлетів · підсумки', sbx_res_none: 'Цього тижня ти не бив Пожирача.', sbx_champ: '👑 Переможець боса минулого тижня: {n}',
+    sbx_flee: 'Пожирач відлітає! Його сили тануть — встигни вдарити, до кінця {t}', sbx_prizes: 'Попіл за місця тижня: 1 — ⚱️500 · 2–3 — ⚱️300 · 4–10 — ⚱️150 · 11–50 — ⚱️50. Ще й частка пулу тижня — у вкладці «Призи»: топ-25, від 10 спроб.',
+    cer_head_fire: 'Метеоритний дощ', cer_head_stone: 'Астероїдний панцир', cer_head_shadow: 'Щупальця Пустоти', cer_day: 'Режим дня — {h}',
+    cer_hd_fire: 'На 10-й, 20-й і 30-й секунді падає метеорит — б’є крізь захист. Сьогодні метеорити важчі: ×1,5.', cer_hd_stone: 'Астероїдний панцир: звичайні удари слабші на {p}%, сьогодні — на {q}%.',
+    cer_hd_shadow: 'Щупальця Пустоти: кожен {n}-й удар Пожирача — три удари підряд, сьогодні кожен {m}-й.', cer_tri: 'Щупальця!', cer_breath: 'Метеорит!', cer_dark: 'Небо розколюється, з кратера світяться чотири очі…', cer_awake: 'Пожирач прокинувся · {h}',
+    cer_tk_fire: 'встояв проти метеорита', cer_tk_crit: 'крит крізь панцир',
+    cer_info1: 'Бій — до {t} секунд: ти б’єш щосекунди, Пожирач б’є у відповідь і щодесять секунд лютішає. Безкоштовних спроб — {f} на день, далі за Попіл (до {p}).',
+    cer_info2: 'Очки спроби = рівень лютості × (секунди, які протримався + рани + прийоми) / {p}. Рани — за сильні удари: що сильніший удар для цього рівня, то більше рани, але не більше однієї за секунду. Очки йдуть у рейтинг тижня і б’ють спільне здоров’я Пожирача.',
+    cer_info3: 'Три режими: Метеоритний дощ б’є крізь захист, Астероїдний панцир гасить звичайні удари, Щупальця Пустоти б’ють тричі поспіль. Щодня один із них — режим дня: він лютіший, а прийоми проти нього дають удвічі більше ран.',
+    cer_info4: 'Прийоми — додаткові рани за вдалі дії в бою, а в день режиму проти нього — удвічі більше. Що й проти якого режиму працює — з’ясовуй сам: після бою видно, що спрацювало.',
+    log_cer: '☄️ Пожирач: {d} очок · рівень {l}{f}',
+    sb_t: 'Небо тріщить…', sb_q: 'Над Гнилим лісом сиплеться зорепад, у землі зяє свіжий кратер, а з нього дивляться чотири очі. Щось упало з неба разом із зірками. Хто це — дізнаєшся, щойно воно вилізе. Б’ємо всім сервером.',
+    sb_soon_t: 'Вилазить із кратера', sb_in: 'Вилізе через', sb_lock: 'Ще в кратері', sb_r2: 'Кожна спроба — бій до 30 секунд, і бос б’є у відповідь', sb_r4: 'За місця тижня — Попіл і частка пулу (топ-25, від 10 спроб)' });
+  Object.assign(I18N.ru.t, { sbx_name: 'Звёздный Пожиратель', sbx_rage: '☄️ Пожиратель в ярости', sbx_down: 'Пожиратель повержен!', sbx_back_btn: 'Пожиратель вернётся через',
+    sbx_kill_me: 'Твой удар поверг Пожирателя! Через 30 минут он вернётся вчетверо сильнее.', sbx_phase: 'Очки попыток всех игроков бьют общее здоровье Пожирателя. Пробили — Пожиратель повержен! Он отдыхает 30 минут и возвращается: новая фаза крепче вчетверо.',
+    sbx_gone_t: '☄️ Пожиратель улетел', sbx_gone_pill: 'Пожиратель улетел · итоги', sbx_res_none: 'На этой неделе ты не бил Пожирателя.', sbx_champ: '👑 Победитель босса прошлой недели: {n}',
+    sbx_flee: 'Пожиратель улетает! Его силы тают — успей ударить, до конца {t}', sbx_prizes: 'Пепел за места недели: 1 — ⚱️500 · 2–3 — ⚱️300 · 4–10 — ⚱️150 · 11–50 — ⚱️50. А ещё доля пула недели — во вкладке «Призы»: топ-25, от 10 попыток.',
+    cer_head_fire: 'Метеоритный дождь', cer_head_stone: 'Астероидный панцирь', cer_head_shadow: 'Щупальца Пустоты', cer_day: 'Режим дня — {h}',
+    cer_hd_fire: 'На 10-й, 20-й и 30-й секунде падает метеорит — бьёт сквозь защиту. Сегодня метеориты тяжелее: ×1,5.', cer_hd_stone: 'Астероидный панцирь: обычные удары слабее на {p}%, сегодня — на {q}%.',
+    cer_hd_shadow: 'Щупальца Пустоты: каждый {n}-й удар Пожирателя — три удара подряд, сегодня каждый {m}-й.', cer_tri: 'Щупальца!', cer_breath: 'Метеорит!', cer_dark: 'Небо раскалывается, из кратера светятся четыре глаза…', cer_awake: 'Пожиратель проснулся · {h}',
+    cer_tk_fire: 'выстоял против метеорита', cer_tk_crit: 'крит сквозь панцирь',
+    cer_info1: 'Бой — до {t} секунд: ты бьёшь каждую секунду, Пожиратель бьёт в ответ и каждые десять секунд свирепеет. Бесплатных попыток — {f} в день, дальше за Пепел (до {p}).',
+    cer_info2: 'Очки попытки = уровень ярости × (секунды, которые продержался + раны + приёмы) / {p}. Раны — за сильные удары: чем сильнее удар для этого уровня, тем больше рана, но не больше одной в секунду. Очки идут в рейтинг недели и бьют общее здоровье Пожирателя.',
+    cer_info3: 'Три режима: Метеоритный дождь бьёт сквозь защиту, Астероидный панцирь гасит обычные удары, Щупальца Пустоты бьют трижды подряд. Каждый день один из них — режим дня: он свирепее, а приёмы против него дают вдвое больше ран.',
+    cer_info4: 'Приёмы — дополнительные раны за удачные действия в бою, а в день режима против него — вдвое больше. Что и против какого режима работает — выясняй сам: после боя видно, что сработало.',
+    log_cer: '☄️ Пожиратель: {d} очков · уровень {l}{f}',
+    sb_t: 'Небо трещит…', sb_q: 'Над Гнилым лесом сыплется звездопад, в земле зияет свежий кратер, а из него смотрят четыре глаза. Что-то упало с неба вместе со звёздами. Кто это — узнаешь, как только оно вылезет. Бьём всем сервером.',
+    sb_soon_t: 'Вылезает из кратера', sb_in: 'Вылезет через', sb_lock: 'Ещё в кратере', sb_r2: 'Каждая попытка — бой до 30 секунд, и босс бьёт в ответ', sb_r4: 'За места недели — Пепел и доля пула (топ-25, от 10 попыток)' });
+  Object.assign(I18N.en.t, { sbx_name: 'Star Devourer', sbx_rage: '☄️ The Devourer rages', sbx_down: 'The Devourer is down!', sbx_back_btn: 'The Devourer returns in',
+    sbx_kill_me: 'Your strike felled the Devourer! In 30 minutes it returns four times stronger.', sbx_phase: 'Every player’s attempt points hit the Devourer’s shared health. Break it and the Devourer falls! It rests for 30 minutes and returns: the next phase is four times tougher.',
+    sbx_gone_t: '☄️ The Devourer has flown away', sbx_gone_pill: 'Devourer gone · results', sbx_res_none: 'You didn’t hit the Devourer this week.', sbx_champ: '👑 Last week’s boss winner: {n}',
+    sbx_flee: 'The Devourer is leaving! Its strength is melting — strike while you can, it leaves in {t}', sbx_prizes: 'Ash for weekly places: 1 — ⚱️500 · 2–3 — ⚱️300 · 4–10 — ⚱️150 · 11–50 — ⚱️50. Plus a share of the weekly pool — see the Prizes tab: top 25, from 10 attempts.',
+    cer_head_fire: 'Meteor Rain', cer_head_stone: 'Asteroid Shell', cer_head_shadow: 'Void Tentacles', cer_day: 'Mode of the day — {h}',
+    cer_hd_fire: 'At 10, 20 and 30 seconds a meteor falls — it hits through defense. Today the meteors are heavier: ×1.5.', cer_hd_stone: 'Asteroid Shell: normal hits are {p}% weaker, today {q}%.',
+    cer_hd_shadow: 'Void Tentacles: every {n}th Devourer strike is three hits in a row, today every {m}th.', cer_tri: 'Tentacles!', cer_breath: 'Meteor!', cer_dark: 'The sky splits open, four eyes glow in the crater…', cer_awake: 'The Devourer awakens · {h}',
+    cer_tk_fire: 'withstood the meteor', cer_tk_crit: 'crit through the shell',
+    cer_info1: 'A fight lasts up to {t} seconds: you strike every second, the Devourer strikes back and grows fiercer every ten seconds. {f} free attempts a day, then for Ash (up to {p}).',
+    cer_info2: 'Attempt points = fury level × (seconds you held on + wounds + tricks) / {p}. Wounds come from strong hits: the stronger the hit for this level, the bigger the wound, but no more than one per second. Points go to the weekly ranking and hit the Devourer’s shared health.',
+    cer_info3: 'Three modes: Meteor Rain hits through defense, Asteroid Shell dampens normal hits, Void Tentacles strike three times in a row. Each day one of them is the mode of the day: it is fiercer, and tricks against it give twice the wounds.',
+    cer_info4: 'Tricks are extra wounds for well-played moments in a fight — double against the mode of the day. What works against which mode is for you to find out: after the fight you’ll see what worked.',
+    log_cer: '☄️ Devourer: {d} points · level {l}{f}',
+    sb_t: 'The sky is cracking…', sb_q: 'Stars are raining over Rotwood, a fresh crater gapes in the ground, and four eyes stare out of it. Something fell from the sky along with the stars. You will find out what it is the moment it crawls out. The whole server fights it together.',
+    sb_soon_t: 'Crawling out of the crater', sb_in: 'Crawls out in', sb_lock: 'Still in the crater', sb_r2: 'Each attempt is a fight of up to 30 seconds — and the boss fights back', sb_r4: 'Ash and a share of the pool for weekly places (top 25, from 10 attempts)' });
+  Object.assign(I18N.uk.err, { wb_fled: 'Пожирач відлетів у небо — бос сервера зник', wb_rest: 'Пожирача повалено, він набирається сил — повертайся, коли скінчиться таймер' });
+  Object.assign(I18N.ru.err, { wb_fled: 'Пожиратель улетел в небо — босс сервера исчез', wb_rest: 'Пожиратель повержен и набирается сил — возвращайся, когда закончится таймер' });
+  Object.assign(I18N.en.err, { wb_fled: 'The Devourer has flown back into the sky — the Server Boss is gone', wb_rest: 'The Devourer is down and gathering strength — come back when the timer ends' });
+  try { if (typeof ERR === 'object' && typeof LANG === 'string' && I18N[LANG] && I18N[LANG].err) Object.assign(ERR, I18N[LANG].err); } catch (e) { /* game.js підхопить сам */ }
+  // плашка «Бос сервера»: до 14.12 — темний тизер, далі — сам Пожирач
+  { const st = document.createElement('style'); st.textContent = Date.now() < Date.UTC(2026, 11, 7) ? '.sbos-ic{background-image:url(assets/boss/starmaw_teaser.jpg?v=1)!important;background-position:50% 45%!important;background-size:220%!important}' : '.sbos-ic{background-image:url(assets/boss/starmaw_poster.jpg?v=1)!important;background-position:50% 30%!important;background-size:260%!important}'; document.head.appendChild(st); }
+  // тизер до 14.12: темний кратер, чотири очі й зорепад (хто це — таємниця до появи)
+  if (Date.now() >= Date.UTC(2026, 11, 7)) return;
+  const CSS = `.sbart.smq{position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:14px}.smq img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;animation:smpulse 4s ease-in-out infinite}
+@keyframes smpulse{0%,100%{filter:brightness(.9)}50%{filter:brightness(1.15) saturate(1.2)}}
+.smm{position:absolute;width:2px;height:70px;background:linear-gradient(180deg,transparent,#ffd27a,#ff7a2a);transform:rotate(28deg);opacity:0;animation:smfall 2.6s linear infinite;animation-delay:var(--d);left:var(--x);top:-80px;filter:drop-shadow(0 0 6px #ff9a3a)}
+@keyframes smfall{0%{opacity:0;transform:translate(0,0) rotate(28deg)}10%{opacity:1}70%{opacity:1}100%{opacity:0;transform:translate(-120px,260px) rotate(28deg)}}
+@media (prefers-reduced-motion:reduce){.smq img,.smm{animation:none!important}}`;
+  { const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st); }
+  window.sbArt = () => `<div class="sbart smq"><img src="assets/boss/starmaw_teaser.jpg?v=1" alt="">${[[18, 0], [52, .7], [78, 1.4], [35, 2], [90, .3]].map(([x, d]) => `<i class="smm" style="--x:${x}%;--d:${d}s"></i>`).join('')}</div>`;
 })();
