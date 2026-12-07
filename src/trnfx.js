@@ -42,7 +42,7 @@
       top_parena: '🐾 Арена звірів', trn_soon: 'Дресирувальник прийде в понеділок 07.12 о 00:00 UTC',
       trn_up_t: 'Нова сила вітки', trn_was: 'Було', trn_is: 'Стало', pa_bot: 'тінь — без рейтингу', pa_bot_res: 'Бій з тінню: рейтинг не змінюється — лише Мітки й матеріали.', pa_quiet: 'Нд 19:00 — пн 00:00 UTC: бої без рейтингу (тиждень закрито), Мітки й матеріали — як завжди.',
       ex_nopets0: 'У похід іде будь-який вихованець з яйця, крім активного. Цербер стереже скарби й не ходить. Вилупи ще одного вихованця — і він зможе піти.', trn_nopet0: 'Дресирувальник працює з вихованцями з яєць. Цербер — вартовий, віток у нього немає. Вилупи вихованця в Інкубаторі.', pa_need3: 'Спершу збери трійку', pa_pair: 'З цим суперником цього тижня вже 3 рейтингові бої — цей без рейтингу, лише Мітки й матеріали.', pa_last: 'Поки трійка неповна, суперники б’ються з твоєю останньою повною трійкою.', ex_pa_back: 'Трійка Арени звірів неповна — збери її знову.', pa_err: 'Не вдалося завантажити Арену звірів.', ex_back_btn: 'Повернути',
-      race_pause_t: 'Гонку кланів поставлено на паузу', race_pause: 'Цього тижня гонки немає: Скорпіон закопався в пісок, Печера зачинена. Коли клани знову змагатимуться — скажемо в новинах.',
+      race_pause_t: 'Гонку кланів поставлено на паузу', race_past: 'Нижче — підсумок останньої гонки (Скорпіон): хто в клані скільки набрав.', race_pause: 'Цього тижня гонки немає: Скорпіон закопався в пісок, Печера зачинена. Коли клани знову змагатимуться — скажемо в новинах.',
     },
     ru: {
       pt_trn: 'Дрессура', sub_parena: 'Арена зверей',
@@ -81,7 +81,7 @@
       top_parena: '🐾 Арена зверей', trn_soon: 'Дрессировщик придёт в понедельник 07.12 в 00:00 UTC',
       trn_up_t: 'Новая сила ветки', trn_was: 'Было', trn_is: 'Стало', pa_bot: 'тень — без рейтинга', pa_bot_res: 'Бой с тенью: рейтинг не меняется — только Метки и материалы.', pa_quiet: 'Вс 19:00 — пн 00:00 UTC: бои без рейтинга (неделя закрыта), Метки и материалы — как всегда.',
       ex_nopets0: 'В поход идёт любой питомец из яйца, кроме активного. Цербер сторожит сокровища и не ходит. Выведи ещё одного питомца — и он сможет пойти.', trn_nopet0: 'Дрессировщик работает с питомцами из яиц. Цербер — сторож, веток у него нет. Выведи питомца в Инкубаторе.', pa_need3: 'Сначала собери тройку', pa_pair: 'С этим соперником на этой неделе уже 3 рейтинговых боя — этот без рейтинга, только Метки и материалы.', pa_last: 'Пока тройка неполная, соперники сражаются с твоей последней полной тройкой.', ex_pa_back: 'Тройка Арены зверей неполная — собери её снова.', pa_err: 'Не удалось загрузить Арену зверей.', ex_back_btn: 'Вернуть',
-      race_pause_t: 'Гонка кланов на паузе', race_pause: 'На этой неделе гонки нет: Скорпион закопался в песок, Пещера закрыта. Когда кланы снова будут соревноваться — скажем в новостях.',
+      race_pause_t: 'Гонка кланов на паузе', race_past: 'Ниже — итоги последней гонки (Скорпион): кто в клане сколько набрал.', race_pause: 'На этой неделе гонки нет: Скорпион закопался в песок, Пещера закрыта. Когда кланы снова будут соревноваться — скажем в новостях.',
     },
     en: {
       pt_trn: 'Tamer', sub_parena: 'Beast Arena',
@@ -120,7 +120,7 @@
       top_parena: '🐾 Beast Arena', trn_soon: 'The Tamer arrives on Monday 07.12 at 00:00 UTC',
       trn_up_t: 'Branch grows stronger', trn_was: 'Was', trn_is: 'Now', pa_bot: 'shadow — no rating', pa_bot_res: 'A fight with a shadow: your rating doesn’t change — Marks and materials only.', pa_quiet: 'Sun 19:00 — Mon 00:00 UTC: fights give no rating (the week is closed); Marks and materials as usual.',
       ex_nopets0: 'Any pet hatched from an egg can go except the active one. Cerberus guards the treasure and doesn’t go. Hatch another pet and it can go.', trn_nopet0: 'The Tamer works with pets hatched from eggs. Cerberus is a guardian with no branches. Hatch a pet in the Incubator.', pa_need3: 'Build your trio first', pa_pair: 'You’ve already had 3 rated fights with this opponent this week — this one gives no rating, only Marks and materials.', pa_last: 'While your trio is incomplete, opponents fight your last full trio.', ex_pa_back: 'Your Beast Arena trio is incomplete — rebuild it.', pa_err: 'Couldn’t load the Beast Arena.', ex_back_btn: 'Call back',
-      race_pause_t: 'The clan race is paused', race_pause: 'No race this week: the Scorpion has burrowed into the sand and the Cave is shut. We’ll announce in the news when clans compete again.',
+      race_pause_t: 'The clan race is paused', race_past: 'Below are the results of the last race (Scorpion): how many points each clan member scored.', race_pause: 'No race this week: the Scorpion has burrowed into the sand and the Cave is shut. We’ll announce in the news when clans compete again.',
     },
   };
   // ---------- 05.12: уміння вихованців v4 (Влад 04.12: 3 вітки — атакуюча, захисна, добувна; 40 рівнів; на 20-му — 1 з 3 майстерностей назавжди) ----------
