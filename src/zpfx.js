@@ -78,6 +78,10 @@
   Object.assign(I18N.ru.err, { zp_none: 'Пока нечего забрать', zp_min: 'Награды этапов — от 100 пыли: собери ещё немного', zp_over: 'Звездопад завершился — награды уже не забрать', zp_soon: 'Звездопад ещё не начался' });
   Object.assign(I18N.en.err, { sd_soon: 'SPACE DREAM checks will start working very soon', sd_err: 'SPACE DREAM is not responding — try again in a minute', sd_cool: 'Wait a few seconds and check again', sd_over: 'The SPACE DREAM collab is over', sd_pilot: 'You are a SPACE DREAM pilot — your tasks are in the Expedition card' });
   Object.assign(I18N.en.err, { zp_none: 'Nothing to claim yet', zp_min: 'Stage rewards need at least 100 dust — gather a bit more', zp_over: 'Starfall is over — rewards can no longer be claimed', zp_soon: 'Starfall hasn’t started yet' });
+  // 07.12 (Влад «А, зараз»): вітальне вікно для пілота SPACE DREAM — 7 з 10 пілотів зупинялись на 1–3 етапі, картку в «Зорепаді» не знаходили
+  Object.assign(I18N.uk.t, { sd_w_t: '🚀 Вітаємо, пілоте SPACE DREAM!', sd_w_h: 'Виконай три кроки в Grimtale — і забери нагороду в SPACE DREAM:', sd_w_n: 'Далі ще два етапи з нагородами. Прогрес завжди видно у вікні «✦ Зорепад» — кнопка на головному екрані під босом.', sd_w_go: '🚀 Мої завдання' });
+  Object.assign(I18N.ru.t, { sd_w_t: '🚀 Добро пожаловать, пилот SPACE DREAM!', sd_w_h: 'Выполни три шага в Grimtale — и забери награду в SPACE DREAM:', sd_w_n: 'Дальше ещё два этапа с наградами. Прогресс всегда видно в окне «✦ Звездопад» — кнопка на главном экране под боссом.', sd_w_go: '🚀 Мои задания' });
+  Object.assign(I18N.en.t, { sd_w_t: '🚀 Welcome, SPACE DREAM pilot!', sd_w_h: 'Complete three steps in Grimtale to claim your reward in SPACE DREAM:', sd_w_n: 'Two more stages with rewards follow. Your progress is always in the “✦ Starfall” window — the button under the boss on the main screen.', sd_w_go: '🚀 My tasks' });
 
   const CSS = `.zpos{display:flex;align-items:center;gap:8px;width:calc(100% - 16px);margin:6px 8px 0;padding:7px 12px 7px 8px;border-radius:12px;border:1.5px solid #3fb6c9;color:#d9f6ff;font-weight:800;font-size:13px;position:relative;overflow:hidden;background:linear-gradient(100deg,#0f2733,#1b1532 60%,#241a3a)}
 .zpos::after{content:'';position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#7fe8ff33 50%,transparent 70%);transform:translateX(-100%);animation:zpshine 4s ease-in-out infinite}
@@ -168,6 +172,22 @@
       api('sdCheck').then((r) => { const g = (r.out && r.out.got) || []; sdGot = g.length ? g : null; sdMsg = g.length ? '' : T('sd_nonew'); if (g.length) { try { haptic('heavy'); } catch (e) { /* без вібрації */ } } draw(); })
         .catch((e) => { toast(errT(e)); if (b) b.disabled = false; }).finally(() => { sdBusy = false; }); });
   }
+  // 07.12: пілот бачить вітання один раз (на пристрої), коли гра вже відкрилась і інших вікон немає; ✕ і тап поза вікном — закрити
+  let sdW = false; const sdT0 = Date.now();
+  function sdWelcome() {
+    if (sdW || !H) return; const d = SDv(); if (!d || !d.pilot || !d.live) return;
+    if (Date.now() - sdT0 < 8000) return;
+    const m = document.getElementById('modal'); if (m && m.classList.contains('show')) return;
+    try { if (localStorage.getItem('sdw1')) { sdW = true; return; } } catch (e) { /* без сховища — раз за сесію */ }
+    sdW = true; try { localStorage.setItem('sdw1', '1'); } catch (e) { /* без сховища */ }
+    const it = (d.pilot.it && d.pilot.it[0]) || [0, 0, 0];
+    const h = `<div class="sdw"><h3 style="margin:0 0 6px;padding:0 30px;color:#9fdcff">${T('sd_w_t')}</h3><p class="hint" style="margin:0 0 6px">${T('sd_w_h')}</p><ul class="sdp" style="text-align:left">${[0, 1, 2].map((j) => `<li class="${it[j] ? 'y' : 'n'}"><i>${it[j] ? '✓' : (j + 1) + '.'}</i><span>${T('sd_p' + j)}</span></li>`).join('')}</ul><p class="hint" style="margin:8px 0 0">${T('sd_w_n')}</p><div class="sdb"><button class="btn" data-sdw="chat">${T('sd_gchat')}</button><button class="btn pri" data-sdw="go">${T('sd_w_go')}</button></div></div>`;
+    modal(h, null, null, () => { const w = document.querySelector('#mbox .sdw'); if (!w) return;
+      const c = w.querySelector('[data-sdw="chat"]'), g = w.querySelector('[data-sdw="go"]');
+      if (c) c.onclick = () => tgo('https://t.me/GRIMTALECHAT');
+      if (g) g.onclick = () => { const x = document.getElementById('mcl'); if (x) x.click(); setTimeout(() => { try { window.zpOpen(); } catch (e) { /* немає «Зорепаду» */ } }, 60); };
+    }, 'sdw');
+  }
   function html(z) {
     const t = now(), tot = z.total || 0, g = z.goals, top = g[g.length - 1], pct = Math.min(100, tot / top * 100);
     const sp = Array.from({ length: 10 }, (_, i) => `<i style="left:${8 + (i * 37) % 86}%;top:${18 + (i * 23) % 60}%;animation-delay:${(i * .37) % 3.2}s"></i>`).join('');
@@ -213,7 +233,7 @@
     let d = b.querySelector('.dot'); if (z.can && !d) { d = document.createElement('i'); d.className = 'dot'; b.appendChild(d); } else if (!z.can && d) d.remove();
     if (document.querySelector('#mbox .zpw')) { const w = document.querySelector('#mbox .zpw .zptm'); if (w) w.textContent = '⏳ ' + (z.live ? T('zp_left', { t: tLeft(z.end - now()) }) : T('zp_over', { t: tLeft(z.claimEnd - now()) })); }
   }
-  setInterval(() => { try { pill(); } catch (e) { /* game.js ще не готовий */ } }, 1000);
+  setInterval(() => { try { pill(); } catch (e) { /* game.js ще не готовий */ } try { sdWelcome(); } catch (e) { /* вітання пілота — не критично */ } }, 1000);
   // після синхронізації — перемалювати відкрите вікно (сума сервера оновлюється раз на хвилину)
   let last = '';
   setInterval(() => { try { const z = Z(); const k = z ? JSON.stringify([z.total, z.st, z.pts, z.got, z.pilots, SDv()]) : ''; if (k !== last) { last = k; if (!busy && !got && !sdBusy && !sdGot) draw(); } } catch (e) { /* немає вікна */ } }, 2000);
