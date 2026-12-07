@@ -2568,5 +2568,6 @@ E.err=Object.assign(Object.create(I.en.err),{"pet_ash_done":"El Tributo de Ceniz
 "pm_wait":"Espera a que el jugador acepte tu solicitud",
 "pm_blocked":"Este jugador no acepta tus mensajes",
 "pm_iblocked":"Primero desbloquea a este jugador",
-"pm_closed":"El jugador rechazó tu solicitud"});
+"pm_closed":"El jugador rechazó tu solicitud",
+"sqv_pitch_g":"Ahora solo trabajan la mascota activa y el guardián {g}. Con la Escuadra, cada otra especie de tu colección da el {p}% de su bonus durante 30 días. Las tuyas darían:"});
 I.es=E})();

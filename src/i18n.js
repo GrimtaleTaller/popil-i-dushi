@@ -848,3 +848,7 @@ Object.assign(window.I18N.en.t,{ssub_ash_h:'Ash — dungeon and swamp entries, c
 Object.assign(window.I18N.uk.t,{clan_log_7d:'Журнал клану за 7 днів.',log_loading_c:'Завантажую журнал клану за 7 днів…',clan_log_empty_7:'За 7 днів таких записів немає.'});
 Object.assign(window.I18N.en.t,{clan_log_7d:'Clan journal for the last 7 days.',log_loading_c:'Loading the 7-day clan journal…',clan_log_empty_7:'No such entries in the last 7 days.'});
 Object.assign(window.I18N.ru.t,{clan_log_7d:'Журнал клана за 7 дней.',log_loading_c:'Загружаю журнал клана за 7 дней…',clan_log_empty_7:'За 7 дней таких записей нет.'});
+// 07.12 (Влад): закритий Загін — вартовий Цербер діє й без Загону
+Object.assign(window.I18N.uk.t,{sqv_pitch_g:'Зараз працюють лише активний вихованець і вартовий {g}. Із Загоном кожен інший вид у колекції дає {p}% свого бонусу — 30 днів. Твої дали б:'});
+Object.assign(window.I18N.en.t,{sqv_pitch_g:'Right now only the active pet and the guardian {g} work. With the Squad every other species in your collection gives {p}% of its bonus for 30 days. Yours would give:'});
+Object.assign(window.I18N.ru.t,{sqv_pitch_g:'Сейчас работают только активный питомец и страж {g}. С Отрядом каждый другой вид в коллекции даёт {p}% своего бонуса — 30 дней. Твои дали бы:'});
