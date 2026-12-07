@@ -409,7 +409,7 @@
   // ---------- 05.12 (Влад «Б»): печатки віток, екран вітки й екран «Рівень N!» ----------
   const TRA = (k) => 'assets/trn/' + k + '.webp?v=1', BRE = ['br_atk', 'br_def', 'br_loot'], BRC = ['#ff5a4a', '#4ac8ff', '#8fdc5a'];
   const ringH = (p, c) => { const r = 38, C = 2 * Math.PI * r; return `<svg viewBox="0 0 84 84"><circle cx="42" cy="42" r="${r}" fill="none" stroke="#ffffff18" stroke-width="5"/>${p > 0 ? `<circle cx="42" cy="42" r="${r}" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${(C * Math.min(1, p)).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 42 42)"/>` : ''}</svg>`; };
-  const atkImg = (sp) => 'assets/pa/atk_' + sp + '.webp?v=3';
+  const atkImg = (sp) => 'assets/pa/atk_' + sp + '.webp?v=4'; // 07.12: v4 — Голем без третьої руки
   function upState(R, P, sp, bi) { // чи можна покращити (та сама перевірка, що була на кнопці)
     const lv = (R.r || {})[sp] || [0, 0, 0], L = lv[bi] || 0, c = ((R.nx || {})[sp] || [])[bi], m = mOf(R, sp, bi), pl = (P.list[sp] || {}).l || 1;
     if (!c) return { L, c, m, pl, max: true, ok: false };
@@ -663,7 +663,7 @@
   // події сервера: [t, сторона нападника, № нападника, № цілі, число, тип]; тип 0 удар · 1 крит · 2 уміння · 3 ухилення · 5 відродження цілі (число — здоров'я) · 6 ціль вибула.
   // Події одного ходу мають той самий час і нападника — показуємо їх одним ходом: нападник підбігає (Сова — б'є здалеку), б'є, повертається.
   // Анімація (Влад 05.12 «додай анімацію, відмалюй для всіх»): поза атаки кожного виду (assets/pa/atk_*), ефекти ударів і вмінь (assets/pa/fx_*), дихання, струс поля, вихід на арену, відродження, вибув.
-  const PA_A = (k) => 'assets/pa/' + k + '.webp?v=3';
+  const PA_A = (k) => 'assets/pa/' + k + '.webp?v=4';
   const PA_FX = { wolf: 'slash', golem: 'slash', raven: 'slash', owl: 'slash', ghost: 'slash', phoenix: 'slash', cyc: 'slash' }; // звичайний удар — нейтральні кігті в кольорі виду (критик 05.12: ефекти вмінь — лише на вміннях)
   const PA_SK = { wolf: 'bite', cyc: 'stomp', raven: 'dbl' }; // уміння (тип 2)
   const PA_RANGED = { owl: 1 };
