@@ -857,6 +857,6 @@ Object.assign(window.I18N.uk.t,{kg_tpick:'Обери тир ключів',kg_tgo
 Object.assign(window.I18N.en.t,{kg_tpick:'Pick a key tier',kg_tgone:'Tier {t} keys ran out — pick the tier, player and amount again'});
 Object.assign(window.I18N.ru.t,{kg_tpick:'Выбери тир ключей',kg_tgone:'Ключи тира {t} закончились — выбери тир, кому и сколько заново'});
 // 07.12 (Влад «А»): повтор того самого запиту передачі ключів (обрив мережі) — сервер не виконує вдруге
-Object.assign(window.I18N.uk.t,{kg_dup:'Уже виконано або ще виконується — за хвилину перевір журнал клану'});
-Object.assign(window.I18N.en.t,{kg_dup:'Already done or still in progress — check the clan log in a minute'});
-Object.assign(window.I18N.ru.t,{kg_dup:'Уже выполнено или ещё выполняется — через минуту проверь журнал клана'});
+Object.assign(window.I18N.uk.t,{kg_dup:'Уже виконано або ще виконується — перевір журнал клану. Треба ще раз — повтори за хвилину'});
+Object.assign(window.I18N.en.t,{kg_dup:'Already done or still in progress — check the clan log. Need it again? Repeat in a minute'});
+Object.assign(window.I18N.ru.t,{kg_dup:'Уже выполнено или ещё выполняется — проверь журнал клана. Нужно ещё раз — повтори через минуту'});
