@@ -852,3 +852,7 @@ Object.assign(window.I18N.ru.t,{clan_log_7d:'Журнал клана за 7 дн
 Object.assign(window.I18N.uk.t,{sqv_pitch_g:'Зараз працюють лише активний вихованець і вартовий {g}. Із Загоном кожен інший вид у колекції дає {p}% свого бонусу — 30 днів. Твої дали б:'});
 Object.assign(window.I18N.en.t,{sqv_pitch_g:'Right now only the active pet and the guardian {g} work. With the Squad every other species in your collection gives {p}% of its bonus for 30 days. Yours would give:'});
 Object.assign(window.I18N.ru.t,{sqv_pitch_g:'Сейчас работают только активный питомец и страж {g}. С Отрядом каждый другой вид в коллекции даёт {p}% своего бонуса — 30 дней. Твои дали бы:'});
+// 07.12 (Макс, критики): передача ключів зі складу — тир обов'язковий; тир закінчився
+Object.assign(window.I18N.uk.t,{kg_tpick:'Обери тир ключів',kg_tgone:'Ключі тиру {t} закінчились — обери тир, кому й скільки ще раз'});
+Object.assign(window.I18N.en.t,{kg_tpick:'Pick a key tier',kg_tgone:'Tier {t} keys ran out — pick the tier, player and amount again'});
+Object.assign(window.I18N.ru.t,{kg_tpick:'Выбери тир ключей',kg_tgone:'Ключи тира {t} закончились — выбери тир, кому и сколько заново'});
