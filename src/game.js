@@ -1767,7 +1767,12 @@ function adminHtml(){
 let clgRows=null,clgMore=false,clgBusy=false,clgAt=0,clgErr=0,clgCid=0; // 06.12 (Влад «А»): журнал клану за 7 днів
 function clgLoad(more){if(clgBusy||!clanData||!clanData.clan)return;clgBusy=true;const f=clogF,cid=clanData.clan.id,LF={gold:['give'],ash:['giveash','rating'],keys:['craft','kbuy','take','givekey','keygift'],bld:['build','proj','giveres','relic'],ppl:['igive','join','leave','kick','accept','apply','reject','role','create','settings','tg','desc','mute']},ks=f==='all'?[]:LF[f]||[],before=more&&clgRows&&clgRows.length?clgRows[clgRows.length-1].id:0;
  chatApi('clanLogGet',{ks,before}).then(o=>{if(f!==clogF)return;const rw=(o&&Array.isArray(o.rows))?o.rows:[];clgRows=more&&clgCid===cid?(clgRows||[]).concat(rw):rw;clgCid=cid;clgMore=!!(o&&o.more);clgAt=Date.now();clgErr=0}).catch(()=>{clgErr=Date.now()}).finally(()=>{clgBusy=false;dirty.clan=1;flush()})}
-let clanAt=0,clogF='all';let csub='castle',clanData=null,clanBusy=false,craftT=1,kbT=0,clanModeSel=null,resK='m0',cfLast='',clogOpen=false,chFrom=''; // 27.11 (Влад «А»): 5 вкладок клану — Замок (із Залою реліквій) першою; cfLast — остання з «Битв» (race / cyc)
+let clanAt=0,clogF='all';let clanUsrAt=0,clanPtrAt=0,clanHoldAt=0,clanHoldT=0; // 07.12 (Макс): клан не перемальовується сам, поки гравець у полі вводу чи щойно торкнувся вкладки
+function clanHold(el){if(!el.dataset.chold){el.dataset.chold=1;el.addEventListener('pointerdown',()=>{clanPtrAt=Date.now()},true);el.addEventListener('click',e=>{const t=e.target;if(t&&t.closest&&t.closest('button,summary,a,[data-mcard],[data-cmsg],[data-zr]'))clanUsrAt=Date.now()},true)}
+ const n=Date.now(),ae=document.activeElement,busy=csub!=='chat'&&clanData&&clanData.clan&&(ae&&el.contains(ae)&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)||n-clanPtrAt<700);
+ if(!busy||n-clanUsrAt<1500||clanHoldAt&&n-clanHoldAt>6e4){clanHoldAt=0;return false} // дія гравця (кнопка, вкладка, відповідь на дію) — малюємо одразу; фонове оновлення чекає не довше 60 с
+ if(!clanHoldAt)clanHoldAt=n;if(!clanHoldT)clanHoldT=setTimeout(()=>{clanHoldT=0;dirty.clan=1},400);return true}
+let csub='castle',clanData=null,clanBusy=false,craftT=1,kbT=0,clanModeSel=null,resK='m0',cfLast='',clogOpen=false,chFrom=''; // 27.11 (Влад «А»): 5 вкладок клану — Замок (із Залою реліквій) першою; cfLast — остання з «Битв» (race / cyc)
 // 27.11 (Влад «А», «7»): Зала реліквій — 7 однакових постаментів; реліквії клану стають по черзі від середини (кожна — з нової активності, перша — артефакт Циклопа для топ-5 гонки)
 const RELK=['head','helm','armor','club','stone','seal','sting','claw','shell','eye','heart'],RELX=[9.6,22.2,35.2,49.9,65,78,90.9],RELY=[65.5,65.5,65.3,64.9,65.5,65.3,65.5],RELS=[3,2,4,1,5,0,6];
 function relOf(C){const R0=C&&C.clan&&C.clan.relics,seen=new Set();return (Array.isArray(R0)?R0:[]).filter(r=>r&&RELK.includes(r.k)&&!seen.has(r.k)&&seen.add(r.k)).slice(0,7)} // формат від сервера: [{k,src,wk,p,at,gold,xp}] у порядку здобуття; інше ігноруємо, щоб не впав екран клану
@@ -1968,6 +1973,7 @@ function cycHtml(){const D=cycData;
  return h}
 function renderClan(){
  const el=$('p-clan');
+ if(clanHold(el))return; // 07.12 (Макс): автооновлення раз на 20 с скидало вибір «кому» й тир ключів на перший — поки гравець заповнює поле, не перемальовуємо
  if(G.maxStage<(V.clanStage||5)){const P=V.pclan;el.innerHTML=(P?`<div class="card cinvm pclan"><div class="ic">🏰</div><h3>${esc(P.n)}</h3><p>${T('pclan_h',{n:P.st||5,s:G.maxStage})}</p></div>`:'')+`<div class="empty">${T('clan_unlock',{n:V.clanStage||5})}</div>`;return}
  if(!clanData){el.innerHTML=`<div class="empty">${T('loading')}</div>`;
   if(!clanBusy){clanBusy=true;api('clan').then(r=>{clanData=r.out;clanAt=Date.now()}).catch(e=>{toast(errT(e));return slp(5000)}).finally(()=>{clanBusy=false;dirty.clan=1})}return}
@@ -1982,7 +1988,11 @@ function renderClan(){
    const mine=apps.includes(c.id),full=c.members>=(c.max||C.max),reqs=(c.min_stage?`${T('stage',{n:c.min_stage})}`:'')+(c.min_power?`${c.min_stage?' · ':''}💪 ${fmt(c.min_power)}`:'');
    const btn=mine?`<button class="btn" data-cu="${c.id}">${T('app_cancel')}</button>`:c.join_mode==='closed'?`<button class="btn" disabled>🔒 ${T('clan_mode_closed')}</button>`:`<button class="btn pri" data-cj="${c.id}" ${!full&&c.ok?'':'disabled'}>${c.join_mode==='apply'?T('apply'):T('join')}</button>`;
    return `<div class="item" style="border-left-color:#7a5a26"><div class="ic">${penI([c.name,c.pt,c.rp],30)||'🛡️'}</div><div class="info"><div class="nm">${esc(c.name)}</div><div class="sub">👥 ${c.members}/${c.max||C.max} · ${T('power',{n:fmt(c.power)})} · ${T('clan_mode_'+c.join_mode)}</div>${c.desc?`<div class="cdesc s">${esc(c.desc)}</div>`:''}${reqs?`<div class="st ${c.ok?'':'dn'}">${T('clan_reqs')}: ${reqs}</div>`:''}${mine?`<div class="st up">${T('app_sent')}</div>`:''}</div><div class="acts">${btn}</div></div>`}).join(''):`<p class="hint">${T(C.q?'clan_nothing':'clan_none_yet')}</p>`)+'</div>';
-  {const keep={};el.querySelectorAll('input,textarea').forEach(i=>{if(i.id&&i.value)keep[i.id]=i.value});el.innerHTML=h;Object.keys(keep).forEach(k=>{const i=$(k);if(i)i.value=keep[k]});if(csub!=='chat')iconize(el)} /* 18.11 (Влад): у клані ті самі намальовані значки ресурсів, що й у Кузні */renderSub(); // не губимо введене при оновленні
+  {const F='input,textarea,select',kf=x=>x.id||(x.dataset&&x.dataset.ktq?'ktq'+x.dataset.ktq:''),keep={},ae=document.activeElement,af=ae&&el.contains(ae)&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)?kf(ae):'';let ss=null;if(af)try{ss=[ae.selectionStart,ae.selectionEnd]}catch(e){}
+ el.querySelectorAll(F).forEach(i=>{const k=kf(i);if(k&&i.value)keep[k]=i.value});el.innerHTML=h; // 07.12 (Макс): зберігаємо й випадні списки («кому», тир) — раніше після автооновлення тир скидався на перший
+ el.querySelectorAll(F).forEach(i=>{const k=kf(i);if(!k||!(k in keep))return;if(i.tagName==='SELECT'&&![...i.options].some(o=>o.value===keep[k]&&!o.disabled))return;i.value=keep[k]});
+ if(af){const n=[...el.querySelectorAll(F)].find(i=>kf(i)===af);if(n)try{n.focus({preventScroll:true});if(ss&&ss[0]!=null)n.setSelectionRange(ss[0],ss[1])}catch(e){}}
+ if(csub!=='chat')iconize(el)} /* 18.11 (Влад): у клані ті самі намальовані значки ресурсів, що й у Кузні */renderSub(); // не губимо введене при оновленні
   const srch=()=>{clanBusy=true;api('clan',{q:$('cQ').value.trim()}).then(r=>{clanData=r.out}).catch(e=>{toast(errT(e));return slp(5000)}).finally(()=>{clanBusy=false;dirty.clan=1})};
   $('cQgo').onclick=srch;$('cQ').onkeydown=e=>{if(e.key==='Enter')srch()};
   el.querySelectorAll('[data-cu]').forEach(b=>b.onclick=()=>clanAct('clanUnapply',{id:+b.dataset.cu}));
@@ -2062,7 +2072,11 @@ function renderClan(){
  S.castle=zalaH(C)+cdH+S.castle;S.main+=S.keys;S.members=`<button class="cinvtop" id="cInvTop">🔗 ${T('cinv_t')}</button>`+S.members+invH+S.log+ftH; // критик 27.11: «🔗 Запросити» нагорі Учасників (рішення 14.11 «видно одразу») — прокручує до карткиS.keys=S.log=''; // 27.11 (Влад «А»): Замок = Зала реліквій + опис + проєкт і будівлі; Казна = внески + ключі; Учасники = заявки, налаштування, склад, запрошення, журнал
  if(fightIn()){cfLast=csub;const fc=V&&V.cyc?`<div class="chips cfch">${[['race','csub_race'],['cyc','csub_cyc']].map(([k,l])=>`<button data-cfs="${k}" class="${csub===k?'act':''}">${T(l)}</button>`).join('')}</div>`:'';if(S[csub])S[csub]=fc+S[csub]} // 27.11: «⚔️ Битви» — Гонка й Циклоп одним перемикачем (згодом — Цербер)
  if(!S[csub])csub='castle';h+=csub==='chat'?S[csub]:cDecor(S[csub]);
- {const keep={};el.querySelectorAll('input,textarea').forEach(i=>{if(i.id&&i.value)keep[i.id]=i.value});el.innerHTML=h;Object.keys(keep).forEach(k=>{const i=$(k);if(i)i.value=keep[k]});if(csub!=='chat')iconize(el)} /* 18.11 (Влад): у клані ті самі намальовані значки ресурсів, що й у Кузні */renderSub(); // 13.11: не губимо введене при автооновленні клану
+ {const F='input,textarea,select',kf=x=>x.id||(x.dataset&&x.dataset.ktq?'ktq'+x.dataset.ktq:''),keep={},ae=document.activeElement,af=ae&&el.contains(ae)&&/^(INPUT|SELECT|TEXTAREA)$/.test(ae.tagName)?kf(ae):'';let ss=null;if(af)try{ss=[ae.selectionStart,ae.selectionEnd]}catch(e){}
+ el.querySelectorAll(F).forEach(i=>{const k=kf(i);if(k&&i.value)keep[k]=i.value});el.innerHTML=h; // 07.12 (Макс): зберігаємо й випадні списки («кому», тир) — раніше після автооновлення тир скидався на перший
+ el.querySelectorAll(F).forEach(i=>{const k=kf(i);if(!k||!(k in keep))return;if(i.tagName==='SELECT'&&![...i.options].some(o=>o.value===keep[k]&&!o.disabled))return;i.value=keep[k]});
+ if(af){const n=[...el.querySelectorAll(F)].find(i=>kf(i)===af);if(n)try{n.focus({preventScroll:true});if(ss&&ss[0]!=null)n.setSelectionRange(ss[0],ss[1])}catch(e){}}
+ if(csub!=='chat')iconize(el)} /* 18.11 (Влад): у клані ті самі намальовані значки ресурсів, що й у Кузні */renderSub(); // 13.11: не губимо введене при автооновленні клану
  if(csub==='chat')chMount(C);else chStop();
  el.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{const t=+b.dataset.ct,q=el.querySelector(`[data-ktq="${t}"]`),n=Math.floor(+(q&&q.value)||1);if(!(n>=1)){toast(T('bad_amount'));return}clanAct('clanTake',{t,n})});
  const kgGo=$('kgGo');if(kgGo)kgGo.onclick=()=>{if(!$('kgP').value){toast(T('key_pick_err'));return}const n=Math.floor(+$('kgN').value||0);if(!(n>=1)){toast(T('bad_amount'));return}clanAct('clanGiveKeys',{pid:+$('kgP').value,t:+$('kgT').value,n})};
@@ -2253,7 +2267,7 @@ function renderRank(){
 // дія на сервері: блокує кнопки, показує помилки
 async function act(a,args,ok){
  if(busy)return;busy=true;renderBoss();
- try{const r=await api(a,args);ok&&ok(r);afterSync(r);return r}catch(e){toast(errT(e));if(e&&(e.code==='price_changed'||String(e.message||e).includes('price_changed')))setTimeout(()=>sync(),50);if(/wb_fled/.test(String(e&&e.message||e))){wbData=null;setTimeout(()=>sync(true),50)}if(/ad_gap|ad_limit|inc2_paused|inc2_rent_end|no_egg|pet_ready|pet_ash_done|exp_speed_lim|exp_done|exp_price/.test(String(e&&e.message||e)))setTimeout(()=>sync(true),50)}finally{busy=false;renderBoss();paintArena()}
+ try{const r=await api(a,args);clanUsrAt=Date.now();ok&&ok(r);afterSync(r);return r}catch(e){toast(errT(e));if(e&&(e.code==='price_changed'||String(e.message||e).includes('price_changed')))setTimeout(()=>sync(),50);if(/wb_fled/.test(String(e&&e.message||e))){wbData=null;setTimeout(()=>sync(true),50)}if(/ad_gap|ad_limit|inc2_paused|inc2_rent_end|no_egg|pet_ready|pet_ash_done|exp_speed_lim|exp_done|exp_price/.test(String(e&&e.message||e)))setTimeout(()=>sync(true),50)}finally{busy=false;renderBoss();paintArena()}
 }
 
 // ---------- модалки ----------
@@ -2845,7 +2859,8 @@ function setScene(){const g=groupOf(tab),sc=g==='forge'||g==='clan'||g==='dng'?g
   b.style.backgroundImage=`radial-gradient(ellipse at center,#000a 0%,#0005 45%,transparent 75%),linear-gradient(0deg,#0b0a0fcc,transparent 40%),url(${IMG(bg)})`;
   b.innerHTML=`<div><b>${T(sw?'sw_name':'scene_dng')}</b><span>${T(sw?'scene_sw_s':'scene_dng_s')}</span></div>`;return}
  if(sc){b.innerHTML=`<div class="sc-ic">${sc==='forge'?'⚒️':'🏰'}</div><div><b>${T(sc==='forge'?'scene_forge':'scene_clan')}</b><span>${T(sc==='forge'?'scene_forge_s':'scene_clan_s')}</span></div>`}}
-function showPane(){if(tab==='pet')petStripAct=null; // відкрили Вихованців — активний знову в центр стрічки (критик 28.11, коло 3)
+function showPane(){if(tab==='pet')petStripAct=null;if(tab==='clan')clanUsrAt=Date.now(); // 07.12: перехід на вкладку клану — не чекає
+ // відкрили Вихованців — активний знову в центр стрічки (критик 28.11, коло 3)
 if((tab!=='clan'||csub!=='chat')&&document.body.classList.contains('chfull'))chFull(0);if(!SHEETS.includes(groupOf(tab)))prevTab=tab;heroSheet(SHEETS.includes(groupOf(tab)));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('act',p.id==='p-'+tab));dirty[tab]=1;flush();renderSub()}
 // «Герой» (Спорядження / Вихованець / Тренування / Журнал / Профіль) — окреме вікно-шторка поверх гри (04.11, ідея Влада: менше загромадження).
 // Підвкладки й панелі героя переносяться в шторку й повертаються назад при закритті. Закрити: ✕, тап по затемненню, свайп униз по шапці.
