@@ -2567,8 +2567,10 @@ function renderPtn(){
  const card=(done,ic,title,rw,btns)=>`<div class="card tkc${done?' done':''}"><div class="tkc-t">${done?'✅':ic} ${title}</div><div class="tkc-r">${done?T('tk_done'):T('tk_rw')+': '+rw}</div>${done?'':`<div class="tkc-b">${btns}</div>`}</div>`;
  const nm=c=>`<b>${esc(c)}</b>`,bySt=(a,f)=>a.slice().sort((x,y)=>(f(x)?1:0)-(f(y)?1:0));
  let h=`<p class="hint">${T('ptn_hint')}</p>`;
- h+=bySt(K.subs,x=>x.ok).map(x=>card(x.ok,'📢',T('sub_one',{c:nm(SUB_N[x.k]||x.chat)}),RIS('ash')+' '+(x.ash||K.subAsh),`<button class="btn" data-sgo="${esc(x.url||x.chat)}">${T('tk_go')}</button><button class="btn pri" data-sck="${x.k}">${T('tk_check')}</button>`)).join('')+`<p class="hint">${T('sub_hint',{a:K.subAsh})}</p>`;
- if(K.ptn.length){h+=`<h4 class="tkc-h">🤝 ${T('ptn_t')}</h4>`+bySt(K.ptn,p=>p.ok).map(p=>card(p.ok,'🎯',esc(p.t[LANG]||p.t.en||p.id).replace(/(@\w+)/g,'<b>$1</b>'),[p.ash?RIS('ash')+' '+p.ash:'',p.ch?chestIc(1)+'×'+p.ch:'',p.key?'🗝️×'+p.key:''].filter(Boolean).join(' + '),`<button class="btn" data-pgo="${p.id}">${T('tk_go')}</button><button class="btn pri" data-pck="${p.id}" ${p.open?'':'disabled'}>${T('tk_check')}</button>`)).join('')}
+ // 08.12 (Влад: «не треба було створювати окрему колонку партнерів, просто як і інші завдання»): завдання партнерів — у тому ж списку, що й підписки, без заголовка «Партнери»; невиконані — зверху
+ const sC=K.subs.map(x=>({ok:x.ok,h:card(x.ok,'📢',T('sub_one',{c:nm(SUB_N[x.k]||x.chat)}),RIS('ash')+' '+(x.ash||K.subAsh),`<button class="btn" data-sgo="${esc(x.url||x.chat)}">${T('tk_go')}</button><button class="btn pri" data-sck="${x.k}">${T('tk_check')}</button>`)}));
+ const pC=(K.ptn||[]).map(p=>({ok:p.ok,h:card(p.ok,'🎯',esc(p.t[LANG]||p.t.en||p.id).replace(/(@\w+)/g,'<b>$1</b>'),[p.ash?RIS('ash')+' '+p.ash:'',p.ch?chestIc(1)+'×'+p.ch:'',p.key?'🗝️×'+p.key:''].filter(Boolean).join(' + '),`<button class="btn" data-pgo="${p.id}">${T('tk_go')}</button><button class="btn pri" data-pck="${p.id}" ${p.open?'':'disabled'}>${T('tk_check')}</button>`)}));
+ h+=bySt(sC.concat(pC),x=>x.ok).map(x=>x.h).join('')+`<p class="hint">${T('sub_hint',{a:K.subAsh})}</p>`;
  el.innerHTML=h;
  el.querySelectorAll('[data-sgo]').forEach(b=>b.onclick=()=>tgOpen(/^https:\/\/t\.me\//.test(b.dataset.sgo)?b.dataset.sgo:'https://t.me/'+b.dataset.sgo.replace('@',''))); // 26.11: url із сервера (запрошувальне посилання) або @канал
  el.querySelectorAll('[data-sck]').forEach(b=>b.onclick=()=>act('subCheck',{k:b.dataset.sck},r=>{toast('📢 +⚱️'+r.out.ash);haptic('medium')}));
