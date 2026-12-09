@@ -2451,7 +2451,12 @@ async function start(){
 // 13.11 (Влад): платну стежку купують прямо в пропуску — ⭐ одразу, GRAM/USDT — у магазині (вкладка VIP, там усі способи)
 function passBuyHtml(){const it=shopData&&shopData.items&&shopData.items.find(x=>x.k==='pass'),st=it?it.stars:125,soon=V.launch&&!V.isAdmin;
  return `<p style="margin:2px 0 6px"><b>🎫 ${T('pass_buy_t')}</b></p><p class="hint" style="margin:0 0 8px">${T('pass_buy_h')}</p><div class="row shopb"><button class="btn pri" data-pbuy="stars"${soon?' disabled':''}>⭐ ${st}</button><button class="btn" data-pbuy="shop">💎 GRAM · 💵 USDT ›</button></div>`}
-function passBuyBind(el){el.querySelectorAll('[data-pbuy]').forEach(b=>b.onclick=()=>{if(b.dataset.pbuy==='stars')shopBuy('pass','stars');else{ssub='vip';dirty.shop=1;const t=document.querySelector('.tabs button[data-t="shop"]');if(t)t.click();else{tab='shop';flush()}}})}
+function passBuyBind(el){el.querySelectorAll('[data-pbuy]').forEach(b=>b.onclick=()=>{if(b.dataset.pbuy==='stars')shopBuy('pass','stars');else{ssub='vip';dirty.shop=1;const t=document.querySelector('.tabs button[data-t="shop"]');if(t)t.click();else{tab='shop';flush()}}});el.querySelectorAll('[data-pbal]').forEach(b=>b.onclick=()=>balGo(b.dataset.pbal))}
+// 08.12 (Влад: «не видно, де тижневу платну стежку можна придбати, списавши гроші з балансу»): кнопка «З балансу» на картці платної стежки тижня,
+// у вікні й на картці Місячної стежки (раніше — лише в Магазині → VIP). Баланс — той, що в шапці (view.usd); ціну й баланс перед оплатою бере свіжий shopInfo.
+const balNow=()=>wdUsd!=null?wdUsd:shopData&&shopData.bal!=null?+shopData.bal:0;
+function balBtn(k,usd,soon,attr){return !soon&&usd>0&&balNow()>=usd?`<button class="btn shbalb" ${attr||'data-pbal'}="${k}" style="width:100%;margin-top:6px">💰 ${T('shop_bal_btn',{x:usd.toFixed(2)})}</button>`:''}
+var balGoBusy=false;function balGo(k){if(balGoBusy)return;balGoBusy=true;api('shopInfo').then(r=>{shopData=r.out;wdChip(r.out.bal);shopBal(k)}).catch(e=>toast(errT(e))).finally(()=>{balGoBusy=false})}
 function tLeft(ms){ms=Math.max(0,ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?T('t_dh',{d,h}):h?T('t_hm',{h,m}):T('t_m',{m})}
 function rwTxt(x){const a=[];if(x.gold)a.push('💰'+fmt(x.gold));if(x.shards)a.push('🔩'+fmt(x.shards));if(x.matN)a.push('⛏️'+MATN[x.mat]+'×'+x.matN);if(x.ash)a.push('⚱️'+x.ash);if(x.ch)a.push(chestIc(x.ch[0])+'×'+x.ch[1]);if(x.gem)a.push('💠'+MATN[x.gem-1]);if(x.cat)a.push('💎'+x.cat);if(x.egg)a.push(eggIc(x.egg));return a.join(' ')}
 const qTxt=q=>T('q_'+q.k,{n:fmt(q.n)});
@@ -2489,9 +2494,9 @@ function renderQuest(){
    h+=`</div>`}
   if(P.prem)h+=`<p class="hint">${T('pass_prem_on')}</p>`;h+=`</div>`}
  if(!P.prem){const S={ash:0,cat:0,gem:0,ch:0,egg:0};P.paid.forEach(x=>{S.ash+=x.ash||0;S.cat+=x.cat||0;S.gem+=x.gem?1:0;S.ch+=x.ch?x.ch[1]:0;S.egg+=x.egg?1:0});
-  const it=shopData&&shopData.items&&shopData.items.find(x=>x.k==='pass'),st=it?it.stars:125,soon=V.launch&&!V.isAdmin;
+  const it=shopData&&shopData.items&&shopData.items.find(x=>x.k==='pass'),st=it?it.stars:125,usd=it?it.usd:2.49,soon=V.launch&&!V.isAdmin;
   h+=`<div class="card pt2-buy"><div class="pt2-buy-h">🎫 ${T('pass_buy_t')}</div><p class="pt2-buy-s">${T('pass_buy_sum')}</p><div class="pt2-buy-g">${S.ash?`<span>⚱️<b>${fmt(S.ash)}</b><small>${T('pass_s_ash')}</small></span>`:''}${S.gem?`<span>💠<b>×${S.gem}</b><small>${T('pass_s_gem')}</small></span>`:''}${S.ch?`<span>${chestIc(3)}<b>×${S.ch}</b><small>${T('pass_s_ch')}</small></span>`:''}${S.cat?`<span>💎<b>×${S.cat}</b><small>${T('pass_s_cat')}</small></span>`:''}${S.egg?`<span>🥚<b>×${S.egg}</b><small>${T('pass_s_egg')}</small></span>`:''}</div>
-  <p class="hint" style="margin:8px 0">${T('pass_buy_h')}</p><div class="row shopb"><button class="btn pri" data-pbuy="stars"${soon?' disabled':''}>⭐ ${st}</button><button class="btn" data-pbuy="shop">💎 GRAM · 💵 USDT ›</button></div></div>`} // 13.11: купівля платної стежки одразу під прогресом пропуску
+  <p class="hint" style="margin:8px 0">${T('pass_buy_h')}</p><div class="row shopb"><button class="btn pri" data-pbuy="stars"${soon?' disabled':''}>⭐ ${st}</button><button class="btn" data-pbuy="shop">💎 GRAM · 💵 USDT ›</button></div>${balBtn('pass',usd,soon)}</div>`} // 13.11: купівля платної стежки одразу під прогресом пропуску; 08.12: + з балансу
  // 24.11 (Влад): квести дня — у «Щоденні», тут лише посилання
  {const dn=P.dq.filter(q=>q.ok).length;h+=`<div class="card"><div class="row" style="align-items:center;gap:8px"><span style="flex:1">☀️ ${T('dq')}: ${dn}/${P.dq.length}<br><small class="hint">${T('dq_moved')}</small></span><button class="btn" id="qDqGo" style="flex:0 0 auto">${T('sub_tasks')} ›</button></div></div>`}
  h+=`<div class="card"><h4>📅 ${T('wq')}</h4>`+P.wq.map(q=>qRow(q,P.wPts,'')).join('')+`</div>`; // 09.11: тижневий Сувій прибрано (лише з Відьми в Болоті) → Сувій вічності
@@ -2956,8 +2961,9 @@ function mpOpen(){const o=MP;if(!o)return;haptic('medium');const promo=o.until>D
   <div class="nbg g3">${tile(RIC('ash'),n3(S.a)+'+',T('mp_r_ash'))}${tile(RIC('scroll'),'×'+S.scroll,T('mp_r_scroll'))}${tile(eggIc('r'),'×'+S.egg,T('mp_eggs_r'))}</div>
   <div class="nbg g3">${tile(RIC('key'),'×'+S.key,T('mp_keys'))}${tile('💎','×'+S.cat,T('mp_r_cat'))}${tile('👑',S.vip+' '+T('mp_d'),'VIP')}</div>
   <div class="nbbuy"><button class="btn pri nbmain" data-mpm="stars">⭐ ${promo?o.stars:o.ostars} · ${T('mp_buy')}</button>
-   <div class="nbpay"><button class="btn" data-mpm="usdt">💵 USDT</button><button class="btn" data-mpm="gram">💎 GRAM</button><button class="btn" data-mpm="other">🪙 ${T('nb_other')}</button></div><button class="btn shoth mpsee" data-mpm="see">👁 ${T('mp_more')} ›</button></div>
+   <div class="nbpay"><button class="btn" data-mpm="usdt">💵 USDT</button><button class="btn" data-mpm="gram">💎 GRAM</button><button class="btn" data-mpm="other">🪙 ${T('nb_other')}</button></div>${o.prem?'':balBtn('mpass',promo?o.usd:o.old,V.launch&&!V.isAdmin,'data-mpbal')}<button class="btn shoth mpsee" data-mpm="see">👁 ${T('mp_more')} ›</button></div>
   <p class="nbonce">${promo?T('mp_after',{p:'$'+o.old}):T('mp_note')}</p></div>`,null,null,()=>{
+  document.querySelectorAll('#mbox [data-mpbal]').forEach(b=>b.onclick=()=>{queue.shift();showModal();balGo('mpass')}); // 08.12: з балансу виводу
   document.querySelectorAll('#mbox [data-mpm]').forEach(b=>b.onclick=()=>{const m=b.dataset.mpm;queue.shift();showModal();
    if(m==='see'){passView='m';tab='quest';lastSub.quest='quest';document.querySelector(tabBtn('quest')).click();dirty.quest=1;return}
    if(m==='other'){(shopData?Promise.resolve():api('shopInfo').then(r=>{shopData=r.out})).then(()=>shopOther('mpass')).catch(e=>toast(errT(e)));return} // 16.11 (Влад): інші способи оплати — як у пакета новачка
@@ -2977,7 +2983,7 @@ function mpShopCard(o){const promo=o.until>Date.now(),S=mpSum(o.rw),gr=((shopDat
   <h4 class="shh"><span>${T('mp_t')}</span></h4><p class="hint">${T('mp_d_shop',{l:o.max,d:30})}</p>
   <div class="mpchips"><span>${RIC('ash')} ${n3(S.a)}+</span><span>${RIC('scroll')} ×${S.scroll}</span><span>${eggIc('r')} ×${S.egg}</span><span>${RIC('key')} ×${S.key}</span><span>👑 VIP ${S.vip} ${T('mp_d')}</span></div>
   <p class="shash">${promo?`<s>$${o.old}</s> `:''}<b>$${(promo?o.usd:o.old).toFixed(2)}</b></p>
-  <div class="row shopb"><button class="btn pri" data-buy="mpass" data-m="stars">⭐ ${promo?o.stars:o.ostars}</button>${gr?`<button class="btn" data-buy="mpass" data-m="gram">💎 ${gr} GRAM</button>`:''}<button class="btn" data-buy="mpass" data-m="usdt">💵 ${(promo?o.usd:o.old).toFixed(2)} USDT</button></div>
+  <div class="row shopb"><button class="btn pri" data-buy="mpass" data-m="stars">⭐ ${promo?o.stars:o.ostars}</button>${gr?`<button class="btn" data-buy="mpass" data-m="gram">💎 ${gr} GRAM</button>`:''}<button class="btn" data-buy="mpass" data-m="usdt">💵 ${(promo?o.usd:o.old).toFixed(2)} USDT</button></div>${balBtn('mpass',promo?o.usd:o.old,V.launch&&!V.isAdmin,'data-bal')}
   <button class="btn shoth" data-other="mpass">${T('shop_other_link')} ›</button><button class="btn shoth" data-mpopen>${T('mp_more')} ›</button></div>`}
 const mpCan=o=>o&&o.prem?Math.max(0,o.lv-(o.got||[]).filter(l=>l<=o.lv).length):0;
 const FRM_MOON='<img class="frmm" src="assets/offer/moon_frame.webp?v=1" alt="🌙">'; // 16.11: рамка «Місячна» (45-й рівень Місячної стежки) — біля ніка в рейтингах і біля рівня в шапці
