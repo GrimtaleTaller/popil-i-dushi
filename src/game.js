@@ -186,7 +186,8 @@ function paintArena(){
  if(!G)return;const st=B.rep?B.rep.res.stage:G.stage,{r,tier}=region(st);
  $('arena').style.backgroundImage=`url(${IMG(r.img)})`;
  $('stg').textContent=T('stage',{n:st});$('reg').textContent=r.n+(tier?' '+ROMAN[tier]:'');
- $('prev').disabled=G.stage<=1||busy;$('next').disabled=G.stage>=G.maxStage||busy;
+ $('prev').disabled=G.stage<=1||busy||!!B.rep;$('next').disabled=G.stage>=G.maxStage||busy||!!B.rep; // 09.12 (Влад): у бою з босом стрілок етапів немає — інакше бій зламано на екрані (результат сервер уже порахував)
+ $('prev').style.visibility=$('next').style.visibility=B.rep?'hidden':'';
 }
 function floatNum(txt,cls,side){
  const a=$('arena'),e=document.createElement('div');e.className='dmg '+cls;e.textContent=txt;
@@ -3057,8 +3058,8 @@ setInterval(egPaint,1e3);if($('egOf'))$('egOf').onclick=egOpen;setTimeout(egLoad
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const g=b.dataset.t;tab=lastSub[g]||g;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('act',x===b));showPane()});
 $('hs').onclick=()=>document.querySelector(tabBtn('bag')).click();$('lvlw').onclick=()=>{haptic('light');openTab('prof')};if($('xpBst'))$('xpBst').onclick=e=>{e.stopPropagation();xpbOpen()}; // 23.11: рівень — Профіль · Вивід · Журнал; фігурка — Сумка // рівень і фігурка героя відкривають вікно героя (Сумка й усе про героя)
-$('prev').onclick=()=>{if(G.stage>1)act('stage',{s:G.stage-1},()=>{B.m=null;B.resp=0.1})};
-$('next').onclick=()=>{if(G.stage<G.maxStage)act('stage',{s:G.stage+1},()=>{B.m=null;B.resp=0.1})};
+$('prev').onclick=()=>{if(B.rep)return;if(G.stage>1)act('stage',{s:G.stage-1},()=>{B.m=null;B.resp=0.1})};
+$('next').onclick=()=>{if(B.rep)return;if(G.stage<G.maxStage)act('stage',{s:G.stage+1},()=>{B.m=null;B.resp=0.1})};
 $('bossBtn').onclick=()=>{if(G.kills>=WAVES&&!B.rep){
  if(busy)return;busy=true;renderBoss();
  api('boss').then(r=>startReplay(r.out)).catch(e=>toast(errT(e))).finally(()=>{busy=false;renderBoss();paintArena()})}};
