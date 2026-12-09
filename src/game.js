@@ -1736,7 +1736,7 @@ async function shopBuy(item,m,asset){
   const addr=await tcWallet();if(!addr){toast(errT(new Error('no_wallet')));return}
   const r=await api('shopBuy',{item,m,wallet:addr});
   try{await tcUI.sendTransaction(r.out.tx)}catch(e){toast(T('shop_cancel'));return}
-  api('shopClaim',{id:r.out.id}).then(x=>{if(x.out.n){toast(T('shop_ok_t'));shopPaid()}else{toast(T('op_claimed'));shopData=x.out;dirty.shop=1;flush()}}).catch(()=>{});shopWatch(r.out.id,0);
+  api('shopClaim',{id:r.out.id,ton:1}).then(x=>{if(x.out.n){toast(T('shop_ok_t'));shopPaid()}else{toast(T('op_claimed'));shopData=x.out;dirty.shop=1;flush()}}).catch(()=>{});shopWatch(r.out.id,0);
  }catch(e){toast(errT(e))}
 }
 function shopWatch(id,n){ // перевіряємо блокчейн кожні 6 с до 3 хв; далі зарахує sync
@@ -1758,7 +1758,7 @@ function netInvoice(o){
  const stop=()=>{clearInterval(netIv);netIv=0};
  const chk=(manual)=>api('shopCheck',{id:o.id}).then(r=>{if(r.out.status==='paid'){stop();queue.shift();showModal();toast(T('shop_ok_t'));shopPaid()}else if(manual)toast(T('net_wait'))}).catch(e=>manual&&toast(errT(e)));
  modal(h,null,null,()=>{
-  $('nAdC').onclick=()=>copyText(o.address);$('nSuC').onclick=()=>copyText(String(o.amount));$('nPaid').onclick=()=>{stop();queue.shift();showModal();api('shopClaim',{id:o.id}).then(r=>{const x=r.out;if(x.n){toast(T('shop_ok_t'));shopPaid()}else{toast(T('op_claimed'));shopData=x;dirty.shop=1;flush()}}).catch(e=>toast(errT(e)))};
+  $('nAdC').onclick=()=>copyText(o.address);$('nSuC').onclick=()=>copyText(String(o.amount));$('nPaid').onclick=()=>{stop();queue.shift();showModal();api('shopClaim',{id:o.id,ton:1}).then(r=>{const x=r.out;if(x.n){toast(T('shop_ok_t'));shopPaid()}else{toast(T('op_claimed'));shopData=x;dirty.shop=1;flush()}}).catch(e=>toast(errT(e)))};
   stop();let n=0;const tick=()=>{const e=$('nTm');if(!e){stop();return}const l=Math.max(0,o.until-Date.now()),m=Math.floor(l/6e4),s2=Math.floor(l%6e4/1e3);e.textContent=T('net_left',{t:m+':'+String(s2).padStart(2,'0')});if(l<=0){stop();e.textContent=T('net_over')}else if(++n%15===0)chk(false)};tick();netIv=setInterval(tick,1000);
  },'net');
 }
