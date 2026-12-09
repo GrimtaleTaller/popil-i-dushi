@@ -1579,7 +1579,7 @@ function sqOpen(){haptic('medium');const S=sqShopS(),on=!!(S&&S.on),tt=sqTot(S),
   <p class="nbonce">${T('sqs_note')}</p></div>`,null,null,()=>{
   document.querySelectorAll('#mbox [data-sqm]').forEach(b=>b.onclick=()=>{const m=b.dataset.sqm;queue.shift();showModal();
    if(m==='hall'){petView='squad';openTab('pet');return}
-   if(m==='other'){(shopData?Promise.resolve():api('shopInfo').then(r=>{shopData=r.out})).then(()=>shopOther('pets30')).catch(e=>toast(errT(e)));return}
+   if(m==='other'){(shopData?Promise.resolve():api('shopInfo',{ton:1}).then(r=>{shopData=r.out})).then(()=>shopOther('pets30')).catch(e=>toast(errT(e)));return}
    shopBuy('pets30',m)})},'sqoffer')}
 window.__sqOpen=sqOpen; // для тестів
 function cardLine(k){const C=V&&V.cards;if(!C||(k!=='ash30'&&k!=='hunt30'&&k!=='newb'))return '';const now=Date.now(),D=k==='newb'||k==='ash30',c=k==='ash30'?C.a:k==='newb'?C.n:C.h;if(!c||!(c.end>now)&&!(k==='hunt30'&&c.eggs>0)||(D&&!(c.n>0)))return '';
@@ -1602,14 +1602,14 @@ function shopPayBtns(it,soon,S,main){const dis=soon?' disabled':'';
    <div class="nbpay"><button class="btn" data-buy="${it.k}" data-m="stars"${dis}>⭐ ${it.stars}</button><button class="btn" data-buy="${it.k}" data-m="gram"${dis}>💎 ${it.gram?it.gram+' ':''}GRAM</button><button class="btn" data-other="${it.k}"${dis}>🪙 ${T('nb_other')}</button></div>
    ${!soon&&(S.bal||0)>=it.usd?`<button class="btn shbalb" data-bal="${it.k}" style="width:100%">💰 ${T('shop_bal_btn',{x:it.usd.toFixed(2)})}</button>`:''}</div>`}
 // 09.12 (Влад): «Без реклами» на тиждень ($2.5) і місяць ($8) — лише USDT і GRAM; гроші не в пул (сервер 0123). Без 1 дня і без VIP+
-function tonPayBtns(it,soon,main){const dis=soon?' disabled':'';return `<div class="nbbuy sqbuy"><button class="btn pri nbmain" data-buy="${it.k}" data-m="usdt"${dis}>💵 ${it.usd.toFixed(2)} USDT · ${main}</button><div class="nbpay"><button class="btn" data-buy="${it.k}" data-m="gram"${dis}>💎 ${it.gram?it.gram+' ':''}GRAM</button></div><p class="hint" style="margin:6px 0 0;text-align:center">${T('ton_only_h')}</p></div>`}
+function tonPayBtns(it,soon,main){const dis=soon?' disabled':'';return `<div class="nbbuy sqbuy"><button class="btn pri nbmain" data-buy="${it.k}" data-m="usdt"${dis}>💵 ${it.usd.toFixed(2)} USDT · ${main}</button><button class="btn" style="width:100%;margin-top:6px" data-buy="${it.k}" data-m="gram"${dis}>💎 ${it.gram?it.gram+' ':''}GRAM</button><p class="hint" style="margin:6px 0 0;text-align:center">${T('ton_only_h')}</p></div>`}
 function noAdShopCard(it,soon,S){const d=it.nd||7,on=noAdOn(),w=S.items.find(x=>x.k==='noads7'),save=d>7&&w?Math.round((1-it.usd/(w.usd*d/7))*100):0;
  return `<div class="card shopc sqcard vipcard${save>0?' vipbest':''}"><div class="sqthumb vipthumb"><img class="sqbg" src="assets/offer/noads_${d}.webp?v=1" alt="" loading="lazy" decoding="async"><i class="sqshade"></i><i class="sqsheen"></i>
    ${save>0?`<span class="sqtag2 vipbtag">${T('shop_best')} · −${save}%</span>`:''}
    <div class="sqcap"><h4 class="sqh viph">📺 ${T('noad_t')}</h4><div class="vipdays">${T('vip_days',{d})}</div></div></div>
   <div class="ashrows"><div class="ashrow"><span class="ashk">${T('noad_what')}</span><span class="ashv">${T('noad_v')}</span></div>
    <div class="ashrow"><span class="ashk">${T('noad_zh')}</span><span class="ashv">${T('noad_zh_v')}</span></div></div>
-  <p class="hint shpd">${T('noad_same')} · 💵 ${T('noad_pd',{x:(it.usd/d).toFixed(2)})}</p>${on?`<p class="hint" style="color:var(--gold)">✅ ${T('noad_on',{d:dt(V.noAd)})} · ${T('noad_more')}</p>`:''}
+  <p class="hint shpd">${T('noad_same')} · 💵 ${T('noad_pd',{x:(it.usd/d).toFixed(2)})}</p>${on?`<p class="hint" style="color:var(--gold)">✅ ${T('noad_on',{d:dtm(V.noAd)})} · ${T('noad_more')}</p>`:''}
   ${tonPayBtns(it,soon,T(on?'noad_ext':'noad_buy'))}</div>`}
 function ashShopCard(it,soon,S){const b=it.bon||0,tot=it.ash+b,xb=it.xb||0,xd=it.xd||0,pr=!!it.prem,bs=XPB(),mine=bs.find(x=>x.p===xb),top=bs[0];
  const weak=xb&&top&&top.p>xb?`<p class="hint ashinfo">⚡ ${T('ash_xp_weak',{p:top.p,t:tLeft(top.end-Date.now())})}</p>`:'',ext=mine?`<p class="hint ashinfo on">⚡ ${T('ash_xp_on',{p:xb,t:tLeft(mine.end-Date.now()),d:xd})}</p>`:'';
@@ -1636,9 +1636,9 @@ function xpbOpen(){const bs=XPB();if(!bs.length)return;haptic('light');modal(`<d
 function renderShop(){
  const el=$('p-shop');if(!el)return;
  if(!shopData){el.innerHTML=`<div class="empty">${T('loading')}</div>`;
-  if(!shopBusy){shopBusy=true;api('shopInfo').then(r=>{shopData=r.out}).catch(e=>{toast(errT(e));return slp(5000)}).finally(()=>{shopBusy=false;dirty.shop=1;flush()})}return}
+  if(!shopBusy){shopBusy=true;api('shopInfo',{ton:1}).then(r=>{shopData=r.out}).catch(e=>{toast(errT(e));return slp(5000)}).finally(()=>{shopBusy=false;dirty.shop=1;flush()})}return}
  const S=shopData,soon=V.launch&&!V.isAdmin,w=tcUI&&tcUI.account;
- live('shop',()=>api('shopInfo').then(r=>r.out),o=>{if(same(o,shopData))return false;shopData=o;return true},3e4);
+ live('shop',()=>api('shopInfo',{ton:1}).then(r=>r.out),o=>{if(same(o,shopData))return false;shopData=o;return true},3e4);
  let h=`<div class="card"><h4>🛒 ${T('shop_t')}</h4><p class="hint">${T('shop_hint')}</p><div class="resg"><div><span>💰 ${T('shop_pool')}</span><b>$${S.pool.toFixed(2)}</b></div>${vipActive()?`<div><span>👑 VIP</span><b>${dt(G.vip)}</b></div>`:''}</div>
   ${soon?`<p class="hint" style="color:var(--gold)">${T('shop_soon_t')}</p>`:''}
   ${(G.rn||0)>0?`<div class="row"><button class="btn pri" id="shRn">${T('shop_rn',{n:G.rn})}</button></div>`:''}</div>`;
@@ -1689,7 +1689,7 @@ function renderShop(){
  if($('shRn'))$('shRn').onclick=renameAsk;
  el.querySelectorAll('[data-reop]').forEach(b=>b.onclick=()=>{const o=S.ops.find(x=>x.id===+b.dataset.reop);if(o&&o.address)netInvoice({id:o.id,net:o.net,address:o.address,amount:o.amount,coin:o.coin,usd:o.usd,until:o.until})});
  // поки є неоплачені/непідтверджені операції — оновлюємо список кожні 20 с (сервер сам перевіряє мережу)
- clearTimeout(opsT);if(S.ops&&S.ops.some(o=>o.st==='new'||o.st==='wait'))opsT=setTimeout(()=>{if(tab==='shop'&&!busy)api('shopInfo').then(r=>{shopData=r.out;dirty.shop=1;flush()}).catch(()=>{})},20000);
+ clearTimeout(opsT);if(S.ops&&S.ops.some(o=>o.st==='new'||o.st==='wait'))opsT=setTimeout(()=>{if(tab==='shop'&&!busy)api('shopInfo',{ton:1}).then(r=>{shopData=r.out;dirty.shop=1;flush()}).catch(()=>{})},20000);
 }
 // «Інші способи»: GRAM з гаманця TON або інша монета через @CryptoBot (08.11, рішення Влада)
 const CP_IC={USDT:'₮',BTC:'₿',ETH:'Ξ',TON:'💎',TRX:'🔺',LTC:'Ł',BNB:'🟡',USDC:'🔵'};
@@ -2476,7 +2476,7 @@ function passBuyBind(el){el.querySelectorAll('[data-pbuy]').forEach(b=>b.onclick
 // у вікні й на картці Місячної стежки (раніше — лише в Магазині → VIP). Баланс — той, що в шапці (view.usd); ціну й баланс перед оплатою бере свіжий shopInfo.
 const balNow=()=>wdUsd!=null?wdUsd:shopData&&shopData.bal!=null?+shopData.bal:0;
 function balBtn(k,usd,soon,attr){return !soon&&usd>0&&balNow()>=usd?`<button class="btn shbalb" ${attr||'data-pbal'}="${k}" style="width:100%;margin-top:6px">💰 ${T('shop_bal_btn',{x:usd.toFixed(2)})}</button>`:''}
-var balGoBusy=false;function balGo(k){if(balGoBusy)return;balGoBusy=true;api('shopInfo').then(r=>{shopData=r.out;wdChip(r.out.bal);shopBal(k)}).catch(e=>toast(errT(e))).finally(()=>{balGoBusy=false})}
+var balGoBusy=false;function balGo(k){if(balGoBusy)return;balGoBusy=true;api('shopInfo',{ton:1}).then(r=>{shopData=r.out;wdChip(r.out.bal);shopBal(k)}).catch(e=>toast(errT(e))).finally(()=>{balGoBusy=false})}
 function tLeft(ms){ms=Math.max(0,ms);const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?T('t_dh',{d,h}):h?T('t_hm',{h,m}):T('t_m',{m})}
 function rwTxt(x){const a=[];if(x.gold)a.push('💰'+fmt(x.gold));if(x.shards)a.push('🔩'+fmt(x.shards));if(x.matN)a.push('⛏️'+MATN[x.mat]+'×'+x.matN);if(x.ash)a.push('⚱️'+x.ash);if(x.ch)a.push(chestIc(x.ch[0])+'×'+x.ch[1]);if(x.gem)a.push('💠'+MATN[x.gem-1]);if(x.cat)a.push('💎'+x.cat);if(x.egg)a.push(eggIc(x.egg));return a.join(' ')}
 const qTxt=q=>T('q_'+q.k,{n:fmt(q.n)});
@@ -2562,9 +2562,10 @@ function mountAdTask(K){const c=$('adTaskCard');if(!c)return;
   adTaskEl=e;adTaskGone=0;$('adTaskBox').appendChild(e);const n=$('adtNone');if(n)n.hidden=true;
   setTimeout(()=>{const m=$('adtNone');if(m&&adTaskEl===e&&e.getBoundingClientRect().height<20&&!$('adTaskCard').hidden&&$('adTaskCard').offsetParent)m.hidden=false},8000)},true,()=>gone(6e5,null))}
 // 09.12 (Влад): «Без реклами» / VIP+ — кнопки реклами дають нагороду одразу, без відео (сервер adSkip: ті самі межі й перерви, намір adIntent; у Жнивах — як перегляд)
-const noAdOn=()=>!!(V&&V.noAd>Date.now());
-function adSkip(){act('adSkip',{},r=>{const o=r.out||{};adEggAt=0;haptic('light');toast('📺 '+(o.egg?T('noad_egg',{m:Math.round((o.cut||0)/60e3)}):o.exp?T('noad_exp',{m:Math.round((o.cut||0)/60e3)}):T('noad_ok',{a:o.ash||0,c:o.ch||0})));dirty.pet=1;dirty.tasks=1})}
-function watchAd(){if(noAdOn())return adSkip();const K=V.tasks;if(!K||!K.block)return toast(T('ad_soon'));
+const noAdOn=()=>!!(V&&V.noAd>Date.now()),dtm=s=>{const d=new Date(s);return dt(s)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function adSkip(){act('adSkip',{},r=>{const o=r.out||{};adEggAt=0;haptic('light');toast('📺 '+(o.egg?T('noad_egg',{m:Math.round((o.cut||0)/60e3)}):o.exp?T('noad_exp',{m:Math.round((o.cut||0)/60e3)}):T('noad_ok',{a:o.ash||0,c:o.ch||0})+(o.extra&&o.extra.epic?' + '+T('noad_ep'):'')));dirty.pet=1;dirty.tasks=1})}
+function watchAd(){if(noAdOn())return setTimeout(adSkip,0); // критик 09.12: з колбека act (adIntent → watchAd) act ще зайнятий
+const K=V.tasks;if(!K||!K.block)return toast(T('ad_soon'));
  adsgram(()=>{try{adCtl=adCtl||window.Adsgram.init({blockId:String(K.block)});adCtl.show().then(r=>{if(r&&r.done){const E=adEggOn()&&V&&V.tasks&&V.tasks[adEggK];if(E){E.n=(E.n||0)+1;E.next=Date.now()+(E.gap||7200e3);dirty.pet=1;flush()}adEggAt=0;toast(T('ad_wait'));setTimeout(()=>sync(true),3000);setTimeout(()=>sync(true),9000)} /* 13.11 (Влад): кнопка й таймер оновлюються одразу, а не після наступної синхронізації */else adEggDrop()}).catch(r=>{adEggDrop();const d=adDs(r);adRep('show',r&&r.state,d);toast(T('ad_none')+(d?' · AdsGram: '+d.slice(0,80):''))})}catch(e){adEggDrop();const d=adDs(e);adRep('init','',d);toast(T('ad_err')+(d?' · '+d.slice(0,80):''))}})}
 const SUB_N={news:'@GRIMTALENEWS',chat:'@GRIMTALECHAT',pay:'@GRIMTALEPAYOUTS',serr:'@cryptoserror',kler:'@klerNFT',tgp:'@TGGamesProfit',stark:'@starkin_money',b4d:'@B4DBOYTCRYPTO',cim:'@CryptoInvestmentsM'};
 function tgOpen(u){const w=window.Telegram&&Telegram.WebApp;if(/^https:\/\/t\.me\//.test(u)&&w&&w.openTelegramLink)w.openTelegramLink(u);else if(w&&w.openLink)w.openLink(u);else window.open(u,'_blank')}
@@ -2578,7 +2579,7 @@ function renderTasks(){
  const A=K.ads,keyTxt=A.tier?'🗝️'+T('tier',{n:A.tier}):chestIc(A.xG||2); // 19.11 (Влад): кожен 5-й — епічна (xG 3)
  let h=`<p class="hint">${T('tk_hint')}</p>`+cardsBox()+dqCard(); // 24.11 (Влад): квести дня — тут, не в «Пропуск»
  if(humF)h+=`<div class="card" style="border-color:#f2c14e"><h4>💬 ${T('hum_t')}</h4><p class="hint" style="margin:0 0 6px">${T('hum_h')}</p><button class="btn pri" id="qHum">✅ ${T('hum_btn')}</button></div>`;
- h+=`<div class="card"><h4>📺 ${T('ad_t')}</h4><p class="hint" style="margin:0 0 6px">${T('ad_hint',{c:(A.ash?'⚱️'+A.ash+' + ':'')+chestIc(A.chG||1)+'×'+A.ch,n:A.keyEvery,k:keyTxt})}</p><div class="bar"><i style="width:${A.n/A.max*100}%;background:#f2c14e"></i></div><div class="row" style="align-items:center;margin-top:6px"><span class="hint" style="flex:2;margin:0">${T('ad_cnt',{n:A.n,m:A.max})}</span><button class="btn pri" id="tkAd" ${A.n<A.max?'':'disabled'}>${noAdOn()?'⏩ '+T('noad_btn'):'▶️ '+T('ad_btn')}</button></div>${noAdOn()?`<p class="hint" style="margin:6px 0 0;color:var(--gold)">📺 ${T('noad_on',{d:dt(V.noAd)})}</p>`:`<p class="hint" style="margin:6px 0 0"><a href="#" id="tkNoAd">📺 ${T('noad_promo')} ›</a></p>`}</div>`;
+ h+=`<div class="card"><h4>📺 ${T('ad_t')}</h4><p class="hint" style="margin:0 0 6px">${T('ad_hint',{c:(A.ash?'⚱️'+A.ash+' + ':'')+chestIc(A.chG||1)+'×'+A.ch,n:A.keyEvery,k:keyTxt})}</p><div class="bar"><i style="width:${A.n/A.max*100}%;background:#f2c14e"></i></div><div class="row" style="align-items:center;margin-top:6px"><span class="hint" style="flex:2;margin:0">${T('ad_cnt',{n:A.n,m:A.max})}</span><button class="btn pri" id="tkAd" ${A.n<A.max?'':'disabled'}>${noAdOn()?'⏩ '+T('noad_btn'):'▶️ '+T('ad_btn')}</button></div>${noAdOn()?`<p class="hint" style="margin:6px 0 0;color:var(--gold)">📺 ${T('noad_on',{d:dtm(V.noAd)})}</p>`:('noAd' in V?`<p class="hint" style="margin:6px 0 0"><a href="#" id="tkNoAd" style="color:var(--gold);text-decoration:none">📺 ${T('noad_promo')} ›</a></p>`:'')}</div>`;
  const S=V.share;h+=`<div class="card"><h4>📣 ${T('share')}</h4><p class="hint" style="margin:0 0 6px">${T('share_hint',{g:fmt(S.gold),a:S.ash})}</p><button class="btn pri" id="qShare">${S.taken?'✅ '+T('share_again'):T('share_btn')}</button></div>`;
  const BI=V.bio||{};h+=`<div class="card"><h4>🔗 ${T('q_bio')} · ⚱️${BI.ash||10}</h4>`+(BI.taken?`<p class="hint">✅ ${T('tk_done_today')}</p>`:`<p class="hint" style="margin:0 0 6px">${T('bio_hint',{l:bioLink()})}</p><div class="row" style="gap:8px"><button class="btn" id="qBioCopy">📋 ${T('bio_copy')}</button><button class="btn pri" id="qBioChk">🔗 ${T('bio_check')}</button></div>`)+`</div>`;
  el.innerHTML=h;
@@ -2989,7 +2990,7 @@ function mpOpen(){const o=MP;if(!o)return;haptic('medium');const promo=o.until>D
   document.querySelectorAll('#mbox [data-mpbal]').forEach(b=>b.onclick=()=>{queue.shift();showModal();balGo('mpass')}); // 08.12: з балансу виводу
   document.querySelectorAll('#mbox [data-mpm]').forEach(b=>b.onclick=()=>{const m=b.dataset.mpm;queue.shift();showModal();
    if(m==='see'){passView='m';tab='quest';lastSub.quest='quest';document.querySelector(tabBtn('quest')).click();dirty.quest=1;return}
-   if(m==='other'){(shopData?Promise.resolve():api('shopInfo').then(r=>{shopData=r.out})).then(()=>shopOther('mpass')).catch(e=>toast(errT(e)));return} // 16.11 (Влад): інші способи оплати — як у пакета новачка
+   if(m==='other'){(shopData?Promise.resolve():api('shopInfo',{ton:1}).then(r=>{shopData=r.out})).then(()=>shopOther('mpass')).catch(e=>toast(errT(e)));return} // 16.11 (Влад): інші способи оплати — як у пакета новачка
    shopBuy('mpass',m)})},'mpass')}
 function mpAuto(n){setTimeout(()=>{if(!MP||MP.prem||!(MP.until>Date.now()))return;if(tutCur&&n<60){mpAuto(n+1);return}mpOpen()},n?5000:2500)} // під час навчання не заважаємо — чекаємо до 5 хв (як пакет новачка); новачку в цей захід — лише його пакет
 function mpTick(){const c=$('mpCd');if(c&&MP)c.textContent=sbHms(Math.max(0,MP.until-Date.now()));document.querySelectorAll('[data-mpcd]').forEach(e=>{e.textContent=MP?sbHms(Math.max(0,MP.until-Date.now())):''})}
@@ -3041,7 +3042,7 @@ function nbOpen(){if(!NB)return;haptic('medium');const o=NB,l=o.until-Date.now()
   <p class="nbonce">${T('nb_once')}</p></div>`,null,null,()=>{
   document.querySelectorAll('#mbox [data-nbm]').forEach(b=>b.onclick=async()=>{const m=b.dataset.nbm;
    if(m==='stars'){queue.shift();showModal();shopBuy('newb','stars');return}
-   if(!shopData){try{shopData=(await api('shopInfo')).out}catch(e){toast(errT(e));return}}
+   if(!shopData){try{shopData=(await api('shopInfo',{ton:1})).out}catch(e){toast(errT(e));return}}
    queue.shift();showModal();
    if(m==='other')shopOther('newb');
    else if(m==='gram'&&!(shopData.items.find(x=>x.k==='newb')||{}).gram)toast(T('nb_nogram'));
@@ -3054,7 +3055,7 @@ const EG_POP_TO=Date.UTC(2026,11,3,7,21);var egShown=0,egT=0;
 const egItem=()=>((shopData&&shopData.items)||[]).find(x=>x.k==='egg_leg')||null;
 const egOn=()=>{const it=egItem();return !!(it&&it.stock&&it.stock.left>0&&it.left!==0)}; // є в продажі й гравець ще не купив
 function egLoad(){clearTimeout(egT);if(document.hidden){egT=setTimeout(egLoad,6e4);return}
- api('shopInfo').then(r=>{shopData=r.out;dirty.shop=1}).catch(()=>{}).finally(()=>{egPaint();egAuto(0);egT=setTimeout(egLoad,egOn()?9e5:18e5)})}
+ api('shopInfo',{ton:1}).then(r=>{shopData=r.out;dirty.shop=1}).catch(()=>{}).finally(()=>{egPaint();egAuto(0);egT=setTimeout(egLoad,egOn()?9e5:18e5)})}
 function egPaint(){const b=$('egOf');if(!b)return;const on=egOn();b.style.display=on?'':'none';if(!on)return;
  const n=[$('nbOf'),$('mpOf')].filter(x=>x&&x.style.display!=='none').length;b.style.right=(6+60*n)+'px'; // ліворуч від пакета новачка й стежки
  const st=egItem().stock,c=$('egOfC');c.textContent=st.left+'/'+st.cap;c.classList.toggle('low',st.left<=10)}
