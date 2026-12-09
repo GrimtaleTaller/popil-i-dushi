@@ -19,7 +19,7 @@
     zp_srv: 'Зореліт сервера', zp_srv_h: 'Пил усіх гравців разом. Коли сервер добирає етап, нагороду отримує кожен, хто вніс від {n} пилу.',
     zp_st0: 'Двигун', zp_st1: 'Корпус', zp_st2: 'Зліт', zp_reach: 'готово', zp_go: 'ще {n}',
     zp_me: 'Твій зоряний пил', zp_th: 'Твої пороги', zp_dust: 'пилу',
-    zp_claim: '🎁 Забрати ({n})', zp_none: 'Поки нічого забрати', zp_got: '✨ Отримано', zp_done: '✓ забрано', zp_can: 'можна забрати', zp_lock: 'ще {n}', zp_min: 'потрібно {n} пилу',
+    zp_claim: '🎁 Забрати ({n})', zp_none: 'Поки нічого забрати', zp_got: '✨ Отримано', zp_done: '✓ забрано', zp_can: 'можна забрати', zp_up: '+ забери різницю', zp_lock: 'ще {n}', zp_min: 'потрібно {n} пилу',
     zp_frame: 'Рамка «Зоряний мандрівник»', zp_pilots: '🚀 Пілотів Space Dream на сервері: {n}',
     zp_how: 'Як отримати пил', zp_how1: 'Зоряний пил — це твої очки Жнив цього тижня: підземелля, щоденні підземелля, арена, квести дня, Болото, скрині, внески в казну, знахідки вихованця. Правила й денна межа ті самі.',
     zp_how2: 'Етапи зорельота відкриває весь сервер разом, а пороги — лише твій пил. Забрати нагороди можна до кінця наступного тижня.',
@@ -42,7 +42,7 @@
     zp_srv: 'Звездолёт сервера', zp_srv_h: 'Пыль всех игроков вместе. Когда сервер добирает этап, награду получает каждый, кто внёс от {n} пыли.',
     zp_st0: 'Двигатель', zp_st1: 'Корпус', zp_st2: 'Взлёт', zp_reach: 'готово', zp_go: 'ещё {n}',
     zp_me: 'Твоя звёздная пыль', zp_th: 'Твои пороги', zp_dust: 'пыли',
-    zp_claim: '🎁 Забрать ({n})', zp_none: 'Пока нечего забрать', zp_got: '✨ Получено', zp_done: '✓ забрано', zp_can: 'можно забрать', zp_lock: 'ещё {n}', zp_min: 'нужно {n} пыли',
+    zp_claim: '🎁 Забрать ({n})', zp_none: 'Пока нечего забрать', zp_got: '✨ Получено', zp_done: '✓ забрано', zp_can: 'можно забрать', zp_up: '+ забери разницу', zp_lock: 'ещё {n}', zp_min: 'нужно {n} пыли',
     zp_frame: 'Рамка «Звёздный странник»', zp_pilots: '🚀 Пилотов Space Dream на сервере: {n}',
     zp_how: 'Как получить пыль', zp_how1: 'Звёздная пыль — это твои очки Жатвы этой недели: подземелья, ежедневные подземелья, арена, квесты дня, Болото, сундуки, взносы в казну, находки питомца. Правила и дневной лимит те же.',
     zp_how2: 'Этапы звездолёта открывает весь сервер вместе, а пороги — только твоя пыль. Забрать награды можно до конца следующей недели.',
@@ -65,7 +65,7 @@
     zp_srv: 'Server starship', zp_srv_h: 'Star dust of all players together. When the server reaches a stage, everyone who gave at least {n} dust gets the reward.',
     zp_st0: 'Engine', zp_st1: 'Hull', zp_st2: 'Liftoff', zp_reach: 'done', zp_go: '{n} to go',
     zp_me: 'Your star dust', zp_th: 'Your milestones', zp_dust: 'dust',
-    zp_claim: '🎁 Claim ({n})', zp_none: 'Nothing to claim yet', zp_got: '✨ Received', zp_done: '✓ claimed', zp_can: 'ready to claim', zp_lock: '{n} to go', zp_min: 'need {n} dust',
+    zp_claim: '🎁 Claim ({n})', zp_none: 'Nothing to claim yet', zp_got: '✨ Received', zp_done: '✓ claimed', zp_can: 'ready to claim', zp_up: '+ claim the extra', zp_lock: '{n} to go', zp_min: 'need {n} dust',
     zp_frame: '“Star Wanderer” frame', zp_pilots: '🚀 Space Dream pilots on the server: {n}',
     zp_how: 'How to get star dust', zp_how1: 'Star dust is your Harvest points of this week: dungeons, daily dungeons, arena, daily quests, the Swamp, chests, treasury gifts, pet finds. Same rules and daily limit.',
     zp_how2: 'The whole server unlocks starship stages together; milestones count only your own dust. Rewards can be claimed until the end of next week.',
@@ -129,7 +129,7 @@
   const nf = (n) => { const L = H ? H.lang() : 'uk'; try { return Math.floor(n).toLocaleString(L === 'en' ? 'en-US' : L === 'ru' ? 'ru-RU' : 'uk-UA'); } catch (e) { return String(Math.floor(n)); } };
   const zi = (src, c) => `<img class="zi${c ? ' ' + c : ''}" src="${src}" alt="">`;
   const rw = (r) => [r.ash ? `<span class="zc">${zi('assets/res/ash.webp?v=1')}${r.ash}</span>` : '', r.ch ? `<span class="zc">${zi(`assets/res/chest${r.ch[0]}.webp?v=1`)}×${r.ch[1]}</span>` : '',
-    r.egg ? `<span class="zc">${zi(`assets/eggs/egg_${r.egg === 'r' ? 'r' : 'c'}.webp?v=1`, 'eg')}</span>` : '', r.frame ? `<span class="zc">${zi(`assets/frm/${r.frame}.webp?v=1`, 'fr')}</span>` : ''].filter(Boolean).join('');
+    r.egg ? `<span class="zc">${zi(`assets/eggs/egg_${r.egg === 'r' ? 'r' : 'c'}.webp?v=1`, 'eg')}${(r.eggN || 1) > 1 ? '×' + r.eggN : ''}</span>` : '', r.frame ? `<span class="zc">${zi(`assets/frm/${r.frame}.webp?v=1`, 'fr')}</span>` : ''].filter(Boolean).join('');
   let got = null;
 
   // рамка й журнал — у таблицях game.js (лише коли гравець бачить івент або вже має рамку)
@@ -196,8 +196,8 @@
     if (got && got.length) h += `<div class="zpgot"><b>${T('zp_got')}</b><div>${got.map((x) => `<span>${rw(x.r)}</span>`).join('')}</div></div>`;
     h += `<div class="card zpc"><h4>🚀 ${T('zp_srv')}</h4><div class="zpbar"><i style="width:${pct.toFixed(1)}%"></i>${g.map((v, i) => `<u class="${z.st & (1 << i) ? 'on' : ''}" style="left:${(v / top * 100).toFixed(1)}%"></u>`).join('')}</div>
 <div class="zpnum"><span><b>${z.total == null ? '…' : nf(tot)}</b> ${T('zp_dust')}</span><span>${nf(top)}</span></div>`;
-    g.forEach((v, i) => { const ok = !!(z.st & (1 << i)), gt = !!(z.got.st & (1 << i)), can = ok && !gt && z.pts >= z.minPts;
-      h += `<div class="zpr${gt ? ' got' : can ? ' ok' : ''}"><div class="n">${gt ? '✓' : i + 1}</div><div class="b"><b>${T('zp_st' + i)}</b><small>${nf(v)} ${T('zp_dust')} · ${ok ? T('zp_reach') : T('zp_go', { n: nf(Math.max(0, v - tot)) })}</small></div><div><div class="rw">${rw(z.stR[i])}</div><div class="s">${gt ? T('zp_done') : can ? T('zp_can') : ok ? T('zp_min', { n: z.minPts }) : ''}</div></div></div>`; });
+    g.forEach((v, i) => { const ok = !!(z.st & (1 << i)), gt = !!(z.got.st & (1 << i)), can = ok && !gt && z.pts >= z.minPts, up = gt && z.got.s5 != null && !(z.got.s5 & (1 << i)); // 09.12: нагороди ×5 — доплата тим, хто забрав раніше
+      h += `<div class="zpr${up ? ' ok' : gt ? ' got' : can ? ' ok' : ''}"><div class="n">${gt && !up ? '✓' : i + 1}</div><div class="b"><b>${T('zp_st' + i)}</b><small>${nf(v)} ${T('zp_dust')} · ${ok ? T('zp_reach') : T('zp_go', { n: nf(Math.max(0, v - tot)) })}</small></div><div><div class="rw">${rw(z.stR[i])}</div><div class="s">${up ? T('zp_up') : gt ? T('zp_done') : can ? T('zp_can') : ok ? T('zp_min', { n: z.minPts }) : ''}</div></div></div>`; });
     h += `<p class="hint" style="margin:6px 0 0">${T('zp_srv_h', { n: z.minPts })}</p>${z.pilots ? `<p class="hint" style="margin:4px 0 0">${T('zp_pilots', { n: z.pilots })}</p>` : ''}</div>`;
     h += `<div class="card zpc"><h4>${T('zp_me')}</h4><div class="zpme">${RIC('zp')}<b>${nf(z.pts)}</b><span>${T('zp_dust')}</span></div>`;
     z.th.forEach((v, i) => { const gt = !!(z.got.th & (1 << i)), can = !gt && z.pts >= v;
