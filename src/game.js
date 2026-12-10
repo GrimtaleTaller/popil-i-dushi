@@ -1602,7 +1602,8 @@ function shopPayBtns(it,soon,S,main){const dis=soon?' disabled':'';
    <div class="nbpay"><button class="btn" data-buy="${it.k}" data-m="stars"${dis}>⭐ ${it.stars}</button><button class="btn" data-buy="${it.k}" data-m="gram"${dis}>💎 ${it.gram?it.gram+' ':''}GRAM</button><button class="btn" data-other="${it.k}"${dis}>🪙 ${T('nb_other')}</button></div>
    ${!soon&&(S.bal||0)>=it.usd?`<button class="btn shbalb" data-bal="${it.k}" style="width:100%">💰 ${T('shop_bal_btn',{x:it.usd.toFixed(2)})}</button>`:''}</div>`}
 // 09.12 (Влад): «Без реклами» на тиждень ($2.5) і місяць ($8) — лише USDT і GRAM; гроші не в пул (сервер 0123). Без 1 дня і без VIP+
-function tonPayBtns(it,soon,main){const dis=soon?' disabled':'';return `<div class="nbbuy sqbuy"><button class="btn pri nbmain" data-buy="${it.k}" data-m="usdt"${dis}>💵 ${it.usd.toFixed(2)} USDT · ${main}</button><button class="btn" style="width:100%;margin-top:6px" data-buy="${it.k}" data-m="gram"${dis}>💎 ${it.gram?it.gram+' ':''}GRAM</button><p class="hint" style="margin:6px 0 0;text-align:center">${T('ton_only_h')}</p></div>`}
+function tonPayBtns(it,soon,main,S){const dis=soon?' disabled':''; // 10.12 (Влад): і з балансу виводу
+return `<div class="nbbuy sqbuy"><button class="btn pri nbmain" data-buy="${it.k}" data-m="usdt"${dis}>💵 ${it.usd.toFixed(2)} USDT · ${main}</button><button class="btn" style="width:100%;margin-top:6px" data-buy="${it.k}" data-m="gram"${dis}>💎 ${it.gram?it.gram+' ':''}GRAM</button>${!soon&&S&&(S.bal||0)>=it.usd?`<button class="btn shbalb" data-bal="${it.k}" style="width:100%;margin-top:6px">💰 ${T('shop_bal_btn',{x:it.usd.toFixed(2)})}</button>`:''}<p class="hint" style="margin:6px 0 0;text-align:center">${T('ton_only_h')}</p></div>`}
 function noAdShopCard(it,soon,S){const d=it.nd||7,on=noAdOn(),w=S.items.find(x=>x.k==='noads7'),save=d>7&&w?Math.round((1-it.usd/(w.usd*d/7))*100):0;
  return `<div class="card shopc sqcard vipcard${save>0?' vipbest':''}"><div class="sqthumb vipthumb"><img class="sqbg" src="assets/offer/noads_${d}.webp?v=1" alt="" loading="lazy" decoding="async"><i class="sqshade"></i><i class="sqsheen"></i>
    ${save>0?`<span class="sqtag2 vipbtag">${T('shop_best')} · −${save}%</span>`:''}
@@ -1610,7 +1611,7 @@ function noAdShopCard(it,soon,S){const d=it.nd||7,on=noAdOn(),w=S.items.find(x=>
   <div class="ashrows"><div class="ashrow"><span class="ashk">${T('noad_what')}</span><span class="ashv">${T('noad_v')}</span></div>
    <div class="ashrow"><span class="ashk">${T('noad_zh')}</span><span class="ashv">${T('noad_zh_v')}</span></div></div>
   <p class="hint shpd">${T('noad_same')} · 💵 ${T('noad_pd',{x:(it.usd/d).toFixed(2)})}</p>${on?`<p class="hint" style="color:var(--gold)">✅ ${T('noad_on',{d:dtm(V.noAd)})} · ${T('noad_more')}</p>`:''}
-  ${tonPayBtns(it,soon,T(on?'noad_ext':'noad_buy'))}</div>`}
+  ${tonPayBtns(it,soon,T(on?'noad_ext':'noad_buy'),S)}</div>`}
 function ashShopCard(it,soon,S){const b=it.bon||0,tot=it.ash+b,xb=it.xb||0,xd=it.xd||0,pr=!!it.prem,bs=XPB(),mine=bs.find(x=>x.p===xb),top=bs[0];
  const weak=xb&&top&&top.p>xb?`<p class="hint ashinfo">⚡ ${T('ash_xp_weak',{p:top.p,t:tLeft(top.end-Date.now())})}</p>`:'',ext=mine?`<p class="hint ashinfo on">⚡ ${T('ash_xp_on',{p:xb,t:tLeft(mine.end-Date.now()),d:xd})}</p>`:'';
  return `<div class="card shopc sqcard ashcard${pr?' ashprem':''}"><div class="sqthumb ashthumb"><img class="sqbg" src="assets/offer/ash_${it.ash}.webp?v=1" alt="" loading="lazy" decoding="async"><i class="sqshade"></i><i class="sqsheen"></i>
