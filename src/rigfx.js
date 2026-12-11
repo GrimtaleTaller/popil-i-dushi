@@ -26,12 +26,14 @@
     regions: [['armF', [[218, 148], [244, 126], [284, 156], [342, 202], [342, 262], [300, 262], [256, 214], [246, 198], [228, 188]]],
       ['head', [[160, 15], [220, 15], [226, 90], [158, 92]]],
       // ступні — тверді: стоять рівно на землі, поки гомілка нахиляється
+      // задня нога — одним твердим шматком на стегні: інакше край плаща (широка кістка) тягнув її за собою, і нога кривилась, коли плащ гойдається
+      ['thighL', [[108, 199], [153, 200], [156, 222], [131, 250], [117, 280], [105, 307], [79, 307], [79, 262], [97, 241], [103, 214]]],
       ['footL', [[48, 313], [104, 309], [110, 345], [42, 345]]], ['footR', [[210, 313], [252, 307], [284, 316], [284, 340], [206, 340]]]],
     // хода: ноги [стегно, гомілка, фаза], нахил, «хвіст» на пружині (плащ), напрям обличчя, розмах ноги, ступня (частки картинки)
     // хода: ноги ставляться на землю й переставляються кроками (ступня стоїть, поки тіло йде, потім крок дугою), коліна гнуться самі (IK)
     // steps.legs: t — стегно, s — гомілка (дві кістки → коліно) або лише t (одна кістка — лапа), a — де ступня в спокої, g — пара (ходять по черзі)
     loco: { lean: 'spine', trail: 'cloak', face: 1, feet: [.5, .96],
-      steps: { legs: [{ t: 'thighR', s: 'shinR', f: 'footR', a: [231, 305], p: 0, n: .3 }, { t: 'thighL', s: 'shinL', f: 'footL', a: [90, 306], p: .5, n: .2 }],
+      steps: { legs: [{ t: 'thighR', s: 'shinR', f: 'footR', a: [231, 305], p: 0, n: .3 }, { t: 'thighL', s: 'shinL', f: 'footL', a: [90, 306], p: .5, stiff: 1, sr: .55 }],
         stride: [46, 70], lift: [11, 19], bob: 3, crouch: 4 } },
     clips: {
       idle: { d: 1900, loop: 1, tr: { spine: [[0, 0], [.5, -1.2], [1, 0]], head: [[0, 0], [.5, 1], [1, 0]], cloak: [[0, 0], [.5, 2.5], [1, 0]], armU: [[0, 0], [.5, -2], [1, 0]], armF: [[0, 0], [.5, -2.5], [1, 0]], armL: [[0, 0], [.5, 2], [1, 0]],
@@ -275,15 +277,16 @@
         this.ft = S.legs.map(l => { const tb = B[bi(l.t)], sb = l.s && B[bi(l.s)], L1 = Math.hypot(tb[4] - tb[2], tb[5] - tb[3]), L2 = sb ? Math.hypot(sb[4] - sb[2], sb[5] - sb[3]) : 0;
           const dy = Math.max(1, l.a[1] - tb[3]), rr = sb ? Math.sqrt(Math.max(0, Math.pow((L1 + L2) * .985, 2) - dy * dy)) : L1 * .45; // як далеко від стегна ступня ще дістає землю
           const fb = l.f ? B[bi(l.f)] : null;
+          if (l.stiff) return { l, hx: tb[2], lo: l.a[0] - 20, hi: l.a[0] + 30, hm: l.a[0], wx: bx + l.a[0], lift: 0, q: -1, pq: -1, fd: fb ? Math.sign(fb[4] - fb[2]) || 1 : 0 };
           return { l, hx: tb[2], lo: tb[2] - rr, hi: tb[2] + rr, hm: l.a[0] + (tb[2] - l.a[0]) * (l.n == null ? .6 : l.n), wx: bx + l.a[0], lift: 0, q: -1, pq: -1,
             fd: fb ? Math.sign(fb[4] - fb[2]) || 1 : 0 } }) }
       const sp = Math.abs(v), moving = sp > 20 || !!(this.mv && now >= this.mv.at);
       this.mw += ((moving ? 1 : 0) - this.mw) * Math.min(1, dt * (moving ? 9 : 5));
-      const m = this.mw, rf = Math.max(0, Math.min(1, (sp - 120) / 580)), duty = .62 - .3 * rf, st = S.stride[0] + (S.stride[1] - S.stride[0]) * rf;
-      this.ph += (bx - this.px) / (st / duty); this.px = bx;
+      const m = this.mw, rf = Math.max(0, Math.min(1, (sp - 120) / 580)), duty = .62 - .3 * rf, st0 = S.stride[0] + (S.stride[1] - S.stride[0]) * rf;
+      this.ph += (bx - this.px) / (st0 / duty); this.px = bx;
       const lift = S.lift[0] + (S.lift[1] - S.lift[0]) * rf; let up = 0;
       const sm = u => u * u * (3 - 2 * u);
-      for (const f of this.ft) { const l = f.l, p = ((this.ph + l.p) % 1 + 1) % 1;
+      for (const f of this.ft) { const l = f.l, p = ((this.ph + l.p) % 1 + 1) % 1, st = st0 * (l.sr || 1);
         let rel, ly = 0, q = -1;
         if (p < duty) rel = st * (.5 - p / duty);
         else { q = (p - duty) / (1 - duty); rel = st * (sm(q) - .5); ly = Math.sin(Math.PI * Math.pow(q, .8)) }
@@ -314,6 +317,11 @@
       for (const f of this.ft) { const l = f.l, ti = bi(l.t); if (ti < 0) continue; const tb = B[ti], Mp = M[tb[1]], ph = Math.atan2(Mp[1], Mp[0]) * D, c1 = add[ti][0];
         const T = [f.wx - this.fb, l.a[1] - (f.lift || 0) + (this.jy || 0)], H = ap(Mp, tb[2], tb[3]);
         if (!l.s) { add[ti][0] = ang(T[0] - H[0], T[1] - H[1]) - ang(tb[4] - tb[2], tb[5] - tb[3]) - ph + c1 * wj; continue }
+        // «жорстка» нога (задня нога героя: на картинці вона розставлена й майже пряма) — не гнеться в коліні, а ходить маятником від стегна,
+        // ступня піднімається тим, що нога трохи коротшає; так коліно не виламується назад і нога не розмазується
+        if (l.stiff) { const x0 = l.a[0] - tb[2], y0 = Math.max(20, l.a[1] - tb[3]), Ld = Math.hypot(T[0] - H[0], T[1] - H[1]);
+          const sy = Math.max(.8, Math.min(1.04, Math.sqrt(Math.max(1, Ld * Ld - x0 * x0)) / y0)); // довжина ноги рівно до ступні: не провалюється під землю і не висить
+          add[ti][0] = ang(T[0] - H[0], T[1] - H[1]) - ang(x0, y0 * sy) - ph + c1 * wj; add[ti][4] *= sy; continue }
         const si = bi(l.s); if (si < 0) continue; const sb = B[si], c2 = add[si][0];
         const hx = tb[2], hy = tb[3], kx = sb[2], ky = sb[3], ax = sb[4], ay = sb[5], L1 = Math.hypot(kx - hx, ky - hy), L2 = Math.hypot(ax - kx, ay - ky);
         const side = l.kd || Math.sign((kx - hx) * (ay - hy) - (ky - hy) * (ax - hx)) || 1; // kd: коліно завжди в бік руху (а не «жаб'ячі» коліна врізнобіч)
