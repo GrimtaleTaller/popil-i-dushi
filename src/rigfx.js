@@ -20,15 +20,19 @@
   const HERO = {
     bones: [['root', -1, 170, 332, 170, 332, 1, 0], ['hips', 0, 176, 205, 184, 125, 26, 1], ['spine', 1, 184, 125, 188, 84, 26, 1], ['head', 2, 188, 84, 188, 30, 22, 2],
       ['cloak', 2, 120, 105, 40, 235, 34, 0], ['armL', 2, 108, 122, 112, 188, 18, 1], ['armU', 2, 212, 112, 231, 157, 14, 3], ['armF', 6, 231, 157, 240, 182, 14, 4],
-      ['thighL', 1, 152, 212, 118, 255, 18, 1], ['shinL', 8, 118, 255, 88, 322, 18, 1], ['thighR', 1, 200, 214, 234, 246, 18, 2], ['shinR', 10, 234, 246, 250, 318, 18, 2]],
+      ['thighL', 1, 145, 208, 116, 250, 16, 1], ['shinL', 8, 116, 250, 90, 306, 15, 1], ['thighR', 1, 208, 206, 238, 240, 16, 2], ['shinR', 10, 238, 240, 231, 305, 15, 2],
+      ['footL', 9, 90, 306, 64, 328, 10, 1], ['footR', 11, 231, 305, 266, 322, 10, 2]],
     // рука з мечем — окремо від тулуба: усе в цій області (передпліччя, кисть, меч) крутиться з ліктем
     regions: [['armF', [[218, 148], [244, 126], [284, 156], [342, 202], [342, 262], [300, 262], [256, 214], [246, 198], [228, 188]]],
-      ['head', [[160, 15], [220, 15], [226, 90], [158, 92]]]],
+      ['head', [[160, 15], [220, 15], [226, 90], [158, 92]]],
+      // ступні — тверді: стоять рівно на землі, поки гомілка нахиляється
+      ['footL', [[48, 313], [104, 309], [110, 345], [42, 345]]], ['footR', [[210, 313], [252, 307], [284, 316], [284, 340], [206, 340]]]],
     // хода: ноги [стегно, гомілка, фаза], нахил, «хвіст» на пружині (плащ), напрям обличчя, розмах ноги, ступня (частки картинки)
     // хода: ноги ставляться на землю й переставляються кроками (ступня стоїть, поки тіло йде, потім крок дугою), коліна гнуться самі (IK)
     // steps.legs: t — стегно, s — гомілка (дві кістки → коліно) або лише t (одна кістка — лапа), a — де ступня в спокої, g — пара (ходять по черзі)
     loco: { lean: 'spine', trail: 'cloak', face: 1, feet: [.5, .96],
-      steps: { legs: [{ t: 'thighR', s: 'shinR', a: [250, 318], g: 0 }, { t: 'thighL', s: 'shinL', a: [88, 322], g: 1 }], lift: 30, thr: 24, reach: 95, bob: 6 } },
+      steps: { legs: [{ t: 'thighR', s: 'shinR', f: 'footR', a: [231, 305], p: 0, n: .3 }, { t: 'thighL', s: 'shinL', f: 'footL', a: [90, 306], p: .5, n: .2 }],
+        stride: [46, 70], lift: [11, 19], bob: 3, crouch: 4 } },
     clips: {
       idle: { d: 1900, loop: 1, tr: { spine: [[0, 0], [.5, -1.2], [1, 0]], head: [[0, 0], [.5, 1], [1, 0]], cloak: [[0, 0], [.5, 2.5], [1, 0]], armU: [[0, 0], [.5, -2], [1, 0]], armF: [[0, 0], [.5, -2.5], [1, 0]], armL: [[0, 0], [.5, 2], [1, 0]],
         root: [[0, 0, 0, 0, 1, 1], [.5, 0, 0, 0, 1, 1.012], [1, 0, 0, 0, 1, 1]] } },
@@ -41,7 +45,6 @@
         armF: [[0, 0], [.1, 6], [.26, -56], [.36, -76], [.42, -16], [.5, -14], [.6, 10], [.74, 5], [1, 0]],
         spine: [[0, 0], [.08, -2], [.36, -5], [.42, 7], [.5, 7], [.6, 2], [1, 0]], head: [[0, 0], [.36, 3], [.42, -4], [.5, -4], [.62, 0], [1, 0]],
         armL: [[0, 0], [.36, 8], [.42, -10], [.5, -10], [.62, 0], [1, 0]], hips: [[0, 0], [.42, 3], [.5, 3], [.62, 0], [1, 0]],
-        thighR: [[0, 0], [.36, 0], [.42, -9], [.5, -9], [.6, 0], [1, 0]], shinR: [[0, 0], [.36, 0], [.42, 7], [.5, 7], [.6, 0], [1, 0]],
         root: [[0, 0, 0, 0, 1, 1], [.04, 0, 0, 2, 1.02, .97], [.12, 0, 0, 0, 1, 1], [.4, 0, 0, 0, 1, 1], [.42, 0, 0, 1, 1.03, .97], [.5, 0, 0, 1, 1.03, .97], [.58, 0, 0, 0, 1, 1], [1, 0, 0, 0, 1, 1]] } },
       // удар на місці (старий, без розбігу) — запас
       swing: { d: 540, hit: .42, tr: {
@@ -60,10 +63,12 @@
   };
   const WOLF = {
     bones: [['root', -1, 170, 332, 170, 332, 1, 0], ['hips', 0, 220, 190, 150, 185, 30, 1], ['chest', 1, 140, 185, 80, 185, 30, 1], ['head', 2, 80, 180, 15, 205, 24, 3],
-      ['tail', 1, 262, 205, 332, 222, 20, 0], ['legFL', 2, 92, 222, 28, 316, 16, 2], ['legFR', 2, 128, 230, 108, 318, 16, 1], ['legBL', 1, 222, 235, 165, 306, 16, 2], ['legBR', 1, 250, 225, 272, 316, 16, 1]],
+      ['tail', 1, 262, 205, 332, 222, 20, 0], ['legFL', 2, 92, 222, 56, 266, 10, 2], ['legFR', 2, 128, 230, 114, 272, 10, 1], ['legBL', 1, 222, 235, 198, 274, 10, 2], ['legBR', 1, 250, 225, 266, 269, 10, 1],
+      ['pawFL', 5, 56, 266, 28, 316, 9, 2], ['pawFR', 6, 114, 272, 108, 318, 9, 1], ['pawBL', 7, 198, 274, 165, 306, 9, 2], ['pawBR', 8, 266, 269, 272, 316, 9, 1]],
     regions: [['head', [[8, 115], [70, 110], [100, 160], [92, 230], [10, 235]]]],
     loco: { lean: 'chest', trail: 'tail', face: -1, feet: [.5, .95],
-      steps: { legs: [{ t: 'legFL', a: [28, 316], g: 0 }, { t: 'legBR', a: [272, 316], g: 0 }, { t: 'legFR', a: [108, 318], g: 1 }, { t: 'legBL', a: [165, 306], g: 1 }], lift: 24, thr: 22, reach: 75, bob: 5 } }, // рись: діагональні пари
+      steps: { legs: [{ t: 'legFL', s: 'pawFL', a: [28, 316], p: 0, n: 0 }, { t: 'legBR', s: 'pawBR', a: [272, 316], p: .06, n: 0 }, { t: 'legFR', s: 'pawFR', a: [108, 318], p: .5, n: 0 }, { t: 'legBL', s: 'pawBL', a: [165, 306], p: .56, n: 0 }],
+        stride: [34, 60], lift: [7, 12], bob: 3, crouch: 3 } }, // рись: діагональні пари
     clips: {
       idle: { d: 1500, loop: 1, tr: { chest: [[0, 0], [.5, 1.2], [1, 0]], head: [[0, 0], [.5, -2], [1, 0]], tail: [[0, 0], [.25, -6], [.75, 6], [1, 0]], root: [[0, 0, 0, 0, 1, 1], [.5, 0, 0, 0, 1, 1.015], [1, 0, 0, 0, 1, 1]] } },
       // укус: присів → біг до героя (хода) → стрибок з укусом (0,45) → назад (хода)
@@ -84,13 +89,15 @@
         tail: [[0, 0], [.5, 8], [1, 0]], root: [[0, 0, 0, 0], [.25, 0, 0, -3], [.5, 0, 0, 0], [.75, 0, 0, -3], [1, 0, 0, 0]] } } }
   };
   // будь-який інший ворог: кістки з рамки силуету (обличчям уліво) — нахил, присідання, удар корпусом, ноги
-  function autoRig(b) {
-    const [x0, y0, x1, y1] = b, w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2;
+  // ft — де силует торкається землі (дві найширші опори знизу): там і ноги. Немає двох опор (привид, кажан, слиз) — ніг не вигадуємо, лише гойдання.
+  function autoRig(b, ft) {
+    const [x0, y0, x1, y1] = b, w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2, two = ft && ft.length === 2;
+    const leg = x => [x + (cx - x) * .25, y1 - .3 * h, x, y1];
     return {
-      bones: [['root', -1, cx, y1, cx, y1, 1, 0], ['body', 0, cx, y1 - .2 * h, cx, y0 + .5 * h, .32 * w, 1], ['top', 1, cx - .04 * w, y0 + .5 * h, x0 + .28 * w, y0 + .18 * h, .3 * w, 2],
-        ['legF', 0, cx - .2 * w, y1 - .28 * h, cx - .26 * w, y1, .12 * w, 1], ['legB', 0, cx + .2 * w, y1 - .28 * h, cx + .26 * w, y1, .12 * w, 1]],
+      bones: [['root', -1, cx, y1, cx, y1, 1, 0], ['body', 0, cx, y1 - .2 * h, cx, y0 + .5 * h, .32 * w, 1], ['top', 1, cx - .04 * w, y0 + .5 * h, x0 + .28 * w, y0 + .18 * h, .3 * w, 2]]
+        .concat(two ? [['legF', 0, ...leg(ft[0]), .08 * w, 1], ['legB', 0, ...leg(ft[1]), .08 * w, 1]] : []),
       regions: [], loco: { lean: 'body', trail: null, face: -1, feet: [(x0 + x1) / 680, y1 / 340],
-        steps: { legs: [{ t: 'legF', a: [cx - .26 * w, y1], g: 0 }, { t: 'legB', a: [cx + .26 * w, y1], g: 1 }], lift: .08 * h, thr: .07 * w, reach: .22 * w, bob: .02 * h } },
+        steps: { legs: two ? [{ t: 'legF', a: [ft[0], y1], p: 0, n: 0 }, { t: 'legB', a: [ft[1], y1], p: .5, n: 0 }] : [], stride: [.12 * w, .2 * w], lift: [.035 * h, .06 * h], bob: (two ? .012 : .02) * h, crouch: .015 * h } },
       clips: {
         idle: { d: 1700, loop: 1, tr: { body: [[0, 0], [.5, 1.2], [1, 0]], top: [[0, 0], [.5, -1.6], [1, 0]], root: [[0, 0, 0, 0, 1, 1], [.5, 0, 0, 0, 1, 1.016], [1, 0, 0, 0, 1, 1]] } },
         // біг до героя (хода) → замах назад → удар корпусом (0,45) → назад (хода)
@@ -180,7 +187,11 @@
       // альфа картинки — щоб сітка покривала лише бійця
       const c2 = document.createElement('canvas'); c2.width = N; c2.height = H; const x2 = c2.getContext('2d'); x2.drawImage(img, 0, 0); const al = x2.getImageData(0, 0, N, H).data;
       let bx0 = N, by0 = H, bx1 = 0, by1 = 0; for (let y = 0; y < H; y += 2) for (let x = 0; x < N; x += 2) if (al[(y * N + x) * 4 + 3] > 20) { if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y }
-      const sc = N / 340, cfg = this.cfg = RIG[this.key] || autoRig([bx0 / sc, by0 / sc, bx1 / sc, by1 / sc]);
+      const sc = N / 340, cfg = this.cfg = RIG[this.key] || autoRig([bx0 / sc, by0 / sc, bx1 / sc, by1 / sc], (() => { // опори: стовпчики, що торкаються нижніх 5% силуету
+        const band = Math.max(2, Math.round((by1 - by0) * .05)), col = []; for (let x = bx0; x <= bx1; x++) { let on = 0; for (let y = by1; y > by1 - band && !on; y--) if (al[(y * N + x) * 4 + 3] > 60) on = 1; col.push(on) }
+        const cl = []; let st = -1, gap = 0; for (let i = 0; i <= col.length; i++) { if (col[i]) { if (st < 0) st = i; gap = 0 } else if (st >= 0 && ++gap > 3 * sc) { cl.push([st, i - gap]); st = -1; gap = 0 } }
+        const bw = bx1 - bx0, big = cl.filter(c => c[1] - c[0] >= bw * .03).sort((a, b) => (b[1] - b[0]) - (a[1] - a[0])).slice(0, 2).map(c => (bx0 + (c[0] + c[1]) / 2) / sc).sort((a, b) => a - b);
+        return big.length === 2 && big[1] - big[0] >= bw / sc * .12 ? big : null })());
       const G = Math.max(8, Math.round(12 * N / 340)), nx = Math.ceil(N / G), ny = Math.ceil(H / G), used = new Uint8Array(nx * ny);
       for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { let any = 0; for (let y = j * G; y < Math.min(H, (j + 1) * G) && !any; y += 3) for (let x = i * G; x < Math.min(N, (i + 1) * G); x += 3) if (al[(y * N + x) * 4 + 3] > 8) { any = 1; break } used[j * nx + i] = any }
       const keep = new Uint8Array(nx * ny); // + сусідні клітинки, щоб краї не різались при русі
@@ -254,51 +265,73 @@
         this.ta = this.ta || 0; this.tv = this.tv || 0; this.tv += (90 * (tg - this.ta) - 11 * this.tv) * dt; this.ta += this.tv * dt; if (tk >= 0) add[tk][0] += this.ta }
       this.sj = Math.max(0, -add[0][2]); // для тіні: наскільки відірвався від землі
     }
-    // кроки: кожна ступня стоїть на землі (у координатах «дому», пікселі картинки), поки тіло не відійде від неї на thr;
-    // тоді пара ступень переставляється дугою туди, де тіло буде за крок. Пари ходять по черзі; дуже швидко — можуть обидві (біг).
+    // хода за фазою: цикл кроку крутиться від пройденої відстані (не від часу), тож опорна ступня стоїть на землі нерухомо.
+    // Ступня: опора (duty частини циклу) — їде назад відносно тіла рівно на стільки, на скільки тіло йде вперед; мах — дугою вперед.
+    // Повільно — крок (довша опора, низький мах), швидко — біг (коротка опора, довгий крок, тіло нижче, є політ).
+    // Рушаючи й зупиняючись, ноги по черзі переходять між бойовою стійкою (як на картинці) і ходою — це читається як перший і останній крок.
     gait(now, dt, xCss, vCss, add, bi) {
-      const S = this.cfg.loco.steps; if (!S) return; const k = (this.img.offsetHeight || 100) / 340, bx = xCss / k, v = vCss / k;
-      const mx = S.max || S.reach * .65; // далі від свого місця під тілом ступня не відстає: інакше нога витягується вбік
-      if (!this.ft) { const B = this.cfg.bones; this.ft = S.legs.map(l => { // межі ступні: не далі ніж ~0,6 довжини ноги від стегна і не далі mx від місця в спокої
-        const tb = B[bi(l.t)] || [0, 0, l.a[0], 0, l.a[0], 0], sb = l.s && B[bi(l.s)], len = sb ? Math.hypot(tb[4] - tb[2], tb[5] - tb[3]) + Math.hypot(sb[4] - sb[2], sb[5] - sb[3]) : Math.hypot(tb[4] - tb[2], tb[5] - tb[3]);
-        const R = len * .6, lo = Math.min(l.a[0], Math.max(l.a[0] - mx, tb[2] - R)), hi = Math.max(l.a[0], Math.min(l.a[0] + mx, tb[2] + R));
-        return { l, wx: bx + l.a[0], sw: null, lo, hi } }) }
-      const ft = this.ft, sw = g => ft.some(f => f.l.g === g && f.sw), late = g => ft.every(f => f.l.g !== g || !f.sw || (now - f.sw.t0) / f.sw.d > .55);
-      const moving = Math.abs(v) > 25 || !!(this.mv && now >= this.mv.at);
-      const dur = Math.max(.08, Math.min(.18, .18 - Math.abs(v) / 10000)) * 1000;
-      for (const g of [0, 1]) { if (sw(g)) continue; const mine = ft.filter(f => f.l.g === g); if (!mine.length) continue;
-        const err = Math.max(...mine.map(f => Math.abs(f.wx - (bx + f.l.a[0])))), other = 1 - g;
-        const go = moving ? err > S.thr && (!sw(other) || late(other) || err > mx * .9) : err > 2 && (!sw(other) || late(other));
-        if (!go) continue;
-        const ahead = v * dur / 1000, lead = Math.max(-mx * .8, Math.min(mx * .8, ahead * .9)); // ступня стає туди, де тіло буде після кроку, і трохи попереду
-        for (const f of mine) f.sw = moving ? { t0: now, d: dur, x0: f.wx, x1: bx + ahead + Math.max(f.lo, Math.min(f.hi, f.l.a[0] + lead)) } : { t0: now, d: 140, x0: f.wx, home: 1 } }
-      let up = 0;
-      for (const f of ft) { const h = bx + f.l.a[0];
-        if (f.sw) { const p = Math.min(1, (now - f.sw.t0) / f.sw.d), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, x1 = f.sw.home ? h : f.sw.x1;
-          f.wx = f.sw.x0 + (x1 - f.sw.x0) * e; f.lift = S.lift * Math.sin(Math.PI * p) * Math.min(1, Math.abs(x1 - f.sw.x0) / (S.thr * 1.5)); up = Math.max(up, Math.sin(Math.PI * p));
-          if (p >= 1) { f.sw = null; f.lift = 0 } } else f.lift = 0;
-        const pad = f.sw ? mx * .2 : 0; f.wx = Math.max(bx + f.lo - pad, Math.min(bx + f.hi + pad, f.wx)) } // відстала ступня ковзає за тілом
-      add[0][2] -= S.bob * up * Math.min(1, Math.abs(v) / 300 + .3); // тіло трохи піднімається, коли нога в повітрі
+      const S = this.cfg.loco.steps; if (!S) return; const k = (this.img.offsetHeight || 100) / 340, bx = xCss / k, v = vCss / k, B = this.cfg.bones;
+      if (!this.ft) { this.ph = 0; this.mw = 0; this.px = bx;
+        this.ft = S.legs.map(l => { const tb = B[bi(l.t)], sb = l.s && B[bi(l.s)], L1 = Math.hypot(tb[4] - tb[2], tb[5] - tb[3]), L2 = sb ? Math.hypot(sb[4] - sb[2], sb[5] - sb[3]) : 0;
+          const dy = Math.max(1, l.a[1] - tb[3]), rr = sb ? Math.sqrt(Math.max(0, Math.pow((L1 + L2) * .985, 2) - dy * dy)) : L1 * .45; // як далеко від стегна ступня ще дістає землю
+          const fb = l.f ? B[bi(l.f)] : null;
+          return { l, hx: tb[2], lo: tb[2] - rr, hi: tb[2] + rr, hm: l.a[0] + (tb[2] - l.a[0]) * (l.n == null ? .6 : l.n), wx: bx + l.a[0], lift: 0, q: -1, pq: -1,
+            fd: fb ? Math.sign(fb[4] - fb[2]) || 1 : 0 } }) }
+      const sp = Math.abs(v), moving = sp > 20 || !!(this.mv && now >= this.mv.at);
+      this.mw += ((moving ? 1 : 0) - this.mw) * Math.min(1, dt * (moving ? 9 : 5));
+      const m = this.mw, rf = Math.max(0, Math.min(1, (sp - 120) / 580)), duty = .62 - .3 * rf, st = S.stride[0] + (S.stride[1] - S.stride[0]) * rf;
+      this.ph += (bx - this.px) / (st / duty); this.px = bx;
+      const lift = S.lift[0] + (S.lift[1] - S.lift[0]) * rf; let up = 0;
+      const sm = u => u * u * (3 - 2 * u);
+      for (const f of this.ft) { const l = f.l, p = ((this.ph + l.p) % 1 + 1) % 1;
+        let rel, ly = 0, q = -1;
+        if (p < duty) rel = st * (.5 - p / duty);
+        else { q = (p - duty) / (1 - duty); rel = st * (sm(q) - .5); ly = Math.sin(Math.PI * Math.pow(q, .8)) }
+        const c0 = f.lo + st / 2 <= f.hi - st / 2 ? Math.max(f.lo + st / 2, Math.min(f.hi - st / 2, f.hm)) : (f.lo + f.hi) / 2; // середина кроку — там, де нога дістає обидва кінці
+        const cx = Math.max(f.lo, Math.min(f.hi, c0 + rel));
+        // друга пара ніг рушає й зупиняється на пів кроку пізніше
+        const o = l.p >= .25 && l.p < .75 ? .45 : 0, w = Math.max(0, Math.min(1, (m - o) / .55)), we = sm(w);
+        f.wx = bx + l.a[0] + (cx - l.a[0]) * we;
+        const hop = Math.sin(Math.PI * w) * Math.min(1, Math.abs(cx - l.a[0]) / 18) * S.lift[0] * .7; // перший / останній крок — теж дугою
+        f.lift = lift * ly * we + (w > 0 && w < 1 ? hop : 0);
+        f.q = we > .5 ? q : -1; f.w = we;
+        if (q >= 0) up = Math.max(up, Math.sin(Math.PI * q) * we);
+        if (f.pq > .8 && q < 0 && rf > .3 && we > .8) this.puff(f, bx); // ступня стала на землю на бігу — пилок
+        f.pq = q }
+      this.jy = Math.min(0, add[0][2]); // стрибок з кліпу — ступні летять разом з тілом
+      if (!this.ft.length) up = Math.abs(Math.sin(Math.PI * 2 * this.ph)) * m; // без ніг — тіло гойдається в такт ході
+      add[0][2] += (S.crouch || 0) * rf * m - S.bob * up * (.5 + .5 * rf);
       this.fb = bx;
     }
-    // IK: стегно й гомілка повертаються так, щоб ступня стала в ціль (коліно гнеться в той самий бік, що й на картинці); лапа з однієї кістки — просто дивиться на ціль
+    puff(f, bx) { const a = document.getElementById('arena'), im = this.img; if (!a || !im.offsetWidth) return; const r = im.getBoundingClientRect(), ar = a.getBoundingClientRect(), s = r.width / 340;
+      const d = document.createElement('div'); d.className = 'rg-dust'; d.style.left = (r.left - ar.left + (f.wx - bx) * s) + 'px'; d.style.top = (r.top - ar.top + f.l.a[1] * s + 4) + 'px';
+      d.style.setProperty('--dx', (this.lv > 0 ? -7 : 7) + 'px'); d.style.transform = 'scale(.7)'; a.appendChild(d); setTimeout(() => d.remove(), 650) }
+    // IK: стегно й гомілка повертаються так, щоб щиколотка стала в ціль (коліно гнеться в той самий бік, що й на картинці); лапа з однієї кістки — просто дивиться на ціль.
+    // Рухи ніг з кліпу (стрибок Вовка) додаються лише в повітрі, на землі ноги ставить хода.
     ik(M, add) {
       const S = this.cfg.loco && this.cfg.loco.steps; if (!S || !this.ft) return false; const B = this.cfg.bones, bi = n => B.findIndex(b => b[0] === n), D = 180 / Math.PI;
-      const ap = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]], ang = (x, y) => Math.atan2(y, x) * D;
-      for (const f of this.ft) { const l = f.l, ti = bi(l.t); if (ti < 0) continue; const tb = B[ti], Mp = M[tb[1]], ph = Math.atan2(Mp[1], Mp[0]) * D;
-        const T = [f.wx - this.fb, l.a[1] - (f.lift || 0)], H = ap(Mp, tb[2], tb[3]);
-        if (!l.s) { add[ti][0] = ang(T[0] - H[0], T[1] - H[1]) - ang(tb[4] - tb[2], tb[5] - tb[3]) - ph; continue }
-        const si = bi(l.s); if (si < 0) continue; const sb = B[si];
+      const ap = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]], ang = (x, y) => Math.atan2(y, x) * D, wj = Math.max(0, Math.min(1, -(this.jy || 0) / 4));
+      for (const f of this.ft) { const l = f.l, ti = bi(l.t); if (ti < 0) continue; const tb = B[ti], Mp = M[tb[1]], ph = Math.atan2(Mp[1], Mp[0]) * D, c1 = add[ti][0];
+        const T = [f.wx - this.fb, l.a[1] - (f.lift || 0) + (this.jy || 0)], H = ap(Mp, tb[2], tb[3]);
+        if (!l.s) { add[ti][0] = ang(T[0] - H[0], T[1] - H[1]) - ang(tb[4] - tb[2], tb[5] - tb[3]) - ph + c1 * wj; continue }
+        const si = bi(l.s); if (si < 0) continue; const sb = B[si], c2 = add[si][0];
         const hx = tb[2], hy = tb[3], kx = sb[2], ky = sb[3], ax = sb[4], ay = sb[5], L1 = Math.hypot(kx - hx, ky - hy), L2 = Math.hypot(ax - kx, ay - ky);
-        const side = Math.sign((kx - hx) * (ay - hy) - (ky - hy) * (ax - hx)) || 1;
+        const side = l.kd || Math.sign((kx - hx) * (ay - hy) - (ky - hy) * (ax - hx)) || 1; // kd: коліно завжди в бік руху (а не «жаб'ячі» коліна врізнобіч)
         let dx = T[0] - H[0], dy = T[1] - H[1], d = Math.hypot(dx, dy); const dc = Math.max(Math.abs(L1 - L2) + 1, Math.min(L1 + L2 - .5, d));
         const b = Math.atan2(dy, dx), a = Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + dc * dc - L2 * L2) / (2 * L1 * dc))));
         let K = null; for (const sg of [1, -1]) { const c = [H[0] + L1 * Math.cos(b + sg * a), H[1] + L1 * Math.sin(b + sg * a)]; if (Math.sign((c[0] - H[0]) * dy - (c[1] - H[1]) * dx) === side) { K = c; break } }
         if (!K) K = [H[0] + L1 * Math.cos(b + a), H[1] + L1 * Math.sin(b + a)];
-        const t1 = ang(K[0] - H[0], K[1] - H[1]) - ang(kx - hx, ky - hy) - ph, t2 = ang(T[0] - K[0], T[1] - K[1]) - ang(ax - kx, ay - ky) - ph - t1;
-        add[ti][0] = t1; add[si][0] = t2 }
+        const Tr = [H[0] + dc * Math.cos(b), H[1] + dc * Math.sin(b)]; // недосяжну ціль — по прямій, на скільки дістає нога
+        const t1 = ang(K[0] - H[0], K[1] - H[1]) - ang(kx - hx, ky - hy) - ph, t2 = ang(Tr[0] - K[0], Tr[1] - K[1]) - ang(ax - kx, ay - ky) - ph - t1;
+        add[ti][0] = t1 + c1 * wj; add[si][0] = t2 + c2 * wj }
       return true;
     }
+    // ступні стоять рівно (як на картинці), у маху носок трохи опускається
+    feet(M, add) { if (!this.ft) return false; const B = this.cfg.bones, D = 180 / Math.PI; let any = false;
+      for (const f of this.ft) { if (!f.l.f) continue; const fi = B.findIndex(b => b[0] === f.l.f); if (fi < 0) continue; const si = B[fi][1];
+        const pitch = f.q >= 0 ? f.fd * 14 * Math.sin(Math.PI * f.q) * (f.w || 0) : 0;
+        add[fi][0] += pitch - Math.atan2(M[si][1], M[si][0]) * D; any = true }
+      return any }
     dust() { // пилок з-під ніг на старті й зупинці
       const a = document.getElementById('arena'), im = this.img; if (!a || !im.offsetWidth) return; const r = im.getBoundingClientRect(), ar = a.getBoundingClientRect(), F = this.cfg.loco.feet;
       const fx = r.left - ar.left + r.width * F[0], fy = r.top - ar.top + r.height * F[1];
@@ -312,7 +345,7 @@
       this.acts = this.acts.filter(a => { const u = (now - a.t) / a.c.d; if (u >= 1) return false; apply(a.c, Math.max(0, u)); return true });
       this.loco(now, add); this.tvx = this.lx || 0;
       const build = () => { const M = []; for (let k = 0; k < nb; k++) { const b = B[k], a = add[k], L = local(b[2], b[3], a[0], a[1], a[2], a[3], a[4]); M.push(b[1] < 0 ? L : mul(M[b[1]], L)) } return M };
-      let M = build(); if (this.ik(M, add)) M = build(); // ноги стають туди, де стоять ступні
+      let M = build(); if (this.ik(M, add)) { M = build(); if (this.feet(M, add)) M = build() } // ноги стають туди, де стоять ступні
       return M;
     }
     draw(now) {
