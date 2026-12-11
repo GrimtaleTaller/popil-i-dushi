@@ -60,8 +60,19 @@
     regions: [['head', [[8, 115], [70, 110], [100, 160], [92, 230], [10, 235]]]],
     clips: {
       idle: { d: 1500, loop: 1, tr: { chest: [[0, 0], [.5, 1.2], [1, 0]], head: [[0, 0], [.5, -2], [1, 0]], tail: [[0, 0], [.25, -6], [.75, 6], [1, 0]], root: [[0, 0, 0, 0, 1, 1], [.5, 0, 0, 0, 1, 1.015], [1, 0, 0, 0, 1, 1]] } },
-      // укус: присів → стрибок уперед з витягнутою головою → назад
-      attack: { d: 560, hit: .45, tr: {
+      // укус (Влад 11.12, 20:48 «А» — вороги так само): присів → біг до героя (лапи навхрест, хвіст) → стрибок з укусом (0,45 ≈ 500 мс) → два відскоки назад
+      attack: { d: 1100, hit: .45, tr: {
+        _trav: [[0, 0, 1], [.08, 0, 1], [.4, 1, 1], [.58, 1, 1], [.76, 1, .5], [.92, 1, 0], [1, 1, 0]],
+        root: [[0, 0, 0, 0, 1, 1], [.08, 0, 6, 4, 1.03, .95], [.14, -4, 0, -8], [.2, -3, 0, -2], [.26, -4, 0, -8], [.32, -3, 0, -2], [.4, 0, 4, 3, 1.04, .95],
+          [.45, -6, -6, -4, 1.06, .97], [.52, -3, -3, 0], [.58, 0, 0, 0], [.66, 2, 0, -10], [.76, 0, 0, 0, 1.02, .97], [.84, 2, 0, -7], [.92, 0, 0, 0], [1, 0, 0, 0, 1, 1]],
+        chest: [[0, 0], [.08, 5], [.14, -4], [.2, 3], [.26, -4], [.32, 3], [.4, 6], [.45, -8], [.58, -3], [1, 0]],
+        head: [[0, 0], [.08, 8], [.38, 10], [.45, -18], [.55, -8], [.7, 0], [1, 0]], hips: [[0, 0], [.4, -3], [.45, 4], [.6, 0], [1, 0]],
+        legFL: [[0, 0], [.14, 18], [.2, -14], [.26, 18], [.32, -14], [.4, -6], [.45, 20], [.58, 8], [.66, -8], [.76, 6], [.84, -8], [.92, 0], [1, 0]],
+        legFR: [[0, 0], [.14, -14], [.2, 18], [.26, -14], [.32, 18], [.4, -4], [.45, 16], [.58, 6], [.66, 6], [.76, -6], [.84, 6], [.92, 0], [1, 0]],
+        legBL: [[0, 0], [.14, -14], [.2, 14], [.26, -14], [.32, 14], [.4, 8], [.45, -14], [.58, -4], [.66, 6], [.76, -4], [.84, 6], [.92, 0], [1, 0]],
+        legBR: [[0, 0], [.14, 14], [.2, -14], [.26, 14], [.32, -14], [.4, 6], [.45, -12], [.58, -4], [.66, -6], [.76, 4], [.84, -6], [.92, 0], [1, 0]],
+        tail: [[0, 0], [.14, -10], [.26, 10], [.38, -14], [.45, 16], [.6, -6], [.8, 6], [1, 0]] } },
+      bite: { d: 560, hit: .45, tr: {
         chest: [[0, 0], [.3, 6], [.45, -7], [.65, -4], [1, 0]], head: [[0, 0], [.3, 12], [.45, -16], [.6, -10], [1, 0]], hips: [[0, 0], [.3, -3], [.45, 4], [1, 0]],
         legFL: [[0, 0], [.3, -6], [.45, 18], [.65, 10], [1, 0]], legFR: [[0, 0], [.3, -4], [.45, 14], [1, 0]], legBL: [[0, 0], [.3, 6], [.45, -12], [1, 0]], legBR: [[0, 0], [.3, 4], [.45, -10], [1, 0]],
         tail: [[0, 0], [.3, -10], [.45, 14], [.7, -6], [1, 0]],
@@ -80,7 +91,15 @@
       regions: [],
       clips: {
         idle: { d: 1700, loop: 1, tr: { body: [[0, 0], [.5, 1.2], [1, 0]], top: [[0, 0], [.5, -1.6], [1, 0]], root: [[0, 0, 0, 0, 1, 1], [.5, 0, 0, 0, 1, 1.016], [1, 0, 0, 0, 1, 1]] } },
-        attack: { d: 560, hit: .45, tr: { body: [[0, 0], [.3, 7], [.45, -11], [.65, -7], [1, 0]], top: [[0, 0], [.3, 8], [.45, -14], [.65, -8], [1, 0]],
+        // біг до героя (ноги по черзі, нахил уперед) → замах назад → удар корпусом (0,45 ≈ 500 мс) → два відскоки назад
+        attack: { d: 1100, hit: .45, tr: {
+          _trav: [[0, 0, 1], [.08, 0, 1], [.38, 1, 1], [.58, 1, 1], [.76, 1, .5], [.92, 1, 0], [1, 1, 0]],
+          root: [[0, 0, 0, 0, 1, 1], [.08, 3, 0, 2, 1.02, .97], [.14, -6, 0, -5], [.2, -7, 0, 0], [.26, -7, 0, -5], [.32, -6, 0, 0], [.38, -3, 0, -2], [.45, -6, -4, 2, 1.04, .96],
+            [.52, -4, -2, 1], [.58, 0, 0, 0], [.66, 4, 0, -12], [.76, 2, 0, 0, 1.02, .97], [.84, 3, 0, -8], [.92, 0, 0, 0], [1, 0, 0, 0, 1, 1]],
+          body: [[0, 0], [.08, 5], [.38, 8], [.45, -12], [.55, -7], [.7, 2], [1, 0]], top: [[0, 0], [.08, 4], [.38, 10], [.45, -16], [.55, -8], [1, 0]],
+          legF: [[0, 0], [.14, 14], [.2, -12], [.26, 14], [.32, -12], [.38, 6], [.45, 12], [.58, 6], [.66, -6], [.76, 4], [.84, -6], [.92, 0], [1, 0]],
+          legB: [[0, 0], [.14, -12], [.2, 14], [.26, -12], [.32, 14], [.38, -4], [.45, -8], [.58, -4], [.66, 6], [.76, -4], [.84, 6], [.92, 0], [1, 0]] } },
+        lunge: { d: 560, hit: .45, tr: { body: [[0, 0], [.3, 7], [.45, -11], [.65, -7], [1, 0]], top: [[0, 0], [.3, 8], [.45, -14], [.65, -8], [1, 0]],
           legF: [[0, 0], [.3, -5], [.45, 12], [.65, 8], [1, 0]], legB: [[0, 0], [.3, 4], [.45, -8], [1, 0]],
           root: [[0, 0, 0, 0, 1, 1], [.3, 0, 7, 2, 1.03, .96], [.45, 0, -18, 0, 1.05, .97], [.65, 0, -13, 0, 1, 1], [1, 0, 0, 0, 1, 1]] } },
         hurt: { d: 300, tr: { body: [[0, 0], [.3, 7], [1, 0]], top: [[0, 0], [.3, 6], [1, 0]], root: [[0, 0, 0, 0], [.3, 0, 8, 0], [1, 0, 0, 0]] } },
@@ -203,17 +222,22 @@
       this.cv.style.left = (im.offsetLeft - this.mx) + 'px'; this.cv.style.top = (im.offsetTop - this.my) + 'px';
       return true;
     }
-    play(name) { const c = this.cfg.clips[name]; if (!c) return 0; const cur = this.tvx || 0; let dist = 0;
-      if (c.tr._trav) { // до кого бігти: правий бік героя (кінчик меча) — до лівої чверті ворога; відлік від «дому» (без поточного зсуву)
-        const ms = document.getElementById('ms'), mi = ms && ms.querySelector('img'), a = this.img.getBoundingClientRect(), b = mi && mi.getBoundingClientRect();
-        if (b && b.width && a.width) dist = Math.max(0, (b.left + .25 * b.width) - (a.left - cur + .9 * a.width)) }
-      this.acts = this.acts.filter(a => a.n !== name); this.acts.push({ n: name, c, t: performance.now(), from: cur, dist }); kick(); return c.d * (c.hit || 0) }
+    // суперник: для героя (#hs) — ворог (#ms), для ворога — герой
+    opp() { const o = document.getElementById(this.host.id === 'hs' ? 'ms' : 'hs'); return o && o.querySelector('img') ? o : null }
+    play(name) { const c = this.cfg.clips[name]; if (!c) return 0; const cur = this.tvx || 0; let base = null;
+      if (c.tr._trav) { // до кого бігти: передній край бійця — у передню чверть суперника; рахуємо від «домівок» обох, живий зсув суперника — у pose()
+        const o = this.opp(), oi = o && o.querySelector('img'), a = this.img.getBoundingClientRect(), b = oi && oi.getBoundingClientRect(), ot = (o && o._rig && o._rig.tvx) || 0;
+        if (b && b.width && a.width) base = this.host.id === 'hs' ? (b.left - ot + .25 * b.width) - (a.left - cur + .9 * a.width) : (b.left - ot + .75 * b.width) - (a.left - cur + .1 * a.width) }
+      this.acts = this.acts.filter(a => a.n !== name); this.acts.push({ n: name, c, t: performance.now(), from: cur, base }); kick(); return c.d * (c.hit || 0) }
     pose(now) {
       const B = this.cfg.bones, nb = B.length, add = B.map(() => [0, 0, 0, 1, 1]);
       const apply = (c, u) => { for (const bn in c.tr) { const k = B.findIndex(b => b[0] === bn); if (k < 0) continue; const s = sample(c.tr[bn], u), a = add[k]; a[0] += s[0]; a[1] += s[1]; a[2] += s[2]; a[3] *= s[3]; a[4] *= s[4] } };
       const id = this.cfg.clips.idle; apply(id, ((now - this.t0) % id.d) / id.d);
       let tv = 0; this.acts = this.acts.filter(a => { const u = (now - a.t) / a.c.d; if (u >= 1) return false; const uu = Math.max(0, u); apply(a.c, uu);
-        if (a.c.tr._trav) { const q = sample(a.c.tr._trav, uu); tv = (a.from + (a.dist - a.from) * q[0]) * q[1] } return true });
+        if (a.c.tr._trav) { const q = sample(a.c.tr._trav, uu), o = this.opp(), ot = (o && o._rig && o._rig.tvx) || 0, hero = this.host.id === 'hs';
+          // ціль рухається разом із суперником (якщо він теж біжить чи відскакує — зустрічаються, а не б'ють порожнє місце)
+          let d = a.base === null ? 0 : a.base + ot; d = hero ? Math.max(0, d) : Math.min(0, d);
+          tv = (a.from + (d - a.from) * q[0]) * q[1] } return true });
       this.tvx = tv;
       const M = []; for (let k = 0; k < nb; k++) { const b = B[k], a = add[k], L = local(b[2], b[3], a[0], a[1], a[2], a[3], a[4]); M.push(b[1] < 0 ? L : mul(M[b[1]], L)) }
       return M;
@@ -222,7 +246,7 @@
       const im = this.img; if (im.getAttribute('src') !== this.src && im.complete && im.naturalWidth) { try { this.build() } catch (e) { } } // скін змінився
       if (!this.place()) return;
       const M = this.pose(now), tv = this.tvx;
-      if (tv !== this.tvs) { this.tvs = tv; this.host.style.transform = tv ? `translateX(${tv.toFixed(1)}px)` : ''; this.host.style.zIndex = tv > 1 ? '4' : '' }
+      if (tv !== this.tvs) { this.tvs = tv; this.host.style.transform = tv ? `translateX(${tv.toFixed(1)}px)` : ''; this.host.style.zIndex = Math.abs(tv) > 1 ? '4' : '' }
       const P = this.P, W = this.W, BI = this.BI, pos = this.pos, k = this.k, mx = this.mx, my = this.my, d = this.dpr;
       for (let v = 0; v < this.nv; v++) { const x = P[2 * v], y = P[2 * v + 1]; let X = 0, Y = 0;
         for (let j = 0; j < 3; j++) { const w = W[v * 3 + j]; if (!w) continue; const m = M[BI[v * 3 + j]]; X += w * (m[0] * x + m[2] * y + m[4]); Y += w * (m[1] * x + m[3] * y + m[5]) }
@@ -235,7 +259,7 @@
       gl.uniform2f(gl.getUniformLocation(this.pg, 'r'), cv.width, cv.height); gl.bindTexture(gl.TEXTURE_2D, this.tx);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.bi); gl.drawElements(gl.TRIANGLES, this.idx.length, gl.UNSIGNED_SHORT, 0);
     }
-    kill() { live.delete(this); try { this.cv.remove() } catch (e) { } if (this.img) this.img.style.visibility = ''; this.host.style.transform = ''; this.host.style.zIndex = ''; this.host._rig = null }
+    kill() { live.delete(this); try { this.cv.remove() } catch (e) { } if (this.img) this.img.style.visibility = ''; if (!this.host._rig || this.host._rig === this) { this.host.style.transform = ''; this.host.style.zIndex = ''; this.host._rig = null } } // новий ворог у тому ж #ms — його не чіпати
   }
   function attach(host, key) {
     if (!host || !lv()) return null; const img = host.querySelector('img'); if (!img || host._rigBad === img) return null; // не вийшло (немає WebGL) — більше не пробуємо
