@@ -180,7 +180,7 @@ function spawn(){
  B.m.max=B.m.hp;B.mt=0.6;B.ht=0;showMob();
 }
 function showMob(){
- const ms=$('ms');ms.className='sprite'+(B.m.boss?' big':'');ms.innerHTML=`<img alt="" src="${IMG(B.m.sp)}">`;void ms.offsetWidth;ms.classList.add('appear');if(window.RIGFX&&RIGFX.lv()){RIGFX.attach(ms,B.m.sp);setTimeout(()=>RIGFX.act(ms,'walk'),40)}setTimeout(()=>ms.classList.remove('appear'),360);
+ const ms=$('ms');ms.className='sprite'+(B.m.boss?' big':'');ms.innerHTML=`<img alt="" src="${IMG(B.m.sp)}">`;void ms.offsetWidth;ms.classList.add('appear');if(window.RIGFX&&RIGFX.lv()){RIGFX.attach(ms,B.m.sp);RIGFX.enter(ms)}setTimeout(()=>ms.classList.remove('appear'),360);
  $('mn').textContent=(B.m.boss?'👑 ':'')+B.m.n;
 }
 function paintArena(){
@@ -253,7 +253,7 @@ let bsAt=0;function bossSoon(){if(G.stage!==G.maxStage||G.kills>=WAVES||G.kills+
 function killFx(){
  // нагороду дає сервер; тут лише показ
  if(V.canFarm){pend.gold+=B.m.gold;pend.xp+=B.m.xp*(1+((XPB()[0]||{}).p||0)/100);pend.kills++;bossSoon()}
- B.hp=Math.min(H.hp,B.hp+H.hp*0.15);B.m=null;deathFx();B.resp=0.45;B.mpre=0;B.mt=Math.min(B.mt,.6);renderBoss();if(window.RIGFX)setTimeout(()=>RIGFX.act($('hs'),'walk'),300);
+ B.hp=Math.min(H.hp,B.hp+H.hp*0.15);B.m=null;deathFx();B.resp=0.45;B.mpre=0;B.mt=Math.min(B.mt,.6);renderBoss();if(window.RIGFX)RIGFX.home($('hs'),420);
 }
 
 // ---------- бос: відтворення бою, порахованого сервером ----------
