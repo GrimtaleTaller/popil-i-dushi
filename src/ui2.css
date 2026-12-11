@@ -1382,3 +1382,13 @@ details.clogd[open]>summary{margin-bottom:8px}
 .clogd .lgday::first-letter{text-transform:uppercase}
 .clogd .lghint{margin:0 0 4px}
 .clogd .lgmore{width:100%;margin:10px 0 2px}
+/* 11.12 (Влад): пакети для вихованців — акція тижня (як картки пакетів Попелу) */
+.pkcard .sqcap{width:50%}
+.pkname{font-family:'GT Display',Georgia,serif;font-size:21px;max-width:100%;line-height:1.1;color:#ffe3a3;text-shadow:0 2px 10px #000,0 0 14px #ff9a3a99}
+.pktag{background:linear-gradient(180deg,#5a2a2a,#331515)!important;border-color:#ff9a7a88!important;color:#ffe0d6!important}
+.pkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr));gap:6px;margin:2px 0 6px}
+.pkgrid span{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 4px;border-radius:10px;background:linear-gradient(180deg,#2a1d0e99,#160f08cc);border:1px solid #e2b04a55}
+.pkgrid .hic{width:30px;height:30px}.pkgrid b{font-size:16px;font-weight:900;color:#ffe08a}.pkgrid small{font-size:11px;color:#cbb994;text-align:center;line-height:1.15}
+.pkhint{margin:0 2px 8px!important}
+.pkof-ic{background-image:url(../assets/offer/pet_ic.webp?v=1)!important;border-color:#8fe08a!important;box-shadow:0 0 12px #6fd46acc,0 2px 6px #000a!important}
+.pkof .nbof-p{background:linear-gradient(135deg,#3f8a3a,#1d4f1a)}.pkof .nbof-c{border-color:#8fe08a99;text-shadow:0 0 6px #6fd46a;white-space:nowrap}

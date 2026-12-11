@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=3'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=4'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -1595,7 +1595,7 @@ function shopPaid(){haptic('heavy');sync();setTimeout(shopReload,800)}
 let ssub='deal';
 const n3=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u202f'); // 1 500 — точна сума пакета без «K»
 const ASH_BON={ash100:1,ash250:1,ash500:1,ash1000:1,ash2000:1,ash5000:1}; // пакети з бонусом +50% на першу покупку за добу (сервер — SHOP.bon); 06.12 (Влад): на кожному, крім преміум ash20000
-const SHOP_CAT={noads7:'conv',noads30:'conv',egg_leg:'vip',skin_sailor:'skin',skin_candle:'skin',skin_abyss:'skin',skin_lamplighter:'skin',newb:'deal',inc12:'conv',inc24:'conv',ash100:'ash',ash250:'ash',ash500:'ash',ash750:'ash',ash1000:'ash',ash2000:'ash',ash5000:'ash',ash20000:'ash',ash30:'vip',hunt30:'vip',pets30:'vip',starter:'deal',vip1:'vip',vip3:'vip',vip6:'vip',pass:'vip',bag:'conv',bag50:'conv',bag75:'conv',bag100:'conv',rename:'conv',test:'conv'},VIP_D={vip1:30,vip3:90,vip6:180};
+const SHOP_CAT={noads7:'conv',noads30:'conv',egg_leg:'vip',skin_sailor:'skin',skin_candle:'skin',skin_abyss:'skin',skin_lamplighter:'skin',newb:'deal',inc12:'conv',inc24:'conv',ash100:'ash',ash250:'ash',ash500:'ash',ash750:'ash',ash1000:'ash',ash2000:'ash',ash5000:'ash',ash20000:'ash',ash30:'vip',hunt30:'vip',pets30:'vip',starter:'deal',vip1:'vip',vip3:'vip',vip6:'vip',pass:'vip',bag:'conv',bag50:'conv',bag75:'conv',bag100:'conv',rename:'conv',test:'conv',pk500:'deal',pk1000:'deal'},VIP_D={vip1:30,vip3:90,vip6:180};
 // 06.12 (Влад): пакети Попелу — яскрава картка з банером: скільки Попелу одразу (+50% за першу покупку дня), буст досвіду на 3/7 днів; преміум 20 000 — ×2
 const XPB=()=>((V&&V.xpb)||[]).filter(x=>x.end>Date.now()).sort((a,b)=>b.p-a.p);
 function shopPayBtns(it,soon,S,main){const dis=soon?' disabled':'';
@@ -1613,6 +1613,16 @@ function noAdShopCard(it,soon,S){const d=it.nd||7,on=noAdOn(),w=S.items.find(x=>
    <div class="ashrow"><span class="ashk">${T('noad_zh')}</span><span class="ashv">${T('noad_zh_v')}</span></div></div>
   <p class="hint shpd">${T('noad_same')} · 💵 ${T('noad_pd',{x:(it.usd/d).toFixed(2)})}</p>${on?`<p class="hint" style="color:var(--gold)">✅ ${T('noad_on',{d:dtm(V.noAd)})} · ${T('noad_more')}</p>`:''}
   ${tonPayBtns(it,soon,T(on?'noad_ext':'noad_buy'),S)}</div>`}
+// 11.12 (Влад): пакети для вихованців — акція одного тижня (сервер PET_PK, 0124): по 500 / 1000 Ікол, Луски й Насіння + 150 / 300 Міток, 1 кожного на гравця; склад і кінець акції — з shopInfo (it.pk, it.until)
+const PET_PK={pk500:{img:'pet_500',n:500,mk:150},pk1000:{img:'pet_1000',n:1000,mk:300}};
+function petPackCard(it,soon,S){const P=PET_PK[it.k],pk=it.pk||{f:P.n,s:P.n,h:P.n,mk:P.mk},done=it.left===0,runs=Math.round((pk.f+pk.s+pk.h)/18.75),left=it.until?it.until-Date.now():0;
+ const cell=(k,n,t)=>`<span>${RIS(k)}<b>${n3(n)}</b><small>${T(t)}</small></span>`;
+ return `<div class="card shopc sqcard ashcard pkcard"><div class="sqthumb ashthumb"><img class="sqbg" src="assets/offer/${P.img}.webp?v=1" alt="" loading="lazy" decoding="async"><i class="sqshade"></i><i class="sqsheen"></i>
+   <span class="sqtag2 pktag">⏳ ${left>0?T('pk_till',{t:tLeft(left)}):T('pk_week')}</span>
+   <div class="sqcap"><div class="pkname">${T('pk_t_'+it.k)}</div><div class="ashsub"><em>${T('pk_runs',{n:runs})}</em></div></div></div>
+  <div class="pkgrid">${cell('tf',pk.f,'pk_f')}${cell('ts',pk.s,'pk_s')}${cell('th',pk.h,'pk_h')}${pk.mk?cell('tmk',pk.mk,'pk_mk'):''}</div>
+  <p class="hint pkhint">${T(done?'pk_done':'pk_note')}</p>
+  ${shopPayBtns(it,soon||done,S,T('pk_buy'))}</div>`}
 function ashShopCard(it,soon,S){const b=it.bon||0,tot=it.ash+b,xb=it.xb||0,xd=it.xd||0,pr=!!it.prem,bs=XPB(),mine=bs.find(x=>x.p===xb),top=bs[0];
  const weak=xb&&top&&top.p>xb?`<p class="hint ashinfo">⚡ ${T('ash_xp_weak',{p:top.p,t:tLeft(top.end-Date.now())})}</p>`:'',ext=mine?`<p class="hint ashinfo on">⚡ ${T('ash_xp_on',{p:xb,t:tLeft(mine.end-Date.now()),d:xd})}</p>`:'';
  return `<div class="card shopc sqcard ashcard${pr?' ashprem':''}"><div class="sqthumb ashthumb"><img class="sqbg" src="assets/offer/ash_${it.ash}.webp?v=1" alt="" loading="lazy" decoding="async"><i class="sqshade"></i><i class="sqsheen"></i>
@@ -1648,6 +1658,7 @@ function renderShop(){
  const ashB=S.items.find(x=>x.ash&&x.bon>0),list=ssub==='deal'?[...S.items.filter(x=>x.k==='egg_leg'),...S.items.filter(x=>x.k==='newb'&&x.left!==0),...S.items.filter(x=>x.k==='starter'&&x.left!==0),...(best?[best]:[]),...(ashB?[ashB]:[])]:ssub==='mine'?[]:S.items.filter(x=>x.k!=='mpass'&&(SHOP_CAT[x.k]||'conv')===ssub);
  if(ssub!=='deal')h=''; // шапка з пулом — лише на «Вигідне»
  if(ssub==='deal')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_deal_h')}</p>`;
+ if(ssub==='deal')for(const it of S.items.filter(x=>PET_PK[x.k]))h+=petPackCard(it,soon,S); // 11.12: акція тижня — першою у «Вигідному»
  if(ssub==='deal'&&MP&&!MP.prem)h+=mpShopCard(MP);
  if(ssub==='deal'&&SQ_DEAL){const q=S.items.find(x=>x.k==='pets30');if(q)h+=sqShopCard(q,soon,S)} // 29.11 (Влад): Загін — і у «Вигідному», не лише у VIP
  if(ssub==='skin')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_skin_h')}</p>`;
@@ -1656,6 +1667,7 @@ function renderShop(){
  for(const it of list){
   if(it.k==='egg_leg'){h+=eggShopCard(it,soon,S);continue} // 29.11: преміум-яйце — своя картка з банером і «лишилось N з 50»
   if(it.k==='pets30'){h+=sqShopCard(it,soon,S);continue}
+  if(PET_PK[it.k]){h+=petPackCard(it,soon,S);continue} // 11.12: пакети вихованців — банер, склад, таймер акції
   if(it.k==='noads7'||it.k==='noads30'){h+=noAdShopCard(it,soon,S);continue} // 09.12: «Без реклами» — картка з картинкою на кожен пакет
   const done=it.left===0,full=!!it.cap,desc=T(SHOP_DESC[it.k]||'',{s:it.slots||0,r:it.room!=null?it.room:''}),isBest=it===best&&best!==base,perDay=VIP_D[it.k]?T('shop_perday',{n:(pd(it)).toFixed(1)}):'',save=isBest&&base?Math.round((1-pd(it)/pd(base))*100):0;
   if(it.ash){h+=ashShopCard(it,soon,S);continue} // 06.12 (Влад): пакети Попелу — банер, «одразу» і буст досвіду
@@ -3085,7 +3097,12 @@ function egOpen(){const it=egItem();if(!it)return;haptic('medium');const st=it.s
    if(m==='other'){shopOther('egg_leg');return}
    if(m==='bal'){shopBal('egg_leg');return}
    shopBuy('egg_leg',m)})},'egg_leg')}
-setInterval(egPaint,1e3);if($('egOf'))$('egOf').onclick=egOpen;setTimeout(egLoad,5000);window.__egOpen=egOpen;window.__egSt=()=>({shown:egShown,tut:!!tutCur,on:egOn()}); // __egOpen, __egSt — для тестів
+setInterval(egPaint,1e3);
+// 11.12 (Влад: «додай також це на головний екран бою з таймером»): пакети вихованців — плашка з таймером над боєм (як пакет новачка, Місячна, яйце); тап — «Вигідне» в магазині. Ховається після кінця акції (view.pkOff) або коли куплено обидва (shopData)
+const pkCd=l=>{const d=Math.floor(l/864e5);return d>0?T('pk_dh',{d,h:Math.floor(l%864e5/36e5)}):sbHms(l)};
+function pkPaint(){const b=$('pkOf');if(!b)return;const l=(V&&V.pkOff||0)-Date.now(),its=shopData&&shopData.items?shopData.items.filter(x=>PET_PK[x.k]):[],all=its.length>0&&its.every(x=>x.left===0),on=l>0&&!all;
+ b.style.display=on?'':'none';if(!on)return;const n=[$('nbOf'),$('mpOf'),$('egOf')].filter(x=>x&&x.style.display!=='none').length;b.style.right=(6+60*n)+'px';b.title=T('pk_of_t');$('pkOfC').textContent=pkCd(l)}
+setInterval(pkPaint,1e3);if($('pkOf'))$('pkOf').onclick=()=>{haptic('light');ssub='deal';dirty.shop=1;const t=document.querySelector('.tabs button[data-t="shop"]');if(t)t.click();else{tab='shop';flush()}};if($('egOf'))$('egOf').onclick=egOpen;setTimeout(egLoad,5000);window.__egOpen=egOpen;window.__egSt=()=>({shown:egShown,tut:!!tutCur,on:egOn()}); // __egOpen, __egSt — для тестів
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const g=b.dataset.t;tab=lastSub[g]||g;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('act',x===b));showPane()});
 $('hs').onclick=()=>document.querySelector(tabBtn('bag')).click();$('lvlw').onclick=()=>{haptic('light');openTab('prof')};if($('xpBst'))$('xpBst').onclick=e=>{e.stopPropagation();xpbOpen()}; // 23.11: рівень — Профіль · Вивід · Журнал; фігурка — Сумка // рівень і фігурка героя відкривають вікно героя (Сумка й усе про героя)
