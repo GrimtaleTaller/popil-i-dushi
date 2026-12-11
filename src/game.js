@@ -3076,7 +3076,8 @@ const egItem=()=>((shopData&&shopData.items)||[]).find(x=>x.k==='egg_leg')||null
 const egOn=()=>{const it=egItem();return !!(it&&it.stock&&it.stock.left>0&&it.left!==0)}; // є в продажі й гравець ще не купив
 function egLoad(){clearTimeout(egT);if(document.hidden){egT=setTimeout(egLoad,6e4);return}
  api('shopInfo',{ton:1}).then(r=>{shopData=r.out;dirty.shop=1}).catch(()=>{}).finally(()=>{egPaint();egAuto(0);egT=setTimeout(egLoad,egOn()?9e5:18e5)})}
-function egPaint(){const b=$('egOf');if(!b)return;const on=egOn();b.style.display=on?'':'none';if(!on)return;
+function egPaint(){const b=$('egOf');if(!b)return;const on=egOn()&&Date.now()<EG_POP_TO; // 11.12 (Влад): над боєм — лише перші 3 дні продажу, далі яйце лише в магазині
+ b.style.display=on?'':'none';if(!on)return;
  const n=[$('nbOf'),$('mpOf')].filter(x=>x&&x.style.display!=='none').length;b.style.right=(6+60*n)+'px'; // ліворуч від пакета новачка й стежки
  const st=egItem().stock,c=$('egOfC');c.textContent=st.left+'/'+st.cap;c.classList.toggle('low',st.left<=10)}
 function egAuto(n){if(egShown||!egOn()||Date.now()>=EG_POP_TO)return;
@@ -3102,7 +3103,12 @@ setInterval(egPaint,1e3);
 const pkCd=l=>{const d=Math.floor(l/864e5);return d>0?T('pk_dh',{d,h:Math.floor(l%864e5/36e5)}):sbHms(l)};
 function pkPaint(){const b=$('pkOf');if(!b)return;const l=(V&&V.pkOff||0)-Date.now(),its=shopData&&shopData.items?shopData.items.filter(x=>PET_PK[x.k]):[],all=its.length>0&&its.every(x=>x.left===0),on=l>0&&!all;
  b.style.display=on?'':'none';if(!on)return;const n=[$('nbOf'),$('mpOf'),$('egOf')].filter(x=>x&&x.style.display!=='none').length;b.style.right=(6+60*n)+'px';b.title=T('pk_of_t');$('pkOfC').textContent=pkCd(l)}
-setInterval(pkPaint,1e3);if($('pkOf'))$('pkOf').onclick=()=>{haptic('light');ssub='deal';dirty.shop=1;const t=document.querySelector('.tabs button[data-t="shop"]');if(t)t.click();else{tab='shop';flush()}};if($('egOf'))$('egOf').onclick=egOpen;setTimeout(egLoad,5000);window.__egOpen=egOpen;window.__egSt=()=>({shown:egShown,tut:!!tutCur,on:egOn()}); // __egOpen, __egSt — для тестів
+setInterval(pkPaint,1e3);
+// 11.12 (Влад: скрін — пакет і яйце закрили «›», «заважають гравцю перейти на наступний етап»): праворуч від «›» вміщається одна плашка — показуємо одну, решту по черзі кожні 4 с
+const OF_IDS=['nbOf','mpOf','pkOf','egOf'];let ofI=0,ofN=0,ofCur=null;
+function ofRot(){const A=OF_IDS.map(i=>$(i)).filter(Boolean),L=A.filter(b=>b.style.display!=='none');if(!L.length){ofCur=null;return}if(++ofN>=4){ofN=0;ofI++}
+ const cur=L[ofI%L.length];for(const b of A)b.classList.toggle('ofhide',b!==cur);if(cur!==ofCur){if(ofCur){cur.classList.remove('ofin');void cur.offsetWidth;cur.classList.add('ofin')}ofCur=cur}}
+setInterval(ofRot,1e3);if($('pkOf'))$('pkOf').onclick=()=>{haptic('light');ssub='deal';dirty.shop=1;const t=document.querySelector('.tabs button[data-t="shop"]');if(t)t.click();else{tab='shop';flush()}};if($('egOf'))$('egOf').onclick=egOpen;setTimeout(egLoad,5000);window.__egOpen=egOpen;window.__egSt=()=>({shown:egShown,tut:!!tutCur,on:egOn()}); // __egOpen, __egSt — для тестів
 
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{const g=b.dataset.t;tab=lastSub[g]||g;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('act',x===b));showPane()});
 $('hs').onclick=()=>document.querySelector(tabBtn('bag')).click();$('lvlw').onclick=()=>{haptic('light');openTab('prof')};if($('xpBst'))$('xpBst').onclick=e=>{e.stopPropagation();xpbOpen()}; // 23.11: рівень — Профіль · Вивід · Журнал; фігурка — Сумка // рівень і фігурка героя відкривають вікно героя (Сумка й усе про героя)
