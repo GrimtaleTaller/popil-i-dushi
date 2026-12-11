@@ -2569,5 +2569,6 @@ E.err=Object.assign(Object.create(I.en.err),{"pet_ash_done":"El Tributo de Ceniz
 "pm_blocked":"Este jugador no acepta tus mensajes",
 "pm_iblocked":"Primero desbloquea a este jugador",
 "pm_closed":"El jugador rechazó tu solicitud",
-"sqv_pitch_g":"Ahora solo trabajan la mascota activa y el guardián {g}. Con la Escuadra, cada otra especie de tu colección da el {p}% de su bonus durante 30 días. Las tuyas darían:"});
+"sqv_pitch_g":"Ahora solo trabajan la mascota activa y el guardián {g}. Con la Escuadra, cada otra especie de tu colección da el {p}% de su bonus durante 30 días. Las tuyas darían:",
+"q_tgn":"Grimtale en tu nombre de Telegram","tgn_hint":"Añade <b>Grimtale</b> a tu nombre de Telegram (Ajustes → Mi perfil → Nombre), p. ej. «Alex | Grimtale». La recompensa es diaria mientras el nombre del juego siga ahí.","tgn_taken":"Hoy ya recibiste la recompensa por el nombre","tgn_none":"Tu nombre de Telegram no contiene «Grimtale»","log_tgn":"Grimtale en el nombre: ⚱️{a}"});
 I.es=E})();
