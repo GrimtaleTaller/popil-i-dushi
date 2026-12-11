@@ -135,14 +135,15 @@
       return { t: 'leg' + i, a: g.a, p: i ? .5 : 0, stiff: 1, rb: 22, rf: 22 } });
     if (L.robe) B.push(['robe', 1, ...L.robe, 40, 1]);
     if (L.cloak) B.push(['cloak', 2, ...L.cloak, 34, 0]);
-    for (const [n, A, ly] of [['wa', L.wa, 4], ['oa', L.oa, 3]]) if (A) { B.push([n, 2, ...A.sh, ...A.h, 12, ly]); for (const r of A.r || []) R.push([n, r]) }
-    if (L.mn) { B.push(['mn', 0, ...L.mn.a, ...L.mn.b, 10, 3]); if (L.mn.r) R.push(['mn', L.mn.r]) }
+    const own = n => (L.parts || []).some(q => q.b === n); // кістка з вирізаною частиною — тіло під нею не тягне (σ = 0)
+    for (const [n, A, ly] of [['wa', L.wa, 4], ['oa', L.oa, 3]]) if (A) { B.push([n, 2, ...A.sh, ...A.h, own(n) ? 0 : 12, ly]); for (const r of A.r || []) R.push([n, r]) }
+    if (L.mn) { B.push(['mn', 0, ...L.mn.a, ...L.mn.b, own('mn') ? 0 : 10, 3]); if (L.mn.r) R.push(['mn', L.mn.r]) }
     for (const x of L.extra || []) { B.push([x[0], B.findIndex(b => b[0] === x[1]), ...x.slice(2, 8)]); if (x[8]) R.push([x[0], x[8]]) }
     const cl = { idle: { d: 1900, loop: 1, tr: { spine: [[0, 0], [.5, -1.2], [1, 0]], head: [[0, 0], [.5, 1], [1, 0]], wa: [[0, 0], [.5, -2], [1, 0]], oa: [[0, 0], [.5, 2], [1, 0]],
         cloak: [[0, 0], [.5, 2.5], [1, 0]], robe: [[0, 0], [.5, 1.5], [1, 0]], mn: [[0, 0, 0, 0], [.5, 0, 0, -1.5], [1, 0, 0, 0]], root: [[0, 0, 0, 0, 1, 1], [.5, 0, 0, 0, 1, 1.012], [1, 0, 0, 0, 1, 1]] } },
       hurt: { d: 320, tr: { spine: [[0, 0], [.12, -8], [1, 0]], head: [[0, 0], [.12, -7], [1, 0]], root: [[0, 0, 0, 0], [.12, 0, -9, 0], [1, 0, 0, 0]], cloak: [[0, 0], [.12, 7], [1, 0]], robe: [[0, 0], [.12, 5], [1, 0]] } } };
     cl.attack = Object.assign({ d: 760, hit: .55 }, L.atk || {}); if (L.shot) cl.attack.shot = L.shot;
-    return { bones: B, regions: R, clips: cl, body: L.body, parts: L.parts, loco: { lean: 'spine', trail: L.cloak ? 'cloak' : L.robe ? 'robe' : null, face: 1, feet: [L.hip[0] / 340, .96],
+    return { bones: B, regions: R, clips: cl, body: L.body, parts: L.parts, trail: L.trail, loco: { lean: 'spine', trail: L.cloak ? 'cloak' : L.robe ? 'robe' : null, face: 1, feet: [L.hip[0] / 340, .96],
       steps: legs.length ? { legs, stride: [32, 46], lift: [9, 14], bob: 3, crouch: 3 } : { legs: [], stride: [40, 60], lift: [0, 0], bob: 2.5, crouch: 2 } } };
   }
 
@@ -219,7 +220,7 @@
       let img = this.img; const gl = this.gl; this.ft = null; // нова картинка (скін, клас) — ходу рахувати заново
       { const sk0 = SRCK.find(q => (img.getAttribute('src') || '').includes(q[0])), c0 = RIG[sk0 ? sk0[1] : this.key]; this.prt = [];
         // тверді частини (зброя з рукою) — окремі картинки 340×340 у тому ж кадрі: рухаються, не тягнучи за собою плащ і тіло; під ними — дозаповнене тіло
-        if (c0 && c0.body) { const bi = this.ld(c0.body); if (bi) { img = bi; for (const q of c0.parts || []) { const pi = this.ld(q.src); if (pi) this.prt.push({ b: q.b, img: pi }) } } } }
+        if (c0 && c0.body) { const bi = this.ld(c0.body); if (bi) { img = bi; for (const q of c0.parts || []) { const pi = this.ld(q.src); if (pi) this.prt.push({ b: q.b, img: pi, z: q.z || 0 }) } } } }
       const N = img.naturalWidth, H = img.naturalHeight;
       // альфа картинки — щоб сітка покривала лише бійця
       const c2 = document.createElement('canvas'); c2.width = N; c2.height = H; const x2 = c2.getContext('2d'); x2.drawImage(img, 0, 0); const al = x2.getImageData(0, 0, N, H).data;
@@ -243,7 +244,7 @@
         for (const [bn, poly] of cfg.regions) if (inPoly(x, y, poly)) { forced = B.findIndex(q => q[0] === bn); break }
         const ws = [];
         if (forced >= 0) ws.push([forced, 1]);
-        else for (let k = 1; k < nb; k++) { const b = B[k], d = segD(x, y, b[2], b[3], b[4], b[5]), s = b[6]; ws.push([k, Math.exp(-(d * d) / (2 * s * s)) + 1e-6]) }
+        else for (let k = 1; k < nb; k++) { const b = B[k], s = b[6]; if (!(s > 0)) continue; const d = segD(x, y, b[2], b[3], b[4], b[5]); ws.push([k, Math.exp(-(d * d) / (2 * s * s)) + 1e-6]) }
         ws.sort((p, q) => q[1] - p[1]); const top = ws.slice(0, 3); let sum = top.reduce((s, w) => s + w[1], 0); if (!(sum > 0)) { top.length = 0; top.push([1, 1]); sum = 1 }
         for (let k = 0; k < 3; k++) { BI[v * 3 + k] = top[k] ? top[k][0] : 0; W[v * 3 + k] = top[k] ? top[k][1] / sum : 0 }
       }
@@ -434,12 +435,32 @@
       gl.bindBuffer(gl.ARRAY_BUFFER, this.bp); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, this.bu); gl.enableVertexAttribArray(lu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, 0, 0);
       gl.uniform2f(gl.getUniformLocation(this.pg, 'r'), cv.width, cv.height); gl.uniform1f(gl.getUniformLocation(this.pg, 'f'), .75 * fl * fl); gl.bindTexture(gl.TEXTURE_2D, this.tx);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.bi); gl.drawElements(gl.TRIANGLES, this.idx.length, gl.UNSIGNED_SHORT, 0);
-      for (const q of this.prt || []) { const m = M[q.bi < 0 ? 0 : q.bi], c = [[0, 0], [q.sx, 0], [0, q.sy], [q.sx, q.sy]], qp = new Float32Array(8);
+      const part = q => { const m = M[q.bi < 0 ? 0 : q.bi], c = [[0, 0], [q.sx, 0], [0, q.sy], [q.sx, q.sy]], qp = new Float32Array(8);
         c.forEach(([x, y], i) => { qp[2 * i] = ((m[0] * x + m[2] * y + m[4]) * k + mx) * d; qp[2 * i + 1] = ((m[1] * x + m[3] * y + m[5]) * k + my) * d });
         gl.bindBuffer(gl.ARRAY_BUFFER, this.qp); gl.bufferData(gl.ARRAY_BUFFER, qp, gl.DYNAMIC_DRAW); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
-        gl.bindBuffer(gl.ARRAY_BUFFER, this.qu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, 0, 0); gl.bindTexture(gl.TEXTURE_2D, q.tx); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) }
+        gl.bindBuffer(gl.ARRAY_BUFFER, this.qu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, 0, 0); gl.bindTexture(gl.TEXTURE_2D, q.tx); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) };
+      for (const q of this.prt || []) if (q.z < 0) part(q); // позаду тіла
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.bp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ARRAY_BUFFER, this.bu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, 0, 0); gl.bindTexture(gl.TEXTURE_2D, this.tx);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.bi); gl.drawElements(gl.TRIANGLES, this.idx.length, gl.UNSIGNED_SHORT, 0);
+      for (const q of this.prt || []) if (!(q.z < 0)) part(q); // попереду
+      this.swoosh(M);
     }
+    // слід зброї: тонка світла дуга за вістрям за останні ~80 мс (реальний час — гасне й під час стоп-кадру); лише на швидкому замаху
+    swoosh(M) { const now = performance.now(); const T = this.cfg.trail; if (!T) return; const gl = this.gl, B = this.cfg.bones, bi = B.findIndex(b => b[0] === T.b), m = M[bi < 0 ? 0 : bi], k = this.k, d = this.dpr;
+      const P = ([x, y]) => [((m[0] * x + m[2] * y + m[4]) * k + this.mx) * d, ((m[1] * x + m[3] * y + m[5]) * k + this.my) * d];
+      const tr = this.trl || (this.trl = []); tr.push([now, ...P(T.p), ...P(T.q)]); while (tr.length && now - tr[0][0] > 80) tr.shift();
+      if (tr.length < 3) return; let len = 0; for (let i = 1; i < tr.length; i++) len += Math.hypot(tr[i][1] - tr[i - 1][1], tr[i][2] - tr[i - 1][2]);
+      const sp = len / (this.k * d * Math.max(16, now - tr[0][0])); if (sp < .9) return; // повільно — сліду немає
+      if (!this.pg2) { const sh = (ty, src) => { const o = gl.createShader(ty); gl.shaderSource(o, src); gl.compileShader(o); return o }, p2 = gl.createProgram();
+        gl.attachShader(p2, sh(gl.VERTEX_SHADER, 'attribute vec2 p;attribute float a;uniform vec2 r;varying float v;void main(){v=a;gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0.,1.);}'));
+        gl.attachShader(p2, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying float v;uniform vec3 c;void main(){gl_FragColor=vec4(c*v,v);}')); gl.linkProgram(p2); this.pg2 = p2; this.tb = gl.createBuffer() }
+      const n = tr.length, V = new Float32Array(n * 6), op = Math.min(1, (sp - .9) / 1.2);
+      tr.forEach((e, i) => { const f = Math.pow(1 - (now - e[0]) / 80, 1.5) * op; V.set([e[1], e[2], .9 * f, e[3], e[4], 0], i * 6) });
+      const p2 = this.pg2; gl.useProgram(p2); const la = gl.getAttribLocation(p2, 'p'), lb = gl.getAttribLocation(p2, 'a');
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.tb); gl.bufferData(gl.ARRAY_BUFFER, V, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 12, 0);
+      gl.enableVertexAttribArray(lb); gl.vertexAttribPointer(lb, 1, gl.FLOAT, false, 12, 8);
+      gl.uniform2f(gl.getUniformLocation(p2, 'r'), this.cv.width, this.cv.height); const c = T.c || [1, .93, .78]; gl.uniform3f(gl.getUniformLocation(p2, 'c'), c[0], c[1], c[2]);
+      gl.blendFunc(gl.ONE, gl.ONE); gl.drawArrays(gl.TRIANGLE_STRIP, 0, n * 2); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disableVertexAttribArray(lb); gl.useProgram(this.pg) } // світиться (додається до тла)
     kill() { live.delete(this); try { this.cv.remove() } catch (e) { } try { this.sh && this.sh.remove() } catch (e) { } if (this.img) this.img.style.visibility = ''; if (!this.host._rig || this.host._rig === this) { this.host.style.transform = ''; this.host.style.zIndex = ''; this.host._rig = null } } // новий ворог у тому ж #ms — його не чіпати
   }
   function attach(host, key) {
