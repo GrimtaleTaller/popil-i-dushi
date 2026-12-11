@@ -872,3 +872,8 @@ Object.assign(window.I18N.en.err,{noad_off:'“No ads” isn\'t active — you c
 Object.assign(window.I18N.uk.t,{q_tgn:'Grimtale в імені Telegram',tgn_hint:'Додай <b>Grimtale</b> до свого імені в Telegram (Налаштування → Мій профіль → Ім’я), наприклад «Олег | Grimtale». Нагорода — щодня, поки назва гри в імені.',tgn_taken:'Сьогодні нагороду за ім’я вже взято',tgn_none:'В імені Telegram немає «Grimtale»',log_tgn:'Grimtale в імені: ⚱️{a}'});
 Object.assign(window.I18N.en.t,{q_tgn:'Grimtale in your Telegram name',tgn_hint:'Add <b>Grimtale</b> to your Telegram name (Settings → My profile → Name), e.g. “Alex | Grimtale”. The reward is daily while the game name stays there.',tgn_taken:'You already took today’s reward for the name',tgn_none:'Your Telegram name has no “Grimtale”',log_tgn:'Grimtale in name: ⚱️{a}'});
 Object.assign(window.I18N.ru.t,{q_tgn:'Grimtale в имени Telegram',tgn_hint:'Добавь <b>Grimtale</b> к своему имени в Telegram (Настройки → Мой профиль → Имя), например «Олег | Grimtale». Награда — каждый день, пока название игры в имени.',tgn_taken:'Сегодня награда за имя уже получена',tgn_none:'В имени Telegram нет «Grimtale»',log_tgn:'Grimtale в имени: ⚱️{a}'});
+
+// 11.12 (ідея гравця, Влад): Жнива — один список, гроші й Попіл разом
+Object.assign(window.I18N.uk.t,{zh_all1:'Усі гравці · ⚱️ Попіл і 💵 гроші за місця',zh1_more:'Ще грошові місця (нижче топ-50)'});
+Object.assign(window.I18N.ru.t,{zh_all1:'Все игроки · ⚱️ Пепел и 💵 деньги за места',zh1_more:'Ещё денежные места (ниже топ-50)'});
+Object.assign(window.I18N.en.t,{zh_all1:'All players · ⚱️ Ash and 💵 cash for places',zh1_more:'More cash places (below the top 50)'});
