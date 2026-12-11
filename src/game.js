@@ -180,7 +180,7 @@ function spawn(){
  B.m.max=B.m.hp;B.mt=0.6;B.ht=0;showMob();
 }
 function showMob(){
- const ms=$('ms');ms.className='sprite'+(B.m.boss?' big':'');ms.innerHTML=`<img alt="" src="${IMG(B.m.sp)}">`;void ms.offsetWidth;ms.classList.add('appear');setTimeout(()=>ms.classList.remove('appear'),360);
+ const ms=$('ms');ms.className='sprite'+(B.m.boss?' big':'');ms.innerHTML=`<img alt="" src="${IMG(B.m.sp)}">`;void ms.offsetWidth;ms.classList.add('appear');if(window.RIGFX&&RIGFX.lv()){RIGFX.attach(ms,B.m.sp);setTimeout(()=>RIGFX.act(ms,'walk'),40)}setTimeout(()=>ms.classList.remove('appear'),360);
  $('mn').textContent=(B.m.boss?'👑 ':'')+B.m.n;
 }
 function paintArena(){
@@ -196,7 +196,8 @@ function floatNum(txt,cls,side){
  e.style.left=(side==='m'?62+Math.random()*18:12+Math.random()*18)+'%';e.style.top=(95+Math.random()*30)+'px';
  a.appendChild(e);setTimeout(()=>e.remove(),800);
 }
-function anim(id,c){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),c==='hit'?250:130)}
+function anim(id,c){const e=$(id);if(window.RIGFX&&RIGFX.on(e)){if(c==='lunge-r'||c==='lunge-l')return;if(c==='hit')RIGFX.act(e,'hurt')} // 11.12: «лялька» (rigfx.js) б'є сама
+ e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),c==='hit'?250:130)}
 // 29.11 (Влад, відео: «немає ніякої анімації атаки у циклопа»): активний вихованець б'є разом з героєм, як рахує сервер (biteMul, STOMP):
 // Тупіт Циклопеняти — кожен 4-й удар героя (атака × сила вміння %, наступний удар ворога на 0,5 с пізніше), Укус Вовка — кожен 5-й.
 const PSK={stomp:{n:4,ic:'👁️',stun:.5},bite:{n:5,ic:'🐺'}};
@@ -234,14 +235,15 @@ function tick(dt){
  if(!B.m)spawn();
  B.hp=Math.min(H.hp,B.hp+H.hp*0.02*dt);
  B.ht+=dt;
- if(B.ht>=1){B.ht-=1;
+ if(window.RIGFX&&RIGFX.lv()){const hs=$('hs');if(!RIGFX.on(hs))RIGFX.attach(hs,'hero');const lh=(RIGFX.lead(hs,'attack')||220)/1000,lm=(RIGFX.lead($('ms'),'attack')||250)/1000;if(B.ht>=1-lh&&!B.hpre){B.hpre=1;RIGFX.act(hs,'attack')}if(B.mt+dt>=1.4-lm&&!B.mpre&&B.m){B.mpre=1;RIGFX.act($('ms'),'attack')}} // 11.12: замах до удару
+ if(B.ht>=1){B.ht-=1;B.hpre=0;
   const cr=Math.random()*100<H.crit,d=H.atk*rnd(0.92,1.08)*(cr?(H.cd||2):1);B.m.hp-=d;
   anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');window.BFX&&BFX.hit(cr);
   if(B.m.hp<=0){petHit(0);killFx();return}
   petHit(1);
  }
  B.mt+=dt;
- if(B.mt>=1.4){B.mt-=1.4;
+ if(B.mt>=1.4){B.mt-=1.4;B.mpre=0;
   const d=B.m.atk*B.m.atk/(B.m.atk+Math.max(0,H.def))*rnd(0.9,1.1);B.hp-=d;anim('ms','lunge-l');anim('hs','hit');floatNum('-'+fmt(d),'taken','h');window.BFX&&BFX.taken(d/(H.hp||1));
   if(B.hp<=0){B.dead=2.5;$('dead').style.display='grid';haptic('medium')}
  }
@@ -251,7 +253,7 @@ let bsAt=0;function bossSoon(){if(G.stage!==G.maxStage||G.kills>=WAVES||G.kills+
 function killFx(){
  // нагороду дає сервер; тут лише показ
  if(V.canFarm){pend.gold+=B.m.gold;pend.xp+=B.m.xp*(1+((XPB()[0]||{}).p||0)/100);pend.kills++;bossSoon()}
- B.hp=Math.min(H.hp,B.hp+H.hp*0.15);B.m=null;deathFx();B.resp=0.45;renderBoss();
+ B.hp=Math.min(H.hp,B.hp+H.hp*0.15);B.m=null;deathFx();B.resp=0.45;B.mpre=0;B.mt=Math.min(B.mt,.6);renderBoss();if(window.RIGFX)setTimeout(()=>RIGFX.act($('hs'),'walk'),300);
 }
 
 // ---------- бос: відтворення бою, порахованого сервером ----------
@@ -263,6 +265,7 @@ function startReplay(res,after){
 }
 function replayTick(dt){
  const R=B.rep;R.t+=dt;
+ if(window.RIGFX&&RIGFX.lv()){R.pre=R.pre||{};const LA=Math.max(RIGFX.lead($('hs'),'attack'),RIGFX.lead($('ms'),'attack'),250)/1000;for(let j=R.i;j<R.res.ev.length&&R.res.ev[j][0]<=R.t+LA;j++){const w=R.res.ev[j][1];if(R.pre[j]||(w!==0&&w!==1))continue;const who=w===0?$('hs'):$('ms'),ld=(RIGFX.lead(who,'attack')||250)/1000;if(R.res.ev[j][0]>R.t+ld)continue;R.pre[j]=1;RIGFX.act(who,'attack')}} // 11.12: замах до удару
  while(R.i<R.res.ev.length&&R.res.ev[R.i][0]<=R.t){
   const [,who,d,cr]=R.res.ev[R.i++];
   if(who===0){B.m.hp-=d;anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');window.BFX&&BFX.hit(cr);B.hp=Math.min(R.maxHp,B.hp+R.maxHp*0.02)}
