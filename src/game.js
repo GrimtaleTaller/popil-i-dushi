@@ -191,6 +191,7 @@ function paintArena(){
  $('prev').style.visibility=$('next').style.visibility=B.rep?'hidden':'';
 }
 function floatNum(txt,cls,side){
+ if(window.BFX&&BFX.lv()){BFX.num(txt,cls,side);return} // 11.12: ефекти бою (btlfx.js)
  const a=$('arena'),e=document.createElement('div');e.className='dmg '+cls;e.textContent=txt;
  e.style.left=(side==='m'?62+Math.random()*18:12+Math.random()*18)+'%';e.style.top=(95+Math.random()*30)+'px';
  a.appendChild(e);setTimeout(()=>e.remove(),800);
@@ -218,9 +219,9 @@ function petStrike(k,cb){
 // фарм на екрані: лічильник ударів героя → удар вихованця (шкода, як у biteMul сервера)
 // лічильник іде з кожним ударом героя; якщо удар, на який припадає вміння, добив ворога — вихованець б'є наступного з першого ж удару
 function petHit(alive){const pa=petAb();if(!pa){B.ph=0;B.pdue=0;return}const s=PSK[pa.k];B.ph=(B.ph||0)+1;if(B.ph%s.n===0)B.pdue=1;if(!B.pdue||!alive||!B.m)return;B.pdue=0;const m=B.m;
- petStrike(pa.k,()=>{if(B.rep||!B.m||B.m!==m)return;const d=H.atk*pa.v/100*rnd(.95,1.05);B.m.hp-=d;anim('ms','hit');floatNum(s.ic+fmt(d),'pet p-'+pa.k,'m');if(s.stun)B.mt-=s.stun;if(B.m.hp<=0)killFx()})}
+ petStrike(pa.k,()=>{if(B.rep||!B.m||B.m!==m)return;const d=H.atk*pa.v/100*rnd(.95,1.05);B.m.hp-=d;anim('ms','hit');floatNum(s.ic+fmt(d),'pet p-'+pa.k,'m');window.BFX&&BFX.pet(pa.k);if(s.stun)B.mt-=s.stun;if(B.m.hp<=0)killFx()})}
 function haptic(t){const w=tg();try{w&&w.HapticFeedback&&(t==='heavy'?w.HapticFeedback.notificationOccurred('success'):w.HapticFeedback.impactOccurred(t))}catch(e){}}
-function deathFx(){const ms=$('ms');ms.classList.remove('hit','lunge-l');ms.classList.add('die');$('mhp').style.width='0%';
+function deathFx(){window.BFX&&BFX.kill(!!(B.m&&B.m.boss));const ms=$('ms');ms.classList.remove('hit','lunge-l');ms.classList.add('die');$('mhp').style.width='0%';
  const a=$('arena');for(let i=0;i<14;i++){const e=document.createElement('div');e.className='ember';e.style.background=Math.random()<.5?'#f2a33a':'#a07bd0';e.style.left=(62+Math.random()*26)+'%';e.style.top=(120+Math.random()*90)+'px';e.style.setProperty('--dx',(Math.random()*40-20)+'px');e.style.animationDelay=(Math.random()*.2)+'s';a.appendChild(e);setTimeout(()=>e.remove(),1200)}}
 
 function tick(dt){
@@ -235,13 +236,13 @@ function tick(dt){
  B.ht+=dt;
  if(B.ht>=1){B.ht-=1;
   const cr=Math.random()*100<H.crit,d=H.atk*rnd(0.92,1.08)*(cr?(H.cd||2):1);B.m.hp-=d;
-  anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');
+  anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');window.BFX&&BFX.hit(cr);
   if(B.m.hp<=0){petHit(0);killFx();return}
   petHit(1);
  }
  B.mt+=dt;
  if(B.mt>=1.4){B.mt-=1.4;
-  const d=B.m.atk*B.m.atk/(B.m.atk+Math.max(0,H.def))*rnd(0.9,1.1);B.hp-=d;anim('ms','lunge-l');anim('hs','hit');floatNum('-'+fmt(d),'taken','h');
+  const d=B.m.atk*B.m.atk/(B.m.atk+Math.max(0,H.def))*rnd(0.9,1.1);B.hp-=d;anim('ms','lunge-l');anim('hs','hit');floatNum('-'+fmt(d),'taken','h');window.BFX&&BFX.taken(d/(H.hp||1));
   if(B.hp<=0){B.dead=2.5;$('dead').style.display='grid';haptic('medium')}
  }
 }
@@ -258,23 +259,23 @@ function startReplay(res,after){
  const {r,tier}=region(res.stage);
  B.m={n:r.boss[0]+(tier?' '+ROMAN[tier]:''),sp:r.boss[1],hp:res.bossHp,max:res.bossHp,boss:true};
  B.hp=res.hp;B.rep={res,i:0,t:0,after,maxHp:res.hp};B.boss=true;B.dead=0;B.resp=0;$('dead').style.display='none';
- showMob();renderBoss();paintArena();
+ showMob();renderBoss();paintArena();window.BFX&&BFX.boss(B.m.n);
 }
 function replayTick(dt){
  const R=B.rep;R.t+=dt;
  while(R.i<R.res.ev.length&&R.res.ev[R.i][0]<=R.t){
   const [,who,d,cr]=R.res.ev[R.i++];
-  if(who===0){B.m.hp-=d;anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');B.hp=Math.min(R.maxHp,B.hp+R.maxHp*0.02)}
-  else if(who===2){B.m.hp-=d;petStrike('bite',()=>{anim('ms','hit');floatNum('🐺'+fmt(d),'crit pet p-bite','m')})} // 29.11: вихованець стрибає до боса
-  else if(who===6){B.m.hp-=d;petStrike('stomp',()=>{anim('ms','hit');floatNum('👁️'+fmt(d),'crit pet p-stomp','m')})} // 28.11: Тупіт Циклопеняти
+  if(who===0){B.m.hp-=d;anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');window.BFX&&BFX.hit(cr);B.hp=Math.min(R.maxHp,B.hp+R.maxHp*0.02)}
+  else if(who===2){B.m.hp-=d;petStrike('bite',()=>{anim('ms','hit');floatNum('🐺'+fmt(d),'crit pet p-bite','m');window.BFX&&BFX.pet('bite')})} // 29.11: вихованець стрибає до боса
+  else if(who===6){B.m.hp-=d;petStrike('stomp',()=>{anim('ms','hit');floatNum('👁️'+fmt(d),'crit pet p-stomp','m');window.BFX&&BFX.pet('stomp')})} // 28.11: Тупіт Циклопеняти
   else if(who===3){anim('ms','lunge-l');floatNum('👻 '+T('ev_dodge'),'','h')}
   else if(who===4){anim('ms','lunge-l');floatNum('🗿 '+T('ev_skin'),'','h')}
   else if(who===5){B.hp=d;floatNum('🔥 '+T('ev_rebirth'),'crit','h');anim('hs','hit')}
-  else{B.hp-=d;anim('ms','lunge-l');anim('hs','hit');floatNum('-'+fmt(d),'taken','h')}
+  else{B.hp-=d;anim('ms','lunge-l');anim('hs','hit');floatNum('-'+fmt(d),'taken','h');window.BFX&&BFX.taken(d/(R.maxHp||1))}
  }
  if(R.i>=R.res.ev.length&&R.t>=(R.res.ev.length?R.res.ev[R.res.ev.length-1][0]:0)+0.4){
   const res=R.res;B.rep=null;B.boss=false;
-  if(res.win){deathFx();haptic('heavy');toast(T('boss_win')+' +💰'+fmt(res.gold)+(res.souls?' +🔥'+res.souls:'')+(res.cat?' +💎':'')+(res.ash?' +⚱️'+res.ash:'')+(res.gems?' '+res.gems.map(k=>gemIc(k)).join(''):'')+(res.egg?' +'+eggIc(res.egg)+' '+T(res.egg==='r'?'egg_r':'egg_c'):''));B.m=null;B.resp=0.8}
+  if(res.win){deathFx();haptic('heavy');{const wm=T('boss_win')+' +💰'+fmt(res.gold)+(res.souls?' +🔥'+res.souls:'')+(res.cat?' +💎':'')+(res.ash?' +⚱️'+res.ash:'')+(res.gems?' '+res.gems.map(k=>gemIc(k)).join(''):'')+(res.egg?' +'+eggIc(res.egg)+' '+T(res.egg==='r'?'egg_r':'egg_c'):'');if(!(window.BFX&&BFX.bossWin(wm)))toast(wm)};B.m=null;B.resp=0.8}
   else{B.dead=2.5;$('dead').style.display='grid';toast(T(res.timeout?'boss_timeout':'boss_lose')+(res.auto?' '+T('auto_off'):''));B.m=null}
   R.after&&R.after();renderBoss();paintArena();
  }
@@ -3102,6 +3103,6 @@ setInterval(()=>{const n=performance.now();let dt=Math.min(1,(n-lt)/1000);lt=n;
  if(G){renderTop();if(dirty[tab])flush()}},100);
 setInterval(sync,SYNC_MS);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lt=performance.now();sync()}});
-window.__G=()=>G;window.__B=B;
+window.__G=()=>G;window.__B=B;window.__bfxCol=()=>skCol(G&&G.sk&&G.sk.on);window.__H=()=>H;window.__rep=r=>startReplay(r,null); // 11.12: колір скіна для btlfx.js; показ бою з босом у тестах
 start();
 })();
