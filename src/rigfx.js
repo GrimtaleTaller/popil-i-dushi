@@ -22,8 +22,25 @@
     clips: {
       idle: { d: 1900, loop: 1, tr: { spine: [[0, 0], [.5, -1.2], [1, 0]], head: [[0, 0], [.5, 1], [1, 0]], cloak: [[0, 0], [.5, 2.5], [1, 0]], armU: [[0, 0], [.5, -2], [1, 0]], armF: [[0, 0], [.5, -2.5], [1, 0]], armL: [[0, 0], [.5, 2], [1, 0]],
         root: [[0, 0, 0, 0, 1, 1], [.5, 0, 0, 0, 1, 1.012], [1, 0, 0, 0, 1, 1]] } },
-      // удар: замах (меч угору й назад) → крок уперед і різкий удар → повернення; момент удару — 0,42 (≈220 мс)
-      attack: { d: 540, hit: .42, tr: {
+      // удар (Влад 11.12, 20:42: «герой має рухатись до противника, замахуватись і бити, після удару повертатись»):
+      // розбіг до ворога (3 кроки, нахил, плащ летить назад) → замах над головою → удар (0,42 ≈ 390 мс) → два відскоки назад на місце.
+      // _trav — [t, підбіг 0…1, повернення 1…0]: зсув = відстань до ворога × підбіг × повернення (рахує play()).
+      attack: { d: 920, hit: .42, tr: {
+        _trav: [[0, 0, 1], [.06, 0, 1], [.34, 1, 1], [.56, 1, 1], [.72, 1, .5], [.9, 1, 0], [1, 1, 0]],
+        root: [[0, 0, 0, 0, 1, 1], [.06, -3, 0, 2, 1.02, .97], [.12, 7, 0, -5], [.18, 8, 0, 0], [.24, 8, 0, -5], [.3, 7, 0, 0], [.36, 3, 0, -2], [.42, 6, 4, 2, 1.03, .97],
+          [.5, 4, 2, 1], [.56, 0, 0, 0], [.64, -4, 0, -14], [.72, -2, 0, 0, 1.02, .97], [.8, -3, 0, -9], [.9, 0, 0, 0, 1.01, .98], [1, 0, 0, 0, 1, 1]],
+        thighR: [[0, 0], [.1, -22], [.16, 14], [.22, -22], [.28, 14], [.34, -8], [.42, -18], [.56, -10], [.64, 6], [.72, -4], [.8, 6], [.9, 0], [1, 0]],
+        shinR: [[0, 0], [.1, 10], [.16, 24], [.22, 10], [.28, 24], [.34, 6], [.42, 10], [.56, 6], [.64, 16], [.72, 4], [.8, 14], [.9, 0], [1, 0]],
+        thighL: [[0, 0], [.1, 16], [.16, -20], [.22, 16], [.28, -20], [.34, 10], [.42, 10], [.56, 6], [.64, -8], [.72, 4], [.8, -6], [.9, 0], [1, 0]],
+        shinL: [[0, 0], [.1, 22], [.16, 8], [.22, 22], [.28, 8], [.34, 4], [.42, -6], [.56, -4], [.64, 14], [.72, 2], [.8, 12], [.9, 0], [1, 0]],
+        armU: [[0, 0], [.08, 10], [.2, 16], [.3, -40], [.36, -64], [.42, -14], [.5, 12], [.6, 6], [.9, 0], [1, 0]],
+        armF: [[0, 0], [.08, 8], [.2, 14], [.3, -50], [.36, -74], [.42, -18], [.5, 14], [.6, 8], [.9, 0], [1, 0]],
+        spine: [[0, 0], [.06, -4], [.12, 6], [.3, 4], [.36, -6], [.42, 10], [.5, 8], [.6, 2], [.72, -3], [.9, 0], [1, 0]],
+        hips: [[0, 0], [.42, 4], [.6, 0], [1, 0]], head: [[0, 0], [.12, -4], [.36, 4], [.42, -5], [.6, 0], [1, 0]],
+        cloak: [[0, 0], [.12, 14], [.3, 18], [.42, -8], [.56, -2], [.64, -10], [.8, -6], [1, 0]],
+        armL: [[0, 0], [.12, -16], [.2, 16], [.28, -16], [.36, 8], [.42, -14], [.6, 0], [1, 0]] } },
+      // удар на місці (старий, без розбігу) — запас
+      swing: { d: 540, hit: .42, tr: {
         armU: [[0, 0], [.28, -62], [.42, -14], [.56, 10], [.72, 6], [1, 0]], armF: [[0, 0], [.28, -72], [.42, -18], [.56, 12], [.72, 8], [1, 0]],
         spine: [[0, 0], [.3, -6], [.42, 9], [.62, 6], [1, 0]], hips: [[0, 0], [.3, -2], [.42, 4], [1, 0]], head: [[0, 0], [.3, 4], [.42, -5], [1, 0]],
         cloak: [[0, 0], [.3, -6], [.45, 10], [.7, 4], [1, 0]], armL: [[0, 0], [.3, 10], [.42, -14], [1, 0]],
@@ -186,19 +203,27 @@
       this.cv.style.left = (im.offsetLeft - this.mx) + 'px'; this.cv.style.top = (im.offsetTop - this.my) + 'px';
       return true;
     }
-    play(name) { const c = this.cfg.clips[name]; if (!c) return 0; this.acts = this.acts.filter(a => a.n !== name); this.acts.push({ n: name, c, t: performance.now() }); kick(); return c.d * (c.hit || 0) }
+    play(name) { const c = this.cfg.clips[name]; if (!c) return 0; const cur = this.tvx || 0; let dist = 0;
+      if (c.tr._trav) { // до кого бігти: правий бік героя (кінчик меча) — до лівої чверті ворога; відлік від «дому» (без поточного зсуву)
+        const ms = document.getElementById('ms'), mi = ms && ms.querySelector('img'), a = this.img.getBoundingClientRect(), b = mi && mi.getBoundingClientRect();
+        if (b && b.width && a.width) dist = Math.max(0, (b.left + .25 * b.width) - (a.left - cur + .9 * a.width)) }
+      this.acts = this.acts.filter(a => a.n !== name); this.acts.push({ n: name, c, t: performance.now(), from: cur, dist }); kick(); return c.d * (c.hit || 0) }
     pose(now) {
       const B = this.cfg.bones, nb = B.length, add = B.map(() => [0, 0, 0, 1, 1]);
       const apply = (c, u) => { for (const bn in c.tr) { const k = B.findIndex(b => b[0] === bn); if (k < 0) continue; const s = sample(c.tr[bn], u), a = add[k]; a[0] += s[0]; a[1] += s[1]; a[2] += s[2]; a[3] *= s[3]; a[4] *= s[4] } };
       const id = this.cfg.clips.idle; apply(id, ((now - this.t0) % id.d) / id.d);
-      this.acts = this.acts.filter(a => { const u = (now - a.t) / a.c.d; if (u >= 1) return false; apply(a.c, Math.max(0, u)); return true });
+      let tv = 0; this.acts = this.acts.filter(a => { const u = (now - a.t) / a.c.d; if (u >= 1) return false; const uu = Math.max(0, u); apply(a.c, uu);
+        if (a.c.tr._trav) { const q = sample(a.c.tr._trav, uu); tv = (a.from + (a.dist - a.from) * q[0]) * q[1] } return true });
+      this.tvx = tv;
       const M = []; for (let k = 0; k < nb; k++) { const b = B[k], a = add[k], L = local(b[2], b[3], a[0], a[1], a[2], a[3], a[4]); M.push(b[1] < 0 ? L : mul(M[b[1]], L)) }
       return M;
     }
     draw(now) {
       const im = this.img; if (im.getAttribute('src') !== this.src && im.complete && im.naturalWidth) { try { this.build() } catch (e) { } } // скін змінився
       if (!this.place()) return;
-      const M = this.pose(now), P = this.P, W = this.W, BI = this.BI, pos = this.pos, k = this.k, mx = this.mx, my = this.my, d = this.dpr;
+      const M = this.pose(now), tv = this.tvx;
+      if (tv !== this.tvs) { this.tvs = tv; this.host.style.transform = tv ? `translateX(${tv.toFixed(1)}px)` : ''; this.host.style.zIndex = tv > 1 ? '4' : '' }
+      const P = this.P, W = this.W, BI = this.BI, pos = this.pos, k = this.k, mx = this.mx, my = this.my, d = this.dpr;
       for (let v = 0; v < this.nv; v++) { const x = P[2 * v], y = P[2 * v + 1]; let X = 0, Y = 0;
         for (let j = 0; j < 3; j++) { const w = W[v * 3 + j]; if (!w) continue; const m = M[BI[v * 3 + j]]; X += w * (m[0] * x + m[2] * y + m[4]); Y += w * (m[1] * x + m[3] * y + m[5]) }
         pos[2 * v] = (X * k + mx) * d; pos[2 * v + 1] = (Y * k + my) * d }
@@ -210,7 +235,7 @@
       gl.uniform2f(gl.getUniformLocation(this.pg, 'r'), cv.width, cv.height); gl.bindTexture(gl.TEXTURE_2D, this.tx);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.bi); gl.drawElements(gl.TRIANGLES, this.idx.length, gl.UNSIGNED_SHORT, 0);
     }
-    kill() { live.delete(this); try { this.cv.remove() } catch (e) { } if (this.img) this.img.style.visibility = ''; this.host._rig = null }
+    kill() { live.delete(this); try { this.cv.remove() } catch (e) { } if (this.img) this.img.style.visibility = ''; this.host.style.transform = ''; this.host.style.zIndex = ''; this.host._rig = null }
   }
   function attach(host, key) {
     if (!host || !lv()) return null; const img = host.querySelector('img'); if (!img || host._rigBad === img) return null; // не вийшло (немає WebGL) — більше не пробуємо
