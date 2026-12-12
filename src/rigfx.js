@@ -14,15 +14,7 @@
   (function () { const st = document.createElement('style'); st.textContent = `.rg-sh{position:absolute;height:12px;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,#000c,#0000);z-index:-1}
 .rg-dust{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none;z-index:3;background:radial-gradient(circle,#d9c9a8cc,#d9c9a800 70%);animation:rgdust .6s ease-out forwards}
 @keyframes rgdust{0%{transform:translate(0,0) scale(.4);opacity:.9}100%{transform:translate(var(--dx),-10px) scale(2.2);opacity:0}}
-.rg-pr{position:absolute;left:0;top:0;pointer-events:none;z-index:6;will-change:transform}
-.rg-pr.arrow{width:46px;height:5px;margin:-2px 0 0 -40px;border-radius:2px;background:linear-gradient(90deg,#f0d9a033 0,#cfa66a 30%,#5b3a1e 80%,#e8e8e8 80%,#9aa 100%);box-shadow:0 0 4px #ffd98a88}
-.rg-pr.orb{width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff6c8,#ffb43c 45%,#e2541b 75%,#e2541b00 100%);box-shadow:0 0 14px 4px #ff7a2a99}
-.rg-pr.soul{width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#eafffb,#5ff0d6 45%,#17907f 75%,#17907f00 100%);box-shadow:0 0 14px 5px #3fe6c899}
-.rg-pr.flask{width:18px;height:21px;margin:-10px 0 0 -9px;border-radius:45% 45% 50% 50%;background:radial-gradient(circle at 35% 35%,#eaffd0,#7fd14a 45%,#2f7a1f 90%);box-shadow:0 0 10px 3px #8fe05a88;border-top:3px solid #b98a4a}
-.rg-pr.tr{opacity:.45;filter:blur(1.5px)}
-.rg-mz{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;pointer-events:none;z-index:6;animation:rgim .22s ease-out forwards}
-.rg-im{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;pointer-events:none;z-index:6;animation:rgim .32s ease-out forwards}
-@keyframes rgim{0%{transform:scale(.3);opacity:1}100%{transform:scale(1.9);opacity:0}}`; document.head.appendChild(st) })();
+.rg-fx{position:absolute;left:0;top:0;pointer-events:none;z-index:6}`; document.head.appendChild(st) })();
 
   // ---------- кістки й рухи (координати — у пікселях картинки 340×340; кут > 0 — за годинниковою стрілкою) ----------
   // кістка: [ім'я, батько, x, y, кінець x, кінець y, σ впливу, шар]
@@ -143,7 +135,7 @@
         cloak: [[0, 0], [.5, 2.5], [1, 0]], robe: [[0, 0], [.5, 1.5], [1, 0]], mn: [[0, 0, 0, 0], [.5, 0, 0, -1.5], [1, 0, 0, 0]], root: [[0, 0, 0, 0, 1, 1], [.5, 0, 0, 0, 1, 1.012], [1, 0, 0, 0, 1, 1]] } },
       hurt: { d: 320, tr: { spine: [[0, 0], [.12, -8], [1, 0]], head: [[0, 0], [.12, -7], [1, 0]], root: [[0, 0, 0, 0], [.12, 0, -9, 0], [1, 0, 0, 0]], cloak: [[0, 0], [.12, 7], [1, 0]], robe: [[0, 0], [.12, 5], [1, 0]] } } };
     cl.attack = Object.assign({ d: 760, hit: .55 }, L.atk || {}); if (L.shot) cl.attack.shot = L.shot;
-    return { bones: B, regions: R, clips: cl, body: L.body, parts: L.parts, trail: L.trail, loco: { lean: 'spine', trail: L.cloak ? 'cloak' : L.robe ? 'robe' : null, face: 1, feet: [L.hip[0] / 340, .96],
+    return { bones: B, regions: R, clips: cl, body: L.body, parts: L.parts, trail: L.trail, bow: L.bow, loco: { lean: 'spine', trail: L.cloak ? 'cloak' : L.robe ? 'robe' : null, face: 1, feet: [L.hip[0] / 340, .96],
       steps: legs.length ? { legs, stride: [32, 46], lift: [9, 14], bob: 3, crouch: 3 } : { legs: [], stride: [40, 60], lift: [0, 0], bob: 2.5, crouch: 2 } } };
   }
 
@@ -202,9 +194,113 @@
     const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p);
     return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null }
 
+  // ---------- снаряди й бризки (12.12): одне полотно 2D поверх арени — стріли, зілля, душі, вогняні кулі ----------
+  // Летять у живу ціль (ворог відскакує — снаряд за ним), прилітають рівно в момент шкоди. Без Math.random — свій генератор (бій бере випадковість з Math.random).
+  const FX = [], TAU = Math.PI * 2; let fxc = null, fxx = null, sd = 12345;
+  const rnd = () => (sd = sd * 16807 % 2147483647) / 2147483647, rr = (a, b) => a + (b - a) * rnd();
+  function fxDraw() {
+    if (!FX.length) { if (fxc) { fxc.remove(); fxc = null } return }
+    const a = FX[0].a, d = Math.min(2, window.devicePixelRatio || 1), now = performance.now();
+    if (!fxc || fxc.parentNode !== a) { if (fxc) fxc.remove(); fxc = document.createElement('canvas'); fxc.className = 'rg-fx'; a.appendChild(fxc); fxx = fxc.getContext('2d') }
+    const W = Math.round(a.clientWidth * d), H = Math.round(a.clientHeight * d); if (fxc.width !== W || fxc.height !== H) { fxc.width = W; fxc.height = H; fxc.style.width = a.clientWidth + 'px'; fxc.style.height = a.clientHeight + 'px' }
+    const x = fxx; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, W, H); x.setTransform(d, 0, 0, d, 0, 0);
+    for (let i = 0; i < FX.length; i++) { let ok = false; try { ok = FX[i].f(x, now) } catch (e) { } x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; if (!ok) FX.splice(i--, 1) }
+  }
+  const glow = (x, X, Y, r, c0, c1, al) => { if (r <= 0 || al <= 0) return; const g = x.createRadialGradient(X, Y, 0, X, Y, r); g.addColorStop(0, c0); g.addColorStop(.4, c1); g.addColorStop(1, 'rgba(0,0,0,0)'); x.globalAlpha = Math.min(1, al); x.fillStyle = g; x.beginPath(); x.arc(X, Y, r, 0, TAU); x.fill() };
+  // частинки: x, y, vx, vy (px/с), g — тяжіння, t0, life (мс), r, c; k: dot | shard | line | bub; add — світяться
+  function drawP(x, P, now) {
+    for (let i = 0; i < P.length; i++) { const p = P[i], u = (now - p.t0) / p.life; if (u >= 1) { P.splice(i--, 1); continue } if (u < 0) continue;
+      const s = (now - p.t0) / 1000, X = p.x + p.vx * s, Y = p.y + p.vy * s + .5 * (p.g || 0) * s * s, al = (p.al || 1) * (1 - u * u);
+      x.globalCompositeOperation = p.add ? 'lighter' : 'source-over'; x.globalAlpha = al; x.fillStyle = x.strokeStyle = p.c;
+      if (p.k === 'shard') { x.save(); x.translate(X, Y); x.rotate((p.a || 0) + (p.va || 0) * s); x.beginPath(); x.moveTo(-p.r, -p.r * .45); x.lineTo(p.r, 0); x.lineTo(-p.r * .3, p.r * .6); x.closePath(); x.fill(); x.restore() }
+      else if (p.k === 'line') { const vx = p.vx, vy = p.vy + (p.g || 0) * s, l = Math.hypot(vx, vy) || 1; x.lineWidth = p.w || 1; x.lineCap = 'round'; x.beginPath(); x.moveTo(X, Y); x.lineTo(X - vx / l * p.r, Y - vy / l * p.r); x.stroke() }
+      else if (p.k === 'bub') { x.lineWidth = 1; x.beginPath(); x.arc(X, Y, p.r * (1 + u * .6), 0, TAU); x.stroke() }
+      else { x.beginPath(); x.arc(X, Y, Math.max(.3, p.r * (1 - u * (p.sh || 0))), 0, TAU); x.fill() } }
+    x.globalAlpha = 1; x.globalCompositeOperation = 'source-over' }
+  // стріла: вістря в (0, 0), летить уздовж +x; cut — скільки спереду сховано (застрягла в ворогові)
+  function arrow2d(x, X, Y, ang, L, s, fc, al, cut) {
+    cut = cut || 0; x.save(); x.translate(X, Y); x.rotate(ang); x.globalAlpha = al; x.lineCap = 'round';
+    const f = -cut * L, tail = -L, hw = Math.max(1.1, 1.7 * s);
+    x.strokeStyle = 'rgba(22,13,6,.92)'; x.lineWidth = hw + Math.max(1.2, 1.4 * s); x.beginPath(); x.moveTo(tail, 0); x.lineTo(f - (cut ? 0 : 6 * s), 0); x.stroke();
+    x.strokeStyle = '#b5844f'; x.lineWidth = hw; x.beginPath(); x.moveTo(tail + s, 0); x.lineTo(f - (cut ? 0 : 6 * s), 0); x.stroke();
+    if (!cut) { x.fillStyle = '#1b130d'; x.beginPath(); x.moveTo(1.5 * s, 0); x.lineTo(-10.5 * s, -4.6 * s); x.lineTo(-8 * s, 0); x.lineTo(-10.5 * s, 4.6 * s); x.closePath(); x.fill();
+      x.fillStyle = '#dfe5ea'; x.beginPath(); x.moveTo(-.3 * s, 0); x.lineTo(-9 * s, -3.2 * s); x.lineTo(-7.2 * s, 0); x.lineTo(-9 * s, 3.2 * s); x.closePath(); x.fill() }
+    x.fillStyle = fc || '#c8442c'; x.strokeStyle = 'rgba(22,13,6,.8)'; x.lineWidth = Math.max(.7, .8 * s);
+    for (const sg of [-1, 1]) { x.beginPath(); x.moveTo(tail + 2 * s, 0); x.lineTo(tail + 15 * s, 0); x.lineTo(tail + 11 * s, sg * 4.8 * s); x.lineTo(tail - 1 * s, sg * 5 * s); x.closePath(); x.fill(); x.stroke() }
+    x.restore() }
+  const ribbon = (x, H, r, c, al) => { x.globalCompositeOperation = 'lighter'; x.lineCap = 'round'; x.strokeStyle = c;
+    for (let i = 1; i < H.length; i++) { const u = i / H.length; x.globalAlpha = al * u; x.lineWidth = Math.max(.8, r * 2 * (.2 + .8 * u)); x.beginPath(); x.moveTo(H[i - 1][0], H[i - 1][1]); x.lineTo(H[i][0], H[i][1]); x.stroke() } };
+  const SHOT = {
+    // стріла: з тятиви по легкій дузі (злітає трохи вгору й падає в ціль), тонкі риски швидкості; влучила — застрягає, тремтить і гасне, тріски
+    arrow(o) { const { p0, tgt, dur, t0, sc } = o, L = o.L, P = []; let hit = 0, ang = 0, T0 = null, dv = [1, 0];
+      return { a: o.a, f(x, now) { const t = (now - t0) / dur;
+        if (t < 1) { const T = tgt(), dx = T[0] - p0[0], dy = T[1] - p0[1], D = Math.hypot(dx, dy) || 1, d = o.dir || [dx / D, dy / D];
+          const c1 = [p0[0] + d[0] * D * .5, p0[1] + d[1] * D * .5], lift = (p0[1] + T[1]) / 2 - D * .06; if (c1[1] > lift) c1[1] = lift;
+          const q = 1 - t, X = q * q * p0[0] + 2 * q * t * c1[0] + t * t * T[0], Y = q * q * p0[1] + 2 * q * t * c1[1] + t * t * T[1];
+          ang = Math.atan2(2 * q * (c1[1] - p0[1]) + 2 * t * (T[1] - c1[1]), 2 * q * (c1[0] - p0[0]) + 2 * t * (T[0] - c1[0])); dv = [Math.cos(ang), Math.sin(ang)];
+          x.globalCompositeOperation = 'lighter'; x.strokeStyle = '#fff2d0'; x.lineCap = 'round'; // риски швидкості за хвостом
+          const gone = Math.min(1, Math.max(0, (Math.hypot(X - p0[0], Y - p0[1]) - L * .6) / L)); for (const [w, off, al] of [[1, 0, .4], [.7, -2.4, .22], [.7, 2.4, .22]]) { const bx = X - dv[0] * L * 1.15 - dv[1] * off * sc, by = Y - dv[1] * L * 1.15 + dv[0] * off * sc; x.globalAlpha = al * gone; x.lineWidth = Math.max(.6, w * sc); x.beginPath(); x.moveTo(bx, by); x.lineTo(bx - dv[0] * L * .45, by - dv[1] * L * .45); x.stroke() }
+          x.globalCompositeOperation = 'source-over'; arrow2d(x, X, Y, ang, L, sc, o.fc, 1); return true }
+        if (!hit) { hit = now; T0 = tgt(); for (let i = 0; i < 6; i++) { const a = ang + Math.PI + rr(-1, 1); P.push({ x: T0[0], y: T0[1], vx: Math.cos(a) * rr(60, 150) * sc, vy: Math.sin(a) * rr(60, 150) * sc - 30, g: 420, t0: now, life: rr(180, 300), r: rr(3, 5) * sc, w: Math.max(1, .9 * sc), c: i % 2 ? '#e8d2a6' : '#8a6238', k: 'line' }) } }
+        const s = now - hit, T = tgt() || T0, w = Math.exp(-s / 90) * Math.sin(s / 13) * .14; if (o.gone() && !this.ga) this.ga = now; // ворог зник (загинув) — стріла не висить у повітрі
+        const al = this.ga ? 1 - (now - this.ga) / 90 : s < 340 ? 1 : 1 - (s - 340) / 160;
+        if (s < 140) glow(x, T[0], T[1], 16 * sc * (1 + s / 140), 'rgba(255,250,235,.9)', 'rgba(255,214,140,.5)', 1 - s / 140);
+        if (al > 0) arrow2d(x, T[0] + dv[0] * L * .06, T[1] + dv[1] * L * .06, ang + w, L, sc, o.fc, al, .38);
+        drawP(x, P, now); return al > 0 || P.length } } },
+    // зілля: летить високою дугою й крутиться, з шийки капає; розбилось — скалки, бризки, зелена хмарка й бульбашки
+    flask(o) { const { p0, tgt, dur, t0, sc } = o, P = []; let hit = 0, em = t0, B = null;
+      const bottle = (x, X, Y, r) => { x.save(); x.translate(X, Y); x.rotate(r); x.scale(1.3, 1.3); glow(x, 0, 1.5 * sc, 15 * sc, 'rgba(170,255,120,.55)', 'rgba(110,210,70,.25)', 1);
+        x.globalAlpha = 1; x.lineWidth = Math.max(1, 1.2 * sc); x.strokeStyle = '#1d2a16';
+        const g = x.createRadialGradient(-2 * sc, 0, .5 * sc, 0, 2 * sc, 7.5 * sc); g.addColorStop(0, '#f2ffdc'); g.addColorStop(.35, '#8fe04f'); g.addColorStop(1, '#2c6f1d');
+        x.fillStyle = 'rgba(205,235,215,.9)'; x.fillRect(-2.3 * sc, -7.5 * sc, 4.6 * sc, 5 * sc); x.strokeRect(-2.3 * sc, -7.5 * sc, 4.6 * sc, 5 * sc);
+        x.fillStyle = '#9a6a3a'; x.fillRect(-2.8 * sc, -10.3 * sc, 5.6 * sc, 3.2 * sc); x.strokeRect(-2.8 * sc, -10.3 * sc, 5.6 * sc, 3.2 * sc);
+        x.fillStyle = g; x.beginPath(); x.arc(0, 2 * sc, 6.8 * sc, 0, TAU); x.fill(); x.stroke();
+        x.strokeStyle = 'rgba(255,255,255,.85)'; x.lineWidth = Math.max(.8, 1.1 * sc); x.beginPath(); x.arc(0, 2 * sc, 4.6 * sc, 3.6, 4.6); x.stroke(); x.restore() };
+      return { a: o.a, f(x, now) { const t = (now - t0) / dur;
+        if (t < 1) { const T = tgt(), D = Math.hypot(T[0] - p0[0], T[1] - p0[1]), h = Math.max(40 * sc, D * .3), X = p0[0] + (T[0] - p0[0]) * t, Y = p0[1] + (T[1] - p0[1]) * t - h * 4 * t * (1 - t);
+          while (em < now) { em += 26; P.push({ x: X, y: Y, vx: rr(-25, 25), vy: rr(-20, 15), g: 300, t0: em, life: rr(260, 420), r: rr(1, 2.2) * sc, sh: .5, c: rnd() < .7 ? '#9be35f' : '#eaffd2', add: 1 }) }
+          drawP(x, P, now); bottle(x, X, Y, t * TAU * 1.7); return true }
+        if (!hit) { hit = now; B = tgt();
+          for (let i = 0; i < 8; i++) { const a = rr(0, TAU), v = rr(70, 190) * sc; P.push({ x: B[0], y: B[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60, g: 520, t0: now, life: rr(300, 480), r: rr(2, 3.6) * sc, a: a, va: rr(-14, 14), c: i % 3 ? 'rgba(220,255,230,.95)' : '#b8f08a', k: 'shard' }) }
+          for (let i = 0; i < 14; i++) { const a = rr(0, TAU), v = rr(40, 150) * sc; P.push({ x: B[0], y: B[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v - 70, g: 480, t0: now + rr(0, 40), life: rr(320, 560), r: rr(1.6, 3.2) * sc, sh: .4, c: rnd() < .75 ? '#7fd14a' : '#d8ffb0', add: rnd() < .5 }) }
+          for (let i = 0; i < 5; i++) P.push({ x: B[0] + rr(-10, 10) * sc, y: B[1] + rr(-6, 6) * sc, vx: rr(-8, 8), vy: rr(-55, -30) * sc, t0: now + 80 + i * 45, life: 520, r: rr(1.8, 3.2) * sc, c: 'rgba(200,255,170,.9)', k: 'bub' }) }
+        const s = now - hit; if (s < 430) { const u = s / 430; glow(x, B[0], B[1], (12 + 26 * Math.sqrt(u)) * sc, 'rgba(210,255,170,.75)', 'rgba(110,200,70,.4)', (1 - u) * .9) }
+        if (s < 120) { x.globalCompositeOperation = 'lighter'; glow(x, B[0], B[1], 20 * sc, 'rgba(255,255,240,1)', 'rgba(170,255,120,.6)', 1 - s / 120) }
+        drawP(x, P, now); return s < 430 || P.length } } },
+    // душа: бірюзовий привид з очима й ротом, летить хвилею з розгоном, за ним довгий хвіст і іскри; влучила — кільце, обличчя розлітається, іскри по спіралі
+    soul(o) { const { p0, tgt, dur, t0, sc } = o, P = [], H = []; let hit = 0, em = t0, B = null, ph = rr(0, TAU), last = p0;
+      for (let i = 0; i < 7; i++) { const a = rr(0, TAU), v = rr(40, 110) * sc; P.push({ x: p0[0], y: p0[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v, t0: t0, life: rr(200, 320), r: rr(1.2, 2.4) * sc, sh: .6, c: '#7ff5e0', add: 1 }) }
+      const face = (x, X, Y, r, al, sk) => { x.globalCompositeOperation = 'lighter'; glow(x, X, Y, r * 2.4, 'rgba(235,255,252,.95)', 'rgba(70,235,205,.55)', al);
+        x.globalCompositeOperation = 'source-over'; x.globalAlpha = al * .85; x.fillStyle = '#0a2a28';
+        x.beginPath(); x.ellipse(X - r * .36 * sk, Y - r * .12, r * .2 * sk, r * .3 * sk, 0, 0, TAU); x.ellipse(X + r * .36 * sk, Y - r * .12, r * .2 * sk, r * .3 * sk, 0, 0, TAU); x.fill();
+        x.beginPath(); x.ellipse(X, Y + r * .42 * sk, r * .16 * sk, r * .26 * sk, 0, 0, TAU); x.fill() };
+      return { a: o.a, f(x, now) { const t = (now - t0) / dur;
+        if (t < 1) { const T = tgt(), dx = T[0] - p0[0], dy = T[1] - p0[1], D = Math.hypot(dx, dy) || 1, e = Math.pow(t, 1.35), nx = -dy / D, ny = dx / D;
+          const wv = Math.sin(TAU * 1.15 * t + ph) * 16 * sc * Math.pow(1 - t, .7) - Math.sin(Math.PI * t) * 10 * sc, X = p0[0] + dx * e + nx * wv, Y = p0[1] + dy * e + ny * wv - Math.sin(Math.PI * t) * 12 * sc;
+          H.push([X, Y, now]); while (H.length && now - H[0][2] > 170) H.shift(); last = [X, Y];
+          while (em < now) { em += 22; P.push({ x: X + rr(-3, 3) * sc, y: Y + rr(-3, 3) * sc, vx: rr(-20, 20), vy: rr(-45, -15), t0: em, life: rr(260, 420), r: rr(1, 2) * sc, sh: .7, c: rnd() < .6 ? '#7ff5e0' : '#e8fffb', add: 1 }) }
+          ribbon(x, H, 7 * sc, '#2fd6b8', .5); ribbon(x, H, 2.6 * sc, '#c8fff4', .45);
+          drawP(x, P, now); face(x, X, Y, 7.5 * sc, 1, 1);
+          if (now - t0 < 180) { x.globalCompositeOperation = 'lighter'; glow(x, p0[0], p0[1], 18 * sc, 'rgba(235,255,250,1)', 'rgba(70,235,205,.6)', 1 - (now - t0) / 180) } return true }
+        if (!hit) { hit = now; B = tgt() || last;
+          for (let i = 0; i < 14; i++) { const a = i / 14 * TAU, v = rr(70, 140) * sc; P.push({ x: B[0], y: B[1], vx: Math.cos(a) * v - Math.sin(a) * 40, vy: Math.sin(a) * v + Math.cos(a) * 40 - 20, t0: now, life: rr(320, 520), r: rr(1.2, 2.6) * sc, sh: .6, c: i % 3 ? '#7ff5e0' : '#ffffff', add: 1 }) } }
+        const s = now - hit, u = Math.min(1, s / 380);
+        if (s < 380) { x.globalCompositeOperation = 'lighter'; x.globalAlpha = (1 - u) * .9; x.strokeStyle = '#7ff5e0'; x.lineWidth = Math.max(.6, (3.2 - 2.6 * u) * sc); x.beginPath(); x.arc(B[0], B[1], (5 + 32 * Math.sqrt(u)) * sc, 0, TAU); x.stroke() }
+        if (s < 260) face(x, B[0], B[1] - s * .03 * sc, 7.5 * sc * (1 + s / 200), 1 - s / 260, 1 + s / 300);
+        drawP(x, P, now); return s < 380 || P.length } } },
+    // вогняна куля: ядро, полум'я позаду, жарини; влучила — вогняне кільце й іскри
+    orb(o) { const { p0, tgt, dur, t0, sc } = o, P = [], H = []; let hit = 0, em = t0, B = null, last = p0;
+      return { a: o.a, f(x, now) { const t = (now - t0) / dur;
+        if (t < 1) { const T = tgt(), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, X = p0[0] + (T[0] - p0[0]) * e, Y = p0[1] + (T[1] - p0[1]) * e - Math.sin(Math.PI * t) * 10 * sc; last = [X, Y]; H.push([X, Y, now]); while (H.length && now - H[0][2] > 120) H.shift();
+          while (em < now) { em += 16; P.push({ x: X + rr(-3, 3) * sc, y: Y + rr(-3, 3) * sc, vx: rr(-30, 30), vy: rr(-60, -20), t0: em, life: rr(200, 360), r: rr(2, 4.2) * sc, sh: .8, c: rnd() < .5 ? '#ffb43c' : rnd() < .5 ? '#ff6a1f' : '#fff1b0', add: 1 }) }
+          drawP(x, P, now); ribbon(x, H, 7 * sc, '#ff6a1f', .55); ribbon(x, H, 3 * sc, '#ffe7a0', .6); x.globalCompositeOperation = 'lighter'; glow(x, X, Y, 20 * sc, 'rgba(255,240,190,1)', 'rgba(255,130,40,.6)', 1); glow(x, X, Y, 8 * sc, 'rgba(255,255,235,1)', 'rgba(255,190,80,1)', 1);
+          if (now - t0 < 180) glow(x, p0[0], p0[1], 20 * sc, 'rgba(255,250,220,1)', 'rgba(255,150,50,.6)', 1 - (now - t0) / 180); return true }
+        if (!hit) { hit = now; B = tgt() || last; for (let i = 0; i < 16; i++) { const a = rr(0, TAU), v = rr(60, 180) * sc; P.push({ x: B[0], y: B[1], vx: Math.cos(a) * v, vy: Math.sin(a) * v - 40, g: 200, t0: now, life: rr(260, 460), r: rr(1.6, 3) * sc, sh: .6, c: rnd() < .5 ? '#ffb43c' : '#fff1b0', add: 1 }) } }
+        const s = now - hit, u = Math.min(1, s / 340); if (s < 340) { x.globalCompositeOperation = 'lighter'; glow(x, B[0], B[1], (10 + 30 * Math.sqrt(u)) * sc, 'rgba(255,245,200,1)', 'rgba(255,120,30,.6)', 1 - u) }
+        drawP(x, P, now); return s < 340 || P.length } } } };
   const live = new Set(); let raf = 0;
-  function loop(now) { raf = 0; for (const r of live) { if (!r.cv.isConnected) { r.kill(); continue } r.draw(now) } if (live.size) raf = requestAnimationFrame(loop) }
-  const kick = () => { if (!raf && live.size) raf = requestAnimationFrame(loop) };
+  function loop(now) { raf = 0; for (const r of live) { if (!r.cv.isConnected) { r.kill(); continue } r.draw(now) } fxDraw(); if (live.size || FX.length) raf = requestAnimationFrame(loop) }
+  const kick = () => { if (!raf && (live.size || FX.length)) raf = requestAnimationFrame(loop) };
 
   class Rig {
     constructor(host, img, key) {
@@ -285,7 +381,9 @@
     // переміщення: плавний старт і зупинка (smootherstep); до суперника — ціль живе (рахується щокадру)
     moveTo(to, dur, at) { this.mv = { x0: null, to, dur: Math.max(60, dur), at: at || this.clock() }; kick() }
     play(name) { const c = this.cfg.clips[name]; if (!c) return 0; const now = this.clock(); if (name === 'hurt') this.fl = now; // спалах при влучанні
-      this.acts = this.acts.filter(a => a.n !== name); this.acts.push({ n: name, c, t: now }); kick();
+      const pr = this.acts.find(a => a.n === name), A = { n: name, c, t: now };
+      if (c.hold && (pr || (this.held && this.held.c === c))) { A.hb = c; A.hw = pr ? 1 : (this.hw || 1); this.held = null } // наступний постріл — з тієї ж стійки
+      this.acts = this.acts.filter(a => a.n !== name); this.acts.push(A); kick();
       if (c.go && RUN && !(RUN === 2 && this.host.id !== 'hs')) { this.plan = c.go.map(g => ({ at: now + g[0] * c.d, dur: g[1] * c.d, to: g[2] })).filter(g => !(RUN === 2 && g.to === 0)); // RUN=2: лише підійти, додому — після перемоги
         if (RUN === 2 && Math.abs(this.reach() - (this.lx || 0)) < 8) this.plan = [] } // вже стоїть перед суперником
       return c.d * (c.hit || 0) }
@@ -387,29 +485,36 @@
       for (let i = 0; i < 4; i++) { const d = document.createElement('div'); d.className = 'rg-dust'; d.style.left = (fx + (i - 1.5) * r.width * .12) + 'px'; d.style.top = fy + 'px';
         d.style.setProperty('--dx', ((i - 1.5) * 9) + 'px'); d.style.animationDelay = (i * 25) + 'ms'; a.appendChild(d); setTimeout(() => d.remove(), 700) }
     }
-    // снаряд з точки кістки (лук, посох, ліхтар, долоня) — у ворога; долітає рівно в момент шкоди (hit кліпу)
-    fire(c, M) { const sh = c.shot, B = this.cfg.bones, bi = B.findIndex(b => b[0] === sh.b), m = M[bi < 0 ? 0 : bi], a = document.getElementById('arena'), o = this.opp(); if (!a || !o) return;
-      const X = m[0] * sh.p[0] + m[2] * sh.p[1] + m[4], Y = m[1] * sh.p[0] + m[3] * sh.p[1] + m[5], cr = this.cv.getBoundingClientRect(), ar = a.getBoundingClientRect(), oi = o.querySelector('img').getBoundingClientRect();
-      const x0 = cr.left - ar.left + X * this.k + this.mx, y0 = cr.top - ar.top + Y * this.k + this.my, x1 = oi.left - ar.left + oi.width * .42, y1 = oi.top - ar.top + oi.height * .48;
-      const dur = Math.max(90, (c.hit - sh.at) * c.d), ang = Math.atan2(y1 - y0, x1 - x0) * 180 / Math.PI, arc = sh.k === 'flask' ? -Math.max(40, Math.abs(x1 - x0) * .35) : sh.k === 'orb' ? -12 : 0;
-      const fr = []; for (let i = 0; i <= 8; i++) { const t = i / 8, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t + arc * 4 * t * (1 - t), dy = (y1 - y0) + arc * 4 * (1 - 2 * t);
-        const r = sh.k === 'flask' ? t * 540 : sh.k === 'arrow' ? Math.atan2(dy, x1 - x0) * 180 / Math.PI : 0; fr.push({ transform: `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg)` }) }
-      const mk = (cls, delay, sc) => { const d = document.createElement('div'); d.className = 'rg-pr ' + sh.k + cls; if (sc) d.style.scale = sc; a.appendChild(d);
-        const an = d.animate(fr, { duration: dur, delay, easing: sh.k === 'arrow' ? 'linear' : 'cubic-bezier(.3,0,.7,1)', fill: 'both' }); an.onfinish = () => d.remove(); return an };
-      if (sh.k !== 'arrow') { mk(' tr', 14, .75); mk(' tr', 7, .9) } const an = mk('', 0);
-      const col = { arrow: '#ffe3a0', orb: '#ffb43c', soul: '#5ff0d6', flask: '#8fe05a' }[sh.k];
-      { const z = document.createElement('div'); z.className = 'rg-mz'; z.style.left = x0 + 'px'; z.style.top = y0 + 'px'; z.style.background = `radial-gradient(circle,#fff,${col} 40%,${col}00 70%)`; a.appendChild(z); setTimeout(() => z.remove(), 260) } // спалах у точці пострілу
-      setTimeout(() => { const im = document.createElement('div'); im.className = 'rg-im'; im.style.left = x1 + 'px'; im.style.top = y1 + 'px'; im.style.background = `radial-gradient(circle,#fff,${col} 35%,${col}00 70%)`; a.appendChild(im); setTimeout(() => im.remove(), 360) }, dur);
-      void ang; void an }
+    // снаряд з точки кістки (лук, посох, ліхтар, долоня) — у ворога; долітає рівно в момент шкоди (hit кліпу). Стріла з лука злітає з тятиви: те саме місце, напрям і довжина
+    fire(c, M) { const sh = c.shot, B = this.cfg.bones, a = document.getElementById('arena'), o = this.opp(); if (!a || !o || !SHOT[sh.k]) return;
+      const oi = o.querySelector('img'), or = o._rig, cr = this.cv.getBoundingClientRect(), ar = a.getBoundingClientRect(), k = this.k, bw = this.cfg.bow;
+      const S = (b, p) => { const i = B.findIndex(q => q[0] === b), m = M[i < 0 ? 0 : i]; return [cr.left - ar.left + (m[0] * p[0] + m[2] * p[1] + m[4]) * k + this.mx, cr.top - ar.top + (m[1] * p[0] + m[3] * p[1] + m[5]) * k + this.my] };
+      let p0 = S(sh.b, sh.p), dir = null, L = 0;
+      if (sh.k === 'arrow' && bw) { const n = S(bw.h, bw.n), g = S(bw.b, bw.g), dx = g[0] - n[0], dy = g[1] - n[1], l = Math.hypot(dx, dy) || 1; L = bw.al * k; dir = [dx / l, dy / l]; p0 = [n[0] + dir[0] * L, n[1] + dir[1] * L] }
+      let last = null; const tgt = () => { if (!oi || !oi.isConnected) return last; const r = oi.getBoundingClientRect(), A = a.getBoundingClientRect(), f = or && live.has(or) ? or.off() : [0, 0];
+        return last = [r.left - A.left + r.width * .42 + f[0], r.top - A.top + r.height * .48 + f[1]] };
+      if (!tgt()) return; const t0 = performance.now(), sc = Math.max(.85, Math.min(1.6, k / .4)); sd = Math.floor(t0 * 7) % 2147483646 + 1;
+      FX.push(SHOT[sh.k]({ a, p0, dir, gone: () => !oi || !oi.isConnected, L: L || 46 * sc, tgt, dur: Math.max(120, (c.hit - sh.at) * c.d), t0, sc: sh.k === 'arrow' && bw ? Math.max(.5, k) : sc, fc: bw && bw.fc })); kick() }
+    off() { const M = this.lm, b = this.cfg && this.cfg.bones[1]; if (!M || !b || !M[1]) return [0, 0]; const m = M[1]; // зсув тіла від спокою (відскік при влучанні) — снаряди летять за ним
+      return [(m[0] * b[2] + m[2] * b[3] + m[4] - b[2]) * this.k, (m[1] * b[2] + m[3] * b[3] + m[5] - b[3]) * this.k] }
     stop(ms) { this.hs = Math.max(this.hs || 0, performance.now() + ms) } // стоп-кадр: годинник бійця стоїть
     clock() { return performance.now() - (this.toff || 0) }
     pose(now) {
       const B = this.cfg.bones, nb = B.length, add = B.map(() => [0, 0, 0, 1, 1]);
-      const apply = (c, u) => { for (const bn in c.tr) { const k = B.findIndex(b => b[0] === bn); if (k < 0) continue; const s = sample(c.tr[bn], u, c.hit), a = add[k]; a[0] += s[0]; a[1] += s[1]; a[2] += s[2]; a[3] *= s[3]; a[4] *= s[4] } };
+      const apply = (c, u, w) => { w = w === undefined ? 1 : w; for (const bn in c.tr) { const k = B.findIndex(b => b[0] === bn); if (k < 0) continue; const s = sample(c.tr[bn], u, c.hit), a = add[k]; a[0] += s[0] * w; a[1] += s[1] * w; a[2] += s[2] * w; a[3] *= 1 + (s[3] - 1) * w; a[4] *= 1 + (s[4] - 1) * w } };
       const id = this.cfg.clips.idle; apply(id, ((now - this.t0) % id.d) / id.d);
-      this.acts = this.acts.filter(a => { const u = (now - a.t) / a.c.d; if (u >= 1) return false; apply(a.c, Math.max(0, u));
+      const W = this.cfg.bow; let bs = W ? { on: W.rest ? 1 : 0, ar: W.rest ? 1 : 0 } : null;
+      this.acts = this.acts.filter(a => { const u = (now - a.t) / a.c.d; if (u >= 1) { if (a.c.hold) this.held = { c: a.c, t: now }; return false }
+        if (a.hb) apply(a.hb, 1, a.hw * (1 - ease(Math.min(1, u / a.c.hold.bl)))); // зі стійки — плавно, без ривка в позу спокою
+        apply(a.c, Math.max(0, u));
+        if (W && a.c.bow) { const R = a.c.bow, on = (a.hb && u < R.g) || (u >= R.g && u < R.r) || u >= R.re; // тятива в руці: натяг → постріл → знову накласти стрілу
+          bs = { on: on ? 1 : 0, ar: !on ? 0 : u >= R.re ? Math.min(1, (u - R.re) * a.c.d / 70) : (u >= R.g && !a.hb && R.g > 0) ? Math.min(1, (u - R.g) * a.c.d / 50) : 1 };
+          if (u >= R.r && !a.rl) { a.rl = 1; this.rvt = performance.now() } }
         if (a.c.shot && !a.sd && u >= a.c.shot.at) { a.sd = 1; this.pend = a.c }
         if (a.c.hit && !a.hd && u >= a.c.hit) { a.hd = 1; const o = this.opp(), or = o && o._rig; this.stop(HS); if (or && live.has(or)) or.stop(HS) } return true });
+      if (this.held) { const H = this.held, h = H.c.hold, age = now - H.t, w = age < h.ms ? 1 : 1 - ease(Math.min(1, (age - h.ms) / h.ret)); // стійка між пострілами, потім лук опускається
+        if (w <= 0) this.held = null; else { apply(H.c, 1, w); this.hw = w; if (W && H.c.bow && !this.acts.some(a => a.c === H.c)) bs = { on: w > .6 ? 1 : 0, ar: w > .6 ? 1 : 0 } } }
+      this.bst = bs;
       this.loco(now, add); this.tvx = this.lx || 0;
       const build = () => { const M = []; for (let k = 0; k < nb; k++) { const b = B[k], a = add[k], L = local(b[2], b[3], a[0], a[1], a[2], a[3], a[4]); M.push(b[1] < 0 ? L : mul(M[b[1]], L)) } return M };
       let M = build(); if (this.ik(M, add)) { M = build(); if (this.feet(M, add)) M = build() } // ноги стають туди, де стоять ступні
@@ -419,7 +524,7 @@
       const im = this.img; if (im.getAttribute('src') !== this.src && im.complete && im.naturalWidth) { try { this.build() } catch (e) { } } // скін змінився
       if (!this.place()) return;
       const dn = now - (this.ln || now); this.ln = now; if (now < (this.hs || 0)) this.toff = (this.toff || 0) + dn; const lc = now - (this.toff || 0);
-      const M = this.pose(lc); if (this.pend) { const c = this.pend; this.pend = null; try { this.fire(c, M) } catch (e) { } }
+      const M = this.pose(lc); this.lm = M; if (this.pend) { const c = this.pend; this.pend = null; try { this.fire(c, M) } catch (e) { } }
       const tv = this.tvx, fl = this.fl ? Math.max(0, 1 - (lc - this.fl) / 140) : 0;
       if (tv !== this.tvs) { this.tvs = tv; this.host.style.transform = tv ? `translateX(${tv.toFixed(1)}px)` : ''; this.host.style.zIndex = Math.abs(tv) > 1 ? '4' : '' }
       if (!this.sh) { this.sh = document.createElement('div'); this.sh.className = 'rg-sh'; this.host.appendChild(this.sh) }
@@ -435,25 +540,55 @@
       gl.bindBuffer(gl.ARRAY_BUFFER, this.bp); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
       gl.bindBuffer(gl.ARRAY_BUFFER, this.bu); gl.enableVertexAttribArray(lu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, 0, 0);
       gl.uniform2f(gl.getUniformLocation(this.pg, 'r'), cv.width, cv.height); gl.uniform1f(gl.getUniformLocation(this.pg, 'f'), .75 * fl * fl); gl.bindTexture(gl.TEXTURE_2D, this.tx);
-      const part = q => { const m = M[q.bi < 0 ? 0 : q.bi], c = [[0, 0], [q.sx, 0], [0, q.sy], [q.sx, q.sy]], qp = new Float32Array(8);
+      const part = q => { gl.enableVertexAttribArray(lp); gl.enableVertexAttribArray(lu); const m = M[q.bi < 0 ? 0 : q.bi], c = [[0, 0], [q.sx, 0], [0, q.sy], [q.sx, q.sy]], qp = new Float32Array(8);
         c.forEach(([x, y], i) => { qp[2 * i] = ((m[0] * x + m[2] * y + m[4]) * k + mx) * d; qp[2 * i + 1] = ((m[1] * x + m[3] * y + m[5]) * k + my) * d });
         gl.bindBuffer(gl.ARRAY_BUFFER, this.qp); gl.bufferData(gl.ARRAY_BUFFER, qp, gl.DYNAMIC_DRAW); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
         gl.bindBuffer(gl.ARRAY_BUFFER, this.qu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, 0, 0); gl.bindTexture(gl.TEXTURE_2D, q.tx); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4) };
       for (const q of this.prt || []) if (q.z < 0) part(q); // позаду тіла
       gl.bindBuffer(gl.ARRAY_BUFFER, this.bp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ARRAY_BUFFER, this.bu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, 0, 0); gl.bindTexture(gl.TEXTURE_2D, this.tx);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.bi); gl.drawElements(gl.TRIANGLES, this.idx.length, gl.UNSIGNED_SHORT, 0);
-      for (const q of this.prt || []) if (!(q.z < 0)) part(q); // попереду
+      for (const q of this.prt || []) if (!(q.z < 0) && !(q.z >= 2)) part(q); // попереду
+      this.bowDraw(M); // тятива й накладена стріла
+      for (const q of this.prt || []) if (q.z >= 2) part(q); // поверх тятиви (рука, що тримає стрілу)
       this.swoosh(M);
     }
+    p2() { const gl = this.gl; if (!this.pg2) { const sh = (ty, src) => { const o = gl.createShader(ty); gl.shaderSource(o, src); gl.compileShader(o); return o }, p2 = gl.createProgram();
+        gl.attachShader(p2, sh(gl.VERTEX_SHADER, 'attribute vec2 p;attribute float a;uniform vec2 r;varying float v;void main(){v=a;gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0.,1.);}'));
+        gl.attachShader(p2, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying float v;uniform vec3 c;void main(){gl_FragColor=vec4(c*v,v);}')); gl.linkProgram(p2); this.pg2 = p2; this.tb = gl.createBuffer() } return this.pg2 }
+    // трикутники одного кольору ([x, y, альфа] на вершину, пікселі полотна) — звичайне змішування
+    tris(V, c) { if (!V.length) return; const gl = this.gl, p2 = this.p2(); gl.useProgram(p2); const la = gl.getAttribLocation(p2, 'p'), lb = gl.getAttribLocation(p2, 'a');
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.tb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(V), gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(la); gl.vertexAttribPointer(la, 2, gl.FLOAT, false, 12, 0);
+      gl.enableVertexAttribArray(lb); gl.vertexAttribPointer(lb, 1, gl.FLOAT, false, 12, 8); gl.uniform2f(gl.getUniformLocation(p2, 'r'), this.cv.width, this.cv.height); gl.uniform3f(gl.getUniformLocation(p2, 'c'), c[0], c[1], c[2]);
+      gl.drawArrays(gl.TRIANGLES, 0, V.length / 3); gl.disableVertexAttribArray(lb); gl.useProgram(this.pg) }
+    // лук: тятива між кінцями лука — у руці (натяг) або рівна й тремтить після пострілу; накладена стріла від пальців через руків'я
+    // cfg.bow: b — кістка лука, t / u — кінці, g — руків'я (де лежить стріла), h / n — кістка й точка пальців, al — довжина стріли, rest — тятива натягнута в спокої, fc — колір оперення
+    bowDraw(M) { const W = this.cfg.bow; if (!W) return; const B = this.cfg.bones, k = this.k, d = this.dpr, now = performance.now(), st = this.bst || { on: W.rest ? 1 : 0, ar: W.rest ? 1 : 0 };
+      const P = (b, p) => { const i = B.findIndex(q => q[0] === b), m = M[i < 0 ? 0 : i]; return [((m[0] * p[0] + m[2] * p[1] + m[4]) * k + this.mx) * d, ((m[1] * p[0] + m[3] * p[1] + m[5]) * k + this.my) * d] };
+      const t = P(W.b, W.t), u = P(W.b, W.u), g = P(W.b, W.g), n = P(W.h, W.n), ex = u[0] - t[0], ey = u[1] - t[1], el = Math.hypot(ex, ey) || 1, nx = -ey / el, ny = ex / el;
+      if (st.on && !this.son) this.sa = now; this.son = st.on; const e = st.on ? Math.min(1, (now - (this.sa || 0)) / 70) : 0;
+      const pr = Math.max(.15, Math.min(.85, ((n[0] - t[0]) * ex + (n[1] - t[1]) * ey) / (el * el))), s0 = [t[0] + ex * pr, t[1] + ey * pr];
+      let mid; if (st.on) { mid = [s0[0] + (n[0] - s0[0]) * e, s0[1] + (n[1] - s0[1]) * e]; const sg = (mid[0] - s0[0]) * nx + (mid[1] - s0[1]) * ny; this.rva = Math.abs(sg); this.rvs = sg < 0 ? -1 : 1 }
+      else { const vt = now - (this.rvt || -1e9), o = vt < 280 ? (this.rva || 0) * .3 * Math.exp(-vt / 60) * Math.cos(vt / 24 * TAU) * (this.rvs || 1) : 0, mm = [t[0] + ex * .5, t[1] + ey * .5]; mid = [mm[0] + nx * o, mm[1] + ny * o] }
+      const V = { dk: [], st: [], wd: [], hd: [], fl: [] }, seg = (L, a, b, w, al) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, px = -dy / l * w / 2, py = dx / l * w / 2;
+        L.push(a[0] + px, a[1] + py, al, a[0] - px, a[1] - py, al, b[0] + px, b[1] + py, al, b[0] + px, b[1] + py, al, a[0] - px, a[1] - py, al, b[0] - px, b[1] - py, al) },
+        tri = (L, A, Bq, C, al) => L.push(A[0], A[1], al, Bq[0], Bq[1], al, C[0], C[1], al);
+      const ws = Math.max(1, 1.2 * k * d), wo = ws + Math.max(1, d);
+      seg(V.dk, t, mid, wo, .85); seg(V.dk, mid, u, wo, .85); seg(V.st, t, mid, ws, 1); seg(V.st, mid, u, ws, 1);
+      const L = W.al * k * d, dx = g[0] - n[0], dy = g[1] - n[1], dl = Math.hypot(dx, dy) || 1, AS = Math.max(.5, k) * d;
+      if (st.ar > 0 && st.on && e >= 1 && dl < L * .96) { const a = st.ar, ux = dx / dl, uy = dy / dl, vx = -uy, vy = ux, s = AS, Q = (f, w) => [n[0] + ux * f + vx * w, n[1] + uy * f + vy * w];
+        const hw = Math.max(1.1, 1.7 * s); seg(V.dk, Q(0, 0), Q(L - 6 * s, 0), hw + Math.max(1, 1.3 * d), .92 * a); seg(V.wd, Q(s, 0), Q(L - 6 * s, 0), hw, a);
+        tri(V.dk, Q(L + 1.5 * s, 0), Q(L - 10.5 * s, -4.6 * s), Q(L - 8 * s, 0), a); tri(V.dk, Q(L + 1.5 * s, 0), Q(L - 8 * s, 0), Q(L - 10.5 * s, 4.6 * s), a);
+        tri(V.hd, Q(L - .3 * s, 0), Q(L - 9 * s, -3.2 * s), Q(L - 7.2 * s, 0), a); tri(V.hd, Q(L - .3 * s, 0), Q(L - 7.2 * s, 0), Q(L - 9 * s, 3.2 * s), a);
+        for (const sg of [-1, 1]) { const A = Q(2 * s, 0), Bq = Q(15 * s, 0), C = Q(11 * s, sg * 4.8 * s), D = Q(-s, sg * 5 * s); tri(V.dk, Q(1 * s, 0), Q(16 * s, 0), Q(-2 * s, sg * 5.8 * s), .7 * a); tri(V.fl, A, Bq, C, a); tri(V.fl, A, C, D, a) } }
+      const fc = W.fcv || (W.fcv = (c => [parseInt(c.slice(1, 3), 16) / 255, parseInt(c.slice(3, 5), 16) / 255, parseInt(c.slice(5, 7), 16) / 255])(W.fc || '#c8442c'));
+      this.tris(V.dk, [.08, .05, .03]); this.tris(V.st, [.93, .89, .76]); this.tris(V.wd, [.71, .52, .31]); this.tris(V.hd, [.87, .9, .92]); this.tris(V.fl, fc) }
     // слід зброї: тонка світла дуга за вістрям за останні ~80 мс (реальний час — гасне й під час стоп-кадру); лише на швидкому замаху
     swoosh(M) { const now = performance.now(); const T = this.cfg.trail; if (!T) return; const gl = this.gl, B = this.cfg.bones, bi = B.findIndex(b => b[0] === T.b), m = M[bi < 0 ? 0 : bi], k = this.k, d = this.dpr;
       const P = ([x, y]) => [((m[0] * x + m[2] * y + m[4]) * k + this.mx) * d, ((m[1] * x + m[3] * y + m[5]) * k + this.my) * d];
       const tr = this.trl || (this.trl = []); tr.push([now, ...P(T.p), ...P(T.q)]); while (tr.length && now - tr[0][0] > 80) tr.shift();
       if (tr.length < 3) return; let len = 0; for (let i = 1; i < tr.length; i++) len += Math.hypot(tr[i][1] - tr[i - 1][1], tr[i][2] - tr[i - 1][2]);
       const sp = len / (this.k * d * Math.max(16, now - tr[0][0])); if (sp < .9) return; // повільно — сліду немає
-      if (!this.pg2) { const sh = (ty, src) => { const o = gl.createShader(ty); gl.shaderSource(o, src); gl.compileShader(o); return o }, p2 = gl.createProgram();
-        gl.attachShader(p2, sh(gl.VERTEX_SHADER, 'attribute vec2 p;attribute float a;uniform vec2 r;varying float v;void main(){v=a;gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0.,1.);}'));
-        gl.attachShader(p2, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying float v;uniform vec3 c;void main(){gl_FragColor=vec4(c*v,v);}')); gl.linkProgram(p2); this.pg2 = p2; this.tb = gl.createBuffer() }
+      this.p2();
       const n = tr.length, V = new Float32Array(n * 6), op = Math.min(1, (sp - .9) / 1.2);
       tr.forEach((e, i) => { const f = Math.pow(1 - (now - e[0]) / 80, 1.5) * op; V.set([e[1], e[2], .9 * f, e[3], e[4], 0], i * 6) });
       const p2 = this.pg2; gl.useProgram(p2); const la = gl.getAttribLocation(p2, 'p'), lb = gl.getAttribLocation(p2, 'a');
