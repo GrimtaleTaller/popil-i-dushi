@@ -11,6 +11,7 @@
   function lv() { if (!LV || rm) return 0; try { if (localStorage.getItem('gt_fx') === '0') return 0 } catch (e) { } return LV }
   // RUN: 1 — до ворога й назад на кожен удар (як просив Влад), 2 — герой підходить один раз і б'є, додому — після перемоги; вороги чекають на місці; 0 — удар на місці
   const RUN = q.has('run') ? +q.get('run') : 1;
+  const RIMQ = q.has('rim') ? +q.get('rim') : 1; // 13.12: ?rim=0 — без контуру й сяйва (порівняти)
   (function () { const st = document.createElement('style'); st.textContent = `.rg-sh{position:absolute;height:12px;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,#000c,#0000);z-index:-1}
 .rg-dust{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;pointer-events:none;z-index:3;background:radial-gradient(circle,#d9c9a8cc,#d9c9a800 70%);animation:rgdust .6s ease-out forwards}
 @keyframes rgdust{0%{transform:translate(0,0) scale(.4);opacity:.9}100%{transform:translate(var(--dx),-10px) scale(2.2);opacity:0}}
@@ -135,7 +136,7 @@
         cloak: [[0, 0], [.5, 2.5], [1, 0]], robe: [[0, 0], [.5, 1.5], [1, 0]], mn: [[0, 0, 0, 0], [.5, 0, 0, -1.5], [1, 0, 0, 0]], root: [[0, 0, 0, 0, 1, 1], [.5, 0, 0, 0, 1, 1.012], [1, 0, 0, 0, 1, 1]] } },
       hurt: { d: 320, tr: { spine: [[0, 0], [.12, -8], [1, 0]], head: [[0, 0], [.12, -7], [1, 0]], root: [[0, 0, 0, 0], [.12, 0, -9, 0], [1, 0, 0, 0]], cloak: [[0, 0], [.12, 7], [1, 0]], robe: [[0, 0], [.12, 5], [1, 0]] } } };
     cl.attack = Object.assign({ d: 760, hit: .55 }, L.atk || {}); if (L.shot) cl.attack.shot = L.shot;
-    return { bones: B, regions: R, clips: cl, body: L.body, parts: L.parts, trail: L.trail, bow: L.bow, loco: { lean: 'spine', trail: L.cloak ? 'cloak' : L.robe ? 'robe' : null, face: 1, feet: [L.hip[0] / 340, .96],
+    return { bones: B, regions: R, clips: cl, body: L.body, parts: L.parts, trail: L.trail, bow: L.bow, rim: L.rim, loco: { lean: 'spine', trail: L.cloak ? 'cloak' : L.robe ? 'robe' : null, face: 1, feet: [L.hip[0] / 340, .96],
       steps: legs.length ? { legs, stride: [32, 46], lift: [9, 14], bob: 3, crouch: 3 } : { legs: [], stride: [40, 60], lift: [0, 0], bob: 2.5, crouch: 2 } } };
   }
 
@@ -190,6 +191,19 @@
   const VS = 'attribute vec2 p;attribute vec2 u;uniform vec2 r;varying vec2 v;void main(){v=u;gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0.,1.);}';
   const FS = 'precision mediump float;varying vec2 v;uniform sampler2D t;uniform float f;void main(){vec4 c=texture2D(t,v);gl_FragColor=vec4(mix(c.rgb,vec3(c.a),f),c.a);}'; // f — білий спалах при влучанні
   const HS = 70; // стоп-кадр удару, мс
+  // 13.12 (правило скінів: «яскравий акцент і світлий контур, щоб силует читався на темному тлі бою»): контур і сяйво кольору класу — щокадру по силуету
+  // всієї фігури. Фігура малюється в окрему текстуру, далі один прохід: світлий контур (розширена альфа), сяйво (розмита альфа), сірі темні ділянки трохи світлішають, фігура зверху.
+  // Так контур іде за посохом, кістяком і луком у русі, а не намальований на картинці.
+  const RVS = 'attribute vec2 q;varying vec2 v;void main(){v=q*.5+.5;gl_Position=vec4(q,0.,1.);}';
+  const RFS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\n' +
+    'varying vec2 v;uniform sampler2D t;uniform vec2 px;uniform float w,g,lk,ga;uniform vec3 ac,lc;void main(){vec4 c=texture2D(t,v);' +
+    'vec3 u=c.a>.004?c.rgb/c.a:vec3(0.);float mx=max(u.r,max(u.g,u.b)),mn=min(u.r,min(u.g,u.b)),sa=mx>0.?(mx-mn)/mx:0.;' +
+    'float wl=clamp((mx-.1)/.15,0.,1.)*clamp((.45-sa)/.25,0.,1.)*clamp((.75-mx)/.3,0.,1.);u=min(u*(1.+lk*wl)+lk*.35*wl,1.);vec4 f=vec4(u*c.a,c.a);' +
+    'if(c.a>.995){gl_FragColor=f;return;}float d=c.a,s=0.;' + // усередині фігури — без вибірок навколо
+    'for(int i=0;i<12;i++){float a=float(i)*.5236;vec2 o=vec2(cos(a),sin(a))*px;d=max(d,texture2D(t,v+o*w).a);d=max(d,texture2D(t,v+o*w*.5).a);' +
+    'vec2 e=vec2(cos(a+.26),sin(a+.26))*px*g;s+=texture2D(t,v+e*.3).a+texture2D(t,v+e*.65).a+texture2D(t,v+e).a;}' +
+    'd=smoothstep(.15,.55,d)*.92;float h=clamp(s/36.*1.9*ga,0.,1.)*.85;' +
+    'vec4 o=vec4(lc*d,d)+vec4(ac*h,h)*(1.-d);gl_FragColor=f+o*(1.-c.a);}';
   function prog(gl) { const sh = (ty, s) => { const o = gl.createShader(ty); gl.shaderSource(o, s); gl.compileShader(o); return o };
     const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, FS)); gl.linkProgram(p);
     return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null }
@@ -534,7 +548,8 @@
       for (let v = 0; v < this.nv; v++) { const x = P[2 * v], y = P[2 * v + 1]; let X = 0, Y = 0;
         for (let j = 0; j < 3; j++) { const w = W[v * 3 + j]; if (!w) continue; const m = M[BI[v * 3 + j]]; X += w * (m[0] * x + m[2] * y + m[4]); Y += w * (m[1] * x + m[3] * y + m[5]) }
         pos[2 * v] = (X * k + mx) * d; pos[2 * v + 1] = (Y * k + my) * d }
-      const gl = this.gl, cv = this.cv; gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      const gl = this.gl, cv = this.cv, rim = this.cfg.rim && RIMQ && !this.noRim ? this.rimFb() : null; gl.bindFramebuffer(gl.FRAMEBUFFER, rim ? rim.fb : null);
+      gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
       gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.useProgram(this.pg);
       const lp = gl.getAttribLocation(this.pg, 'p'), lu = gl.getAttribLocation(this.pg, 'u');
       gl.bindBuffer(gl.ARRAY_BUFFER, this.bp); gl.bufferData(gl.ARRAY_BUFFER, pos, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(lp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0);
@@ -548,10 +563,35 @@
       gl.bindBuffer(gl.ARRAY_BUFFER, this.bp); gl.vertexAttribPointer(lp, 2, gl.FLOAT, false, 0, 0); gl.bindBuffer(gl.ARRAY_BUFFER, this.bu); gl.vertexAttribPointer(lu, 2, gl.FLOAT, false, 0, 0); gl.bindTexture(gl.TEXTURE_2D, this.tx);
       gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.bi); gl.drawElements(gl.TRIANGLES, this.idx.length, gl.UNSIGNED_SHORT, 0);
       for (const q of this.prt || []) if (!(q.z < 0) && !(q.z >= 2)) part(q); // попереду
+      if (rim) { for (const q of this.prt || []) if (q.z >= 2) part(q); this.rimOut(rim, fl, M) } // контур і сяйво — по силуету фігури разом зі зброєю; тятиву й слід леза — уже без контуру
       this.bowDraw(M); // тятива й накладена стріла
       for (const q of this.prt || []) if (q.z >= 2) part(q); // поверх тятиви (рука, що тримає стрілу)
       this.swoosh(M);
     }
+    // cfg.rim: { c: колір сяйва [r, g, b], w: товщина контуру, g: радіус сяйва (у пікселях картинки 340), l: наскільки підняти темні сірі ділянки (0 — ні) }
+    rimFb() { const gl = this.gl, cv = this.cv, TP = [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]; let R = this.rf;
+      const off = () => { gl.bindFramebuffer(gl.FRAMEBUFFER, null); this.noRim = 1; return null }; // не вийшло — малюємо, як раніше, без контуру
+      if (!R) { const sh = (ty, s) => { const o = gl.createShader(ty); gl.shaderSource(o, s); gl.compileShader(o); return o }, p = gl.createProgram();
+        gl.attachShader(p, sh(gl.VERTEX_SHADER, RVS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, RFS)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) return off();
+        R = this.rf = { p, fb: gl.createFramebuffer(), tx: gl.createTexture(), qb: gl.createBuffer(), w: 0, h: 0 };
+        gl.bindBuffer(gl.ARRAY_BUFFER, R.qb); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW) }
+      if (R.w !== cv.width || R.h !== cv.height) { R.w = cv.width; R.h = cv.height; gl.bindTexture(gl.TEXTURE_2D, R.tx); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, R.w, R.h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+        for (const [k, v] of TP) gl.texParameteri(gl.TEXTURE_2D, k, v);
+        gl.bindFramebuffer(gl.FRAMEBUFFER, R.fb); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, R.tx, 0);
+        if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) return off() }
+      return R }
+    rimOut(R, fl, M) { const gl = this.gl, cv = this.cv, C = this.cfg.rim, k = this.k * this.dpr, c = C.c || [255, 220, 160], U = n => gl.getUniformLocation(R.p, n);
+      // рамка фігури на полотні (сітка тіла + кути твердих частин) із запасом на сяйво — поза нею нічого не рахуємо
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; const ex = (x, y) => { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y }, P = this.pos, d = this.dpr;
+      for (let i = 0; i < P.length; i += 2) ex(P[i], P[i + 1]);
+      for (const q of this.prt || []) { const m = M[q.bi < 0 ? 0 : q.bi]; for (const [x, y] of [[0, 0], [q.sx, 0], [0, q.sy], [q.sx, q.sy]]) ex(((m[0] * x + m[2] * y + m[4]) * this.k + this.mx) * d, ((m[1] * x + m[3] * y + m[5]) * this.k + this.my) * d) }
+      const pad = ((C.g || 7) * 1.2 + (C.w || 2) + 2) * k, W = cv.width, H = cv.height;
+      R.q = R.q || new Float32Array(8); { const X0 = Math.max(0, x0 - pad) / W * 2 - 1, X1 = Math.min(W, x1 + pad) / W * 2 - 1, Y0 = 1 - Math.max(0, y0 - pad) / H * 2, Y1 = 1 - Math.min(H, y1 + pad) / H * 2; R.q.set([X0, Y1, X1, Y1, X0, Y0, X1, Y0]) }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.useProgram(R.p); const lq = gl.getAttribLocation(R.p, 'q'); gl.bindBuffer(gl.ARRAY_BUFFER, R.qb); gl.bufferData(gl.ARRAY_BUFFER, R.q, gl.DYNAMIC_DRAW); gl.enableVertexAttribArray(lq); gl.vertexAttribPointer(lq, 2, gl.FLOAT, false, 0, 0);
+      gl.bindTexture(gl.TEXTURE_2D, R.tx); gl.uniform2f(U('px'), 1 / cv.width, 1 / cv.height); gl.uniform1f(U('w'), (C.w || 2) * k); gl.uniform1f(U('g'), (C.g || 7) * k);
+      gl.uniform3f(U('ac'), c[0] / 255, c[1] / 255, c[2] / 255); gl.uniform3f(U('lc'), .965, .925, .84); gl.uniform1f(U('lk'), C.l == null ? .1 : C.l); gl.uniform1f(U('ga'), 1 + .6 * fl); // удар — сяйво спалахує
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); gl.useProgram(this.pg) }
     p2() { const gl = this.gl; if (!this.pg2) { const sh = (ty, src) => { const o = gl.createShader(ty); gl.shaderSource(o, src); gl.compileShader(o); return o }, p2 = gl.createProgram();
         gl.attachShader(p2, sh(gl.VERTEX_SHADER, 'attribute vec2 p;attribute float a;uniform vec2 r;varying float v;void main(){v=a;gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0.,1.);}'));
         gl.attachShader(p2, sh(gl.FRAGMENT_SHADER, 'precision mediump float;varying float v;uniform vec3 c;void main(){gl_FragColor=vec4(c*v,v);}')); gl.linkProgram(p2); this.pg2 = p2; this.tb = gl.createBuffer() } return this.pg2 }
