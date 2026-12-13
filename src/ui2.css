@@ -1397,3 +1397,5 @@ details.clogd[open]>summary{margin-bottom:8px}
 #arena .nbof{right:6px!important}.nbof.ofhide{display:none!important}
 .nbof.ofin{animation:ofin .35s ease-out,nbbob 2.4s ease-in-out infinite}@keyframes ofin{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
 @media (max-width:359px){#arena .nbof{top:46px}} /* 11.12: на вузьких екранах (320 px) плашка праворуч накривала «›» — опускаємо її під рядок етапу */
+/* 13.12: рамка «Перший місяць» — свічка вгорі, тож кільце нижче центру картинки */
+.pav.f-m1 .ava{left:21%;top:26%;width:58%;height:58%;z-index:0}.pav.f-m1 .frm{z-index:1}

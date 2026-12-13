@@ -881,3 +881,7 @@ Object.assign(window.I18N.en.t,{shop_i_pk500:"🐾 Tamer's Chest",shop_i_pk1000:
 Object.assign(window.I18N.uk.t,{zh_all1:'Усі гравці · ⚱️ Попіл і 💵 гроші за місця',zh1_more:'Ще грошові місця (нижче топ-50)'});
 Object.assign(window.I18N.ru.t,{zh_all1:'Все игроки · ⚱️ Пепел и 💵 деньги за места',zh1_more:'Ещё денежные места (ниже топ-50)'});
 Object.assign(window.I18N.en.t,{zh_all1:'All players · ⚱️ Ash and 💵 cash for places',zh1_more:'More cash places (below the top 50)'});
+// 13.12: рамка «Перший місяць» (m1) — подарунок до місяця гри
+Object.assign(window.I18N.uk.t,{"pf_fr_m1": "Перший місяць", "pf_fr_m1_h": "подарунок до місяця гри, 13.12"});
+Object.assign(window.I18N.ru.t,{"pf_fr_m1": "Первый месяц", "pf_fr_m1_h": "подарок к месяцу игры, 13.12"});
+Object.assign(window.I18N.en.t,{"pf_fr_m1": "First Month", "pf_fr_m1_h": "gift for the game's first month, 13.12"});

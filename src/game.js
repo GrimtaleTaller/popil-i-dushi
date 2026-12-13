@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=7'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=8'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -2657,7 +2657,7 @@ const ACH_IMG=['kills','stage','lvl','bosses','dng','arena','chests','leg','myth
 const AVC={sk:[.5,.22,.42],d:[.5,.22,.42],wolf:[.74,.38,.5],owl:[.5,.32,.56],golem:[.5,.30,.56],raven:[.5,.40,.62],ghost:[.5,.32,.56],phoenix:[.5,.28,.56],cerb:[.58,.36,.52],cyc:[.52,.32,.56]}; // центр і частка кадру — обличчя
 const avaBg=a=>{a=String(a||'d');let src='',c=null;if(a.indexOf('sk:')===0&&SKF[a.slice(3)]){src=skImg(a.slice(3));c=AVC.sk}else if(a.indexOf('pet:')===0&&AVC[a.slice(4)]){src=IMG('pet_'+a.slice(4)+'3')+'?v=3';c=AVC[a.slice(4)]}
  if(!c)return 'url(assets/icon-ava.png) center/cover';const s=c[2],p=v=>((v-s/2)/(1-s)*100).toFixed(1)+'%';return `url(${src}) ${p(c[0])} ${p(c[1])}/${(100/s).toFixed(1)}%`};
-const FRMI={bronze:'skins/badge_bronze',silver:'skins/badge_silver',gold:'skins/badge_gold',vip:'frm/vip',moon:'frm/moon',winter:'frm/winter',champ:'frm/champ'},FRM_ALL=['bronze','silver','gold','vip','moon','winter','champ'];
+const FRMI={bronze:'skins/badge_bronze',silver:'skins/badge_silver',gold:'skins/badge_gold',vip:'frm/vip',moon:'frm/moon',winter:'frm/winter',champ:'frm/champ',m1:'frm/m1'},FRM_ALL=['bronze','silver','gold','vip','moon','winter','champ'];
 const pAva=(a,f,sz)=>`<span class="pav f-${FRMI[f]?f:'none'}" style="width:${sz}px;height:${sz}px"><span class="ava" style="background:${avaBg(a)}"></span>${FRMI[f]?`<img class="frm" src="assets/${FRMI[f]}.webp?v=1" alt="">`:''}</span>`;
 const TTL_A={horde:['kills',4],abyss:['stage',11],vet:['lvl',8],bhunt:['bosses',4],dlord:['dng',5],glad:['arena',3],tres:['chests',5],legend:['leg',5],mythm:['myth',5],stub:['mythF',4],esmith:['ast',4],eappr:['astF',3],tamer:['pets',3],collr:['coll',5],bscourge:['wb',3],slayer:['wbk',1],arenaw:['arena'],zhw:['chests']};
 const pTitle=(id,sm)=>id&&TTL_A[id]?`<span class="ptitle${sm?' sm':''}"><img src="assets/ach/${TTL_A[id][0]}.webp?v=1" alt="">${esc(T('ttl_'+id))}</span>`:'';
@@ -2690,7 +2690,7 @@ function profPick(k){const p=V&&V.prof;if(!p)return;const o=p.opts||{},done=Obje
  if(k==='av'){const h=`<h3>🖼 ${T('pf_ava')}</h3><p class="hint">${T('pf_ava_h')}</p><div class="pfgrid">${o.av.map(a=>`<button class="pfo${p.av===a?' on':''}" data-pv="${esc0(a)}">${pAva(a,'',58)}</button>`).join('')}</div>`;
   modal(h,null,null,()=>document.querySelectorAll('#mbox [data-pv]').forEach(b=>b.onclick=()=>set({av:b.dataset.pv})),'pfpick');return}
  if(k==='fr'){const lock=f=>p.thr&&p.thr[f]?T('pf_fr_need',{n:p.thr[f]}):T('pf_fr_'+f+'_h');
-  const h=`<h3>🔲 ${T('pf_frm')}</h3><p class="hint">${T('pf_frm_h',{n:p.stars||0})}</p><div class="pfgrid">${['',...FRM_ALL].map(f=>{const ok=!f||o.fr.includes(f);return `<button class="pfo${(p.fr||'')===f?' on':''}${ok?'':' off'}" data-pf="${f}" ${ok?'':'disabled'}>${pAva(p.av,f,58)}<small>${f?T('pf_fr_'+f):T('pf_none')}</small>${ok?'':`<small class="lk">🔒 ${lock(f)}</small>`}</button>`}).join('')}</div>`;
+  const h=`<h3>🔲 ${T('pf_frm')}</h3><p class="hint">${T('pf_frm_h',{n:p.stars||0})}</p><div class="pfgrid">${['',...FRM_ALL,...(o.fr.includes('m1')&&!FRM_ALL.includes('m1')?['m1']:[])].map(f=>{const ok=!f||o.fr.includes(f);return `<button class="pfo${(p.fr||'')===f?' on':''}${ok?'':' off'}" data-pf="${f}" ${ok?'':'disabled'}>${pAva(p.av,f,58)}<small>${f?T('pf_fr_'+f):T('pf_none')}</small>${ok?'':`<small class="lk">🔒 ${lock(f)}</small>`}</button>`}).join('')}</div>`;
   modal(h,null,null,()=>document.querySelectorAll('#mbox [data-pf]:not([disabled])').forEach(b=>b.onclick=()=>set({fr:b.dataset.pf})),'pfpick');return}
  if(k==='tt'){const need=id=>{const a=TTL_A[id];return a[1]?`<img src="assets/ach/${a[0]}.webp?v=1" alt="">★${a[1]}${done[a[0]]?' ('+done[a[0]].done+'/'+done[a[0]].t.length+')':''}`:T('pf_tt_'+id+'_h')};
   const h=`<h3>🏷️ ${T('pf_ttl')}</h3><p class="hint">${T('pf_ttl_h')}</p><div class="pflist"><button class="pfo row${!p.tt?' on':''}" data-pt="">${T('pf_nott2')}</button>${Object.keys(TTL_A).map(id=>{const ok=o.tt.includes(id);return `<button class="pfo row${p.tt===id?' on':''}${ok?'':' off'}" data-pt="${id}" ${ok?'':'disabled'}>${pTitle(id)}${ok?'':`<small class="lk">🔒 ${need(id)}</small>`}</button>`}).join('')}</div>`;
