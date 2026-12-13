@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=8'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=9'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -1438,7 +1438,7 @@ function renderProfile(){
   if(!profBusy){profBusy=true;api('profile').then(r=>{profData=r.out}).catch(e=>{toast(errT(e));return slp(5000)}).finally(()=>{profBusy=false;dirty.prof=1})}return}
  const P=profData,R=P.refs,link=inviteLink();
  live('prof',()=>api('profile').then(r=>r.out),o=>{if(same(o,profData))return false;profData=o;return true},3e4);
- let h=profSetHtml()+`<div class="card"><h4>👤 ${T('profile')}</h4><div class="resg">
+ let h=profSetHtml()+ideaCardHtml()+`<div class="card"><h4>👤 ${T('profile')}</h4><div class="resg">
   <div><span>ID</span><b>${P.id} <a href="#" id="cpId">📋</a></b></div><div><span>${T('joined')}</span><b>${dt(P.joined)}</b></div>
   <div><span>${T('act_days')}</span><b>${P.days}</b></div><div><span>${T('lvl_word')}</span><b>${G.lvl}</b></div>
   <div><span>${T('clan')}</span><b>${P.clan?penI([P.clan,P.clanT,P.clanR],20)+esc(P.clan):'—'}</b></div><div><span>🏆 ${T('top_rating')}</span><b>${P.arena.rating} (${P.arena.w}/${P.arena.l})</b></div></div></div>`;
@@ -1457,7 +1457,7 @@ function renderProfile(){
  {let na=[];try{na=Object.keys(localStorage).filter(k=>k.indexOf('gt_noask_')===0)}catch(e){} // 14.11 (Влад): повернути вікна «Більше не питати»
   h+=`<div class="card"><h4>❓ ${T('ask_t')}</h4><div class="row" style="align-items:center;margin:0"><span class="hint" style="flex:2;margin:0">${na.length?T('ask_off',{n:na.length}):T('ask_on')}</span><button class="btn" id="pAsk" ${na.length?'':'disabled'}>${T('ask_reset')}</button></div></div>`}
  h+=`<div class="row"><button class="btn" id="pRef">🔄 ${T('refresh')}</button><button class="btn" id="pTut">${T('tut_restart')}</button></div>`;
- el.innerHTML=h;refsBind(el,'prof');if($('pRb'))$('pRb').onclick=rbClaim;
+ el.innerHTML=h;refsBind(el,'prof');ideaBind();if($('pRb'))$('pRb').onclick=rbClaim;
  if($('pRules'))$('pRules').onclick=()=>modal(`<div class="rules"><h3>📜 ${T('rules_t')}</h3><ol>${[1,2,3,4,5,6,7,8,9].map(i=>`<li>${T('rule_'+i)}</li>`).join('')}</ol></div>`,T('ok')); // 14.11 (Влад): правила гри в грі, з пунктом про мультиакаунти
  if($('pAsk'))$('pAsk').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.indexOf('gt_noask_')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}haptic('light');toast(T('ask_done'));renderProfile()};
  $('pTut').onclick=tutRestart;
@@ -2685,6 +2685,37 @@ function profSetBind(){if(!$('pfView'))return;const p=V.prof;
  $('pfView').onclick=()=>openCard({p:profData&&profData.id||0});
  $('pfPet').onchange=e=>act('profSet',{np:e.target.checked?0:1},()=>{dirty.prof=1;toast(T(e.target.checked?'pf_pet_on':'pf_pet_off'))});
  document.querySelectorAll('[data-pfe]').forEach(b=>b.onclick=()=>profPick(b.dataset.pfe))}
+// 13.12 (Влад «а б б · а а б», вигляд «А»): скринька ідей — картка в Профілі, нова ідея одним вікном, «Мої ідеї» окремим.
+// Схожі ідеї підказуються під час набору (без статусу — «Уже робимо» не публічне); Попіл — першому автору, коли ідея вийшла в гру.
+let ideaD=null,ideaAt=0,ideaBusy=0;const ID_PL=['fight','bag','forge','dng','arena','clan','pets','shop','other'],ID_CLS={new:'new',ask:'q',take:'work',done:'done',no:'no',known:'work',dup:'new',sup:'sup'};
+const idLet=s=>(String(s).match(/\p{L}/gu)||[]).length;
+function ideaLoad(){if(ideaBusy)return Promise.resolve(ideaD);ideaBusy=1;return chatApi('ideaInfo',{}).then(o=>{ideaD=o;ideaAt=Date.now();return o}).catch(()=>ideaD).finally(()=>{ideaBusy=0})}
+function ideaCardHtml(){const d=ideaD,lock=d&&d.lvl<d.need;
+ return `<div class="card" id="idcard"><h4>💡 ${T('id_t')}</h4><p class="hint">${T('id_h')}</p>${lock?`<p class="hint" style="margin:0">🔒 ${T('id_lvl',{n:d.need})}</p>`:`<div class="row" style="margin:0"><button class="btn pri" id="idNew">💡 ${T('id_new')}</button><button class="btn" id="idMy">📋 ${T('id_my')}${d&&d.ask?`<span class="iddot">${d.ask}</span>`:''}</button></div>`}</div>`}
+function ideaBind(){if(!ideaBusy&&Date.now()-ideaAt>6e4)ideaLoad().then(o=>{if(o)dirty.prof=1});const n=$('idNew'),m=$('idMy');if(n)n.onclick=ideaForm;if(m)m.onclick=ideaMine}
+function ideaSimHtml(L){if(!L||!L.length)return '';return `<div class="idsim"><div class="t">🔎 ${T('id_sim')}</div>${L.map(x=>`<div class="it"><b>${esc(x.t)}</b><em>👍 ${x.n}</em>${x.did?`<span class="iddid">✓ ${T('id_did')}</span>`:`<button class="btn" data-isup="${x.id}">👍 ${T('id_sup')}</button>`}</div>`).join('')}<div class="idsh">${T('id_sim_h')}</div></div>`}
+function ideaForm(){haptic('light');const d=ideaD||{};let pl='',simT=0,last='',sims=[];
+ const h=`<h3>💡 ${T('id_new')}</h3><div class="idf"><label>${T('id_what')}</label><textarea id="idW" maxlength="300" placeholder="${esc0(T('id_ph_what'))}"></textarea><div id="idSim"></div>
+ <label>${T('id_why')} <span class="idopt">${T('id_opt')}</span></label><textarea id="idY" maxlength="400" placeholder="${esc0(T('id_ph_why'))}"></textarea>
+ <label>${T('id_where')}</label><div class="idchips">${ID_PL.map(k=>`<span data-ipl="${k}">${T('id_pl_'+k)}</span>`).join('')}</div><div class="iderr" id="idErr"></div></div>
+ <button class="btn pri" id="idSend" style="width:100%;margin-top:12px">📨 ${T('id_send')}</button><div class="idrule">${d.left===0?T('id_rule0'):T('id_rule',{n:d.left==null?3:d.left})}</div>`;
+ modal(h,null,null,()=>{const W=$('idW'),E=$('idErr'),S=$('idSend');
+  const sendTxt=()=>{S.textContent='📨 '+T(sims.length?'id_send2':'id_send')};
+  const bindSup=()=>document.querySelectorAll('#idSim [data-isup]').forEach(b=>b.onclick=()=>{b.disabled=true;chatApi('ideaSup',{id:+b.dataset.isup}).then(o=>{haptic('light');toast(T('id_sup_ok'));const x=sims.find(z=>z.id===+b.dataset.isup);if(x){x.did=1;x.n=o.sup}$('idSim').innerHTML=ideaSimHtml(sims);bindSup();ideaAt=0}).catch(e=>{b.disabled=false;toast(errT(e))})});
+  const look=()=>{const t=W.value.trim();if(idLet(t)<8||t===last)return;chatApi('ideaSim',{t}).then(o=>{if(o.list===null){clearTimeout(simT);simT=setTimeout(look,1600);return}last=t;sims=o.list||[];if(!$('idSim'))return;$('idSim').innerHTML=ideaSimHtml(sims);bindSup();sendTxt()}).catch(()=>{})};
+  W.oninput=()=>{E.textContent='';clearTimeout(simT);simT=setTimeout(look,1200)};
+  document.querySelectorAll('#mbox [data-ipl]').forEach(c=>c.onclick=()=>{pl=pl===c.dataset.ipl?'':c.dataset.ipl;document.querySelectorAll('#mbox [data-ipl]').forEach(z=>z.classList.toggle('on',z.dataset.ipl===pl))});
+  S.onclick=()=>{const what=W.value.trim(),why=$('idY').value.trim();if(idLet(what)<8){E.textContent=T('id_e_short');W.focus();return}
+   S.disabled=true;chatApi('ideaAdd',{what,why,place:pl}).then(o=>{ideaD=o;ideaAt=Date.now();dirty.prof=1;haptic('heavy');modalDrop('idform');ideaOk()}).catch(e=>{S.disabled=false;E.textContent=errT(e)})}},'idform')}
+function ideaOk(){modal(`<div class="idok"><div class="big">📜</div><h3>${T('id_ok_t')}</h3><p class="hint">${T('id_ok_h')}</p></div><button class="btn pri" id="idOkMy" style="width:100%">📋 ${T('id_my')}</button>`,null,null,()=>{$('idOkMy').onclick=()=>{modalDrop('idok');ideaMine()}},'idok')}
+function ideaMineHtml(){const L=(ideaD&&ideaD.list)||[];
+ const sub=x=>x.st==='done'?(x.rw?`<span class="idgift">🎁 ${T('id_gift',{n:x.rw})}</span>`:T(x.sp?'id_sub_supd':'id_sub_done')):x.st==='sup'?T('id_sub_sup',{n:x.sup}):T('id_sub_'+x.st);
+ const row=x=>x.st==='ask'?`<div class="idrow q"><div class="h"><b>${esc(x.t)}</b><span class="idst st-q">❓ ${T('id_st_ask')}</span></div><div class="qq">${T('id_q',{q:esc(x.q||'')})}</div><textarea data-ians="${x.id}" maxlength="400" placeholder="${esc0(T('id_ans_ph'))}"></textarea><div class="iderr" data-iaerr="${x.id}"></div><button class="btn pri" data-iab="${x.id}">${T('id_ans')}</button></div>`
+  :`<div class="idrow"><div class="h"><b>${esc(x.t)}</b><span class="idst st-${ID_CLS[x.st]||'new'}">${T('id_st_'+x.st)}</span></div><div class="s">${sub(x)}</div></div>`;
+ return `<h3>📋 ${T('id_my')}</h3>${L.length?`<div class="idlist">${L.map(row).join('')}</div>`:`<p class="hint">${T('id_empty')}</p>`}`}
+function ideaMine(){haptic('light');const go=()=>modal(ideaMineHtml(),null,null,()=>document.querySelectorAll('#mbox [data-iab]').forEach(b=>b.onclick=()=>{const id=+b.dataset.iab,ta=document.querySelector(`#mbox [data-ians="${id}"]`),er=document.querySelector(`#mbox [data-iaerr="${id}"]`),a=ta.value.trim();
+  if(!a){er.textContent=T('id_e_ans');ta.focus();return}b.disabled=true;chatApi('ideaAns',{id,a}).then(o=>{ideaD=o;ideaAt=Date.now();dirty.prof=1;haptic('heavy');toast(T('id_ans_ok'));modalDrop('idmy');ideaMine()}).catch(e=>{b.disabled=false;er.textContent=errT(e)})}),'idmy');
+ if(ideaD&&Date.now()-ideaAt<15e3)go();else ideaLoad().then(go)}
 function profPick(k){const p=V&&V.prof;if(!p)return;const o=p.opts||{},done=Object.fromEntries((V.ach||[]).map(x=>[x.id,x]));
  const set=(a,t)=>act('profSet',a,()=>{modalDrop('pfpick');dirty.prof=1;haptic('light');toast(t||T('pf_saved'))});
  if(k==='av'){const h=`<h3>🖼 ${T('pf_ava')}</h3><p class="hint">${T('pf_ava_h')}</p><div class="pfgrid">${o.av.map(a=>`<button class="pfo${p.av===a?' on':''}" data-pv="${esc0(a)}">${pAva(a,'',58)}</button>`).join('')}</div>`;
