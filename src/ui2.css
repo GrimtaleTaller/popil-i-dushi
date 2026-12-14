@@ -1422,3 +1422,38 @@ details.clogd[open]>summary{margin-bottom:8px}
 .idrow .qq{font-size:13px;color:#f2e3b8;margin:6px 0;font-style:italic}.idrow textarea{min-height:44px;font-size:13.5px;padding:8px 10px;border-radius:10px}
 .idrow .btn{margin-top:6px;width:100%;padding:7px 0}.idgift{color:#f2c14e;font-weight:700}
 .iddot{display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e0484e;color:#fff;font-size:11px;line-height:18px;font-weight:800;text-align:center;margin-left:6px;vertical-align:1px}
+/* 13.12 Кузня гри (гілка «Переробити Кузню»): ковадло, кільце шансу, гнізда, кнопка внизу */
+.fg .fg-stage{position:relative;margin:10px 0 8px;border-radius:18px;overflow:hidden;background:radial-gradient(55% 60% at 50% 50%,color-mix(in srgb,var(--rc) 22%,#0e0c12),#0e0c12 80%),url(../assets/forge.webp) center 40%/cover;box-shadow:inset 0 0 0 1px #ffffff12}
+.fg .fg-stage:before{content:'';position:absolute;inset:0;background:radial-gradient(60% 60% at 50% 45%,#0b090d33,#0b090dd0 92%);pointer-events:none}
+.fg .fg-core{position:relative;z-index:1;width:104px;height:104px;border-radius:24px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#2a1d22,#120d12);box-shadow:0 0 0 2px var(--rc),0 0 28px color-mix(in srgb,var(--rc) 55%,transparent),0 14px 26px #000c}
+.fg .fg-core svg,.fg .fg-core img{width:84px;height:84px}.fg .fg-core em{position:absolute;bottom:-9px;padding:1px 7px;border-radius:8px;background:#2a1418;color:#ffd2d8;font-size:10.5px;font-style:normal;font-weight:700}
+.fg .fg-m{height:230px}.fg .fg-m .fg-core{position:absolute;left:50%;top:50%;margin:-52px 0 0 -52px;opacity:.75}
+.fg .fg-ring{position:absolute;left:50%;top:50%;width:0;height:0;z-index:1}.fg .fg-orb{position:absolute;left:-27px;top:-27px;transform:rotate(var(--a)) translateY(-88px) rotate(calc(-1*var(--a)))}
+.fg .fg-orb .atile{width:54px;height:54px;padding:0}.fg .fg-orb .atile svg,.fg .fg-orb .atile img{width:42px;height:42px}
+.fg .fg-cnt{position:absolute;left:10px;top:8px;z-index:1;font-size:12px;color:#d9b98a}.fg .fg-cnt b{color:var(--gold)}
+.fg .fg-a{display:flex;align-items:center;justify-content:center;gap:18px;padding:22px 10px 54px}
+.fg .fg-sac{position:relative;z-index:1}.fg .fg-sac .atile{width:62px;height:62px;padding:0;opacity:.85}.fg .fg-sac .atile svg,.fg .fg-sac .atile img{width:46px;height:46px}
+.fg .fg-sac em{position:absolute;top:-8px;left:-6px;font-style:normal;font-size:14px}.fg .fg-sac.burn .atile{box-shadow:0 0 12px #ff5a5a66}
+.fg .fg-nm{position:absolute;left:0;right:0;bottom:8px;z-index:1;margin:0;text-align:center;text-shadow:0 2px 6px #000}.fg .fg-nm>b{display:block;font-size:15px;color:#fff1dc}.fg .fg-nm span{font-size:12px;color:#cdbfc8}
+.fg .fg-bar{position:relative;display:flex;height:10px;margin-top:8px;border-radius:5px;background:#241e2a;overflow:visible}.fg .fg-bar i{height:100%}.fg .fg-bar i:first-child{border-radius:5px 0 0 5px}
+.fg .fg-bar u{position:absolute;top:-3px;bottom:-3px;width:2px;background:#ffffff55}
+.fg .fg-dialrow{display:flex;align-items:center;gap:14px;margin-top:10px;padding:12px}
+.fg .fg-dial{flex:none;width:84px;height:84px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:conic-gradient(#3fd0d4 calc(var(--p)*1%),#3fd0d433 0 calc(var(--c)*1%),#241e2a 0)}
+.fg .fg-dial b{width:66px;height:66px;border-radius:50%;background:#15121a;display:flex;align-items:center;justify-content:center;font-size:21px;color:#8ff0f2}
+.fg .fg-dialrow p{margin:4px 0 0}.fg .fg-get{margin:10px 2px 0}
+.fg .fg-need{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px;margin:12px 0 4px}
+.fg .fg-need>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:74px;padding:6px 4px;border-radius:12px;text-align:center}
+.fg .fg-need .gmmi img,.fg .fg-need .gmmi .ric{width:30px;height:30px}.fg .fg-need b{font-size:13px}.fg .fg-need small{font-size:10px;line-height:1.15;color:#b8aab8}
+.fg .fg-need .ok{background:#14181a;box-shadow:inset 0 0 0 1px #57d27a55}.fg .fg-need .ok b{color:#57d27a}.fg .fg-need .no{background:#1e1214;box-shadow:inset 0 0 0 1px #ff6b5a77}.fg .fg-need .no b{color:#ff8b7a}
+.fg .fg-more{margin:8px 0 0}.fg .fg-more summary{cursor:pointer;color:var(--gold);font-size:12.5px;padding:6px 0}
+.fg .fg-cta{position:static;margin:12px 0 78px}
+.fg .fg-cta .btn{width:100%;min-height:54px;font-size:17px}
+.fg .fg-m{height:250px}.fg .fg-m .fg-core{width:84px;height:84px;margin:-42px 0 0 -42px}.fg .fg-m .fg-core svg,.fg .fg-m .fg-core img{width:64px;height:64px}
+.fg .fg-orb{transform:rotate(var(--a)) translateY(-96px) rotate(calc(-1*var(--a)))}
+.fg .fg-core em{z-index:2}
+.fg .anrow{flex-wrap:wrap;gap:8px}.fg .anrow>span{flex:1 1 100%}
+
+/* 14.12 (Влад 13.12): банери світового боса й колаборації на головному екрані прибрано; бос — у вкладці Арена */
+#sBos,#zpBtn:not(.zpcan){display:none!important}
+
+.rune26{margin-top:6px;padding:12px;border-radius:14px;background:#1a1420;box-shadow:inset 0 0 0 1px #6b4a8a}.rune26>b{color:#d9b8ff;font-size:15px}.r26bar{height:8px;border-radius:4px;background:#2a2030;margin:8px 0 4px;overflow:hidden}.r26bar i{display:block;height:100%;background:linear-gradient(90deg,#9a6bff,#e2b97a)}
