@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=20'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=21'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -2248,7 +2248,7 @@ function renderArena(){
   h+=`<div class="item${o.sk?' arsk-it':''}" style="border-left-color:${c}">${o.sk?arSkIc(o.sk):`<div class="ic">${penI(o.pn,30)||'🛡️'}</div>`}<div class="info"><div class="nm">${o.sk&&o.pn?penI(o.pn,16):''}${o.sb?skBdg(o.sb):''}${esc(o.name)}</div><div class="sub">${T('lvl',{n:o.lvl})} · 🏆 ${o.rating}</div><div class="st" style="color:${c}">${o.fp?T('arena_fp',{n:fmt(o.fp)}):T('power',{n:fmt(o.power)})}</div></div><div class="acts"><button class="btn arcard" data-aoc="${i}" title="${T('pf_card')}">🪪</button><button class="btn pri" data-af="${i}" ${A.left&&!busy?'':'disabled'}>${T('to_fight')}</button></div></div>`});
  h+=`<div class="card"><h4>🎖️ ${T('arena_shop')}</h4><div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">🎟️ ${T('ticket')}<br><span class="hint" style="margin:0">${T('ticket_hint')}</span></span><button class="btn" id="aTk" ${G.ash>=A.ticket&&!busy?'':'disabled'}>⚱️ ${A.ticket}</button></div>`+(A.lavka?`<div class="row" style="margin-top:8px"><button class="btn pri" id="aLv">🏪 ${T('lv_open')} · 🎖️ ${A.pts}</button></div>`:'')+Object.entries(A.lavka?{}:A.shop).map(([k,v])=>`<div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">${T('shop_'+k)}</span><button class="btn" data-ab="${k}" ${A.pts>=v.pts?'':'disabled'}>🎖️ ${v.pts}</button></div>`).join('')+'</div>';
  h+=`<div class="card"><h4>🗓️ ${T('season')}</h4><p class="hint" style="margin:0">${T('season_hint',{t:tLeft(A.seasonEnd-Date.now())})}</p></div>`;
- h+=`<p class="hint">${T('arena_hint',{n:A.daily,w:A.win,l:A.lose})}</p>`;
+ h+=`<p class="hint">${T('arena_hint',{n:A.daily,w:A.win,l:A.lose,pr:A.pair||3})}</p>`;
  el.innerHTML=h;
  $('aRef').onclick=()=>act('arenaRefresh',{},r=>{arenaInfo=r.out});
  el.querySelectorAll('[data-arsub]').forEach(b=>b.onclick=()=>{arSub=b.dataset.arsub;haptic('light');renderArena()});if($('aLv'))$('aLv').onclick=()=>{arSub='shop';haptic('light');renderArena()};
