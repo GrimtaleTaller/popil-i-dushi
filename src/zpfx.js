@@ -230,7 +230,6 @@
     const top = z.goals[z.goals.length - 1], pct = Math.min(100, Math.floor((z.total || 0) / top * 100));
     b.querySelector('.zpos-t').textContent = '✦ ' + T('zp_t') + ' · ' + T('zp_sub');
     b.querySelector('.zpos-c').textContent = z.can ? '🎁 ' + z.can : z.live ? T('zp_pill_c', { p: pct }) : '🏁';
-    b.classList.toggle('zpcan', !!z.can); // 14.12: банер Зорепаду прибрано (Влад), але поки є що забрати (до кінця видачі) — плашка лишається
     let d = b.querySelector('.dot'); if (z.can && !d) { d = document.createElement('i'); d.className = 'dot'; b.appendChild(d); } else if (!z.can && d) d.remove();
     if (document.querySelector('#mbox .zpw')) { const w = document.querySelector('#mbox .zpw .zptm'); if (w) w.textContent = '⏳ ' + (z.live ? T('zp_left', { t: tLeft(z.end - now()) }) : T('zp_over', { t: tLeft(z.claimEnd - now()) })); }
   }
