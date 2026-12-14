@@ -16,7 +16,8 @@
 #tabir.on{display:flex}
 #tabir .tbm{position:relative;flex:1;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}#tabir .tbm::-webkit-scrollbar{display:none}
 /* 14.12 (Влад: «на ПК все трохи поз'їжало»): карта не стискається нижче 640px — у низькому вікні прокручується, будівлі не налазять */
-#tabir .tbi{position:relative;height:100%;min-height:640px}
+#tabir .tbi{position:relative;height:100%;min-height:calc(640px * var(--tbk,1))}
+#tabir .tbi>.b{transform:scale(var(--tbk,1));transform-origin:50% 0}
 #tabir .tbi>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;pointer-events:none}
 #tabir .tbi>.sh{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 45%,#3a221a66,#0b090dd9 80%),radial-gradient(55% 22% at 50% 0%,#6a3fc055,transparent 75%);pointer-events:none}
 #tabir .ln{position:absolute;left:50%;width:2px;margin-left:-1px;pointer-events:none}
@@ -155,7 +156,7 @@ body.tbon #p-prof .card:has(#clsGate),body.tbon #p-prof .card:has(#clsForge){dis
   const sl=p.querySelector(':scope>.slots');if(sl){if(b.previousElementSibling!==sl)sl.after(b)}else if(b.parentNode!==p)p.prepend(b);
   const nb=document.getElementById('newb'),n=nb&&nb.style.display!=='none'?(+nb.textContent||0):0;let c=0;try{const G=window.__gt.G();c=(G.inv||[]).length}catch(e){}
   const h='<img src="assets/hero/bag.webp" alt=""><span class="t"><b>'+T('tb_bag')+'</b><small>'+c+' '+T('tb_bagc')+'</small></span>'+(n?'<i>'+n+' '+T('tb_bagn')+'</i>':'')+'<em>›</em>';if(b.innerHTML!==h)b.innerHTML=h;b.classList.toggle('nw',!!n);b.style.display=''}
- function place(){const el=document.getElementById('tabir');if(!el)return;const t=document.querySelector('.top');const y=t?Math.max(0,t.getBoundingClientRect().bottom):0;el.style.top=y+'px'}
+ function place(){const el=document.getElementById('tabir');if(!el)return;const t=document.querySelector('.top');const y=t?Math.max(0,t.getBoundingClientRect().bottom):0;el.style.top=y+'px';/* 14.12 (Влад: «Книга вмінь обрізана», Перших кроків не видно): карта вміщається у висоту — будівлі зменшуються (до 0,7), прокрутка лише в дуже низькому вікні */const m=el.querySelector('.tbm');if(m){const h=m.clientHeight||0,k=h?Math.max(.7,Math.min(1,h/640)):1;if(el.style.getPropertyValue('--tbk')!==String(k))el.style.setProperty('--tbk',String(k))}}
  function build(){if(built)return;built=1;
   /* 14.12 (Влад): ✕ на екрані, відкритому з табору (улюбленці тощо), — назад у табір, а не на попередню вкладку старого меню */
   document.addEventListener('click',e=>{const x=e.target&&e.target.closest&&e.target.closest('#hsX');if(!x||!hidden||!on())return;e.stopImmediatePropagation();e.preventDefault();try{tabClick('hero')}catch(err){}show()},true);const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
