@@ -10,13 +10,15 @@
 })();
 (function(){
  const gt=()=>window.__gt,T=(k,o)=>gt().T(k,o),esc=s=>gt().esc(s);
- let hidden=0,built=0,lastK='',heroMode=0;
+ let hidden=0,built=0,lastK='',heroMode=0,vaTok=0;
  const on=()=>{const g=gt();if(!g)return false;const V0=g.V(),G0=g.G();return !!(V0&&V0.clsOn&&G0&&G0.cls)};
  const css=`#tabir{position:fixed;left:0;right:0;bottom:0;z-index:12;display:none;flex-direction:column;background:#0b090d;color:#ece6ef;font-family:inherit;max-width:520px;margin:0 auto}
 #tabir.on{display:flex}
-#tabir .tbm{position:relative;flex:1;overflow:hidden}
-#tabir .tbm>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;pointer-events:none}
-#tabir .tbm>.sh{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 45%,#3a221a66,#0b090dd9 80%),radial-gradient(55% 22% at 50% 0%,#6a3fc055,transparent 75%);pointer-events:none}
+#tabir .tbm{position:relative;flex:1;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}#tabir .tbm::-webkit-scrollbar{display:none}
+/* 14.12 (Влад: «на ПК все трохи поз'їжало»): карта не стискається нижче 640px — у низькому вікні прокручується, будівлі не налазять */
+#tabir .tbi{position:relative;height:100%;min-height:640px}
+#tabir .tbi>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;pointer-events:none}
+#tabir .tbi>.sh{position:absolute;inset:0;background:radial-gradient(60% 40% at 50% 45%,#3a221a66,#0b090dd9 80%),radial-gradient(55% 22% at 50% 0%,#6a3fc055,transparent 75%);pointer-events:none}
 #tabir .ln{position:absolute;left:50%;width:2px;margin-left:-1px;pointer-events:none}
 #tabir .b{position:absolute;width:31%;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #tabir .b img{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 8px 10px #000c);transition:transform .12s}
@@ -45,6 +47,8 @@ body.hs-open #tbBack{display:none}
 body.tbopen #p-hero{visibility:hidden}
 body.tbon .tabs{display:none!important}
 body.tbnf #scene,body.tbnf #arena{display:none!important}
+body.tbon:not(.tbhv) #p-hero{visibility:hidden}
+body.tbon #scene,body.tbon #arena{display:none!important}
 #tbBag{display:flex;align-items:center;gap:10px;width:100%;margin:8px 0 10px;padding:8px 12px;border-radius:14px;border:1px solid #3a3042;background:linear-gradient(180deg,#1d1724,#141018);color:#e6dcec;text-align:left;cursor:pointer;box-sizing:border-box}
 #tbBag img{width:46px;height:46px;object-fit:contain;filter:drop-shadow(0 2px 4px #000a)}
 #tbBag .t{flex:1;display:flex;flex-direction:column;line-height:1.2}
@@ -53,6 +57,7 @@ body.tbnf #scene,body.tbnf #arena{display:none!important}
 #tbBag em{font-style:normal;font-size:22px;color:#e2b97a}
 #tbBag.nw{border-color:#e2b97a88;box-shadow:0 0 12px #e2b97a33}
 body:not(.tbhv) #tbBag{display:none!important}
+.modal.tbhold{display:grid!important;pointer-events:none}.modal.tbhold,.modal.tbhold .mbox,.modal.tbnoanim,.modal.tbnoanim .mbox{animation:none!important}
 body.tbpa #subtabs{display:none!important}
 #tbPa{margin:8px 10px 6px}
 .tbvat{display:flex;gap:4px;margin:0 40px 10px 0;padding:4px;border-radius:12px;background:#141018;border:1px solid #3a3042}.tbvat button{flex:1;min-height:40px;border:0;border-radius:9px;background:transparent;color:#9d93a6;font-weight:700;font-size:13px}.tbvat button.on{background:#2a2113;color:#f5d9a6;box-shadow:inset 0 0 0 1px #6b5a2a}
@@ -75,7 +80,7 @@ body.tbon #p-prof .card:has(#clsGate),body.tbon #p-prof .card:has(#clsForge){dis
   const pn=pen&&pen[0]&&window.penSvg?`<span class="pen">${(()=>{let x=window.penSvg(pen[0],pen[1],44);if(pen[2]>=1&&pen[2]<=5&&window.raceIns)x=window.raceIns(x,pen[2],44);return x})() /* 14.12 (Влад): корона/вінець гонки кланів, як у клані */}</span>`:`<img src="assets/clan/castle.webp?v=1" alt="">`;
   const cn=(g.T('cls_'+C.c+(C.s==='f'?'_f':'')));
   const fs=window.fsOpen?B('first',2,85,'assets/cls/pf/lantern_t.webp?v=1',T('tb_first'),'',{st:'width:31%',is:'width:48px;height:48px'}):'';
-  return `<div class="tbm"><img class="bg" src="assets/bg1.webp?v=1" alt=""><div class="sh"></div>
+  return `<div class="tbm"><div class="tbi"><img class="bg" src="assets/bg1.webp?v=1" alt=""><div class="sh"></div>
    <div class="ln" style="top:12%;height:12%;background:repeating-linear-gradient(180deg,#b48cffaa 0 6px,transparent 6px 14px)"></div>
    <div class="ln" style="top:47%;bottom:6%;background:repeating-linear-gradient(180deg,#e2b97a44 0 6px,transparent 6px 14px)"></div>
    ${B('gate',34.5,1,'assets/vir/brama.webp?v=1',T('tb_gate'),land?esc(g.T('land_'+land.k)):T('tb_gate_s'),{v:1,is:'width:70px;height:70px;filter:drop-shadow(0 0 12px #b48cffaa) drop-shadow(0 8px 10px #000c)'})}
@@ -92,7 +97,7 @@ body.tbon #p-prof .card:has(#clsGate),body.tbon #p-prof .card:has(#clsForge){dis
    ${B('book',34.5,74,'assets/res/scroll.webp?v=1',T('tb_book'),'',{v:1,is:'width:46px;height:46px'})}
    ${B('top',68,70,'assets/hero/top.webp?v=1',T('tb_top'),'')}
    ${fs}
-   <button class="chat" data-tb="chat"><span>${T('tb_chat')}</span><i>💬</i></button>
+   <button class="chat" data-tb="chat"><span>${T('tb_chat')}</span><i>💬</i></button></div>
   </div>
   <div class="tbn"><button class="on" data-tb="camp"><img src="assets/clan/castle.webp?v=1" alt="">${T('tb_camp')}</button><button data-tb="fight"><img src="assets/clan/barracks.webp?v=1" alt="">${T('tb_battle')}</button><button data-tb="hero"><img src="${(()=>{try{if(typeof clsSkImg==='function')return clsSkImg(C.c,C.s,G0.sk&&G0.sk.on)}catch(e){}return `assets/cls/${C.c}_${C.s==='f'?'f':'m'}.webp`})()}" alt="" style="width:34px;height:34px;object-fit:cover;object-position:50% 8%">${T('tb_hero')}</button></div>`;
  }
@@ -110,12 +115,12 @@ body.tbon #p-prof .card:has(#clsGate),body.tbon #p-prof .card:has(#clsForge){dis
  function vaTabs(){const box=document.getElementById('mbox');if(!box||box.__tbva)return;box.__tbva=1;
   const put=()=>{if(!on()||box.querySelector('.tbvat'))return;const h=box.querySelector(':scope h3');if(!h||h.textContent.trim()!==String(T('va_t')).trim())return;
    const d=document.createElement('div');d.className='tbvat';d.innerHTML='<button class="on" type="button">'+esc(T('tb_va'))+'</button><button type="button" data-z="1">🐾 '+esc(T('tb_zv'))+'</button>';
-   h.before(d);d.querySelector('[data-z]').onclick=()=>{const g=gt();try{g.haptic&&g.haptic()}catch(e){}try{g.closeTop()}catch(e){}hide();g.openTab&&g.openTab('parena')}};
+   h.before(d);d.querySelector('[data-z]').onclick=()=>{const g=gt();vaTok++;try{g.haptic&&g.haptic()}catch(e){}try{g.closeTop()}catch(e){}hide();g.openTab&&g.openTab('parena')}};
   put();new MutationObserver(put).observe(box,{childList:true,subtree:true})}
  // 14.12 (Влад): Арена звірів для героя з класом — без старих вкладок «Бої / Бос сервера», зверху вкладки Арени Вирію
  function paBar(on){let b=document.getElementById('tbPa');if(!on){if(b)b.style.display='none';return}
   if(!b){const st=document.getElementById('subtabs');if(!st)return;b=document.createElement('div');b.id='tbPa';b.className='tbvat';b.innerHTML='<button type="button" data-va="1">'+esc(T('tb_va'))+'</button><button class="on" type="button">🐾 '+esc(T('tb_zv'))+'</button>';st.after(b);
-   b.querySelector('[data-va]').onclick=()=>{const g=gt();try{g.haptic&&g.haptic()}catch(e){}show();if(window.vaOpen){window.vaOpen();vaTabs()}}}
+   b.querySelector('[data-va]').onclick=()=>{const g=gt();try{g.haptic&&g.haptic()}catch(e){}if(!window.vaOpen){show();return}const tk=++vaTok;window.vaOpen();vaTabs();/* 14.12 (Влад: «досі перекидає в табір»): вікно Арени з'являється з анімацією, тож табір під ним видно; тепер під Ареною лишається поточна сторінка, а табір — лише коли Арену закрили */let seen=0,n=0;const t=setInterval(()=>{const m=document.getElementById('modal'),sh=!!(m&&m.classList.contains('show'));if(tk!==vaTok||++n>2400){clearInterval(t);return}if(sh)seen=1;else if(seen){clearInterval(t);show()}else if(n>80){clearInterval(t);show()}},50)}}
   b.style.display=''}
  function petPick(){const g=gt();const L=[['pet','assets/res/tmk.webp?v=1',T('tb_pet_s')],['parena','assets/hero/top.webp?v=1',T('sub_parena')]];
   g.modal(`<h3>${T('tb_pet')}</h3><div class="tbfp">${L.map(([k,i,l])=>`<button data-pp="${k}"><img src="${i}" alt="">${l}</button>`).join('')}</div>`,null,null,()=>{document.querySelectorAll('.tbfp [data-pp]').forEach(b=>b.onclick=()=>{const k=b.dataset.pp;try{g.closeTop()}catch(e){}
@@ -183,6 +188,8 @@ body.tbon #p-prof .card:has(#clsGate),body.tbon #p-prof .card:has(#clsForge){dis
   for(const k in M){el.querySelectorAll('[data-tb="'+k+'"]').forEach(b=>{let d=b.querySelector(':scope>.tbd');if(!M[k]){if(d)d.remove();return}if(!d){d=document.createElement('span');d.className='tbd';b.appendChild(d)}if(d.textContent!==M[k])d.textContent=M[k]})}}
  function tick(){
   {const t=curT();if(lastT===null)lastT=t;else if(t!==lastT){lastT=t;if(!hidden&&on())hidden=1}}
+  /* 14.12 (Влад: «на долю секунди старе головне вікно»): стара головна (вкладка hero не з табору) у героя з класом не показується — одразу табір */
+  if(hidden&&!heroMode&&curT()==='hero'&&on()){hidden=0;top0()}
   if(!on()){document.body.classList.remove('tbon','tbopen','tbback','tbnf');{const e=document.getElementById('tbCls');if(e)e.remove()}const el=document.getElementById('tabir');if(el)el.classList.remove('on');const b=document.getElementById('tbBack');if(b)b.classList.remove('on');return}
   build();shopBtn();clsHdr();place();paint();dots();document.body.classList.add('tbon');
   document.getElementById('tabir').classList.toggle('on',!hidden);document.body.classList.toggle('tbopen',!hidden);
@@ -190,4 +197,11 @@ body.tbon #p-prof .card:has(#clsGate),body.tbon #p-prof .card:has(#clsForge){dis
  }
  window.tabirShow=show;window.tabirHide=hide;
  setInterval(tick,1500);setTimeout(tick,300);
+ /* 14.12 (Влад: «з магазину арени назад на арену знову блимає табір»): загально для всіх переходів вікно → вікно —
+    якщо вікно закрила кнопка всередині нього (не ✕, не «OK», не тап поза вікном), тримаємо його на екрані до 700 мс, поки відкриється наступне */
+ {let lastIn=0,hold=null;document.addEventListener('pointerdown',e=>{const t=e.target;const m=document.getElementById('modal');lastIn=!!(m&&m.classList.contains('show')&&t&&t.closest&&t.closest('#mbox')&&!t.closest('#mcl,#mok'))?Date.now():0},true);
+  const go=()=>{const m=document.getElementById('modal');if(!m)return setTimeout(go,500);let was=m.classList.contains('show');
+   new MutationObserver(()=>{const sh=m.classList.contains('show');if(sh){if(hold){clearTimeout(hold);hold=null;m.classList.remove('tbhold');m.classList.add('tbnoanim');setTimeout(()=>m.classList.remove('tbnoanim'),450)}}else if(was&&on()&&Date.now()-lastIn<1500){m.classList.add('tbhold');clearTimeout(hold);hold=setTimeout(()=>{hold=null;m.classList.remove('tbhold')},700)}was=sh}).observe(m,{attributes:true,attributeFilter:['class']})};go()}
+ /* перемикання сторінок старого меню — tick одразу, а не через 1,5 с (без кадрів старого вигляду) */
+ {let q=0;const kick=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{tick()}catch(e){}})};const ob=new MutationObserver(rs=>{for(const r of rs){const t=r.target;if(t&&t.classList&&(t.classList.contains('pane')||(r.type==='childList'&&t.querySelector&&t.querySelector(':scope>.pane')))){kick();return}}});const go=()=>{const p=document.querySelector('.pane');if(!p||!p.parentNode)return setTimeout(go,500);ob.observe(p.parentNode,{attributes:true,attributeFilter:['class'],subtree:true,childList:true})};go()}
 })();

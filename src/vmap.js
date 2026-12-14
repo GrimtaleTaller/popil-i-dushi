@@ -3,7 +3,7 @@
 // Табір → «Бій» або Брама Вирію → мапа землі. Повернення — лише в табір. Бої й нагороди рахує сервер (vmap.ts: vmMap / vmGo / vmNew), тут лише показ.
 (function(){
  const X={
-  uk:{t:{vm_back:'Табір',vm_coach:'Тапни точку, що світиться',vm_go:'Іти',vm_atk:'Атакувати',vm_in:'Зайти',vm_raid:'До рейду',vm_new:'Нова мапа',vm_fog:'Туман',vm_fog_d:'Що там — видно за два рядки',vm_empty:'Порожньо',vm_far:'Спершу підійди ближче: крок — лише на сусідню точку',
+  uk:{t:{vm_back:'Табір',vm_coach:'Тапни точку, що світиться',vm_go:'Іти',vm_atk:'Атакувати',vm_in:'Зайти',vm_raid:'До рейду',vm_new:'Нова мапа',vm_end_t:'Мапу пройдено',vm_end_d:'Далі — рейд на боса землі загоном 3–5 з друзів і клану (відкриває наступну землю) або нова мапа: свіжі стежки, той самий досвід, речі й скрині.',vm_fog:'Туман',vm_fog_d:'Що там — видно за два рядки',vm_empty:'Порожньо',vm_far:'Спершу підійди ближче: крок — лише на сусідню точку',
    vm_pack:'Зграя: {n}',vm_pack_d:'Звичайні вороги',vm_elite_d:'Сильніший: ×2 здоров’я, ×1,5 удару',vm_guard_d:'Стоїть у єдиному проході до логова',vm_lute_m:'Лютий',vm_lute_f:'Люта',vm_lute_n:'Люте',vm_and:'{g} + 2 {e}',
    vm_easy:'легко',vm_risk:'ризиковано',vm_hard:'небезпечно',vm_rw:'Нагорода: +{k} досвіду класу',vm_rw_e:'Нагорода: +{k} досвіду класу, класова річ {p}%',vm_rw_g:'Нагорода: прохід до логова, +{k} досвіду класу, класова річ {p}%',
    vm_chest:'Скриня',vm_chest_d:'Сировина твого ремесла · сьогодні {a}/{b}',vm_shrine_d:'+15% сили в боях мапи на 30 хв',vm_shrine_on:'Діє ще {m} хв',vm_hut_d:'+10% досвіду класу з фарму, доки ця мапа',vm_hut_own:'Твій',
@@ -12,9 +12,9 @@
    vm_xp:'Досвід класу',vm_item:'Класова річ',vm_item_got:'випала!',vm_item_no:'не цього разу',vm_up:'Рівень класу {a} → {b}',vm_chest_t:'Скриня',vm_chest_got:'Скриня: +{n} {r}',vm_chest_none:'Скриня порожня: сьогоднішні вже відкрито',vm_shrine_got:'Капище: +15% сили на 30 хв',vm_hut_got:'Хутір твій: +10% досвіду класу з фарму',
    vm_speed:'Швидкість ×{n}',vm_skip:'Пропустити',vm_next:'Далі',vm_lair_n:'Логово',vm_lv:'рівень монстрів {v}',vm_pow:'твоя сила ×{r}',vm_crit:'Крит!',vm_miss:'Мимо',vm_blk:'Блок!',
    afx_fast:'Швидкий',afx_fast_d:'б’є на 50% частіше',afx_stone:'Кам’яна шкіра',afx_stone_d:'звичайні удари −50%, крит б’є повністю',afx_vamp:'Упирячий',afx_vamp_d:'лікується на 30% завданої шкоди',afx_burn:'Палючий',afx_burn_d:'герой горить: −2% здоров’я щосекунди',afx_moroc:'Мороковий',afx_moroc_d:'25% ударів героя йдуть мимо',
-   raw_ore:'Зоряна руда',raw_gem:'Сирий самоцвіт',raw_herb:'Чар-трава',raw_bone:'Кістки й ікла',raw_silver:'Рунне срібло'},
+   raw_ore:'Зоряна руда',raw_gem:'Сирий самоцвіт',raw_herb:'Чар-трава',raw_bone:'Звірина шкура',raw_silver:'Рунне срібло'},
    err:{vm_far:'Крок — лише на сусідню точку',vm_rest:'Герой відпочиває після поразки',vm_busy:'Бій ще триває',vm_guard:'Спершу подолай Вартового',vm_not_done:'Нова мапа — коли дійдеш до логова'}},
-  ru:{t:{vm_back:'Лагерь',vm_coach:'Тапни светящуюся точку',vm_go:'Идти',vm_atk:'Атаковать',vm_in:'Войти',vm_raid:'К рейду',vm_new:'Новая карта',vm_fog:'Туман',vm_fog_d:'Что там — видно за два ряда',vm_empty:'Пусто',vm_far:'Сначала подойди ближе: шаг — только на соседнюю точку',
+  ru:{t:{vm_back:'Лагерь',vm_coach:'Тапни светящуюся точку',vm_go:'Идти',vm_atk:'Атаковать',vm_in:'Войти',vm_raid:'К рейду',vm_new:'Новая карта',vm_end_t:'Карта пройдена',vm_end_d:'Дальше — рейд на босса земли отрядом 3–5 из друзей и клана (открывает следующую землю) или новая карта: свежие тропы, тот же опыт, вещи и сундуки.',vm_fog:'Туман',vm_fog_d:'Что там — видно за два ряда',vm_empty:'Пусто',vm_far:'Сначала подойди ближе: шаг — только на соседнюю точку',
    vm_pack:'Стая: {n}',vm_pack_d:'Обычные враги',vm_elite_d:'Сильнее: ×2 здоровья, ×1,5 удара',vm_guard_d:'Стоит в единственном проходе к логову',vm_lute_m:'Лютый',vm_lute_f:'Лютая',vm_lute_n:'Лютое',vm_and:'{g} + 2 {e}',
    vm_easy:'легко',vm_risk:'рискованно',vm_hard:'опасно',vm_rw:'Награда: +{k} опыта класса',vm_rw_e:'Награда: +{k} опыта класса, классовая вещь {p}%',vm_rw_g:'Награда: проход к логову, +{k} опыта класса, классовая вещь {p}%',
    vm_chest:'Сундук',vm_chest_d:'Сырьё твоего ремесла · сегодня {a}/{b}',vm_shrine_d:'+15% силы в боях карты на 30 мин',vm_shrine_on:'Действует ещё {m} мин',vm_hut_d:'+10% опыта класса с фарма, пока эта карта',vm_hut_own:'Твой',
@@ -23,9 +23,9 @@
    vm_xp:'Опыт класса',vm_item:'Классовая вещь',vm_item_got:'выпала!',vm_item_no:'не в этот раз',vm_up:'Уровень класса {a} → {b}',vm_chest_t:'Сундук',vm_chest_got:'Сундук: +{n} {r}',vm_chest_none:'Сундук пуст: сегодняшние уже открыты',vm_shrine_got:'Капище: +15% силы на 30 мин',vm_hut_got:'Хутор твой: +10% опыта класса с фарма',
    vm_speed:'Скорость ×{n}',vm_skip:'Пропустить',vm_next:'Далее',vm_lair_n:'Логово',vm_lv:'уровень монстров {v}',vm_pow:'твоя сила ×{r}',vm_crit:'Крит!',vm_miss:'Мимо',vm_blk:'Блок!',
    afx_fast:'Быстрый',afx_fast_d:'бьёт на 50% чаще',afx_stone:'Каменная кожа',afx_stone_d:'обычные удары −50%, крит бьёт полностью',afx_vamp:'Упыриный',afx_vamp_d:'лечится на 30% нанесённого урона',afx_burn:'Жгучий',afx_burn_d:'герой горит: −2% здоровья в секунду',afx_moroc:'Мороковый',afx_moroc_d:'25% ударов героя мимо',
-   raw_ore:'Звёздная руда',raw_gem:'Сырой самоцвет',raw_herb:'Чар-трава',raw_bone:'Кости и клыки',raw_silver:'Рунное серебро'},
+   raw_ore:'Звёздная руда',raw_gem:'Сырой самоцвет',raw_herb:'Чар-трава',raw_bone:'Звериная шкура',raw_silver:'Рунное серебро'},
    err:{vm_far:'Шаг — только на соседнюю точку',vm_rest:'Герой отдыхает после поражения',vm_busy:'Бой ещё идёт',vm_guard:'Сначала одолей Стража',vm_not_done:'Новая карта — когда дойдёшь до логова'}},
-  en:{t:{vm_back:'Camp',vm_coach:'Tap a glowing spot',vm_go:'Go',vm_atk:'Attack',vm_in:'Enter',vm_raid:'To the raid',vm_new:'New map',vm_fog:'Fog',vm_fog_d:'You see two rows ahead',vm_empty:'Empty',vm_far:'Get closer first: one step to a neighbouring spot',
+  en:{t:{vm_back:'Camp',vm_coach:'Tap a glowing spot',vm_go:'Go',vm_atk:'Attack',vm_in:'Enter',vm_raid:'To the raid',vm_new:'New map',vm_end_t:'Map cleared',vm_end_d:'Next: raid the land boss with a party of 3–5 friends or clanmates (opens the next land), or take a new map: fresh paths, same XP, items and chests.',vm_fog:'Fog',vm_fog_d:'You see two rows ahead',vm_empty:'Empty',vm_far:'Get closer first: one step to a neighbouring spot',
    vm_pack:'Pack: {n}',vm_pack_d:'Common foes',vm_elite_d:'Stronger: ×2 health, ×1.5 hit',vm_guard_d:'Holds the only path to the lair',vm_lute_m:'Fierce',vm_lute_f:'Fierce',vm_lute_n:'Fierce',vm_and:'{g} + 2 {e}',
    vm_easy:'easy',vm_risk:'risky',vm_hard:'dangerous',vm_rw:'Reward: +{k} class XP',vm_rw_e:'Reward: +{k} class XP, class item {p}%',vm_rw_g:'Reward: path to the lair, +{k} class XP, class item {p}%',
    vm_chest:'Chest',vm_chest_d:'Raw for your craft · today {a}/{b}',vm_shrine_d:'+15% power in map fights for 30 min',vm_shrine_on:'Active {m} more min',vm_hut_d:'+10% class XP from farming while on this map',vm_hut_own:'Yours',
@@ -34,7 +34,7 @@
    vm_xp:'Class XP',vm_item:'Class item',vm_item_got:'dropped!',vm_item_no:'not this time',vm_up:'Class level {a} → {b}',vm_chest_t:'Chest',vm_chest_got:'Chest: +{n} {r}',vm_chest_none:'The chest is empty: today’s are opened',vm_shrine_got:'Shrine: +15% power for 30 min',vm_hut_got:'The farmstead is yours: +10% class XP from farming',
    vm_speed:'Speed ×{n}',vm_skip:'Skip',vm_next:'Next',vm_lair_n:'Lair',vm_lv:'monster level {v}',vm_pow:'your power ×{r}',vm_crit:'Crit!',vm_miss:'Miss',vm_blk:'Block!',
    afx_fast:'Swift',afx_fast_d:'hits 50% more often',afx_stone:'Stone skin',afx_stone_d:'normal hits −50%, crits hit in full',afx_vamp:'Leeching',afx_vamp_d:'heals 30% of damage dealt',afx_burn:'Searing',afx_burn_d:'the hero burns: −2% health per second',afx_moroc:'Haze',afx_moroc_d:'25% of the hero’s hits miss',
-   raw_ore:'Star ore',raw_gem:'Raw gem',raw_herb:'Charm herb',raw_bone:'Bones and fangs',raw_silver:'Rune silver'},
+   raw_ore:'Star ore',raw_gem:'Raw gem',raw_herb:'Charm herb',raw_bone:'Beast hide',raw_silver:'Rune silver'},
    err:{vm_far:'One step to a neighbouring spot only',vm_rest:'The hero is resting after a defeat',vm_busy:'The fight is still on',vm_guard:'Beat the Warden first',vm_not_done:'A new map once you reach the lair'}}};
  // назви ворогів [однина, множина, рід]: uk / ru / en
  const MN={kurh:['Курганник','Курганники','Курганник','Курганники','Barrow Ghoul','Barrow Ghouls'],awolf:['Попелястий вовк','Попелясті вовки','Пепельный волк','Пепельные волки','Ash Wolf','Ash Wolves'],raven:['Гайворон','Гайворони','Грач','Грачи','Rook','Rooks'],poloz:['Полоз','Полози','Полоз','Полозы','Poloz Serpent','Poloz Serpents'],perek:['Перекотиполе','Перекотиполя','Перекати-поле','Перекати-поле','Tumbleweed','Tumbleweeds'],upyr:['Упир-чумак','Упирі-чумаки','Упырь-чумак','Упыри-чумаки','Chumak Vampire','Chumak Vampires'],warden:['Вартовий кургану','','Страж кургана','','Barrow Warden',''],
@@ -83,7 +83,7 @@
  const blk=o=>o&&(o.t==='pack'||o.t==='elite'||o.t==='guard');
  const ch=i=>S.ch&&S.ch[i]!=null?S.ch[i]:null;
  const riskOf=p=>p>=85?['g',T('vm_easy'),'#56c271']:p>=50?['y',T('vm_risk'),'#f2c14e']:['r',T('vm_hard'),'#e0484e'];
- function title(o){if(o.t==='pack')return T('vm_pack',{n:mn(o.mons[0],1)+' ×3'});if(o.t==='elite')return lute(o.m)+' '+mn(o.m);if(o.t==='guard')return T('vm_and',{g:mn(L().gd),e:mn(L().esc,1).toLowerCase()});
+ function title(o){if(o.t==='pack'){const c={};(o.mons||[]).forEach(m=>c[m]=(c[m]||0)+1);return T('vm_pack',{n:Object.keys(c).map(m=>c[m]>1?mn(m,1)+' ×'+c[m]:mn(m)).join(' + ')})}if(o.t==='elite')return lute(o.m)+' '+mn(o.m);if(o.t==='guard')return T('vm_and',{g:mn(L().gd),e:mn(L().esc,1).toLowerCase()});
   return o.t==='chest'?T('vm_chest'):o.t==='shrine'?T('vm_shr_'+L().k):o.t==='farm'?T('vm_hut_'+L().k):o.t==='lair'?T('vm_lair_'+L().k):o.t==='camp'?T('vm_camp'):''}
  // назви місць землі
  (function(){const N={uk:{vm_shr_step:'Капище',vm_shr_bir:'Святе джерело',vm_shr_shlyakh:'Камінь-дороговказ',vm_hut_step:'Покинутий хутір',vm_hut_bir:'Лісова пасіка',vm_hut_shlyakh:'Корчма при шляху',vm_lair_step:'Курган Князя',vm_lair_bir:'Дупло Пралісу',vm_lair_shlyakh:'Зоряна брама'},
@@ -93,8 +93,9 @@
  const css=`#vmap{position:fixed;left:0;right:0;bottom:0;z-index:13;display:none;flex-direction:column;background:#0b090d;color:#ece6ef;max-width:520px;margin:0 auto;font-family:inherit}
 #vmap.on{display:flex}
 #vmap .vh{flex:none;display:flex;align-items:center;gap:8px;padding:7px 9px;background:linear-gradient(180deg,#1a1519,#120f14);border-bottom:1px solid #ffffff0d}
-#vmap .vh .bk{display:flex;align-items:center;gap:5px;height:36px;padding:0 10px 0 6px;border-radius:10px;border:0;background:#ffffff0c;color:#f5d9a6;font:inherit;font-size:12.5px;font-weight:700}
-#vmap .vh .bk img{width:26px;height:26px;object-fit:contain}
+#vmap .vh .bk{flex:none;display:flex;align-items:center;gap:6px;height:42px;padding:0 14px 0 7px;border-radius:12px;border:1px solid #f5d9a6;background:linear-gradient(180deg,#f2cf8e,#b8864a);color:#2a1a0c;font:inherit;font-size:14px;font-weight:800;box-shadow:0 0 12px #e2b97a66,inset 0 1px 0 #fff6}
+#vmap .vh .bk:active{transform:scale(.96)}
+#vmap .vh .bk img{width:30px;height:30px;object-fit:contain;filter:drop-shadow(0 1px 1px #0008)}
 #vmap .vh .nm{flex:1;min-width:0}
 #vmap .vh .nm b{display:block;font-size:14px;color:#f5d9a6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #vmap .vh .nm small{font-size:11px;color:#a39aac}
@@ -108,6 +109,12 @@
 #vmap canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #vmap .coach{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;font-size:12.5px;color:#f5d9a6;background:#120f14d9;padding:6px 11px;border-radius:999px;pointer-events:none;white-space:nowrap}
 #vmap .coach:empty{display:none}
+#vmap .end{position:absolute;left:10px;right:10px;bottom:12px;z-index:4;background:linear-gradient(180deg,#1d1622f2,#120f14f7);border:1px solid #e2b97a66;border-radius:14px;padding:11px 12px 12px;box-shadow:0 6px 24px #000a}
+#vmap .end[hidden]{display:none}
+#vmap .sheet.on~.end{display:none}
+#vmap .end b{display:block;font-size:15px;color:#f5d9a6}
+#vmap .end p{margin:4px 0 10px;font-size:12.5px;line-height:1.35;color:#cfc6d6}
+#vmap .end .eb{display:flex;gap:8px}
 #vmap .sheet{position:absolute;left:8px;right:8px;bottom:10px;z-index:5;background:linear-gradient(180deg,#1d1922f5,#141117f5);border:1px solid #ffffff14;border-radius:16px;padding:11px 12px 12px;box-shadow:0 12px 30px #000a;transform:translateY(16px);opacity:0;pointer-events:none;transition:.2s}
 #vmap .sheet.on{transform:none;opacity:1;pointer-events:auto}
 #vmap .sheet .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;border-radius:10px;background:none;color:#e0484e;font-size:20px}
@@ -147,7 +154,7 @@
 body.vmopen #tbBack{display:none!important}`;
  function build(){if(el)return;const s=document.createElement('style');s.textContent=css;document.head.appendChild(s);
   el=document.createElement('div');el.id='vmap';el.innerHTML=`<div class="vh"><button class="bk" id="vmBk"><img src="assets/clan/castle.webp?v=1" alt=""><span></span></button><div class="nm" id="vmNm"></div></div>
-<div class="st" id="vmSt"><canvas id="vmCv"></canvas><div class="chs" id="vmCh"></div><div class="coach" id="vmCo"></div><div class="sheet" id="vmSh"><button class="x" id="vmShX" aria-label="✕">✕</button><div id="vmShc"></div></div>
+<div class="st" id="vmSt"><canvas id="vmCv"></canvas><div class="chs" id="vmCh"></div><div class="coach" id="vmCo"></div><div class="sheet" id="vmSh"><button class="x" id="vmShX" aria-label="✕">✕</button><div id="vmShc"></div></div><div class="end" id="vmEnd" hidden></div>
 <div class="bt" id="vmBt" hidden><div class="bhd"><h2 id="vmBtn"></h2><div class="cr" id="vmBtc"></div></div><div class="vmAr" id="vmBta"></div><div class="blog" id="vmBtl"></div><div class="bb"><button class="vb" id="vmSp"></button><button class="vb" id="vmSk"></button></div></div></div>`;
   document.body.appendChild(el);cv=el.querySelector('#vmCv');cx=cv.getContext('2d');
   el.querySelector('#vmBk').onclick=()=>{try{gt().haptic('light')}catch(e){}close()};
@@ -165,7 +172,12 @@ body.vmopen #tbBack{display:none!important}`;
   el.querySelector('#vmNm').innerHTML=`<b>${T('land_'+L().k)}</b><small>${T('vm_lv',{v:S.v})} · ${T('vm_pow',{r:String(S.r).replace('.',lang()===2?'.':',')})}</small>${c&&c.need?`<div class="xp"><i style="width:${Math.min(100,c.xp/c.need*100)}%"></i></div>`:''}`;
   const now=Date.now(),chips=[];if(S.bf>now)chips.push(`<span class="bf">🔥 ${T('vm_shrine_on',{m:Math.ceil((S.bf-now)/60000)})}</span>`);if(S.hu)chips.push(`<span>🏠 +10%</span>`);if(S.rs>now)chips.push(`<span class="rs">${T('vm_rest',{s:Math.ceil((S.rs-now)/1000)})}</span>`);
   chips.push(`<span>📦 ${S.dc}/${S.cap.chest}</span>`);el.querySelector('#vmCh').innerHTML=chips.join('');
-  el.querySelector('#vmCo').textContent=coached?'':T('vm_coach')}
+  const atL=S.map&&S.h===S.map.lair&&S.gd,en=el.querySelector('#vmEnd');en.hidden=!atL;
+  el.querySelector('#vmCo').textContent=coached||atL?'':T('vm_coach');
+  if(atL&&!en.dataset.on){en.dataset.on=1;en.innerHTML=`<b>${T('vm_end_t')}</b><p>${T('vm_end_d')}</p><div class="eb"><button class="vb v" id="vmEr">${T('vm_raid')}</button><button class="vb q" id="vmEn">${T('vm_new')}</button></div>`;
+   en.querySelector('#vmEr').onclick=()=>{try{gt().haptic('light')}catch(e){}window.rdOpen&&window.rdOpen()};
+   en.querySelector('#vmEn').onclick=()=>{try{gt().haptic('light')}catch(e){}closeSheet&&closeSheet();gt().act('vmNew',{},r=>{S=r.out;fogY=null;centerOn(S.h,true);hud()})}}
+  if(!atL)delete en.dataset.on}
 
  // ---------- малювання ----------
  const ell=(x,y,rx,ry,f,s,lw)=>{cx.beginPath();cx.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(f){cx.fillStyle=f;cx.fill()}if(s){cx.strokeStyle=s;cx.lineWidth=lw||2;cx.stroke()}};
@@ -266,19 +278,20 @@ body.vmopen #tbBack{display:none!important}`;
    const fin=()=>{S=out.mv;centerOn(S.h);hud();BUSY=0;after(out,o)};
    if(out.fight){fight(out,o,()=>{if(out.fight.win)walk(from,i,fin);else{S=out.mv;hud();BUSY=0;lose()}})}
    else walk(from,i,fin)}).then(r=>{if(!r)BUSY=0}).catch(()=>{BUSY=0})}
- function after(out,o){const G=gt().G();
+ let SKIP=0;
+ function after(out,o){const G=gt().G(),sk=SKIP;SKIP=0;
   /* 14.12 (Влад): скриня — вікно нагороди з малюнком і кількістю */
-  if(out.chest){const k=out.chest.k,im={gem:'rough'}[k]||k;gt().modal(`<div style="text-align:center"><img src="${A}chest2.webp" alt="" style="width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 0 12px #e2b97a88)"><h3 style="margin:4px 0 10px">${T('vm_chest_t')}</h3><div style="display:inline-flex;align-items:center;gap:12px;padding:10px 18px;border-radius:14px;background:#ffffff0d;border:1px solid #e2b97a44"><img src="assets/cls/pf/${im}.webp" alt="" style="width:56px;height:56px;object-fit:contain"><div style="text-align:left"><b style="font-size:22px;color:#f5d9a6">+${out.chest.n}</b><div>${gt().esc(T('raw_'+k))}</div></div></div><p class="hint" style="margin-top:10px">${T('vm_chest_d',{a:S.dc,b:S.cap.chest})}</p></div>`,T('vm_next'),null,null,'vmChest')}
+  if(out.chest){const k=out.chest.k,im={gem:'rough',bone:'hide'}[k]||k;gt().modal(`<div style="text-align:center"><img src="${A}chest2.webp" alt="" style="width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 0 12px #e2b97a88)"><h3 style="margin:4px 0 10px">${T('vm_chest_t')}</h3><div style="display:inline-flex;align-items:center;gap:12px;padding:10px 18px;border-radius:14px;background:#ffffff0d;border:1px solid #e2b97a44"><img src="assets/cls/pf/${im}.webp" alt="" style="width:56px;height:56px;object-fit:contain"><div style="text-align:left"><b style="font-size:22px;color:#f5d9a6">+${out.chest.n}</b><div>${gt().esc(T('raw_'+k))}</div></div></div><p class="hint" style="margin-top:10px">${T('vm_chest_d',{a:S.dc,b:S.cap.chest})}</p></div>`,T('vm_next'),null,null,'vmChest')}
   else if(out.chest===null)gt().toast(T('vm_chest_none'));
   if(out.shrine)gt().toast(T('vm_shrine_got'));if(out.hut)gt().toast(T('vm_hut_got'));
   if(out.lair)setTimeout(()=>sheet(S.h),300);
-  if(out.fight&&out.fight.win){const c=G&&G.cls,up=out.ups||0,big=o.t!=='pack'||up||out.item;
+  if(out.fight&&out.fight.win){const c=G&&G.cls,up=out.ups||0,big=sk||o.t!=='pack'||up||out.item;
    if(!big){gt().toast(`${title(o)}: +${fmt(out.xp)} ${T('vm_xp').toLowerCase()}`);return}
    const rows=[`<div class="vmrw"><span class="ni">✦</span>${T('vm_xp')}<b>+${fmt(out.xp)}</b></div>`];
    if(o.t!=='pack')rows.push(`<div class="vmrw${out.item?'':' dim'}"><span class="ni">⚔</span>${T('vm_item')}<b>${out.item?(gt().name?gt().name(out.item):T('vm_item_got')):T('vm_item_no')}</b></div>`);
    if(up&&c)rows.push(`<div class="vmrw"><span class="ni">▲</span>${T('vm_up',{a:c.l-up,b:c.l})}<b></b></div>`);
    gt().modal(`<h3 class="${o.t==='elite'?'e':''}" style="text-align:center">${T('vm_win')}</h3><p class="hint" style="text-align:center">${title(o)}</p>${rows.join('')}`,T('vm_next'),null,null,'vmWin')}}
- function lose(){gt().modal(`<h3 style="text-align:center;color:#ff8a8e">${T('vm_lose')}</h3><p class="hint" style="text-align:center">${T('vm_lose_d')}</p>
+ function lose(){SKIP=0;gt().modal(`<h3 style="text-align:center;color:#ff8a8e">${T('vm_lose')}</h3><p class="hint" style="text-align:center">${T('vm_lose_d')}</p>
 <div class="vmrw"><span class="ni">1</span>${T('vm_tip1')}</div><div class="vmrw"><span class="ni">2</span>${T('vm_tip2')}</div><div class="vmrw"><span class="ni">3</span>${T('vm_tip3')}</div>`,T('vm_next'),null,null,'vmLose')}
 
  // ---------- бій (програє події сервера) ----------
@@ -305,7 +318,7 @@ body.vmopen #tbBack{display:none!important}`;
   const foeFx=()=>{const D=dist();AN(ef,[{transform:'none'},{transform:`translateX(${-D*.7}px) rotate(-8deg)`,offset:.45},{transform:'none'}],440);setTimeout(()=>{slash(eh,'#e04a3a');AN(eh,[{transform:'none'},{transform:'translateX(-10px) rotate(-4deg)',filter:'brightness(1.8) saturate(.4)',offset:.3},{transform:'translateX(6px)',offset:.6},{transform:'none'}],320)},Math.max(30,200/sp))};
   const Lg=s=>{if(quiet)return;const d=document.createElement('div');d.innerHTML=s;lg.appendChild(d);while(lg.children.length>3)lg.firstChild.remove()};
   const spb=el.querySelector('#vmSp'),skb=el.querySelector('#vmSk');spb.textContent=T('vm_speed',{n:1});skb.textContent=T('vm_skip');
-  spb.onclick=()=>{sp=sp===1?2:sp===2?4:1;spb.textContent=T('vm_speed',{n:sp})};skb.onclick=()=>{quiet=1;sp=999};
+  spb.onclick=()=>{sp=sp===1?2:sp===2?4:1;spb.textContent=T('vm_speed',{n:sp})};skb.onclick=()=>{quiet=1;sp=999;SKIP=1};
   let k=0,st=0,last=performance.now();const ev=F.ev;
   const ap=e=>{const en=ens[e.i!=null?e.i:0];
    if(e.k==='hh'){heroFx();hitf(ef);fb.style.width=(e.eh/en.hp*100)+'%';flo(ef,(e.c?T('vm_crit')+' ':'')+'−'+fmt(e.v),e.c?'c':e.s?'s':'')}

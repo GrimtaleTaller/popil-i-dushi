@@ -145,5 +145,18 @@
     return `<span class="gart">${b ? `<svg class="gfx gb" viewBox="0 0 64 64">${b}</svg>` : ''}<img src="assets/items/${slot}${n}_${r}.webp?v=2" alt="" loading="lazy" onerror="this.outerHTML=gearSvg('${slot}',${r},${n})">${f ? `<svg class="gfx gf" viewBox="0 0 64 64">${f}</svg>` : ''}</span>`;
   };
   // значок речі в рамці кольору рідкості
-  window.gearIc = function (it, big) { return `<span class="gic r${it.r}${big ? ' big' : ''}">${window.gearArt(it.slot, it.r, it.nm)}</span>`; };
+  // класові речі (14.12): власні малюнки за класом, слотом, формою (сетом) і тиром — assets/items/cls/<клас>_<слот>_<форма>_<тир>.webp
+  const CLS_IT = { knight: 1, mage: 1, necro: 1, archer: 1, healer: 1 }, CLS_SL = { weapon: 1, helmet: 1, armor: 1, boots: 1, ring: 1, amulet: 1, offhand: 1 };
+  window.clsArt = function (it) {
+    const r = Math.max(0, Math.min(6, it.r || 0)), t = Math.max(1, Math.min(10, it.t || [1, 1, 1, 2, 3, 4, 8][r])), f = Math.max(0, Math.min(2, it.f | 0)), id = ++uid, P = PAL[r];
+    const b = back(P, r, id), fr = front(P, r, 1);
+    return `<span class="gart">${b ? `<svg class="gfx gb" viewBox="0 0 64 64">${b}</svg>` : ''}<img src="assets/items/cls/${it.cl}_${it.slot}_${f}_${t}.webp?v=2" alt="" loading="lazy" onerror="this.outerHTML=gearSvg('${it.slot}',${r},${(it.nm || 0) % (CNT[it.slot] || 4)})">${fr ? `<svg class="gfx gf" viewBox="0 0 64 64">${fr}</svg>` : ''}</span>`;
+  };
+  const CLS_TC = { 1: '#4f93f2', 2: '#ad66f5', 3: '#f2a33a', 4: '#e8455a', 5: '#ff6b3d', 6: '#f5c542', 7: '#a37bff', 8: '#3fd0d4', 9: '#7b7dff', 10: '#e9d8ff' };
+  window.clsTierC = function (it) { return CLS_TC[Math.max(1, Math.min(10, it.t || [1, 1, 1, 2, 3, 4, 8][Math.max(0, Math.min(6, it.r || 0))]))]; };
+  // 14.12 (Влад: «речі маленькі й темні»): класова річ — рамка кольору тиру, світліше тло, малюнок на всю комірку
+  window.gearIc = function (it, big) { const cl = it.cl && CLS_IT[it.cl] && CLS_SL[it.slot]; const art = cl ? window.clsArt(it) : window.gearArt(it.slot, it.r, it.nm); return `<span class="gic r${it.r}${cl ? ' cl' : ''}${big ? ' big' : ''}"${cl ? ` style="--c:${window.clsTierC(it)}"` : ''}>${art}${cl ? window.formMark(it) : ''}</span>`; };
+  // 14.12 (Влад: «не видно, скільки речей однакової форми»): значок форми = сету в кутку класової речі; переведені (без t) — блідо, у сет не йдуть
+  window.FORM_C = ['#f2a33a', '#4fb8f2', '#c08cff']; window.FORM_G = ['◆', '●', '▲'];
+  window.formMark = function (it) { const f = Math.max(0, Math.min(2, it.f | 0)); return `<i class="fmk${it.t ? '' : ' cv'}" style="--fc:${window.FORM_C[f]}">${window.FORM_G[f]}</i>`; };
 })();
