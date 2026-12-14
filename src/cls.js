@@ -373,8 +373,13 @@ ${it.left>1?`<div class="q"><button class="btn" data-q="-1"${n<=1?' disabled':''
 })();
 const rdR=d=>d.hi>999?d.lo+'+':d.lo+'–'+d.hi;
 function rdOpen(){gAct('raidInfo',{},r=>{rdGot(r.out.got);if(r.out.fight)return rdLive(r.out.fight);rdShow(r.out)})}
-function rdGot(g){(g||[]).forEach(x=>{gToast(x.win?gT('rd_win',{x:gFmt(x.xp)}):gT('rd_lose'));(x.items||[]).forEach(it=>gToast(gT('rd_item',{t:it.t})))})}
+// 14.12 (критик коло 7): підсумок загону — коротким вікном (результат, досвід, речі), а не тостом, що зникає за 2 с
+function rdGot(g){(g||[]).forEach(x=>{const L=[`<b style="color:${x.win?'#6dff8e':'#ff7a6e'}">${gT(x.win?'rl_party_win':'rl_party_lose')}</b>`];if(x.xp)L.push(gT('rl_xp',{x:gFmt(x.xp)}));(x.items||[]).forEach(it=>L.push(gT('rl_item',{t:it.t})));
+ gModal(`<div style="text-align:center"><div class="big">${x.win?'🏆':'💀'}</div><h3 style="margin:2px 0 6px">${gT('rd_sum_t')}</h3><p class="hint" style="margin:0 0 6px">${gT('rd_d',{i:(x.d||0)+1,r:''}).replace(/:.*$/,'')}</p>${L.map(t=>`<p style="margin:6px 0;font-size:16px">${t}</p>`).join('')}</div>`,'OK',null,null,'rdSum'+(x.id||''))})}
+// 14.12 (критик коло 7): ✕ ховає вікно, але не чистить #mbox — опитування тривало до бою. Живе лише видиме вікно з цим елементом.
+function rdAlive(id){const e=g$(id),m=document.getElementById('modal');return !!(e&&m&&m.classList.contains('show')&&g$('mbox')&&g$('mbox').contains(e))}
 function rdShow(o){
+ if(o.wait)return rdWait(o);
  const mine=o.open.find(p=>p.me);
  if(mine)return rdLobby(o,mine);
  const mk=o.diffs.map((d,i)=>`<button class="btn" data-mk="${i}">${gT('rd_make')} · ${gT('rd_d',{i:i+1,r:rdR(d)})} · ${o.cost?('⚱️'+gFmt(o.cost)):gT('rd_free')}</button>`).join('');
@@ -383,6 +388,22 @@ function rdShow(o){
  gModal(`<h3>${gT('rd_t')}</h3><p class="hint">${gT('rd_h',{n:o.runs,m:o.perDay,c:Math.max(0,o.pity.pc-o.pity.c),r:Math.max(0,o.pity.pr-o.pity.r)})}</p><div style="display:grid;gap:4px">${mk}</div>${op}`,'OK',null,()=>{const box=g$('mbox');
   box.querySelectorAll('[data-mk]').forEach(e=>e.onclick=()=>gAct('raidMake',{d:+e.dataset.mk},rdRe));
   box.querySelectorAll('[data-jn]').forEach(e=>e.onclick=()=>gAct('raidJoin',{id:+e.dataset.jn},rdRe));
+ },'rd');
+}
+// 14.12 (критик коло 7): свою частину зіграв, загін ще б'ється — показуємо свій загін і час до підсумку (raidInfo.wait), а не «Зібрати похід» (тап давав «Ти вже в іншому загоні»)
+(function(){const X={uk:{rd_wt_t:'⚔️ Твій загін ще б’ється',rd_wt_h:'Твою частину зараховано. Зіграли {d} з {n}. Підсумок і нагорода — коли зіграють усі або мине час.',rd_wt_in:'Підсумок не пізніше ніж через {t}',rd_live2:'Оновлюється саме',rd_sum_t:'Підсумок загону'},
+ ru:{rd_wt_t:'⚔️ Твой отряд ещё сражается',rd_wt_h:'Твоя часть засчитана. Сыграли {d} из {n}. Итог и награда — когда сыграют все или выйдет время.',rd_wt_in:'Итог не позже чем через {t}',rd_live2:'Обновляется само',rd_sum_t:'Итог отряда'},
+ en:{rd_wt_t:'⚔️ Your party is still fighting',rd_wt_h:'Your part is in. {d} of {n} have played. The result and reward come when everyone has played or time runs out.',rd_wt_in:'Result within {t}',rd_live2:'Updates live',rd_sum_t:'Party result'}};
+ X.es=X.en;for(const k in X)if(window.I18N&&I18N[k])Object.assign(I18N[k].t,X[k])})();
+function rdWait(o){rdCss();const w=o.wait,sk=(o.now||Date.now())-Date.now();let tm=0,pt=0;
+ const time=()=>{const e=g$('rdwT');if(!e)return;const s=Math.max(0,Math.round((w.until-Date.now()-sk)/1000));e.textContent=gT('rd_wt_in',{t:Math.floor(s/60)+':'+String(s%60).padStart(2,'0')})};
+ gModal(`<h3>${gT('rd_t')}</h3><div class="rdl" id="rdWait"><div class="rdl-h"><b>${gT('rd_d',{i:w.d+1,r:rdR(o.diffs[w.d]||{lo:0,hi:0})})}</b></div><p class="rdl-hint" style="margin-top:0"><b style="color:#f5d9a6">${gT('rd_wt_t')}</b></p><p class="hint" id="rdwH" style="margin:4px 2px">${gT('rd_wt_h',{d:w.done,n:w.n})}</p><div id="rdwM" class="hint" style="display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;margin:6px 0;min-height:1.2em"></div><p class="hint" id="rdwT" style="margin:2px 0;font-variant-numeric:tabular-nums"></p><div class="rdl-live">${gT('rd_live2')}</div></div>`,'OK',null,()=>{
+  const stop=()=>{clearInterval(tm);clearInterval(pt)};
+  const peek=()=>{if(!rdAlive('rdWait')){stop();return}const a=window.__gt.api;if(!a)return;a('raidPeek',{id:w.id}).then(r=>{const x=r&&r.out;if(!x||!rdAlive('rdWait'))return;
+   if(x.st!=='fight'){stop();clsClose();setTimeout(()=>rdOpen(),120);return}
+   const ms=x.mates||[],d=1+ms.filter(m=>m.done).length;g$('rdwH').textContent=gT('rd_wt_h',{d,n:ms.length+1});
+   g$('rdwM').innerHTML=ms.map(m=>`<span>${m.done?(m.win?'✅':'💀'):'⚔️'} ${gEsc(m.name)}</span>`).join('')}).catch(()=>{})};
+  time();peek();tm=setInterval(()=>{if(!rdAlive('rdWait')){stop();return}time()},1000);pt=setInterval(peek,8000);
  },'rd');
 }
 const rdRe=r=>{rdGot(r.out.got);clsClose();setTimeout(()=>rdShow(r.out),200)};
@@ -426,11 +447,11 @@ function rdLobby(o,p0){
  rdCss();
  const L={p:p0,seen:new Set(p0.members.map(m=>m.id)),first:true,skew:(o.now||Date.now())-Date.now(),gap:o.invGap||60000,min:o.party.min,max:o.party.max,diffs:o.diffs,tm:0,inv:0};
  gModal(`<h3>${gT('rd_t')}</h3><div class="rdl" id="rdLob"></div>`,null,null,()=>{rdlDraw(L);
-  const tick=()=>{const el=g$('rdLob');if(!el){clearInterval(L.tm);clearInterval(L.cd);return}
-   const a=window.__gt.api;if(!a)return;a('raidLobby',{id:L.p.id}).then(r=>{const x=r&&r.out;if(!x||!g$('rdLob'))return;
+  const tick=()=>{if(!rdAlive('rdLob')){clearInterval(L.tm);clearInterval(L.cd);return}
+   const a=window.__gt.api;if(!a)return;a('raidLobby',{id:L.p.id}).then(r=>{const x=r&&r.out;if(!x||!rdAlive('rdLob'))return;
     if(x.st!=='open'){clearInterval(L.tm);clearInterval(L.cd);clsClose();setTimeout(()=>rdOpen(),120);return}
     if(x.now)L.skew=x.now-Date.now();L.p=Object.assign({},L.p,{members:x.members,lead:x.lead,until:x.until,invAt:x.invAt});rdlDraw(L)}).catch(()=>{})};
-  L.tm=setInterval(tick,4000);L.cd=setInterval(()=>{if(!g$('rdLob')){clearInterval(L.cd);clearInterval(L.tm);return}rdlTime(L)},1000);
+  L.tm=setInterval(tick,4000);L.cd=setInterval(()=>{if(!rdAlive('rdLob')){clearInterval(L.cd);clearInterval(L.tm);return}rdlTime(L)},1000);
  },'rd');
 }
 function rdlTime(L){const now=Date.now()+L.skew,t=g$('rdlT');if(t){const s=Math.max(0,Math.round((L.p.until-now)/1000));t.textContent=gT('rd_ttl',{t:Math.floor(s/60)+':'+String(s%60).padStart(2,'0')})}
@@ -775,9 +796,9 @@ function rdLive(o){vaeLoad(()=>{const E=window.VAE;E.stepInit();E.seed(o.seed);
   const AQ=vsAtkQ(E,h,'rlAtk',push);const dr=g$('rlDraw');if(dr){dr.onpointerdown=()=>push('draw');dr.onpointerup=dr.onpointerleave=()=>{if(h.cast&&h.cast.draw)push('rel')}}
   // товариші: хто ще б'ється, хто переміг (лише читання, раз на 8 с; Влад 13.12 — загін має бачити одне одного)
   const peek=()=>{if(done||!g$('rlMates'))return;const a=window.__gt.api;if(!a)return;a('raidPeek',{id:o.id}).then(r=>{const el=g$('rlMates');if(!el||!r||!r.out)return;el.innerHTML=(r.out.mates||[]).map(m=>`<span>${m.done?(m.win?'✅':'💀'):'⚔️'} ${gEsc(m.name)}</span>`).join('')}).catch(()=>{})};
-  peek();const pt=setInterval(()=>{if(done||!g$('rlMates')){clearInterval(pt);return}peek()},8000);
+  peek();const pt=setInterval(()=>{if(done||!rdAlive('rlMates')){clearInterval(pt);return}peek()},8000);
   const fin=()=>{if(done)return;done=true;clearInterval(tm);clearInterval(pt);gAct('raidFinish',{id:o.id,inp},r=>{const x=r.out;gHap(x.mine.win?'heavy':'light');clsClose();rdEnd(o,x,mySex)})};
-  tm=setInterval(()=>{if(!g$('rlH')){fin();return}{const B0=E.curBoss();AQ(!!B0&&B0.hp>0)}const st=g.next();const B=E.curBoss()||LB;if(B)LB=B;
+  tm=setInterval(()=>{if(!rdAlive('rlH')){fin();return}{const B0=E.curBoss();AQ(!!B0&&B0.hp>0)}const st=g.next();const B=E.curBoss()||LB;if(B)LB=B;
    if(st.done||!B){clearInterval(tm);if(B){S.tick(performance.now());S.end(st.done&&st.value?!!st.value.win:B.hp<=0)}setTimeout(fin,B?1300:0);return}
    S.tick(performance.now());vsW('rlH',h.hp/h.maxhp);vsW('rlM',h.mana/h.manaMax);vsW('rlB',B.hp/B.maxhp);vsW('rlP',B.party.hp/B.party.max);
    vsT(g$('rlWarn'),B.cast&&B.cast.danger?gT('vl_warn'):'');
