@@ -2277,7 +2277,7 @@ function crHtml(C){
  const D=crData&&crFor===cid?crData:null,rb=`<button class="btn" id="crRf" style="flex:0 0 auto;padding:6px 10px" aria-label="🔄"${crBusy?' disabled':''}>${crBusy?'⏳':'🔄'}</button>`;
  if(!D)return `<div class="empty">${T('loading')}</div>`;if(D.clan===false)return `<div class="empty">${T('race_noclan')}</div>`;
  if(D.err||!D.wk)return `<div class="card"><h4 style="display:flex;align-items:center;gap:8px"><span style="flex:1">🏁 ${T('cyc_race')}</span>${rb}</h4><p class="hint">${T('race_soon')}</p></div>`;
- if(String(D.wk)>='2026-12-07')return `<div class="card"><h4>🏰 ${T('race_pause_t')}</h4><p class="hint">${T('race_pause')}</p></div>`; // 03.12 (Влад): гонка кланів — пауза з тижня 07.12
+ if(racePz(D.wk))return `<div class="card"><h4>🏰 ${T('race_pause_t')}</h4><p class="hint">${T('race_pause')}</p></div>`; // 03.12 (Влад): гонка кланів — пауза з тижня 07.12
  const p2=n=>String(n).padStart(2,'0'),w0=new Date(D.wk+'T00:00:00Z'),w1=new Date(w0.getTime()+6*864e5),wl=w0.getUTCMonth()===w1.getUTCMonth()?`${p2(w0.getUTCDate())}–${p2(w1.getUTCDate())}.${p2(w1.getUTCMonth()+1)}`:`${p2(w0.getUTCDate())}.${p2(w0.getUTCMonth()+1)}–${p2(w1.getUTCDate())}.${p2(w1.getUTCMonth()+1)}`;
  const ms=Math.max(0,(D.left||0)-(Date.now()-crAt)),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4),dt=t=>{const d=new Date(t);return `${p2(d.getDate())}.${p2(d.getMonth()+1)} ${p2(d.getHours())}:${p2(d.getMinutes())}`};
  const rsc=scWk(D.wk),pts=r=>rsc?`<small style="opacity:.65">🦂 ${fmt(r.cy)}</small>`:`<small style="opacity:.65">🌾 ${fmt(r.zh)} · 👁️ ${fmt(r.cy)}</small>`; // 29.11: гонка — лише Скорпіон
@@ -2294,7 +2294,8 @@ function crHtml(C){
  return h+'</div>'}
 const RACE_BANK=[1000,700,500,300,300];
 function raceSub(r){return (r.place<=5?` <small style="color:var(--gold)">🏦⚱️${RACE_BANK[r.place-1]}</small>`:'')+`<br><small style="opacity:.65">${r.zh!=null?(raceSc?`🦂 ${fmt(r.cy)} · `:`🌾 ${fmt(r.zh)} · 👁️ ${fmt(r.cy)} · `):''}👥${r.lvl||0}</small>`}
-function raceCard(d){if(d&&String(d.wk||'')>='2026-12-07')return `<div class="card"><h4>🏰 ${T('race_pause_t')}</h4><p class="hint">${T('race_pause')}</p></div>`; // 03.12 (Влад): гонку кланів на паузу з тижня 07.12
+const racePz=w=>String(w||'')>='2026-12-07'&&String(w)!=='2026-12-14'; // 14.12 (Влад): тиждень 14–20.12 — жива гонка на очках Циклопа, решта з 07.12 — пауза
+function raceCard(d){if(d&&racePz(d.wk))return `<div class="card"><h4>🏰 ${T('race_pause_t')}</h4><p class="hint">${T('race_pause')}</p></div>`; // 03.12 (Влад): гонку кланів на паузу з тижня 07.12
  scWk(d.wk);const m=d.my,ms=Math.max(0,d.resetIn||0),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
  let my='';if(m){const sc=m.s!=null?m.s:Math.floor((m.zh||0)+(m.cy||0));my=`<p><b>${T('race_my',{zh:fmt(m.zh||0),cy:fmt(m.cy||0),s:fmt(sc)})}</b></p><p class="hint">${!m.clan?T('race_noclan'):m.late?T('race_late'):!m.ok?T('race_new'):sc>=300?T('race_ok'):T('race_need',{n:fmt(300-sc)})}</p>`}
  const pv=(d.prev||[]).length?`<p class="sub">${T('race_prev')} ${d.prev.map(x=>`${x.place<=3?['🥇','🥈','🥉'][x.place-1]:x.place+'.'} ${esc(x.name)}`).join(' · ')}</p>`:'';
