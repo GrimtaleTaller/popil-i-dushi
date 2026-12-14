@@ -904,3 +904,7 @@ Object.assign(window.I18N.ru.t,{shop_chest:'🧰 Эпический сундук
 Object.assign(window.I18N.ru.err,{shop_week_limit:'Лимит этого товара на неделю исчерпан — новые покупки с понедельника'});
 Object.assign(window.I18N.en.t,{shop_chest:'🧰 Epic chest (your hero level)',shop_left:'Left this week: {n} of {w}',race_past_cy:'Below are the results of the last race (Cyclops): how many points each clan member scored.',race_pause2:'No race this week: the Cyclops Cave is shut. We’ll announce in the news when clans compete again.'});
 Object.assign(window.I18N.en.err,{shop_week_limit:'This item’s weekly limit is used up — you can buy more from Monday'});
+// 14.12: Арена звірів — у загальній підказці про Попіл тижня
+Object.assign(window.I18N.uk.t,{prize_hint:'Щонеділі о 19:00 UTC (21:00 за Києвом взимку, 22:00 влітку) топ-50 у рейтингах Сили, Етапу, Арени, Арени звірів і Жнив отримують Попіл, топ-10 кланів — Попіл у казну.'});
+Object.assign(window.I18N.ru.t,{prize_hint:'Каждое воскресенье в 19:00 UTC (21:00 по Киеву зимой, 22:00 летом) топ-50 в рейтингах Силы, Этапа, Арены, Арены зверей и Жатвы получают Пепел, топ-10 кланов — Пепел в казну.'});
+Object.assign(window.I18N.en.t,{prize_hint:'Every Sunday at 19:00 UTC the top 50 in the Power, Stage, Arena, Beast Arena and Harvest rankings get Ash, and the top 10 clans get Ash for their treasury.'});
