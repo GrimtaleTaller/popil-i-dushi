@@ -224,7 +224,7 @@
   function pill() {
     if (!H) return; const z = Z(); let b = document.getElementById('zpBtn');
     hooks(); // рамка й журнал — і після кінця події (власник рамки може вибрати її знову)
-    if (!z) { if (b) b.style.display = 'none'; return; }
+    if (!z || (!z.live && !z.can)) { if (b) b.style.display = 'none'; return; } // 14.12 (Влад): після кінця події плашка лише тим, у кого лишилась незабрана нагорода
     if (!b) { const a = document.getElementById('sBos'); if (!a || !a.parentNode) return; b = document.createElement('button'); b.className = 'zpos'; b.id = 'zpBtn'; b.innerHTML = '<span class="zpos-ic"></span><span class="zpos-t"></span><span class="zpos-c"></span>'; a.parentNode.insertBefore(b, a.nextSibling); b.onclick = () => window.zpOpen(); }
     b.style.display = '';
     const top = z.goals[z.goals.length - 1], pct = Math.min(100, Math.floor((z.total || 0) / top * 100));

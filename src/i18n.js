@@ -897,3 +897,10 @@ Object.assign(window.I18N.ru.t,{cyc_end:'Пещера открыта ещё {d} 
 Object.assign(window.I18N.uk.t,{egg_y:'Кам\'яне яйце',egg_y_h:'🪨 З Кам\'яного яйця вилуплюється Циклопеня (24 год).'});
 Object.assign(window.I18N.en.t,{egg_y:'Stone Egg',egg_y_h:'🪨 A Stone Egg hatches into a Cyclops cub (24 h).'});
 Object.assign(window.I18N.ru.t,{egg_y:'Каменное яйцо',egg_y_h:'🪨 Из Каменного яйца вылупляется Циклопёнок (24 ч).'});
+// 14.12 (після відкату): Лавка арени з тижневим лімітом (сервер lavka); гонка після 20.12 — без Скорпіона
+Object.assign(window.I18N.uk.t,{shop_chest:'🧰 Епічна скриня (рівень твого героя)',shop_left:'Лишилось цього тижня: {n} з {w}',race_past_cy:'Нижче — підсумок останньої гонки (Циклоп): хто в клані скільки набрав.',race_pause2:'Цього тижня гонки немає: Печера Циклопа зачинена. Коли клани знову змагатимуться — скажемо в новинах.'});
+Object.assign(window.I18N.uk.err,{shop_week_limit:'Ліміт цього товару на тиждень вичерпано — нові покупки з понеділка'});
+Object.assign(window.I18N.ru.t,{shop_chest:'🧰 Эпический сундук (уровень твоего героя)',shop_left:'Осталось на этой неделе: {n} из {w}',race_past_cy:'Ниже — итоги последней гонки (Циклоп): кто в клане сколько набрал.',race_pause2:'На этой неделе гонки нет: Пещера Циклопа закрыта. Когда кланы снова будут соревноваться — скажем в новостях.'});
+Object.assign(window.I18N.ru.err,{shop_week_limit:'Лимит этого товара на неделю исчерпан — новые покупки с понедельника'});
+Object.assign(window.I18N.en.t,{shop_chest:'🧰 Epic chest (your hero level)',shop_left:'Left this week: {n} of {w}',race_past_cy:'Below are the results of the last race (Cyclops): how many points each clan member scored.',race_pause2:'No race this week: the Cyclops Cave is shut. We’ll announce in the news when clans compete again.'});
+Object.assign(window.I18N.en.err,{shop_week_limit:'This item’s weekly limit is used up — you can buy more from Monday'});
