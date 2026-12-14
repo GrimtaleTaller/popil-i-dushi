@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=15'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=9'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -53,7 +53,6 @@ const REGIONS=[
 const IMG=k=>'assets/'+k+'.webp';
 const ROMAN=['','II','III','IV','V','VI','VII','VIII','IX','X'];
 const SLOTS=['weapon','helmet','armor','boots','ring','amulet'];
-const CLS_SLOTS=[...SLOTS,'offhand'],eqSl=()=>G&&G.cls?CLS_SLOTS:SLOTS; // 14.12: 7-й слот «друга рука» — лише в героя з класом
 const SVG_SWORD='<svg class="svi" viewBox="0 0 32 32"><g transform="rotate(45 16 16) translate(16 16) scale(1.22) translate(-16 -16)"><path d="M13.6 19V5.5L16 1.8l2.4 3.7V19z" fill="#9aa4b0" stroke="#2b2f36" stroke-width="1.2" stroke-linejoin="round"/><path d="M16 2.5V19h-2.4V5.5z" fill="#c9d0d8"/><rect x="9" y="19" width="14" height="3.2" rx="1.3" fill="#b98a3e" stroke="#2b2f36" stroke-width="1.1"/><rect x="14.6" y="22.2" width="2.8" height="5.3" fill="#6b4a2a" stroke="#2b2f36" stroke-width="1"/><circle cx="16" cy="29" r="1.9" fill="#b98a3e" stroke="#2b2f36" stroke-width="1"/></g></svg>',SVG_BOOTS='<svg class="svi" viewBox="0 0 32 32"><path d="M9 3.5h10V18l7.5 3.6c1.6.8 2.5 2.2 2.5 3.9V28.5H5.5V22L9 19z" fill="#9aa4b0" stroke="#2b2f36" stroke-width="1.4" stroke-linejoin="round"/><path d="M9.6 4.2H14V27.8H6.2V22.3l3.4-2.9z" fill="#c9d0d8"/><path d="M9 9h10M9 14h10M5.5 25h23.5" stroke="#2b2f36" stroke-width="1.2" opacity=".6" fill="none"/></svg>',SVG_RING='<svg class="svi" viewBox="0 0 32 32"><circle cx="16" cy="19" r="9" fill="none" stroke="#2b2f36" stroke-width="6"/><circle cx="16" cy="19" r="9" fill="none" stroke="#b98a3e" stroke-width="3.6"/><path d="M11.5 18.5a5 5 0 0 1 3-4" fill="none" stroke="#f0d08a" stroke-width="1.4" stroke-linecap="round"/><path d="M16 2.5l4.5 4.5L16 11.5 11.5 7z" fill="#d4475a" stroke="#2b2f36" stroke-width="1.3" stroke-linejoin="round"/><path d="M16 3.5v7L12.5 7z" fill="#f08a98"/></svg>',SVG_AMULET='<svg class="svi" viewBox="0 0 32 32"><path d="M6 3.5c0 7 4 12 10 13.5C22 15.5 26 10.5 26 3.5" fill="none" stroke="#2b2f36" stroke-width="3.4" stroke-linecap="round"/><path d="M6 3.5c0 7 4 12 10 13.5C22 15.5 26 10.5 26 3.5" fill="none" stroke="#b98a3e" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2 1.6"/><circle cx="16" cy="22.5" r="7" fill="#b98a3e" stroke="#2b2f36" stroke-width="1.4"/><circle cx="16" cy="22.5" r="4" fill="#3f8f8a" stroke="#2b2f36" stroke-width="1.1"/><circle cx="14.6" cy="21.1" r="1.3" fill="#a8e0d8"/></svg>';
 const SVG_HELM='<svg class="svi" viewBox="0 0 32 32"><path d="M16 2.5c-6.8 0-11 5-11 11.5V27c0 1.3 1 2.3 2.3 2.3h17.4c1.3 0 2.3-1 2.3-2.3V14C27 7.5 22.8 2.5 16 2.5z" fill="#9aa4b0" stroke="#2b2f36" stroke-width="1.4"/><path d="M16 3.2C10 3.2 6.3 7.6 6.3 13.5V27c0 .7.6 1.2 1.2 1.2H16z" fill="#c9d0d8"/><path d="M16 3v26" stroke="#2b2f36" stroke-width="1.2" opacity=".55"/><rect x="7.5" y="13" width="17" height="3" rx="1" fill="#16181d"/><path d="M14.6 16v8.5h2.8V16" fill="#16181d"/><g fill="#16181d"><circle cx="10.5" cy="21" r=".9"/><circle cx="10.5" cy="24" r=".9"/><circle cx="21.5" cy="21" r=".9"/><circle cx="21.5" cy="24" r=".9"/></g></svg>',SVG_ARM='<svg class="svi" viewBox="0 0 32 32"><path d="M9.5 3 4 5.5 2.5 12l3.5 1.5V27c0 1.3 1 2.3 2.3 2.3h15.4c1.3 0 2.3-1 2.3-2.3V13.5l3.5-1.5L28 5.5 22.5 3c-1 2.6-3.6 4.2-6.5 4.2S10.5 5.6 9.5 3z" fill="#9aa4b0" stroke="#2b2f36" stroke-width="1.4" stroke-linejoin="round"/><path d="M16 7.6c-2.7 0-5.1-1.3-6.3-3.6L5 6.1 3.9 11.4l3.4 1.4V27c0 .7.5 1.2 1.2 1.2H16z" fill="#c9d0d8"/><path d="M16 7.5V29M7 15c3 1.6 6 2.3 9 2.3s6-.7 9-2.3M7 21.5c3 1.4 6 2 9 2s6-.6 9-2" fill="none" stroke="#2b2f36" stroke-width="1.2" opacity=".6"/></svg>';
 const SLOTIMG=k=>`<img class="svi sic" src="assets/items/slot_${k}.webp" alt="">`; // значки слотів — намальовані (03.11)
@@ -63,8 +62,7 @@ const SLOT={
  armor:{n:'Обладунок',ic:SLOTIMG('armor'),names:['Шкіряна куртка','Кольчуга','Латний нагрудник','Мантія попелу']},
  boots:{n:'Чоботи',ic:SLOTIMG('boots'),names:['Стоптані чоботи','Поножі мисливця','Сталеві чоботи','Чоботи тіні']},
  ring:{n:'Перстень',ic:SLOTIMG('ring'),names:['Мідний перстень','Перстень крові','Перстень вовка','Печатка мертвих']},
- amulet:{n:'Амулет',ic:SLOTIMG('amulet'),names:['Амулет з ікла','Оберіг відьми','Око безодні','Серце попелу']},
- offhand:{n:'Друга рука',ic:'<span class="svi sic" style="font-size:26px">🛡️</span>',names:['Друга рука']}
+ amulet:{n:'Амулет',ic:SLOTIMG('amulet'),names:['Амулет з ікла','Оберіг відьми','Око безодні','Серце попелу']}
 };
 const RAR=[{n:'Звичайний',c:'#a3abb5',m:1},{n:'Незвичайний',c:'#56c271',m:1.5},{n:'Рідкісний',c:'#4f93f2',m:2.2},{n:'Епічний',c:'#ad66f5',m:3.2},{n:'Легендарний',c:'#f2a33a',m:5},{n:'Міфічний',c:'#e8455a',m:9},{n:'Астральний',c:'#3fd0d4',m:83}];
 const STATN={atk:'Атака',hp:'Здоров’я',def:'Захист',crit:'Крит'};
@@ -78,9 +76,7 @@ const WAVES=10,BOSS_TIME=30,INV_MAX=40;
 const mobHp=s=>30.25*(s<=50?Math.pow(1.25,s-1):Math.pow(1.25,49)*Math.pow(1.18,Math.min(s,80)-50)*Math.pow(1.22,Math.max(0,s-80))),mobAtk=s=>4.84*Math.pow(1.22,s-1),mobGold=s=>4*Math.pow(1.17,s-1),mobXp=s=>V&&V.xp?V.xp.mob:6*Math.pow(1.07,s-1);
 const xpNeed=l=>V&&V.xp?V.xp.need:Math.floor(3300*Math.pow(1.12,l-1)); // точні значення дає сервер
 function region(s){const i=Math.floor((s-1)/10);return{r:REGIONS[i%REGIONS.length],tier:Math.floor(i/REGIONS.length)}}
-const OFFN={uk:{knight:'Щит',mage:'Гримуар',necro:'Ліхтар душ',archer:'Сагайдак',healer:'Скринька зілля'},en:{knight:'Shield',mage:'Grimoire',necro:'Soul Lantern',archer:'Quiver',healer:'Potion Chest'},ru:{knight:'Щит',mage:'Гримуар',necro:'Фонарь душ',archer:'Колчан',healer:'Шкатулка зелий'},es:{knight:'Escudo',mage:'Grimorio',necro:'Farol de almas',archer:'Carcaj',healer:'Cofre de pociones'}};
-const CLSN={"uk":{"knight":{"weapon":["Меч обітника","Крилатий меч","Сонячна булава"],"helmet":["Шолом обітника","Шолом променів","Кольчужний каптур"],"armor":["Лати обітника","Лати променів","Лати з плащем"],"boots":["Латні чоботи","Чоботи променів","Похідні чоботи"],"ring":["Перстень обітника","Перстень променів","Перстень жнив"],"amulet":["Амулет обітника","Амулет променів","Амулет жнив"]},"mage":{"weapon":["Посох з ліхтарем","Посох жару","Посох полум’я"],"helmet":["Каптур попелу","Капелюх згарища","Вогняний вінець"],"armor":["Мантія попелу","Мантія згарища","Мантія полум’я"],"boots":["Чоботи попелу","Черевики згарища","Чоботи полум’я"],"ring":["Перстень попелу","Перстень згарища","Перстень полум’я"],"amulet":["Амулет попелу","Амулет згарища","Амулет полум’я"]},"necro":{"weapon":["Кістяна коса","Кістяний жезл","Серп мерця"],"helmet":["Кістяна корона","Череп-шолом","Саван"],"armor":["Кістяна роба","Ребриста роба","Лахміття мерця"],"boots":["Кістяні чоботи","Чоботи мерця","Обмотки мерця"],"ring":["Кістяний перстень","Перстень мерця","Перстень савану"],"amulet":["Кістяний амулет","Амулет мерця","Амулет савану"]},"archer":{"weapon":["Роговий лук","Лісовий лук","Арбалет"],"helmet":["Вовчий каптур","Мисливський каптур","Капелюх з пером"],"armor":["Хутряна куртка","Мисливська куртка","Плащ слідопита"],"boots":["Хутряні чоботи","Мисливські чоботи","Чоботи слідопита"],"ring":["Перстень вовка","Перстень мисливця","Перстень слідопита"],"amulet":["Амулет вовка","Амулет мисливця","Амулет слідопита"]},"healer":{"weapon":["Жезл травниці","Серп травниці","Посох з калиною"],"helmet":["Каптур травниці","Вінок","Капелюх знахарки"],"armor":["Сукня травниці","Керсетка","Вишита сорочка"],"boots":["Чоботи травниці","Черевики","Плетені постоли"],"ring":["Перстень трав","Перстень вінка","Перстень калини"],"amulet":["Амулет трав","Амулет вінка","Амулет калини"]}},"en":{"knight":{"weapon":["Oathsword","Winged Sword","Sun Mace"],"helmet":["Oath Helm","Sunray Helm","Mail Coif"],"armor":["Oath Plate","Sunray Plate","Caped Plate"],"boots":["Plate Boots","Sunray Boots","March Boots"],"ring":["Oath Ring","Sunray Ring","Harvest Ring"],"amulet":["Oath Amulet","Sunray Amulet","Harvest Amulet"]},"mage":{"weapon":["Lantern Staff","Ember Staff","Flame Staff"],"helmet":["Ash Hood","Cinder Hat","Fire Circlet"],"armor":["Ash Robe","Cinder Robe","Flame Robe"],"boots":["Ash Boots","Cinder Shoes","Flame Boots"],"ring":["Ash Ring","Cinder Ring","Flame Ring"],"amulet":["Ash Amulet","Cinder Amulet","Flame Amulet"]},"necro":{"weapon":["Bone Scythe","Bone Rod","Deadman Sickle"],"helmet":["Bone Crown","Skull Helm","Shroud"],"armor":["Bone Robe","Ribbed Robe","Deadman Rags"],"boots":["Bone Boots","Deadman Boots","Deadman Wraps"],"ring":["Bone Ring","Deadman Ring","Shroud Ring"],"amulet":["Bone Amulet","Deadman Amulet","Shroud Amulet"]},"archer":{"weapon":["Horn Bow","Forest Bow","Crossbow"],"helmet":["Wolf Hood","Hunter Hood","Plumed Hat"],"armor":["Fur Jacket","Hunter Jacket","Ranger Cloak"],"boots":["Fur Boots","Hunter Boots","Ranger Boots"],"ring":["Wolf Ring","Hunter Ring","Ranger Ring"],"amulet":["Wolf Amulet","Hunter Amulet","Ranger Amulet"]},"healer":{"weapon":["Herbalist Wand","Herbalist Sickle","Viburnum Staff"],"helmet":["Herbalist Hood","Flower Wreath","Healer Hat"],"armor":["Herbalist Dress","Vest","Embroidered Shirt"],"boots":["Herbalist Boots","Shoes","Woven Shoes"],"ring":["Herb Ring","Wreath Ring","Viburnum Ring"],"amulet":["Herb Amulet","Wreath Amulet","Viburnum Amulet"]}},"ru":{"knight":{"weapon":["Меч обета","Крылатый меч","Солнечная булава"],"helmet":["Шлем обета","Шлем лучей","Кольчужный капюшон"],"armor":["Латы обета","Латы лучей","Латы с плащом"],"boots":["Латные сапоги","Сапоги лучей","Походные сапоги"],"ring":["Перстень обета","Перстень лучей","Перстень жатвы"],"amulet":["Амулет обета","Амулет лучей","Амулет жатвы"]},"mage":{"weapon":["Посох с фонарём","Посох жара","Посох пламени"],"helmet":["Капюшон пепла","Шляпа пепелища","Огненный венец"],"armor":["Мантия пепла","Мантия пепелища","Мантия пламени"],"boots":["Сапоги пепла","Башмаки пепелища","Сапоги пламени"],"ring":["Перстень пепла","Перстень пепелища","Перстень пламени"],"amulet":["Амулет пепла","Амулет пепелища","Амулет пламени"]},"necro":{"weapon":["Костяная коса","Костяной жезл","Серп мертвеца"],"helmet":["Костяная корона","Шлем-череп","Саван"],"armor":["Костяная роба","Рёберная роба","Лохмотья мертвеца"],"boots":["Костяные сапоги","Сапоги мертвеца","Обмотки мертвеца"],"ring":["Костяной перстень","Перстень мертвеца","Перстень савана"],"amulet":["Костяной амулет","Амулет мертвеца","Амулет савана"]},"archer":{"weapon":["Роговой лук","Лесной лук","Арбалет"],"helmet":["Волчий капюшон","Охотничий капюшон","Шляпа с пером"],"armor":["Меховая куртка","Охотничья куртка","Плащ следопыта"],"boots":["Меховые сапоги","Охотничьи сапоги","Сапоги следопыта"],"ring":["Перстень волка","Перстень охотника","Перстень следопыта"],"amulet":["Амулет волка","Амулет охотника","Амулет следопыта"]},"healer":{"weapon":["Жезл травницы","Серп травницы","Посох с калиной"],"helmet":["Капюшон травницы","Венок","Шляпа знахарки"],"armor":["Платье травницы","Корсетка","Вышитая рубаха"],"boots":["Сапоги травницы","Башмаки","Плетёные лапти"],"ring":["Перстень трав","Перстень венка","Перстень калины"],"amulet":["Амулет трав","Амулет венка","Амулет калины"]}}};
-const itemName=it=>it.slot==='offhand'&&it.cl?((OFFN[LANG]||OFFN.en)[it.cl]||SLOT.offhand.n):it.cl&&(CLSN[LANG]||CLSN.en)[it.cl]?.[it.slot]?(CLSN[LANG]||CLSN.en)[it.cl][it.slot][Math.max(0,Math.min(2,it.f|0))]:SLOT[it.slot].names[Math.min(it.nm,SLOT[it.slot].names.length-1)];
+const itemName=it=>SLOT[it.slot].names[Math.min(it.nm,SLOT[it.slot].names.length-1)];
 const sellPrice=it=>Math.max(1,Math.round(mobGold(it.il)*2*Math.pow(Math.min(14,RAR[it.r].m),1.5)));
 
 // ---------- стан ----------
@@ -113,11 +109,10 @@ var banWhy='';async function api(action,args){
  const w=tg();if(w)body.initData=w.initData;else if(DEV){body.dev=DEV.user;headers['x-dev-key']=DEV.key}
  // 25.11: запит, що «завис» на поганому мобільному інтернеті, обриваємо (sync — 20 с, інші — 30 с), а не чекаємо хвилинами таймауту телефона
  const ac=typeof AbortController!=='undefined'?new AbortController():null,tmo=ac?setTimeout(()=>{try{ac.abort()}catch(e){}},action==='sync'?20000:30000):0;
- let r,j;try{r=await fetch(API,{method:'POST',headers,body:JSON.stringify(body),signal:ac?ac.signal:undefined});j=await r.json().catch(()=>({ok:false,err:r.status>=500?'srv':'bad'}))}catch(e){throw new Error('net')}finally{clearTimeout(tmo)} /* 14.12 (критик стенду): 502/503 під час перевикладки — не JSON; раніше гравець бачив чужий текст «bad» (ціна ринку), тепер «сервер оновлюється» */
- if(!j.ok&&r&&r.status>=500&&!j.err)j.err='srv';
+ let r,j;try{r=await fetch(API,{method:'POST',headers,body:JSON.stringify(body),signal:ac?ac.signal:undefined});j=await r.json().catch(()=>({ok:false,err:'bad'}))}catch(e){throw new Error('net')}finally{clearTimeout(tmo)}
  if(!j.ok){if(j.err==='prelaunch'&&j.launch)lnchLock(j.maint?Object.assign({maint:1},j.launch):j.launch);if(j.err==='acc_banned')banWhy=j.why||'';throw new Error(j.err||'err')}
  if(j.view){if(j.vd){if(!base){VC=null;VH=null;throw new Error('net')}j.view=vmerge(base,j.view,j.vh)}VC=j.view;VH=j.vh||null}
- if(j.view)apply(j.view); /* 14.12 (критик коло 5, 🔴): легкі запити без view (raidLobby, raidInvite…) робили V=undefined — табір зникав */
+ apply(j.view);
  return j;
 }
 // 13.11 (Влад): вікна з даними з сервера (рейтинги, ринок, профіль, магазин) самі оновлюються раз на 20 с, поки відкриті;
@@ -174,8 +169,7 @@ function apply(v){
 }
 const ERR={dng_locked:'Цей данж ще закритий',bag_full:'Сумка повна',no_chests:'Скринь немає',not_mythic:'Потрібен міфічний предмет',no_essence:'Потрібна Астральна есенція (з глибоких данжів)',no_shards:'Не вистачає уламків',no_legendary:'Потрібна легендарка в сумці',no_catalyst:'Потрібен каталізатор (падає з босів)',no_souls:'Не вистачає Душ',no_junk:'Нема непотрібних речей',not_legendary:'Потрібні лише легендарки',mixed_slots:'Легендарки мають бути одного слота',no_item:'Предмет не знайдено',no_gold:'Не вистачає золота',max:'Максимальний рівень',boss_locked:'Спершу переможи 10 ворогів',daily_taken:'Нагороду вже забрано',net:'Немає зв’язку з сервером',auth:'Відкрий гру через Telegram',server:'Помилка сервера, спробуй ще раз',busy:'Сервер зайнятий, спробуй ще раз'};
 let errCtx=null; // 10.12: свої тексти помилок для однієї дії (ad_gap / ad_limit походу й «Без реклами» — не про яйце)
-const ERR_SRV={uk:'Сервер оновлюється або перевантажений — спробуй ще раз за хвилину',ru:'Сервер обновляется или перегружен — попробуй ещё раз через минуту',en:'The server is updating or busy — try again in a minute',es:'El servidor se está actualizando o está ocupado: inténtalo de nuevo en un minuto'};
-const errT=e=>e&&e.message==='srv'?(ERR_SRV[LANG]||ERR_SRV.en):(errCtx&&errCtx[e.message])||ERR[e.message]||T('err',{e:e.message});
+const errT=e=>(errCtx&&errCtx[e.message])||ERR[e.message]||T('err',{e:e.message});
 
 // ---------- бій (лише анімація) ----------
 const B={hp:0,m:null,ht:0,mt:0,boss:false,bt:0,dead:0,resp:0,rep:null};
@@ -183,29 +177,25 @@ function spawn(){
  const s=G.stage,{r,tier}=region(s);
  const m=pick(r.mobs);
  B.m={n:m[0]+(tier?' '+ROMAN[tier]:''),sp:m[1],hp:mobHp(s)*rnd(0.9,1.1),max:0,atk:mobAtk(s),gold:mobGold(s),xp:mobXp(s),boss:false};
- if(G.cls&&V&&V.clsV){const ks=V.clsV.ks||3;B.m.hp=Math.max(1,H.atk)*Math.max(3,Math.round(ks))*0.97;B.m.atk=Math.min(B.m.atk,Math.sqrt(Math.max(1,H.hp))*2)} // 14.12 (Влад: «монстр просто пропадає»): у героя з класом монстр тримає ≥3 удари, темп — з сервера (clsV.ks); нагороди рахує сервер
  B.m.max=B.m.hp;B.mt=0.6;B.ht=0;showMob();
 }
 function showMob(){
- const ms=$('ms');ms.className='sprite'+(B.m.boss?' big':'');ms.innerHTML=`<img alt="" src="${IMG(B.m.sp)}">`;void ms.offsetWidth;ms.classList.add('appear');if(window.RIGFX&&RIGFX.lv()){RIGFX.attach(ms,B.m.sp);RIGFX.enter(ms)}setTimeout(()=>ms.classList.remove('appear'),360);
+ const ms=$('ms');ms.className='sprite'+(B.m.boss?' big':'');ms.innerHTML=`<img alt="" src="${IMG(B.m.sp)}">`;void ms.offsetWidth;ms.classList.add('appear');setTimeout(()=>ms.classList.remove('appear'),360);
  $('mn').textContent=(B.m.boss?'👑 ':'')+B.m.n;
 }
 function paintArena(){
  if(!G)return;const st=B.rep?B.rep.res.stage:G.stage,{r,tier}=region(st);
  $('arena').style.backgroundImage=`url(${IMG(r.img)})`;
  $('stg').textContent=T('stage',{n:st});$('reg').textContent=r.n+(tier?' '+ROMAN[tier]:'');
- $('prev').disabled=G.stage<=1||busy||!!B.rep;$('next').disabled=G.stage>=G.maxStage||busy||!!B.rep;
- {const cv=G.cls&&V&&V.clsV,ln=cv&&cv.lands&&cv.lands.find(x=>x.cur);if(ln){$('stg').textContent='🌀 '+T('land_'+ln.k);$('reg').textContent='✦ '+T('lvl',{n:G.cls.l||0});$('prev').disabled=$('next').disabled=true}} // 14.12: у героя з класом старих мап немає — показуємо землю Вирію // 09.12 (Влад): у бою з босом стрілок етапів немає — інакше бій зламано на екрані (результат сервер уже порахував)
+ $('prev').disabled=G.stage<=1||busy||!!B.rep;$('next').disabled=G.stage>=G.maxStage||busy||!!B.rep; // 09.12 (Влад): у бою з босом стрілок етапів немає — інакше бій зламано на екрані (результат сервер уже порахував)
  $('prev').style.visibility=$('next').style.visibility=B.rep?'hidden':'';
 }
 function floatNum(txt,cls,side){
- if(window.BFX&&BFX.lv()){BFX.num(txt,cls,side);return} // 11.12: ефекти бою (btlfx.js)
  const a=$('arena'),e=document.createElement('div');e.className='dmg '+cls;e.textContent=txt;
  e.style.left=(side==='m'?62+Math.random()*18:12+Math.random()*18)+'%';e.style.top=(95+Math.random()*30)+'px';
  a.appendChild(e);setTimeout(()=>e.remove(),800);
 }
-function anim(id,c){const e=$(id);if(window.RIGFX&&RIGFX.on(e)){if(c==='lunge-r'||c==='lunge-l')return;if(c==='hit')RIGFX.act(e,'hurt')} // 11.12: «лялька» (rigfx.js) б'є сама
- e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),c==='hit'?250:130)}
+function anim(id,c){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),c==='hit'?250:130)}
 // 29.11 (Влад, відео: «немає ніякої анімації атаки у циклопа»): активний вихованець б'є разом з героєм, як рахує сервер (biteMul, STOMP):
 // Тупіт Циклопеняти — кожен 4-й удар героя (атака × сила вміння %, наступний удар ворога на 0,5 с пізніше), Укус Вовка — кожен 5-й.
 const PSK={stomp:{n:4,ic:'👁️',stun:.5},bite:{n:5,ic:'🐺'}};
@@ -228,9 +218,9 @@ function petStrike(k,cb){
 // фарм на екрані: лічильник ударів героя → удар вихованця (шкода, як у biteMul сервера)
 // лічильник іде з кожним ударом героя; якщо удар, на який припадає вміння, добив ворога — вихованець б'є наступного з першого ж удару
 function petHit(alive){const pa=petAb();if(!pa){B.ph=0;B.pdue=0;return}const s=PSK[pa.k];B.ph=(B.ph||0)+1;if(B.ph%s.n===0)B.pdue=1;if(!B.pdue||!alive||!B.m)return;B.pdue=0;const m=B.m;
- petStrike(pa.k,()=>{if(B.rep||!B.m||B.m!==m)return;const d=H.atk*pa.v/100*rnd(.95,1.05);B.m.hp-=d;anim('ms','hit');floatNum(s.ic+fmt(d),'pet p-'+pa.k,'m');window.BFX&&BFX.pet(pa.k);if(s.stun)B.mt-=s.stun;if(B.m.hp<=0)killFx()})}
+ petStrike(pa.k,()=>{if(B.rep||!B.m||B.m!==m)return;const d=H.atk*pa.v/100*rnd(.95,1.05);B.m.hp-=d;anim('ms','hit');floatNum(s.ic+fmt(d),'pet p-'+pa.k,'m');if(s.stun)B.mt-=s.stun;if(B.m.hp<=0)killFx()})}
 function haptic(t){const w=tg();try{w&&w.HapticFeedback&&(t==='heavy'?w.HapticFeedback.notificationOccurred('success'):w.HapticFeedback.impactOccurred(t))}catch(e){}}
-function deathFx(){window.BFX&&BFX.kill(!!(B.m&&B.m.boss));const ms=$('ms');ms.classList.remove('hit','lunge-l');ms.classList.add('die');$('mhp').style.width='0%';
+function deathFx(){const ms=$('ms');ms.classList.remove('hit','lunge-l');ms.classList.add('die');$('mhp').style.width='0%';
  const a=$('arena');for(let i=0;i<14;i++){const e=document.createElement('div');e.className='ember';e.style.background=Math.random()<.5?'#f2a33a':'#a07bd0';e.style.left=(62+Math.random()*26)+'%';e.style.top=(120+Math.random()*90)+'px';e.style.setProperty('--dx',(Math.random()*40-20)+'px');e.style.animationDelay=(Math.random()*.2)+'s';a.appendChild(e);setTimeout(()=>e.remove(),1200)}}
 
 function tick(dt){
@@ -243,16 +233,15 @@ function tick(dt){
  if(!B.m)spawn();
  B.hp=Math.min(H.hp,B.hp+H.hp*0.02*dt);
  B.ht+=dt;
- if(window.RIGFX&&RIGFX.lv()){const hs=$('hs');if(!RIGFX.on(hs))RIGFX.attach(hs,G&&G.cls?G.cls.c+'_'+G.cls.s:'hero');const lh=(RIGFX.lead(hs,'attack')||220)/1000,lm=(RIGFX.lead($('ms'),'attack')||250)/1000;if(B.ht>=1-lh&&!B.hpre){B.hpre=1;RIGFX.act(hs,'attack')}if(B.mt+dt>=1.4-lm&&!B.mpre&&B.m){B.mpre=1;RIGFX.act($('ms'),'attack')}} // 11.12: замах до удару
- if(B.ht>=1){B.ht-=1;B.hpre=0;
+ if(B.ht>=1){B.ht-=1;
   const cr=Math.random()*100<H.crit,d=H.atk*rnd(0.92,1.08)*(cr?(H.cd||2):1);B.m.hp-=d;
-  anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');window.BFX&&BFX.hit(cr);
+  anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');
   if(B.m.hp<=0){petHit(0);killFx();return}
   petHit(1);
  }
  B.mt+=dt;
- if(B.mt>=1.4){B.mt-=1.4;B.mpre=0;
-  const d=B.m.atk*B.m.atk/(B.m.atk+Math.max(0,H.def))*rnd(0.9,1.1);B.hp-=d;anim('ms','lunge-l');anim('hs','hit');floatNum('-'+fmt(d),'taken','h');window.BFX&&BFX.taken(d/(H.hp||1));
+ if(B.mt>=1.4){B.mt-=1.4;
+  const d=B.m.atk*B.m.atk/(B.m.atk+Math.max(0,H.def))*rnd(0.9,1.1);B.hp-=d;anim('ms','lunge-l');anim('hs','hit');floatNum('-'+fmt(d),'taken','h');
   if(B.hp<=0){B.dead=2.5;$('dead').style.display='grid';haptic('medium')}
  }
 }
@@ -261,7 +250,7 @@ let bsAt=0;function bossSoon(){if(G.stage!==G.maxStage||G.kills>=WAVES||G.kills+
 function killFx(){
  // нагороду дає сервер; тут лише показ
  if(V.canFarm){pend.gold+=B.m.gold;pend.xp+=B.m.xp*(1+((XPB()[0]||{}).p||0)/100);pend.kills++;bossSoon()}
- B.hp=Math.min(H.hp,B.hp+H.hp*0.15);B.m=null;deathFx();B.resp=0.45;B.mpre=0;B.mt=Math.min(B.mt,.6);renderBoss();if(window.RIGFX)RIGFX.home($('hs'),420);
+ B.hp=Math.min(H.hp,B.hp+H.hp*0.15);B.m=null;deathFx();B.resp=0.45;renderBoss();
 }
 
 // ---------- бос: відтворення бою, порахованого сервером ----------
@@ -269,24 +258,23 @@ function startReplay(res,after){
  const {r,tier}=region(res.stage);
  B.m={n:r.boss[0]+(tier?' '+ROMAN[tier]:''),sp:r.boss[1],hp:res.bossHp,max:res.bossHp,boss:true};
  B.hp=res.hp;B.rep={res,i:0,t:0,after,maxHp:res.hp};B.boss=true;B.dead=0;B.resp=0;$('dead').style.display='none';
- showMob();renderBoss();paintArena();window.BFX&&BFX.boss(B.m.n);
+ showMob();renderBoss();paintArena();
 }
 function replayTick(dt){
  const R=B.rep;R.t+=dt;
- if(window.RIGFX&&RIGFX.lv()){R.pre=R.pre||{};const LA=Math.max(RIGFX.lead($('hs'),'attack'),RIGFX.lead($('ms'),'attack'),250)/1000;for(let j=R.i;j<R.res.ev.length&&R.res.ev[j][0]<=R.t+LA;j++){const w=R.res.ev[j][1];if(R.pre[j]||(w!==0&&w!==1))continue;const who=w===0?$('hs'):$('ms'),ld=(RIGFX.lead(who,'attack')||250)/1000;if(R.res.ev[j][0]>R.t+ld)continue;R.pre[j]=1;RIGFX.act(who,'attack')}} // 11.12: замах до удару
  while(R.i<R.res.ev.length&&R.res.ev[R.i][0]<=R.t){
   const [,who,d,cr]=R.res.ev[R.i++];
-  if(who===0){B.m.hp-=d;anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');window.BFX&&BFX.hit(cr);B.hp=Math.min(R.maxHp,B.hp+R.maxHp*0.02)}
-  else if(who===2){B.m.hp-=d;petStrike('bite',()=>{anim('ms','hit');floatNum('🐺'+fmt(d),'crit pet p-bite','m');window.BFX&&BFX.pet('bite')})} // 29.11: вихованець стрибає до боса
-  else if(who===6){B.m.hp-=d;petStrike('stomp',()=>{anim('ms','hit');floatNum('👁️'+fmt(d),'crit pet p-stomp','m');window.BFX&&BFX.pet('stomp')})} // 28.11: Тупіт Циклопеняти
+  if(who===0){B.m.hp-=d;anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');B.hp=Math.min(R.maxHp,B.hp+R.maxHp*0.02)}
+  else if(who===2){B.m.hp-=d;petStrike('bite',()=>{anim('ms','hit');floatNum('🐺'+fmt(d),'crit pet p-bite','m')})} // 29.11: вихованець стрибає до боса
+  else if(who===6){B.m.hp-=d;petStrike('stomp',()=>{anim('ms','hit');floatNum('👁️'+fmt(d),'crit pet p-stomp','m')})} // 28.11: Тупіт Циклопеняти
   else if(who===3){anim('ms','lunge-l');floatNum('👻 '+T('ev_dodge'),'','h')}
   else if(who===4){anim('ms','lunge-l');floatNum('🗿 '+T('ev_skin'),'','h')}
   else if(who===5){B.hp=d;floatNum('🔥 '+T('ev_rebirth'),'crit','h');anim('hs','hit')}
-  else{B.hp-=d;anim('ms','lunge-l');anim('hs','hit');floatNum('-'+fmt(d),'taken','h');window.BFX&&BFX.taken(d/(R.maxHp||1))}
+  else{B.hp-=d;anim('ms','lunge-l');anim('hs','hit');floatNum('-'+fmt(d),'taken','h')}
  }
  if(R.i>=R.res.ev.length&&R.t>=(R.res.ev.length?R.res.ev[R.res.ev.length-1][0]:0)+0.4){
   const res=R.res;B.rep=null;B.boss=false;
-  if(res.win){deathFx();haptic('heavy');{const wm=T('boss_win')+' +💰'+fmt(res.gold)+(res.souls?' +🔥'+res.souls:'')+(res.cat?' +💎':'')+(res.ash?' +⚱️'+res.ash:'')+(res.gems?' '+res.gems.map(k=>gemIc(k)).join(''):'')+(res.egg?' +'+eggIc(res.egg)+' '+T(res.egg==='r'?'egg_r':'egg_c'):'');if(!(window.BFX&&BFX.bossWin(wm)))toast(wm)};B.m=null;B.resp=0.8}
+  if(res.win){deathFx();haptic('heavy');toast(T('boss_win')+' +💰'+fmt(res.gold)+(res.souls?' +🔥'+res.souls:'')+(res.cat?' +💎':'')+(res.ash?' +⚱️'+res.ash:'')+(res.gems?' '+res.gems.map(k=>gemIc(k)).join(''):'')+(res.egg?' +'+eggIc(res.egg)+' '+T(res.egg==='r'?'egg_r':'egg_c'):''));B.m=null;B.resp=0.8}
   else{B.dead=2.5;$('dead').style.display='grid';toast(T(res.timeout?'boss_timeout':'boss_lose')+(res.auto?' '+T('auto_off'):''));B.m=null}
   R.after&&R.after();renderBoss();paintArena();
  }
@@ -340,7 +328,7 @@ function itemVal(it){const x=V&&V.sc;if(!x)return itemScore(it);return itemScore
 // 02.12 (гравець @makaronka2015: «сделай выключатель анимации крафта — с интернетом проблемы, анимация безумно тормозит»): Профіль → «✨ Анімації» вимикає вікна на весь екран
 // (кування вічної й прадавнього, яйця, еволюція, скриня) — замість них звичайне вікно гри з тим самим результатом. Зберігається на цьому пристрої.
 const fxOn=()=>{try{return localStorage.getItem('gt_fx')!=='0'}catch(e){return true}};
-const itImg=(it,r)=>it.cl&&SLOT[it.slot]?`assets/items/cls/${it.cl}_${it.slot}_${Math.max(0,Math.min(2,it.f|0))}_${Math.max(1,Math.min(10,it.t||[1,1,1,2,3,4,8][Math.max(0,Math.min(6,r))]))}.webp?v=2`:`assets/items/${it.slot}${(it.nm||0)%SLOT[it.slot].names.length}_${r}.webp?v=2`; // 14.12: класові речі — свої малюнки
+const itImg=(it,r)=>`assets/items/${it.slot}${(it.nm||0)%SLOT[it.slot].names.length}_${r}.webp?v=2`;
 // 01.12 (Влад «аналогічно для … предметів тиру 4»): так само кування прадавнього — з легендарних (рідкість 4) у прадавній; k: 'ast' | 'myth'
 function forgeShow(k,o0,r){const M=k==='myth',r0=M?4:5,r1=M?5:6,out=(r&&r.out)||{},F=V.forge||{},it=out.win?findItem(M?(out.item&&out.item.id):o0.id):null;let html,name,sub,btn,onBtn=null,onGo=null;
  if(it){const a=stSr(o0.it),b=stSr(it),f=(k,v)=>k==='crit'?(+v).toFixed(1)+'%':fmt(v),cur=G.eq[it.slot],eq=!!(cur&&cur.id===it.id),v1=Math.round(itemVal(it)),gm=(it.gm||[]).length;
@@ -353,7 +341,7 @@ function forgeShow(k,o0,r){const M=k==='myth',r0=M?4:5,r1=M?5:6,out=(r&&r.out)||
 <div class="afp-g afp-pw"><span>${T(M?'afx_ipow_m':'afx_ipow')}</span><s>${fmt(o0.v)}</s><i>→</i><b>${fmt(v1)}</b><em>${o0.v>0?'×'+(v1/o0.v).toFixed(1):''}</em>${eq&&o0.hp?`<span>${T('afx_hpow')}</span><s>${fmt(o0.hp)}</s><i>→</i><b>${fmt(V.hero.power)}</b><em class="${V.hero.power>=o0.hp?'up':'dn'}">${(V.hero.power>=o0.hp?'+':'−')+Math.abs(Math.round((V.hero.power/o0.hp-1)*100))}%</em>`:''}</div>
 ${!eq?`<p class="afp-k">${cur?`${T('now_eq')}: <b>${fmt(cv)}</b> · <span class="${dv>=0?'up':'dn'}">${dv>=0?'▲':'▼'} ${fmt(Math.abs(dv))}</span>`:T('afx_slot_empty')}</p>`:''}<p class="afp-k">${M?T('afx_keep_m',{n:o0.n||0}):T('afx_keep')}</p>${M?'':`<div class="afp-h">⚒ ${T('rf_title')}</div><p class="afp-k afp-ok">${T('rf_forge')}</p><div class="row"><button class="btn" data-afxgo="rf">⚒ ${T('rf_open')} · ${T('rf_from',{n:fmt(rfCost(it).st)})}</button></div>`}</div>`; // 02.12 (Влад «А»): перековка — прямо з вікна кування
   name=itemName(it);sub=T(M?'myth_win':'ast_win');btn=eq?'✦ '+T('afx_great'):'⚔️ '+T('afx_wear');
-  if(!eq&&!(G.cls&&!it.cl))onBtn=()=>act('equip',{id:it.id},r2=>{haptic('light');toast(T('afx_worn',{n:itemName(it)}));gemMoveAsk(r2.out&&r2.out.gm)});
+  if(!eq)onBtn=()=>act('equip',{id:it.id},r2=>{haptic('light');toast(T('afx_worn',{n:itemName(it)}));gemMoveAsk(r2.out&&r2.out.gm)});
   if(!M)onGo=g=>{if(g==='rf')setTimeout(()=>reforgeDlg(it.id),80)};
  }else if(M){const nc=Math.min(F.myth.cap,F.myth.base+F.myth.fail*(G.mythFails||0)),xb=+out.burned||0;
   html=`<div class="afp"><p class="afp-k afp-ok">${T('afx_fail_keep_m',{n:F.myth.need||3})}</p><div class="afp-h">${T('afx_burned')}</div><div class="afp-burn">${xb?`<div><span class="afp-ic">${gearArt(o0.it.slot,4,o0.it.nm)}</span><span>${T('afx_extra_leg',{n:xb})}</span></div>`:''}<div><span class="afp-ic">${RIS('cat')}</span><span>${T('cats').replace(/^\S+\s+/,'')} ×1</span></div>${out.souls?`<div><span class="afp-ic">${RIS('souls')}</span><span>${T('souls').replace(/^\S+\s+/,'').replace(/:$/,'')} ×${fmt(out.souls)}</span></div>`:''}</div>
@@ -383,7 +371,7 @@ function chestShow(out,g0){if(!window.hatchFx||!fxOn())return;const k=(out.n||0)
  const f=(k,v)=>k==='crit'?(+v).toFixed(1)+'%':fmt(v),b=stSr(it),rows=Object.keys(STATN).filter(k=>b[k]).map(k=>`<span>${STATN[k]}</span><s></s><i></i><b>${f(k,b[k])}</b><em></em>`).join(''),afs=(it.af||[]).map(x=>`<div><span>${afTxt(x)}</span></div>`).join(''),dv=v1-cv,lock=it.il>G.lvl;
  const html=`<div class="afp"><div class="afp-tag" style="color:${RAR[it.r].c}">${RAR[it.r].n} · ${T('lvl',{n:it.il})}</div><div class="afp-h">${T('afx_stats')}</div><div class="afp-g">${rows}</div>${afs?`<div class="afp-h">${T('afx_af')}</div><div class="afp-af">${afs}</div>`:''}
 <div class="afp-g afp-pw"><span>${T('afx_ipow')}</span><s></s><i></i><b>${fmt(v1)}</b><em></em></div><p class="afp-k">${cur?`${T('now_eq')}: <b>${fmt(cv)}</b> · <span class="${dv>=0?'up':'dn'}">${dv>=0?'▲':'▼'} ${fmt(Math.abs(dv))}</span>`:T('afx_slot_empty')}</p>${lock?`<p class="afp-k dn">🔒 ${T('need_lvl',{n:it.il})}</p>`:''}<p class="afp-k">${T('afx_chest_n',{n:out.n||0})}${got.length>1?' · '+T('afx_chest_more',{n:got.length-1}):''}</p></div>`;
- const wear=up&&!lock&&!(G.cls&&!it.cl);window.hatchFx({egg:`assets/res/chest${g0||1}.webp?v=1`,pet:itImg(it,it.r),glow:RAR[it.r].c,name:itemName(it),sub:T('afx_chest_sub',{r:RAR[it.r].n}),html,btn:wear?'⚔️ '+T('afx_wear'):'✦ '+T('afx_great'),
+ const wear=up&&!lock;window.hatchFx({egg:`assets/res/chest${g0||1}.webp?v=1`,pet:itImg(it,it.r),glow:RAR[it.r].c,name:itemName(it),sub:T('afx_chest_sub',{r:RAR[it.r].n}),html,btn:wear?'⚔️ '+T('afx_wear'):'✦ '+T('afx_great'),
   onBtn:wear?()=>act('equip',{id:it.id},r2=>{haptic('light');toast(T('afx_worn',{n:itemName(it)}));gemMoveAsk(r2.out&&r2.out.gm)}):null,skip:T('hfx_skip'),close:T('m_close'),haptic})}
 // 13.11 (Влад): вимпел клану біля ніку (src/pen.js малює з назви; p = [назва клану, ступінь рамки])
 function penI(p,w=24){if(!(p&&p[0]&&window.penSvg))return '';let s=window.penSvg(p[0],p[1],w);if(p[2]>=1&&p[2]<=5&&window.raceIns)s=window.raceIns(s,p[2],w);return `<span class="pen">${s}</span>`}
@@ -414,7 +402,7 @@ var MYV=+((([...document.scripts].find(x=>/game\.js\?v=/.test(x.src))||{}).src||
 function verCheck(){if(!MYV||updShown||document.visibilityState!=='visible')return;fetch('index.html?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const m=t.match(/game\.js\?v=(\d+)/);if(m&&+m[1]>MYV)showUpd(+m[1])}).catch(()=>{})}
 function showUpd(nv){if(updShown)return;updShown=1;const b=document.createElement('div');b.className='updbar';b.innerHTML=`<span>🔄 ${T('upd_t')}</span><button class="btn pri" id="updGo">${T('upd_go')}</button>`;document.body.appendChild(b);$('updGo').onclick=()=>{haptic('light');location.replace(location.pathname+'?u='+nv+location.hash)}}
 setTimeout(verCheck,3e4);setInterval(verCheck,3e5);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')setTimeout(verCheck,1500)});
-var heroPenK='';function heroPen(){const hn=document.querySelector('.f.hero .fname');if(!hn)return;const nm=G&&G.cls&&G.cls.c?T('cls_'+G.cls.c+(G.cls.s==='f'?'_f':'')):G&&G.sk&&G.sk.on?T('sk_n_'+G.sk.on):T('hero_name'),k=JSON.stringify(V&&V.pen||null)+nm;if(k===heroPenK)return;heroPenK=k;hn.innerHTML=penI(V&&V.pen?[V.pen[0],V.pen[1]]:null,22)+esc(nm)} // 28.11: з надітим скіном — його назва
+var heroPenK='';function heroPen(){const hn=document.querySelector('.f.hero .fname');if(!hn)return;const nm=G&&G.sk&&G.sk.on?T('sk_n_'+G.sk.on):T('hero_name'),k=JSON.stringify(V&&V.pen||null)+nm;if(k===heroPenK)return;heroPenK=k;hn.innerHTML=penI(V&&V.pen?[V.pen[0],V.pen[1]]:null,22)+esc(nm)} // 28.11: з надітим скіном — його назва
 let lvlSyncAt=0;
 function renderTop(){
  {const hs=$('hsSub');if(hs&&G&&document.body.classList.contains('hs-open'))hs.textContent=T('lvl',{n:G.lvl})+' · '+T('power',{n:fmt(V&&V.hero?V.hero.power:0)})} // 13.11 (Влад): рівень і Сила в шапці «Герой» оновлюються разом із верхньою панеллю
@@ -438,7 +426,6 @@ let autoOffSent=false,statsOpen=false;
 const waveKills=()=>G.stage===G.maxStage?(G.kills>=WAVES?WAVES:Math.min(WAVES-1,G.kills+pend.kills)):0;
 function renderBoss(){
  if(!G)return;const b=$('bossBtn'),atTop=G.stage===G.maxStage,k=waveKills();
- b.style.display=G.cls?'none':'';if(G.cls)return; /* 14.12: у героя з класом старих етапів і босів етапу немає */
  if(B.rep){b.textContent=T('boss_fight');b.disabled=true;b.classList.remove('ready')}
  else if(!atTop){b.textContent=T('stage_done');b.disabled=true;b.classList.remove('ready')}
  else if(G.kills>=WAVES){b.textContent=T('call_boss');b.disabled=busy;b.classList.add('ready')}
@@ -470,22 +457,11 @@ function invite(){
  if(w&&w.openTelegramLink){w.openTelegramLink('https://t.me/share/url?url='+encodeURIComponent(text+'\n'+link));return} // посилання — після тексту «…моє запрошення:»
  try{navigator.clipboard.writeText(link);toast(T('link_copied'))}catch(e){toast(link)}
 }
-// 14.12 (Влад): над слотами героя з класом — 3 сети (форми): назва, надіто N/7, сходинки 3/5/7 з бонусом за тиром найнижчої речі
-function heroSetHtml(){const K=V.coll&&V.coll.cls;if(!K||!window.FORM_C)return '';const nm=f=>typeof setName==='function'?setName(K.c,f):'#'+(f+1),M=(K.slots||[]).length||7,cur=Math.max(K.p||0,K.sp||0);
- const cv=eqSl().filter(s=>{const it=G.eq[s];return it&&it.cl===K.c&&!it.t}).length;
- let h=`<div class="card hset"><div class="hsh"><b>✨ ${T('cset_t')}</b><span>${T('hset_now',{p:fmtN(cur)})}</span></div>`;
- const refT=Math.max(1,...Object.values(K.eq||{}).map(e=>e&&e[1]||0)),U=t=>`<span style="color:${window.clsTierC?clsTierC({t}):'#ccc'}">T${t}</span>`;
- for(let f=0;f<3;f++){const n=K.n[f]||0,lo=K.lo[f]||0,best=n&&K.at.some((a,i)=>n>=a&&K.pow[i][Math.max(1,Math.min(10,lo))]===K.p);
-  h+=`<div class="hsr${n?'':' z'}${best?' on':''}" style="--fc:${FORM_C[f]}"><div class="hsn"><i>${FORM_G[f]}</i> ${gEsc(nm(f))}</div><div class="hsc"><b>${n}/${M}</b> ${lo?U(lo):`<small class="hint">${T('hset_at',{t:''})}</small>${U(refT)}`}</div><div class="hss">${K.at.map((a,i)=>`<span class="${n>=a?'ok':''}">${a}: +${K.pow[i][Math.max(1,Math.min(10,lo||refT))]}%</span>`).join('')}</div></div>`}
- if(K.sp)h+=`<p class="hint">${T('hset_leg',{n:K.sp,c:cv})}</p>`;
- return h+`<p class="hint">${T('hset_hint')}</p></div>`}
 function renderHero(){
- const CLH=!!(G&&G.cls); /* 14.12 (Влад): у героя з класом без старих кнопок; речі показують клас і тир */
- let h=(CLH?'':`<div class="qrow">${[['bag','🎒',T('sub_bag')],['pet','🐾',T('sub_pet')],['train','💪',T('sub_train')],['market','⚖️',T('sub_market')],['top','🏆',T('sub_top')]].map(([k,i,n])=>`<button class="qb" data-hq="${k}"><span class="qbi"><img src="assets/hero/${k}.webp?v=1" alt="${i}" onerror="this.replaceWith(this.alt)"></span>${n}${k==='bag'&&G.inv.some(x=>x.nw)||k==='pet'&&(pashInfo()||{}).ready?'<i class="qdot"></i>':''}</button>`).join('')}</div><div class="row" style="margin:0 0 10px"><button class="btn pri" id="bestBtn">${T('equip_best')}</button><button class="btn" id="invBtn">${T('invite')}</button></div>`)+(CLH?heroSetHtml():'')+`<div class="slots">`;
- for(const s of eqSl()){const it=G.eq[s];
-  const emO=!it&&s==='offhand'&&CLH;
-  h+=`<div class="slot${emO?' emo':''}" ${it?`data-rf="${it.id}" style="border-color:${RAR[it.r].c}66"`:emO?'data-emo="1"':''}><div class="ic">${it?gearIc(it,1):emO&&window.gearIc?gearIc({cl:G.cls.c,slot:'offhand',r:1,t:1,f:0},1):SLOT[s].ic}</div><div class="sn">${SLOT[s].n}</div>`+
-   (it?`<div class="it" style="color:${RAR[it.r].c}">${itemName(it)} ${starsOf(it)}</div><div class="sn">${T('lvl',{n:it.il})} ${sockView(it)}</div>${it.cl&&typeof clsItemLine==='function'?`<div class="sn">${clsItemLine(it)}</div>`:''}${!it.cl&&refOk(it)?`<div class="sn ref">⬆️ ${T('ref_btn')}</div>`:''}`:`<div class="sn" style="margin-top:6px">${T('empty_slot')}</div>`)+'</div>'}
+ let h=`<div class="qrow">${[['bag','🎒',T('sub_bag')],['pet','🐾',T('sub_pet')],['train','💪',T('sub_train')],['market','⚖️',T('sub_market')],['top','🏆',T('sub_top')]].map(([k,i,n])=>`<button class="qb" data-hq="${k}"><span class="qbi"><img src="assets/hero/${k}.webp?v=1" alt="${i}" onerror="this.replaceWith(this.alt)"></span>${n}${k==='bag'&&G.inv.some(x=>x.nw)||k==='pet'&&(pashInfo()||{}).ready?'<i class="qdot"></i>':''}</button>`).join('')}</div><div class="row" style="margin:0 0 10px"><button class="btn pri" id="bestBtn">${T('equip_best')}</button><button class="btn" id="invBtn">${T('invite')}</button></div><div class="slots">`;
+ for(const s of SLOTS){const it=G.eq[s];
+  h+=`<div class="slot" ${it?`data-rf="${it.id}" style="border-color:${RAR[it.r].c}66"`:''}><div class="ic">${it?gearIc(it,1):SLOT[s].ic}</div><div class="sn">${SLOT[s].n}</div>`+
+   (it?`<div class="it" style="color:${RAR[it.r].c}">${itemName(it)} ${starsOf(it)}</div><div class="sn">${T('lvl',{n:it.il})} ${sockView(it)}</div>${refOk(it)?`<div class="sn ref">⬆️ ${T('ref_btn')}</div>`:''}`:`<div class="sn" style="margin-top:6px">${T('empty_slot')}</div>`)+'</div>'}
  h+=`</div><div class="card"><h4>🌐 ${T('lang')}</h4><div class="chips">${LANGS.map(l=>`<button data-lang="${l}" class="${l===LANG?'act':''}">${LNAME[l]||l}</button>`).join('')}</div></div>
  <details class="hstats" id="hStats"${statsOpen?' open':''}><summary>📊 ${T('hero_stats')}</summary><div class="stats">
   <div><span>${STATN.atk}</span><b>${fmt(H.atk)}</b></div><div><span>${STATN.hp}</span><b>${fmt(H.hp)}</b></div>
@@ -495,15 +471,15 @@ function renderHero(){
   <div><span>${T('ench')}</span><b>+${Math.round((G.ench||0)*V.forge.enchStep*100)}%</b></div><div><span>${T('souls_h')}</span><b>${fmt(V.forge.soulsPerHour)}</b></div>
   <div><span>${T('act_days')}</span><b>${V.payout?V.payout.myDays:'—'}</b></div></div>
   <p class="hint">${T('crit_hint',{v:(V.crit&&V.crit.over)||0})}</p><p class="hint">${T('hero_hint')}</p></details>`;
- setH($('p-hero'),h);$('hStats').ontoggle=e=>{statsOpen=e.target.open}; /* характеристики згорнуті внизу (04.11), стан пам'ятаємо між оновленнями */if($('invBtn'))$('invBtn').onclick=invite;if($('bestBtn'))$('bestBtn').onclick=()=>act('equipBest',{},r=>{toast(r.out.n?T('equipped_n',{n:r.out.n}):T('all_best'));gemMoveAsk(r.out.gm)});
+ setH($('p-hero'),h);$('hStats').ontoggle=e=>{statsOpen=e.target.open}; /* характеристики згорнуті внизу (04.11), стан пам'ятаємо між оновленнями */$('invBtn').onclick=invite;$('bestBtn').onclick=()=>act('equipBest',{},r=>{toast(r.out.n?T('equipped_n',{n:r.out.n}):T('all_best'));gemMoveAsk(r.out.gm)});
  $('p-hero').querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
- $('p-hero').querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>refineDlg(+b.dataset.rf));$('p-hero').querySelectorAll('[data-emo]').forEach(b=>b.onclick=()=>{toast(T('emo_hint'));bagFilter='offhand';lastSub.bag='bag';document.querySelector(tabBtn('bag')).click()});
+ $('p-hero').querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>refineDlg(+b.dataset.rf));
  $('p-hero').querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>{const k=b.dataset.hq,keep=lastSub.bag;if(k==='top'){openTab('top');return}lastSub.bag=k;document.querySelector(tabBtn('bag')).click();if(k==='pet'||k==='train')lastSub.bag=keep});
 }
 // Вдосконалення речі (04.11): +1 рівень предмета за золото й уламки, до (найвищий етап − 15)
 const refK=r=>((V.refine&&V.refine.m)||[0,0,0,1,2,5,15])[r]||1; // множник ціни за рідкістю (04.11: вічна в 7,5 раза дорожча за легендарку)
 function refCost(it){const R=V.refine||{g:300,sh:1};return{gold:Math.round(mobGold(it.il)*R.g*refK(it.r)),shards:Math.round(R.sh*it.il*refK(it.r))}}
-function refOk(it){const R=V.refine;return !!(R&&it&&!it.cl&&it.r>=R.minR&&it.il<(R.capL??R.cap))} // capL — не вище рівня героя (09.11)
+function refOk(it){const R=V.refine;return !!(R&&it&&it.r>=R.minR&&it.il<(R.capL??R.cap))} // capL — не вище рівня героя (09.11)
 function findItem(id){return Object.values(G.eq).find(x=>x&&x.id===id)||G.inv.find(x=>x.id===id)}
 // 14.11 (Влад): «На все, що є» — спершу вікно: до якого рівня, скільки золота й уламків піде, що лишиться, нові стати
 function refMaxAsk(it){const R0=V.refine||{},cap=R0.capL??R0.cap;let il=it.il,g=0,sh=0,stop='';
@@ -512,20 +488,19 @@ function refMaxAsk(it){const R0=V.refine||{},cap=R0.capL??R0.cap;let il=it.il,g=
  const cur=stSr(it),nx={...cur};for(const s of ['atk','hp','def'])if(cur[s])nx[s]=Math.round(cur[s]*Math.pow(1.16,k));
  modal(`<div class="big">${gearIc(it,1)}</div><h3 style="color:${RAR[it.r].c}">${itemName(it)}</h3><p class="refto"><b>${T('lvl',{n:it.il})} → ${il}</b> <span class="hint">(+${k})</span></p><div class="st">${statLine(nx,cur)}</div><div class="refsum"><div><span>${T('ref_spend')}</span><b>💰${fmt(g)} · 🔩${fmt(sh)}</b></div><div><span>${T('ref_left')}</span><b>💰${fmt(G.gold-g)} · 🔩${fmt(G.shards-sh)}</b></div></div>${il<cap?`<p class="hint">${T(stop==='shards'?'ref_stop_s':'ref_stop_g',{n:cap})}</p>`:`<p class="hint">${T('ref_to_cap',{n:cap})}</p>`}`,'⬆️ '+T('ref_go',{n:il}),()=>{act('refine',{id:it.id,n:k<=100?k:0},r=>{haptic('heavy');toast(T('ref_done_n',{k:r.out.n,n:r.out.il,g:fmt(r.out.gold),s:fmt(r.out.shards)}))})})}
 function refineDlg(id){const it=findItem(id);if(!it)return;const R0=V.refine||{},R={...R0,cap:R0.capL??R0.cap},A=V.afx,shown={};
- let body;if(it.cl)body=''; // 13.12: класова річ — лише Кузня класу; тут лише картка характеристик
- else if(it.r<(R.minR||3))body=`<p class="hint">${T('ref_rar')}</p>`;
+ let body;if(it.r<(R.minR||3))body=`<p class="hint">${T('ref_rar')}</p>`;
  else if(it.il>=R.cap)body=`<p class="hint">${T('ref_cap_t',{n:R.cap})}</p>`;
  else{const c=refCost(it),k=1.16,cur=stSr(it),nx={...cur};for(const s of ['atk','hp','def'])if(cur[s])nx[s]=Math.round(cur[s]*k);
   body=`<p>${T('ref_txt',{n:R.cap})}</p><div class="st">${statLine(nx,cur)}</div><p><b>${T('lvl',{n:it.il})} → ${it.il+1}</b> · 💰${fmt(c.gold)} · 🔩${fmt(c.shards)}</p><p class="hint">${T('ref_have',{g:fmt(G.gold),s:fmt(G.shards)})}</p><div class="row"><button class="btn" id="rfMax">${T('ref_max')}</button></div>`}
- if(it.r===6&&!it.cl){const pd=rfPend(it);body+=`<div class="card ipanel"><h4>⚒ ${T('rf_title')}</h4><p class="hint">${T(pd?'rf_pend':'rf_txt')}</p><div class="row"><button class="btn${pd?' pri':''}" id="rfgOpen">⚒ ${pd?T('rf_see'):T('rf_open')+' · '+T('rf_from',{n:fmt(rfCost(it).st)})}</button></div></div>`} // 02.12 (Влад «А/А/А»): перековка вічної за Іскри
+ if(it.r===6){const pd=rfPend(it);body+=`<div class="card ipanel"><h4>⚒ ${T('rf_title')}</h4><p class="hint">${T(pd?'rf_pend':'rf_txt')}</p><div class="row"><button class="btn${pd?' pri':''}" id="rfgOpen">⚒ ${pd?T('rf_see'):T('rf_open')+' · '+T('rf_from',{n:fmt(rfCost(it).st)})}</button></div></div>`} // 02.12 (Влад «А/А/А»): перековка вічної за Іскри
  // властивості й зірки (05.11): легендарна й краще
- if(A&&A.n[it.r]&&!it.cl){const rc=afCost(it),rr={gold:rc.gold*A.reroll.cost,shards:rc.shards*A.reroll.cost},sc={gold:rc.gold*A.star.cost,shards:rc.shards*A.star.cost},can=c=>G.gold>=c.gold&&G.shards>=c.shards,dup=starDup(it),sr=it.sr||0;shown.rr=rr.gold;shown.sc=sc.gold;shown.dup=dup&&dup.id;
+ if(A&&A.n[it.r]){const rc=afCost(it),rr={gold:rc.gold*A.reroll.cost,shards:rc.shards*A.reroll.cost},sc={gold:rc.gold*A.star.cost,shards:rc.shards*A.star.cost},can=c=>G.gold>=c.gold&&G.shards>=c.shards,dup=starDup(it),sr=it.sr||0;shown.rr=rr.gold;shown.sc=sc.gold;shown.dup=dup&&dup.id;
   body+=`<div class="card ipanel"><h4>✦ ${T('af_title')}</h4>`+(it.af||[]).map((a,i)=>`<div class="afrow"><span>${afTxt(a)}</span><button class="btn mini" data-rr="${i}" ${can(rr)?'':'disabled'}>🎲 ${T('af_reroll')}</button></div>`).join('')+`<p class="hint">${T('af_cost',{g:fmt(rr.gold),s:fmt(rr.shards)})}</p></div>`;
   body+=`<div class="card ipanel"><h4>★ ${T('star_title')} ${stars(sr)}</h4>`+(sr>=A.star.max?`<p class="hint">${T('star_max')}</p>`:dup?`<p>${T('star_txt',{p:Math.round(A.star.step*100)})}</p>${(()=>{const ds=starDups(it);return ds.length>1?`<p class="hint">${T('star_pick')}</p><div class="duplist">${ds.slice(0,12).map((x,j)=>`<button class="chip dupc${j?'':' on'}" data-dup="${x.id}">${itemName(x)} ${T('lvl',{n:x.il})}${x.sr?' '+stars(x.sr):''} <b style="color:var(--gold)">+${Math.min(1+Math.floor((x.sr||0)/2),A.star.max-sr)}★</b>${x.af&&x.af.length?`<small>${x.af.map(afTxt).join(' · ')}</small>`:''}</button>`).join('')}</div>`:`<p class="hint">${T('star_use',{n:itemName(dup),l:dup.il})}${' · +'+Math.min(1+Math.floor((dup.sr||0)/2),A.star.max-sr)+'★'}</p>`})()}<p class="hint">${T('star_gain')}</p><div class="row"><button class="btn pri" id="stUp" ${can(sc)?'':'disabled'}>★ ${T('star_btn')} · 💰${fmt(sc.gold)} · 🔩${fmt(sc.shards)}</button></div>`:`<p class="hint">${T('star_none',{p:Math.round(A.star.step*100)})}</p>`)+`</div>`}
- if((it.sr||it.rr)&&!it.cl)body+=`<div class="row"><button class="btn" id="upRst">♻️ ${T('rst_btn')}</button></div><p class="hint">${T('rst_why')}</p>`; // 29.11 (Влад)
+ if(it.sr||it.rr)body+=`<div class="row"><button class="btn" id="upRst">♻️ ${T('rst_btn')}</button></div><p class="hint">${T('rst_why')}</p>`; // 29.11 (Влад)
  const re=()=>setTimeout(()=>refineDlg(id),60);
  const isEq=G.eq[it.slot]&&G.eq[it.slot].id===it.id; // 14.11 (прохання Хасана): зняти річ у сумку без заміни
- modal(`<div class="big">${gearIc(it,1)}</div><h3 style="color:${RAR[it.r].c}">${itemName(it)} ${starsOf(it)}</h3>${isEq?`<div class="row" style="margin:-2px 0 8px"><button class="btn" id="rfOff">⬇️ ${T('unequip_btn')}</button></div>`:''}${itemInfoHtml(it)}${body}`,refOk(it)?'⬆️ '+T('ref_btn')+' +1':null,()=>{if(refOk(it))act('refine',{id:it.id,n:1},r=>{haptic('light');toast(T('ref_done',{n:r.out.il}))})},()=>{{const o=$('rfOff');if(o)o.onclick=()=>{queue.shift();showModal();act('unequip',{slot:it.slot},()=>{haptic('light');toast(T('unequipped'))})}}const b=$('rfMax');if(b)b.onclick=()=>{queue.shift();showModal();refMaxAsk(it)};{const u=$('upRst');if(u)u.onclick=()=>{queue.shift();showModal();upgResetDlg(it.id,re)}}{const o=$('rfgOpen');if(o)o.onclick=()=>{queue.shift();showModal();reforgeDlg(it.id)}}
+ modal(`<div class="big">${gearIc(it,1)}</div><h3 style="color:${RAR[it.r].c}">${itemName(it)} ${starsOf(it)}</h3>${isEq?`<div class="row" style="margin:-2px 0 8px"><button class="btn" id="rfOff">⬇️ ${T('unequip_btn')}</button></div>`:''}${body}`,refOk(it)?'⬆️ '+T('ref_btn')+' +1':null,()=>{if(refOk(it))act('refine',{id:it.id,n:1},r=>{haptic('light');toast(T('ref_done',{n:r.out.il}))})},()=>{{const o=$('rfOff');if(o)o.onclick=()=>{queue.shift();showModal();act('unequip',{slot:it.slot},()=>{haptic('light');toast(T('unequipped'))})}}const b=$('rfMax');if(b)b.onclick=()=>{queue.shift();showModal();refMaxAsk(it)};{const u=$('upRst');if(u)u.onclick=()=>{queue.shift();showModal();upgResetDlg(it.id,re)}}{const o=$('rfgOpen');if(o)o.onclick=()=>{queue.shift();showModal();reforgeDlg(it.id)}}
   document.querySelectorAll('#mbox [data-rr]').forEach(b=>b.onclick=()=>{const i=+b.dataset.rr;queue.shift();showModal();act('reroll',{id:it.id,i,max:shown.rr},r=>{haptic('light');toast(T('af_rolled',{a:afTxt(r.out.old),b:afTxt(r.out.now)}));re()})});
   document.querySelectorAll('#mbox .dupc').forEach(c=>c.onclick=()=>{document.querySelectorAll('#mbox .dupc').forEach(x=>x.classList.toggle('on',x===c))});
   const st=$('stUp');if(st)st.onclick=()=>{const sel=document.querySelector('#mbox .dupc.on'),sid=sel?+sel.dataset.dup:shown.dup,sx=starDups(it).find(x=>x.id===sid),gain=1+Math.floor(((sx&&sx.sr)||0)/2),lost=Math.max(0,(it.sr||0)+gain-A.star.max);
@@ -620,13 +595,7 @@ function igiveDlg(id){const it=G.inv.find(i=>i.id===id);if(!it)return;
 }
 let bagFilter='all';
 // 14.11 (Влад): фільтри Сумки як на Ринку — сховати рідкості, точна рідкість, сортування; запам'ятовуються на пристрої
-let bagF=(()=>{try{const f=JSON.parse(localStorage.getItem('gt_bag_f')||'{}')||{};return {show:Array.isArray(f.show)?f.show:[],sort:f.sort||'def',tt:Array.isArray(f.tt)?f.tt:[],cl:typeof f.cl==='string'?f.cl:''}}catch(e){return {show:[],sort:'def',tt:[],cl:''}}})(),bagOldOpen=false;
-// 14.12 (Влад): сумка героя з класом — фільтри за класом і тиром T1–T10 замість рідкостей
-const CLS_K=['knight','mage','necro','archer','healer'];
-function bagClsF(){const tt=bagF.tt||[],cl=bagF.cl||'',TC=t=>window.clsTierC?clsTierC({t}):'#9d909f',cn=c=>typeof clsName==='function'?clsName(c,'m'):c;
- return `<div class="mhide bshow"><span>${T('bag_f_cls')}</span>${['','my',...CLS_K.filter(c=>c!==G.cls.c)].map(c=>`<button data-bcl="${c}" class="${cl===c?'on':''}" style="--rc:#c9a7ff">${c===''?T('all'):c==='my'?'✨ '+cn(G.cls.c):cn(c)}</button>`).join('')}</div>
- <div class="mhide bshow"><span>${T('bag_f_tier')}</span>${[1,2,3,4,5,6,7,8,9,10].map(t=>`<button data-btt="${t}" class="${tt.includes(t)?'on':tt.length?'off':''}" style="--rc:${TC(t)}">T${t}</button>`).join('')}</div>
- <div class="mhide bshow"><span>${T('bag_f_form')}</span>${['',0,1,2].map(f=>`<button data-bfm="${f}" class="${String(bagF.fm??'')===String(f)?'on':''}" style="--rc:${f===''?'#c9a7ff':FORM_C[f]}">${f===''?T('all'):FORM_G[f]+' '+gEsc(typeof setName==='function'?setName(G.cls.c,f):'#'+(f+1))}</button>`).join('')}</div>`} // 14.11: «Сховати» → «Показати лише» (порожньо = усі) + «Скинути»
+let bagF=(()=>{try{const f=JSON.parse(localStorage.getItem('gt_bag_f')||'{}')||{};return {show:Array.isArray(f.show)?f.show:[],sort:f.sort||'def'}}catch(e){return {show:[],sort:'def'}}})(); // 14.11: «Сховати» → «Показати лише» (порожньо = усі) + «Скинути»
 const bagFSave=()=>{try{localStorage.setItem('gt_bag_f',JSON.stringify(bagF))}catch(e){}};
 function chestIc(g){if(g>=1&&g<=3||!g)return `<img class="svi chimg" src="assets/res/chest${g||1}.webp?v=1" alt="">`; // 15.11 (Влад): намальовані скрині (звичайна/рідкісна/епічна)
  const c=RAR[g||1].c;return `<svg class="svi" viewBox="0 0 32 32"><path d="M4 13.5C4 8 8 5 16 5s12 3 12 8.5z" fill="#8a5a2b" stroke="#2b2f36" stroke-width="1.4" stroke-linejoin="round"/><rect x="4" y="13.5" width="24" height="14" rx="1.5" fill="#6e4521" stroke="#2b2f36" stroke-width="1.4"/><path d="M4 13.5h24M9 5.9v21.6M23 5.9v21.6" stroke="${c}" stroke-width="2.4" fill="none"/><rect x="13.5" y="11.5" width="5" height="6" rx="1" fill="${c}" stroke="#2b2f36" stroke-width="1.1"/></svg>`}
@@ -636,29 +605,22 @@ function renderBag(){
  const cc=chestCount(),vlt=(G.vault||[]).length,ov=G.ovf||{v:0,d:0,sh:0};
  let h=(ov.v||ov.d?`<div class="card ovf"><b>⚠️ ${T('bag_full_title')}</b><p class="hint">${T('ovf_txt',{v:ov.v,d:ov.d,s:fmt(ov.sh),p:Math.round((V.inv&&V.inv.rate||0.5)*100)})}</p><div class="row"><button class="btn" id="ovfOk">${T('ok')}</button></div></div>`:'')
  +(vlt?`<div class="chestbar vault">📦<span>${T('vault',{n:vlt,m:V.inv&&V.inv.vaultMax||100})}</span><button class="btn pri" id="vTake">${T('take')}</button></div>`:'')
- +keysBar()+(cc?`<div class="chestbar"><span>${(()=>{const cg=chestGroups();return [3,2,1].filter(g=>cg[g]).map(g=>`<span class="chg" style="color:${RAR[g].c}">${chestIc(g)} ${T('chest_'+g)} ×${cg[g]}</span>`).join('')})()}</span><button class="btn pri" id="openC">${T('open')}</button></div>`:'')+`<div class="filter">${['all',...eqSl()].map(f=>`<button data-f="${f}" class="${bagFilter===f?'act':''}">${f==='all'?T('all'):SLOT[f].ic+' '+SLOT[f].n}</button>`).join('')}</div>
- ${G.cls?bagClsF():`<div class="mhide bshow"><span>${T('bag_show')}</span>${[0,1,2,3,4,5,6].filter(r=>RAR[r]).map(r=>`<button data-bh="${r}" class="${bagF.show.includes(r)?'on':bagF.show.length?'off':''}" style="--rc:${RAR[r].c}">${RAR[r].n}</button>`).join('')}</div>`}
- <div class="mbar"><label class="msel"><select data-bsel="sort">${['def','pow','r','lvl'].map(k=>`<option value="${k}" ${bagF.sort===k?'selected':''}>↕ ${T('bag_sort_'+k)}</option>`).join('')}</select></label><button class="btn bfreset" id="bagRst" ${bagF.show.length||(bagF.tt||[]).length||bagF.cl||(bagF.fm??'')!==''||bagF.sort!=='def'||bagFilter!=='all'?'':'disabled'}>✕ ${T('bag_reset')}</button></div>
- <div class="bagact">${G.cls?'':`<button class="btn" id="sellC">${RIS('gold')}${T('sell_common')}</button>`}<button class="btn" id="sellW">${RIS('gold')}${T('sell_worse')}</button><button class="btn" id="disW" ${V.forge&&V.forge.junk?'':'disabled'}>🔩 ${T('dis_worse',{n:(V.forge&&V.forge.junk)||0})}</button>${G.cls?'':`<button class="btn ${G.autoSell?'on':''}" id="autoS">${G.autoSell?'✅':'⬜'} ${T('autosell',{s:T(G.autoSell?'yes':'no')})}</button>`}${!G.cls&&V.forge&&V.forge.relic?`<button class="btn wide" id="relJ">⚱️ ${T('relic_junk',{n:V.forge.relic})}</button>`:''}</div><p class="hint" style="margin:-4px 0 10px">${T(G.cls?'bag_act_hint_cls':'bag_act_hint')}</p>
+ +keysBar()+(cc?`<div class="chestbar"><span>${(()=>{const cg=chestGroups();return [3,2,1].filter(g=>cg[g]).map(g=>`<span class="chg" style="color:${RAR[g].c}">${chestIc(g)} ${T('chest_'+g)} ×${cg[g]}</span>`).join('')})()}</span><button class="btn pri" id="openC">${T('open')}</button></div>`:'')+`<div class="filter">${['all',...SLOTS].map(f=>`<button data-f="${f}" class="${bagFilter===f?'act':''}">${f==='all'?T('all'):SLOT[f].ic+' '+SLOT[f].n}</button>`).join('')}</div>
+ <div class="mhide bshow"><span>${T('bag_show')}</span>${[0,1,2,3,4,5,6].filter(r=>RAR[r]).map(r=>`<button data-bh="${r}" class="${bagF.show.includes(r)?'on':bagF.show.length?'off':''}" style="--rc:${RAR[r].c}">${RAR[r].n}</button>`).join('')}</div>
+ <div class="mbar"><label class="msel"><select data-bsel="sort">${['def','pow','r','lvl'].map(k=>`<option value="${k}" ${bagF.sort===k?'selected':''}>↕ ${T('bag_sort_'+k)}</option>`).join('')}</select></label><button class="btn bfreset" id="bagRst" ${bagF.show.length||bagF.sort!=='def'||bagFilter!=='all'?'':'disabled'}>✕ ${T('bag_reset')}</button></div>
+ <div class="bagact"><button class="btn" id="sellC">${RIS('gold')}${T('sell_common')}</button><button class="btn" id="sellW">${RIS('gold')}${T('sell_worse')}</button><button class="btn" id="disW" ${V.forge&&V.forge.junk?'':'disabled'}>🔩 ${T('dis_worse',{n:(V.forge&&V.forge.junk)||0})}</button><button class="btn ${G.autoSell?'on':''}" id="autoS">${G.autoSell?'✅':'⬜'} ${T('autosell',{s:T(G.autoSell?'yes':'no')})}</button>${V.forge&&V.forge.relic?`<button class="btn wide" id="relJ">⚱️ ${T('relic_junk',{n:V.forge.relic})}</button>`:''}</div><p class="hint" style="margin:-4px 0 10px">${T('bag_act_hint')}</p>
  <div class="row" style="margin:0 0 6px;align-items:center"><span class="hint" style="flex:2;margin:0">${T('items_n',{n:G.inv.length,m:V.inv?V.inv.max:INV_MAX})}</span>${V.inv&&V.inv.cost!=null?`<button class="btn" id="bagUp" ${G.souls>=V.inv.cost?'':'disabled'}>🎒 +${V.inv.step} · ${RIS('souls')}${fmt(V.inv.cost)}</button>`:''}</div>`;
  const bsh=bagF.show,bs=bagF.sort;
- const btt=bagF.tt||[],bcl=bagF.cl||'',bfm=String(bagF.fm??''),tOf=i=>i.t||[1,1,1,2,3,4,8][Math.max(0,Math.min(6,i.r))];
- let list=G.inv.filter(i=>(bagFilter==='all'||i.slot===bagFilter)&&(G.cls?(!i.cl||(!btt.length||btt.includes(tOf(i)))&&(!bcl||(bcl==='my'?i.cl===G.cls.c:i.cl===bcl))&&(bfm===''||(i.cl&&String(Math.max(0,Math.min(2,i.f|0)))===bfm))):(!bsh.length||bsh.includes(i.r))));
+ let list=G.inv.filter(i=>(bagFilter==='all'||i.slot===bagFilter)&&(!bsh.length||bsh.includes(i.r)));
  if(bs==='pow'){const pd=new Map(list.map(i=>[i.id,powDelta(i)??-1e18]));list=[...list].sort((a,b)=>pd.get(b.id)-pd.get(a.id))}
- else if(bs==='r')list=G.cls?[...list].sort((a,b)=>(!!b.cl-!!a.cl)||tOf(b)-tOf(a)||b.il-a.il):[...list].sort((a,b)=>b.r-a.r||b.il-a.il);
+ else if(bs==='r')list=[...list].sort((a,b)=>b.r-a.r||b.il-a.il);
  else if(bs==='lvl')list=[...list].sort((a,b)=>b.il-a.il||b.r-a.r);
  if(!list.length)h+=`<div class="empty">${T('bag_empty')}</div>`;
- const row=it=>{const eq=G.eq[it.slot],better=it.il<=G.lvl&&(!eq||itemScore(it)>itemScore(eq)); // «краще» лише для того, що можна вдягти зараз
-  return `<div class="item${it.cl&&G.cls&&it.cl!==G.cls.c?' alien':''}" style="border-left-color:${it.cl&&window.clsTierC?clsTierC(it):RAR[it.r].c}"><div class="icw${it.cl?' clw':''}">${V.pen&&!V.twin&&it.r<=4&&!it.sr&&!it.rr&&!(it.gm&&it.gm.length)&&!it.lk?`<button class="igvb" data-igv="${it.id}" title="${T('btn_igv')}" aria-label="${T('btn_igv')}">🎁</button>`:''}<div class="icx"><div class="ic" data-ic="${it.id}">${gearIc(it)}</div><button class="lkb${it.lk?' on':''}" data-lk="${it.id}" title="${T(it.lk?'lk_off':'lk_on')}" aria-label="${T(it.lk?'lk_off':'lk_on')}">📌</button></div></div><div class="info">
-   <div class="nm" data-ic="${it.id}" style="color:${it.cl?clsTierC(it):RAR[it.r].c}">${it.nw?'🆕 ':''}${itemName(it)} ${starsOf(it)}</div><div class="sub">${it.cl?`<b style="color:${clsTierC(it)}">T${it.t||[1,1,1,2,3,4,8][Math.max(0,Math.min(6,it.r))]}</b>${G.cls&&it.cl!==G.cls.c&&typeof clsName==='function'?' · '+clsName(it.cl,'m'):''}`:RAR[it.r].n} · ${SLOT[it.slot].n} · ${T('lvl',{n:it.il})} ${sockView(it)}${better?` · <span class="up">${T('better')}</span>`:''}${powTag(it)}</div>
+ for(const it of list){const eq=G.eq[it.slot],better=it.il<=G.lvl&&(!eq||itemScore(it)>itemScore(eq)); // «краще» лише для того, що можна вдягти зараз
+  h+=`<div class="item" style="border-left-color:${RAR[it.r].c}"><div class="icw">${V.pen&&!V.twin&&it.r<=4&&!it.sr&&!it.rr&&!(it.gm&&it.gm.length)&&!it.lk?`<button class="igvb" data-igv="${it.id}" title="${T('btn_igv')}" aria-label="${T('btn_igv')}">🎁</button>`:''}<div class="icx"><div class="ic" data-ic="${it.id}">${gearIc(it)}</div><button class="lkb${it.lk?' on':''}" data-lk="${it.id}" title="${T(it.lk?'lk_off':'lk_on')}" aria-label="${T(it.lk?'lk_off':'lk_on')}">📌</button></div></div><div class="info">
+   <div class="nm" data-ic="${it.id}" style="color:${RAR[it.r].c}">${it.nw?'🆕 ':''}${itemName(it)} ${starsOf(it)}</div><div class="sub">${RAR[it.r].n} · ${SLOT[it.slot].n} · ${T('lvl',{n:it.il})} ${sockView(it)}${better?` · <span class="up">${T('better')}</span>`:''}${powTag(it)}</div>
    <div class="st">${statLine(stSr(it),eq?fullSt(eq):{},gemSum(it))}</div>${afLine(it)}${it.gm&&it.gm.length?`<div class="st">${it.gm.map(k=>gemIc(k)+' '+gemTxt(k,it.il,it)).join(' · ')}</div>`:''}</div>
-   <div class="acts">${G.cls&&it.cl&&it.cl!==G.cls.c?`<button class="btn" disabled>↔ ${T('bag_alien')}</button>`:G.cls&&!it.cl?`<button class="btn" disabled>🔒 ${T('cls_old_b')}</button>`:it.il>G.lvl?`<button class="btn" disabled title="${T('need_lvl',{n:it.il})}">🔒 ${T('need_lvl',{n:it.il})}</button>`:`<button class="btn pri" data-eq="${it.id}">${T('equip')}</button>`}${it.gm&&it.gm.length?`<button class="btn" data-gsock="${it.id}">◆ ${T('gem_socks')}</button>`:it.lk?'':`<button class="btn" data-sell="${it.id}">${RIS('gold')}${fmt(sellPrice(it))}</button>`}${it.lk||it.cl?'':it.r>=5?(it.gm&&it.gm.length?`<button class="btn" disabled title="${T('relic_gems')}">⚱️ ${T('relic_gems')}</button>`:`<button class="btn" data-rel="${it.id}">⚱️ +${(V.forge&&V.forge.relicAsh||{})[it.r]||0}</button>`):''}${it.r<4&&!(it.gm&&it.gm.length)&&!it.lk?`<button class="btn" data-dis="${it.id}">⚒️ ${T('btn_dis')} ${G.dismode==='xp'?'✨':'🔩'}</button>`:''}${it.r>=2&&!(it.gm&&it.gm.length)&&!it.lk?(it.sr||it.rr?`<button class="btn" style="opacity:.5" data-mkno="${it.id}">🔒 ${T('btn_mkt')}</button>`:`<button class="btn" data-mk="${it.id}">⚱️ ${T('btn_mkt')}</button>`):''}${refOk(it)||(V.afx&&V.afx.n[it.r])?`<button class="btn" data-rf="${it.id}">${refOk(it)?'⬆️':'✦'}</button>`:''}</div></div>`};
- if(G.cls){const C=G.cls.c,cl=list.filter(i=>i.cl),old=list.filter(i=>!i.cl);
-  for(const it of cl)h+=row(it);
-  if(!cl.length)h+=`<div class="empty">${T('bag_cls_empty')}</div>`;
-  const oa=G.inv.filter(i=>!i.cl);if(oa.length){const oSell=oa.filter(i=>!(i.gm&&i.gm.length)&&!i.lk&&i.r<5),oDis=oa.filter(i=>i.r<4&&!(i.gm&&i.gm.length)&&!i.lk);
-   h+=`<details class="oldbag"${bagOldOpen?' open':''}><summary>📦 ${T('bag_old_t',{n:oa.length})}</summary><p class="hint">${T('bag_old_h')}</p><div class="bagact"><button class="btn" id="oSell" ${oSell.length?'':'disabled'}>${RIS('gold')}${T('bag_old_sell',{n:oSell.length})}</button><button class="btn" id="oDis" ${oDis.length?'':'disabled'}>🔩 ${T('bag_old_dis',{n:oDis.length})}</button></div>${old.map(row).join('')}</details>`}
- }else{for(const it of list)h+=row(it)}
+   <div class="acts">${it.il>G.lvl?`<button class="btn" disabled title="${T('need_lvl',{n:it.il})}">🔒 ${T('need_lvl',{n:it.il})}</button>`:`<button class="btn pri" data-eq="${it.id}">${T('equip')}</button>`}${it.gm&&it.gm.length?`<button class="btn" data-gsock="${it.id}">◆ ${T('gem_socks')}</button>`:it.lk?'':`<button class="btn" data-sell="${it.id}">${RIS('gold')}${fmt(sellPrice(it))}</button>`}${it.lk?'':it.r>=5?(it.gm&&it.gm.length?`<button class="btn" disabled title="${T('relic_gems')}">⚱️ ${T('relic_gems')}</button>`:`<button class="btn" data-rel="${it.id}">⚱️ +${(V.forge&&V.forge.relicAsh||{})[it.r]||0}</button>`):''}${it.r<4&&!(it.gm&&it.gm.length)&&!it.lk?`<button class="btn" data-dis="${it.id}">⚒️ ${T('btn_dis')} ${G.dismode==='xp'?'✨':'🔩'}</button>`:''}${it.r>=2&&!(it.gm&&it.gm.length)&&!it.lk?(it.sr||it.rr?`<button class="btn" style="opacity:.5" data-mkno="${it.id}">🔒 ${T('btn_mkt')}</button>`:`<button class="btn" data-mk="${it.id}">⚱️ ${T('btn_mkt')}</button>`):''}${refOk(it)||(V.afx&&V.afx.n[it.r])?`<button class="btn" data-rf="${it.id}">${refOk(it)?'⬆️':'✦'}</button>`:''}</div></div>`}
  setH($('p-bag'),h);
  $('p-bag').querySelectorAll('[data-ic]').forEach(b=>b.onclick=()=>{const it=findItem(+b.dataset.ic);if(it)itemCard(it)}); // 04.12 (Влад): картка речі й у Сумці
  if($('ovfOk'))$('ovfOk').onclick=()=>act('ovfSeen',{});
@@ -666,9 +628,9 @@ function renderBag(){
  $('p-bag').querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>refineDlg(+b.dataset.rf));
  if($('vTake'))$('vTake').onclick=()=>act('vault',{},r=>toast(T('vault_took',{n:r.out.n})));
  if($('bagUp'))$('bagUp').onclick=()=>act('bag',{},r=>{toast(T('bag_up',{n:r.out.max}));haptic('light')});
- if(cc)$('openC').onclick=()=>{const g0=Math.max(1,...Object.keys(G.chests||{}).map(k=>Math.min(3,+k.split(':')[1]||1)));act('openChests',{},r=>{if(r.out.raw){haptic('light');modal(T('chest_raw_t',{n:r.out.chests,r:r.out.n,nm:T('pf_'+r.out.raw)}),'OK');return} /* 14.12 (скарга гравця: 280 скринь «просто відкрились»): вікно замість тосту */toast(T('opened',{n:r.out.n})+(r.out.x2?' · '+T('chest2_t',{n:r.out.x2}):'')+(r.out.best>=3?' · '+RAR[r.out.best].n+'!':''));if(r.out.best>=3)haptic('heavy');if(r.out.best>=4)chestShow(r.out,g0)})}; // 01.12 (Влад «А»): легендарна чи краща зі скрині — вікно на весь екран (chestShow вирішує, чи показувати)
+ if(cc)$('openC').onclick=()=>{const g0=Math.max(1,...Object.keys(G.chests||{}).map(k=>Math.min(3,+k.split(':')[1]||1)));act('openChests',{},r=>{toast(T('opened',{n:r.out.n})+(r.out.x2?' · '+T('chest2_t',{n:r.out.x2}):'')+(r.out.best>=3?' · '+RAR[r.out.best].n+'!':''));if(r.out.best>=3)haptic('heavy');if(r.out.best>=4)chestShow(r.out,g0)})}; // 01.12 (Влад «А»): легендарна чи краща зі скрині — вікно на весь екран (chestShow вирішує, чи показувати)
  if(G.inv.some(i=>i.nw)){G.inv.forEach(i=>delete i.nw);api('seen').catch(()=>{})}
- $('p-bag').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{bagFilter=b.dataset.f;renderBag()});$('p-bag').querySelectorAll('[data-bh]').forEach(b=>b.onclick=()=>{const r=+b.dataset.bh,H=bagF.show;bagF.show=H.includes(r)?H.filter(x=>x!==r):[...H,r];bagFSave();haptic('light');renderBag()});$('p-bag').querySelectorAll('[data-bsel]').forEach(sl=>sl.onchange=()=>{bagF[sl.dataset.bsel]=sl.value;bagFSave();renderBag()});$('p-bag').querySelectorAll('[data-btt]').forEach(b=>b.onclick=()=>{const t=+b.dataset.btt,H=bagF.tt||[];bagF.tt=H.includes(t)?H.filter(x=>x!==t):[...H,t];bagFSave();haptic('light');renderBag()});$('p-bag').querySelectorAll('[data-bcl]').forEach(b=>b.onclick=()=>{bagF.cl=b.dataset.bcl;bagFSave();haptic('light');renderBag()});$('p-bag').querySelectorAll('[data-bfm]').forEach(b=>b.onclick=()=>{bagF.fm=b.dataset.bfm;bagFSave();haptic('light');renderBag()});{const ob=document.querySelector('#p-bag .oldbag');if(ob)ob.ontoggle=()=>{bagOldOpen=ob.open}}if($('oSell'))$('oSell').onclick=()=>sellAsk(G.inv.filter(i=>!i.cl&&!(i.gm&&i.gm.length)&&!i.lk&&i.r<5).map(i=>i.id),'oSell');if($('oDis'))$('oDis').onclick=()=>dismantle(G.inv.filter(i=>!i.cl&&i.r<4&&!(i.gm&&i.gm.length)&&!i.lk).map(i=>i.id));{const rb=$('bagRst');if(rb)rb.onclick=()=>{bagF={show:[],sort:'def',tt:[],cl:'',fm:''};bagFilter='all';bagFSave();haptic('light');renderBag()}}
+ $('p-bag').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{bagFilter=b.dataset.f;renderBag()});$('p-bag').querySelectorAll('[data-bh]').forEach(b=>b.onclick=()=>{const r=+b.dataset.bh,H=bagF.show;bagF.show=H.includes(r)?H.filter(x=>x!==r):[...H,r];bagFSave();haptic('light');renderBag()});$('p-bag').querySelectorAll('[data-bsel]').forEach(sl=>sl.onchange=()=>{bagF[sl.dataset.bsel]=sl.value;bagFSave();renderBag()});{const rb=$('bagRst');if(rb)rb.onclick=()=>{bagF={show:[],sort:'def'};bagFilter='all';bagFSave();haptic('light');renderBag()}}
  $('p-bag').querySelectorAll('[data-eq]').forEach(b=>b.onclick=()=>act('equip',{id:+b.dataset.eq},r=>{haptic('light');gemMoveAsk(r.out&&r.out.gm)}));
  $('p-bag').querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>sellOneAsk(+b.dataset.sell));
  $('p-bag').querySelectorAll('[data-dis]').forEach(b=>b.onclick=()=>dismantle([+b.dataset.dis]));
@@ -679,65 +641,23 @@ function renderBag(){
  $('p-bag').querySelectorAll('[data-igv]').forEach(b=>b.onclick=()=>igiveDlg(+b.dataset.igv));
  $('p-bag').querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{const id=+b.dataset.lk,it=G.inv.find(i=>i.id===id);if(!it)return;act('lock',{id,on:!it.lk},r=>{haptic('light');toast(T(r.out&&r.out.lk?'lk_done':'lk_undone'))})}); // 21.11 (гравчиня Sonia): 📌 закріпити річ — не продасться й не розбереться
  $('p-bag').querySelectorAll('[data-gsock]').forEach(b=>b.onclick=()=>{fsub='gem';gemSel=+b.dataset.gsock;document.querySelector('.tabs button[data-t="forge"]').click()});
- if($('sellC'))$('sellC').onclick=()=>sellAsk(G.inv.filter(i=>i.r===0&&!(i.gm&&i.gm.length)&&!i.lk).map(i=>i.id),'sellC');
+ $('sellC').onclick=()=>sellAsk(G.inv.filter(i=>i.r===0&&!(i.gm&&i.gm.length)&&!i.lk).map(i=>i.id),'sellC');
  $('disW').onclick=()=>{const n=(V.forge&&V.forge.junk)||0;if(!n){toast(ERR.no_junk);return}disAsk(worseIds(),'shards','disW',()=>act('dismantleJunk',{mode:'shards'},r=>toast(disMsg(r.out))))}; // 09.11 (Влад): розбір гірших (без легендарних) на уламки прямо в Сумці
  $('sellW').onclick=()=>sellAsk(worseIds(),'sellW');
- if($('autoS'))$('autoS').onclick=()=>act('settings',{autoSell:!G.autoSell});
+ $('autoS').onclick=()=>act('settings',{autoSell:!G.autoSell});
 }
 // ---------- ринок: за Попіл або Золото, речі й матеріали ----------
 let mktData=null,mktBusy=false,mktMat=0,mktCur='ash';const mktF={slot:'',r:0,t:0,sort:'price',cur:'',hide:[]};
 // 14.11 (Влад): «Показати лише» як у Сумці — сервер і далі отримує hide (решта рідкостей), show живе лише в клієнті
 let mktShow=(()=>{try{const v=localStorage.getItem('gt_mkt_show2');return v===null?[4,5,6]:JSON.parse(v).filter(x=>x>=2&&x<=6)}catch(e){return[4,5,6]}})(); // 27.11 (Влад «Г»): за замовчуванням — легендарні й кращі; новий ключ, щоб діяло й для тих, хто вже щось вибирав
 const mktShowSet=a=>{mktShow=a;mktF.hide=a.length?[2,3,4,5,6].filter(r=>!a.includes(r)):[];try{localStorage.setItem('gt_mkt_show2',JSON.stringify(a))}catch(e){}};mktShowSet(mktShow);
-const curIc=c=>c==='gold'?'💰':c==='souls'?'✨':'⚱️',curHave=c=>c==='gold'?G.gold:c==='souls'?(G.souls||0):(G.ash||0); // 13.12 (переродження): ✨ Іскри — валюта лотів ремесел
+const curIc=c=>c==='gold'?'💰':'⚱️',curHave=c=>c==='gold'?G.gold:(G.ash||0);
 let mktErrN=0;
-const mkQ=()=>(V&&V.clsOn?mkQ2():{...mktF,slot:mktTab==='pet'?'pet':mktF.slot||(mktTab==='mat'?'mat':'items'),t:mktTab==='mat'?mktF.t:0,...(mktTab==='pet'?{cur:'',hide:[]}:{})}); // 13.12: з переродженням — mkQ2 (клас, тири, ремесла) // 24.11: вихованці — лише за Попіл, фільтри валюти й рідкості речей їх не стосуються // 19.11: «Речі» — сервер віддає лоти без матеріалів
-// ===== 13.12 переродження (приватний патч, лише з V.clsOn): ринок з класами, тирами й ремеслами — сервер market.ts =====
-const mk2={own:'',tiers:[],fit:0,lmin:0,lmax:0,pg:0,pk:''};
-const TIERC=['','#4f93f2','#ad66f5','#f2a33a','#e8455a','#e0518a','#ffd84a','#58e0a0','#3fd0d4','#9a9cff','#fff0b8'];
-const tierOfIt=it=>it.t||[1,1,1,2,3,4,8][Math.max(0,Math.min(6,it.r|0))];
-const mkCls=()=>(G.cls&&G.cls.c)||'';
-function mkQ2(){const tab=mktTab==='mat'?'mat':mktTab==='pet'?'pet':mktTab==='prof'?'prof':'items',q={tab,mc:mkCls(),hl:G.lvl,cur:mktF.cur,sort:mktF.sort};
- if(tab==='items')Object.assign(q,{slot:mktF.slot,own:mk2.own||(mkCls()?'mine':'old'),tiers:mkCls()?mk2.tiers:[],hide:mkCls()?[]:mktF.hide,fit:mk2.fit,lmin:mk2.lmin,lmax:mk2.lmax}); // без класу — рідкості, як зараз (Влад 13.12 19:35: T5–T7 у старому світі немає)
- if(tab==='mat')q.t=mktF.t;if(tab==='pet')q.cur='';if(tab==='prof')Object.assign(q,{pg:mk2.pg,pk:mk2.pk});return q}
-const pfName=k=>k.startsWith('g_')?T('pf_'+(k==='g_tablet'?'tablet_r':k.slice(2))):T('pf_'+k); // назви — з cls.js (pf_ore, pf_ingot…); виріб «tablet» — Скрижаль пам'яті (pf_tablet_r), рідкісне tablet — Рунна скрижаль
-// 14.12 (Влад: «сировина… не текстом, а картинкою»): малюнки ресурсів і виробів — ті самі, що в Ремеслі (cls.js PF_IMG, assets/cls/pf)
-const pfImg=k=>{const b=k.startsWith('g_')?k.slice(2):k,M=typeof PF_IMG==='object'?PF_IMG:{};const f=k==='g_tablet'?'memory':M[b]||(/^cruc/.test(b)?(b==='cruc9'?'crucible_t9':'crucible'):b);return `assets/cls/pf/${f}.webp`};
-const pfTile=(k,n,on,attr)=>`<button ${attr} aria-label="${pfName(k)}" style="position:relative;background:${on?'#e07a4f22':'#0004'};border:1px solid ${on?'#e07a4f':'#ffffff14'};box-shadow:${on?'0 0 10px #e07a4f55':'none'};border-radius:10px;padding:4px 2px 3px;text-align:center;font-size:10.5px;line-height:1.15;color:inherit;font-family:inherit;min-width:0"><img src="${pfImg(k)}" alt="" onerror="this.style.visibility='hidden'" style="width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 2px">${n!=null?`<b style="font-size:12.5px">${fmt(n)}</b><br>`:''}<span style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere">${pfName(k)}</span></button>`;
-const pfGrid=(h,m)=>`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(${m||62}px,1fr));gap:${m?4:6}px;margin:6px 0">${h}</div>`;
-(function(){const U={mk_mine:'Мій клас',mk_other:'Інші класи',mk_old:'Старі речі',mk_fit:'Можу надіти',mk_lv:'Рівень {a}–{b}',mk_lv_all:'Рівень: усі',mk_prof:'Ремесла',mk_prof_sell:'Продати ремесло',mk_price_lot:'Ціна лота',mk_prof_hint:'Лот купують цілим. Комісія гри {p}%. Лотів ремесел: {n}/{m}.',mk_prof_none:'Немає сировини чи виробів на продаж',mk_raw:'Сировина',mk_rare:'Рідкісне',mk_good:'Вироби',mk_good1:'виріб',mk_all_res:'Усі ресурси',mk_whole:'лот цілим',mk_hint2:'Класові речі — лише за ⚱️ Попіл; надіти можна лише речі свого класу. Мінімальна ціна за тиром: {m}. Ремесла — цілим лотом за Попіл або ✨ Іскри. Лот висить 3 дні, комісія гри {p}%.',mk_foreign:'чужий клас',mk_foreign_q:'Річ іншого класу',mk_foreign_h:'Надіти її не можна — лише продати, віддати в жертву в Кузні або обміняти в Коваля 4 → 1.',cur_souls:'Іскри'},
- E={mk_mine:'My class',mk_other:'Other classes',mk_old:'Old gear',mk_fit:'Can equip',mk_lv:'Level {a}–{b}',mk_lv_all:'Level: all',mk_prof:'Crafts',mk_prof_sell:'Sell craft goods',mk_price_lot:'Lot price',mk_prof_hint:'Lots are bought whole. Game fee {p}%. Craft lots: {n}/{m}.',mk_prof_none:'No materials or goods to sell',mk_raw:'Raw',mk_rare:'Rare',mk_good:'Goods',mk_good1:'item',mk_all_res:'All resources',mk_whole:'whole lot',mk_hint2:'Class items sell only for ⚱️ Ash; you can equip only your class\'s items. Minimum price by tier: {m}. Crafts sell as a whole lot for Ash or ✨ Embers. Lots last 3 days, game fee {p}%.',mk_foreign:'other class',mk_foreign_q:'Another class\'s item',mk_foreign_h:'You can\'t equip it — only sell it, sacrifice it in the Forge or trade 4 → 1 at the Smith.',cur_souls:'Embers'},
- R={mk_mine:'Мой класс',mk_other:'Другие классы',mk_old:'Старые вещи',mk_fit:'Могу надеть',mk_lv:'Уровень {a}–{b}',mk_lv_all:'Уровень: все',mk_prof:'Ремёсла',mk_prof_sell:'Продать ремесло',mk_price_lot:'Цена лота',mk_prof_hint:'Лот покупают целиком. Комиссия игры {p}%. Лотов ремёсел: {n}/{m}.',mk_prof_none:'Нет сырья или изделий на продажу',mk_raw:'Сырьё',mk_rare:'Редкое',mk_good:'Изделия',mk_good1:'изделие',mk_all_res:'Все ресурсы',mk_whole:'лот целиком',mk_hint2:'Классовые вещи — только за ⚱️ Пепел; надеть можно лишь вещи своего класса. Минимальная цена по тиру: {m}. Ремёсла — целым лотом за Пепел или ✨ Искры. Лот висит 3 дня, комиссия игры {p}%.',mk_foreign:'чужой класс',mk_foreign_q:'Вещь другого класса',mk_foreign_h:'Надеть её нельзя — только продать, отдать в жертву в Кузнице или обменять у Кузнеца 4 → 1.',cur_souls:'Искры'},
- ER={uk:{market_max_prof:'До 10 лотів ремесел одночасно',market_cur:'Ця валюта для цього лота недоступна'},ru:{market_max_prof:'До 10 лотов ремёсел одновременно',market_cur:'Эта валюта для этого лота недоступна'},en:{market_max_prof:'Up to 10 craft lots at a time',market_cur:'This currency isn\'t available for this lot'}};
- const W=window.I18N||{};for(const [k,v] of [['uk',U],['ru',R],['en',E],['es',E]])if(W[k]){Object.assign(W[k].t,v);if(W[k].err)Object.assign(W[k].err,ER[k]||ER.en)}})(); // 13.12 переродження: тексти нового ринку (приватний патч)
-// фільтри речей: «чиї» + тири T1–T10 для класового; без класу — рідкості, як зараз
-function mkItemsBar(){const c=mkCls(),own=mk2.own||(c?'mine':'old');let h='';
- if(c)h+=`<div class="chips">${[['mine',T('cls_'+c)||T('mk_mine')],['other',T('mk_other')],['old',T('mk_old')]].map(([k,n])=>`<button data-mown="${k}" class="${own===k?'act':''}">${n}</button>`).join('')}<button data-mfit class="${mk2.fit?'act':''}">✓ ${T('mk_fit')}</button></div>`;
- h+=c?`<div class="mhide bshow"><span>${T('bag_show')}</span>${[1,2,3,4,5,6,7,8,9,10].map(t=>`<button data-mtier="${t}" class="${mk2.tiers.includes(t)?'on':mk2.tiers.length?'off':''}" style="--rc:${TIERC[t]}">T${t}</button>`).join('')}</div>`:`<div class="mhide bshow"><span>${T('bag_show')}</span>${[2,3,4,5,6].map(r=>`<button data-mh="${r}" class="${mktShow.includes(r)?'on':mktShow.length?'off':''}" style="--rc:${RAR[r].c}">${RAR[r].n}</button>`).join('')}</div>`; // без класу — рідкості як зараз
- const lv=[[0,0],[1,59],[60,79],[80,99],[100,119],[120,0]];
- h+=`<div class="mbar"><label class="msel"><select data-mlv>${lv.map(([a,b],i)=>`<option value="${i}" ${mk2.lmin===a&&mk2.lmax===b?'selected':''}>${i?T('mk_lv',{a,b:b||'+'}):T('mk_lv_all')}</option>`).join('')}</select></label></div>`;return h}
-function mkItemsBind(el){el.querySelectorAll('[data-mown]').forEach(b=>b.onclick=()=>{mk2.own=b.dataset.mown;haptic('light');mktData=null;renderMarket()});
- el.querySelectorAll('[data-mfit]').forEach(b=>b.onclick=()=>{mk2.fit=mk2.fit?0:1;haptic('light');mktData=null;renderMarket()});
- el.querySelectorAll('[data-mtier]').forEach(b=>b.onclick=()=>{const t=+b.dataset.mtier;mk2.tiers=mk2.tiers.includes(t)?mk2.tiers.filter(x=>x!==t):[...mk2.tiers,t];haptic('light');mktData=null;renderMarket()});
- const lv=el.querySelector('[data-mlv]');if(lv)lv.onchange=()=>{const L=[[0,0],[1,59],[60,79],[80,99],[100,119],[120,0]][+lv.value]||[0,0];mk2.lmin=L[0];mk2.lmax=L[1];mktData=null;renderMarket()}}
-// вкладка «Ремесла»: виставити (свій запас, ціна за весь лот, Попіл або Іскри) + фільтри групи й ресурсу
-let mkPk='',mkPCur='ash';
-function mkProfBody(){const P=V.pfV,R=(mktData&&mktData.rules&&mktData.rules.prof)||{raw:[],rare:[],good:[]},have=k=>{const S=G.pf||{};return k.startsWith('g_')?((S.goods||{})[k.slice(2)]||0):((S.res||{})[k]||0)};
- const mine=[...R.raw,...R.rare,...R.good].filter(k=>have(k)>0);if(!mkPk||!mine.includes(mkPk))mkPk=mine[0]||'';
- let h=`<div class="card mmat"><h4>⚒️ ${T('mk_prof_sell')}</h4>`+(mine.length?`${pfGrid(mine.map(k=>pfTile(k,have(k),mkPk===k,`data-mpk="${k}"`)).join(''))}<div class="chips" id="mpCur">${['ash','souls'].map(c=>`<button data-cur="${c}" class="${mkPCur===c?'act':''}">${c==='souls'?'✨ ':''}${T('cur_'+c)}</button>`).join('')}</div>
- <div class="row" style="align-items:center"><input id="mpQty" class="inp" type="number" min="1" inputmode="numeric" placeholder="${T('mkt_qty')} (${fmt(have(mkPk))})"><input id="mpPrice" class="inp" type="number" min="1" inputmode="numeric" placeholder="${T('mk_price_lot')}"><button class="btn pri" id="mpGo">${T('mkt_put')}</button></div><p class="hint">${T('mk_prof_hint',{p:Math.round(((mktData&&mktData.fee)||.1)*100),n:(mktData&&mktData.nProf)||0,m:R.maxLots||10})}</p>`:`<p class="hint">${T('mk_prof_none')}</p>`)+'</div>';
- h+=`<div class="chips mtier">${[[0,T('mk_raw')],[1,T('mk_rare')],[2,T('mk_good')]].map(([g,n])=>`<button data-mpg="${g}" class="${mk2.pg===g?'act':''}">${n}</button>`).join('')}</div>`;
- const keys=mk2.pg===0?R.raw:mk2.pg===1?R.rare:R.good;
- h+=pfGrid(`<button data-mpkf="" style="background:${mk2.pk?'#0004':'#e07a4f22'};border:1px solid ${mk2.pk?'#ffffff14':'#e07a4f'};border-radius:10px;padding:4px 2px;font-size:10.5px;line-height:1.15;color:inherit;font-family:inherit;min-width:0;overflow-wrap:anywhere">${T('mk_all_res')}</button>`+keys.map(k=>pfTile(k,null,mk2.pk===k,`data-mpkf="${k}"`)).join(''),48); // 14.12: фільтр ресурсу — плитки з малюнками
- h+=`<div class="mbar"><label class="msel"><select data-msel="cur">${['','ash','souls'].map(c=>`<option value="${c}" ${mktF.cur===c?'selected':''}>${c?T('cur_'+c):T('mkt_all_cur')}</option>`).join('')}</select></label></div>`;return h}
-function mkProfBind(el){el.querySelectorAll('[data-mpk]').forEach(b=>b.onclick=()=>{mkPk=b.dataset.mpk;renderMarket()});bindCur('mpCur',c=>mkPCur=c);
- el.querySelectorAll('[data-mpg]').forEach(b=>b.onclick=()=>{mk2.pg=+b.dataset.mpg;mk2.pk='';haptic('light');mktData=null;renderMarket()});
- el.querySelectorAll('[data-mpkf]').forEach(b=>b.onclick=()=>{mk2.pk=b.dataset.mpkf;haptic('light');mktData=null;renderMarket()});
- const go=$('mpGo');if(go)go.onclick=()=>{const q=Math.floor(+$('mpQty').value||0),p=Math.floor(+$('mpPrice').value||0);if(q<1){toast(ERR.no_mats);return}if(p<1){toast(T('mkt_price_bad'));return}mktAct('marketSell',{kind:'prof',k:mkPk,n:q,price:p,cur:mkPCur},()=>{toast(T('mkt_listed'));haptic('medium')})}}
+const mkQ=()=>({...mktF,slot:mktTab==='pet'?'pet':mktF.slot||(mktTab==='mat'?'mat':'items'),t:mktTab==='mat'?mktF.t:0,...(mktTab==='pet'?{cur:'',hide:[]}:{})}); // 24.11: вихованці — лише за Попіл, фільтри валюти й рідкості речей їх не стосуються // 19.11: «Речі» — сервер віддає лоти без матеріалів
 // 01.12 (Влад «Б»): легкий запит ринку — 'marketList' лише читає лоти (без стану гри й запису в базу; chatApi, як «Гонка»).
 // Повна дія 'market' — лише коли є не забрана виручка (unpaid): сервер її зараховує, гра показує «Продано». Збій легкого запиту (напр. старий сервер) — повна дія, як раніше.
 const mktLite=()=>chatApi('marketList',mkQ()).then(o=>{if(!o||!Array.isArray(o.lots))throw new Error('bad');const{unpaid,...d}=o;return{d,up:Number(unpaid)||0}});
-function mktLoad(fullNow){if(mktBusy)return;mktBusy=true;const full=()=>act('market',mkQ(),r=>{mktData=r.out;const g=r.out.got;if(g&&g.n){const x=[g.ash?'⚱️'+fmt(g.ash):'',g.gold?'💰'+fmt(g.gold):'',g.souls?'✨'+fmt(g.souls):''].filter(Boolean).join(' + ');modal(`<div class="big">⚱️</div><h3>${T('mkt_sold_t')}</h3><p>${T('mkt_sold',{n:g.n,x,p:Math.round(r.out.fee*100)})}</p>`,T('ok'))}dirty.market=1});
+function mktLoad(fullNow){if(mktBusy)return;mktBusy=true;const full=()=>act('market',mkQ(),r=>{mktData=r.out;const g=r.out.got;if(g&&g.n){const x=[g.ash?'⚱️'+fmt(g.ash):'',g.gold?'💰'+fmt(g.gold):''].filter(Boolean).join(' + ');modal(`<div class="big">⚱️</div><h3>${T('mkt_sold_t')}</h3><p>${T('mkt_sold',{n:g.n,x,p:Math.round(r.out.fee*100)})}</p>`,T('ok'))}dirty.market=1});
  (fullNow?full():mktLite().then(x=>{if(x.up>0)return full();mktData=x.d;dirty.market=1;flush()},()=>full())).finally(()=>{mktBusy=false;if(!mktData){mktErrN=Math.min(6,mktErrN+1);setTimeout(()=>{dirty.market=1;flush()},800*Math.pow(2,mktErrN))}else mktErrN=0})} // 15.11 (критик): після помилки — наростаюча пауза 1,6…51 с, не шторм запитів
 const MKT_MAX={ash:1e6,gold:1e13}; // 18.11: межа ціни лота, як на сервері (MARKET.maxPrice) — гравець бачить, у чому помилка
 const MKT_MIN={4:{ash:100,gold:1e6},5:{ash:300},6:{ash:600}}; // 22.11 (Влад): мінімальні ціни речей, як на сервері (MARKET.minPrice); вище вічної — як вічна
@@ -750,18 +670,15 @@ function petSellCard(){const st=((G.pet&&G.pet.st)||[]).filter(x=>!PET_RACE.incl
 function petSellDlg(sp){const st=(G.pet&&G.pet.st)||[],x=st.find(e=>e.sp===sp&&!e.b)||st.find(e=>e.sp===sp);if(!x)return;const mn=petMinOf(sp);
  modal(`<div class="big">${petIc(sp,1,1)}</div><h3>${T('pet_'+sp)}</h3><p class="hint">${T('mkt_pet_sell_h',{p:Math.round(((mktData&&mktData.fee)||.1)*100)})}</p><p class="hint">${T('mkt_pet_min',{n:mn})} · ${T('mkt_pet_ash')}</p><input id="psPrice" class="inp" type="number" min="${mn}" inputmode="numeric" placeholder="⚱️ ${T('mkt_price')} (≥ ${mn})">`,T('mkt_put'),()=>{const p=Math.floor(+$('psPrice').value||0);if(p<mn){toast(errT({message:'pet_min_price'}));return false}if(p>MKT_MAX.ash){toast(T('mkt_price_max',{n:fmt(MKT_MAX.ash),c:curIc('ash')}));return false}
   mktAct('marketSell',{kind:'pet',id:x.id,price:p},()=>{toast(T('mkt_listed'));haptic('medium');dirty.pet=1})})}
-function marketSellDlg(id){const it=G.inv.find(i=>i.id===id);if(!it)return;const tr=V&&V.clsOn&&it.cl,TM=(mktData&&mktData.rules&&mktData.rules.tierMin)||[0,10,30,100,300,400,450,525,600,900,1500],lock=tr||it.r>=((mktData&&mktData.ashOnlyR)||5),mn=tr?{ash:TM[tierOfIt(it)]}:mktMin(it.r);let cur='ash'; // 13.12 переродження: класові — мінімум за тиром, лише Попіл (T5–T7 без класу немає, Влад 19:35)
+function marketSellDlg(id){const it=G.inv.find(i=>i.id===id);if(!it)return;const lock=it.r>=((mktData&&mktData.ashOnlyR)||5),mn=mktMin(it.r);let cur='ash';
  modal(`<div class="big">⚱️</div><h3 style="color:${RAR[it.r].c}">${itemName(it)}</h3><p class="hint">${T('mkt_sell_hint',{p:10})}</p>${it.gm&&it.gm.length?`<p class="hint">${sockView(it)} ${T('gem_mkt_warn')}</p>`:''}${curChips('mCur','ash',lock)}${lock?`<p class="hint">${T('mkt_ash_only')}</p>`:''}${mn?`<p class="hint">${T('mkt_min',{v:Object.entries(mn).map(([c,v])=>curIc(c)+' '+fmt(v)).join(' · ')})}</p>`:''}<input id="mPrice" class="inp" type="number" min="1" inputmode="numeric" placeholder="${T('mkt_price')}" style="width:100%"><div class="row"><button class="btn" id="mNo">${T('cancel')}</button></div>`,T('mkt_put'),()=>{const p=Math.floor(+$('mPrice').value||0);if(p<1){toast(T('mkt_price_bad'));return false}if(p>MKT_MAX[cur]){toast(T('mkt_price_max',{n:fmt(MKT_MAX[cur]),c:curIc(cur)}));return false}if(mn&&mn[cur]&&p<mn[cur]){toast(T('mkt_min_bad',{n:fmt(mn[cur]),c:curIc(cur)}));return false}mktAct('marketSell',{id,price:p,cur},()=>toast(T('mkt_listed')))});
  setTimeout(()=>{bindCur('mCur',c=>cur=c);const n=$('mNo');if(n)n.onclick=()=>{queue.shift();showModal()};const i=$('mPrice');if(i)i.focus()},0)}
 let mkMineF='all';
-// 13.12 (Влад: «у лотах досі 5/10», а в списку пусто): лічильник — свої лоти, зокрема вихованці й матеріали, яких немає на вкладці «Речі»; з переродженням ремесла мають окремі 10 → на вкладці «Ремесла» показуємо їх, на інших — усе, крім ремесел
-const mkKind=l=>{const k=l.item&&l.item.kind;return k==='mat'||k==='pet'||k==='prof'?k:'it'};
-function mkCnt(M){if(!(V&&V.clsOn))return M.mine.length+'/'+M.maxLots;const nP=M.mine.filter(l=>mkKind(l)==='prof').length;return mktTab==='prof'?nP+'/'+((M.rules&&M.rules.prof&&M.rules.prof.maxLots)||10):(M.mine.length-nP)+'/'+M.maxLots}
 function mktMine(){ // 18.11 (Влад «А»): «📦 Мої лоти» — кнопка в панелі ринку, усі свої лоти (речі й матеріали) з фільтром і «Зняти»
- const M=mktData||{mine:[],maxLots:10},L=M.mine.filter(l=>mkMineF==='all'||mkKind(l)===mkMineF); // 13.12: окремо вихованці й ремесла
+ const M=mktData||{mine:[],maxLots:10},isM=l=>l.item&&l.item.kind==='mat',L=M.mine.filter(l=>mkMineF==='all'||(mkMineF==='mat'?isM(l):!isM(l)));
  const row=l=>{const v=lotView(l);if(!v)return '';return `<div class="item" style="border-left-color:${v.c}"><div class="ic">${v.ic}</div><div class="info"><div class="nm">${v.nm}</div><div class="sub">${v.sub?v.sub+' · ':''}${curIc(l.cur)} ${fmt(l.price)}</div>${M.ttl&&Date.now()-Date.parse(l.created_at)>M.ttl?`<div class="sub" style="color:#e0a050">⌛ ${T('mkt_expired')}</div>`:''}</div><div class="acts"><button class="btn" data-mmc="${l.id}">${T('mkt_cancel')}</button></div></div>`};
- const nK=k=>M.mine.filter(l=>mkKind(l)===k).length,nP=nK('prof'),cnt=mkCnt(M).split('/');
- modal(`<h3>📦 ${T('mkt_mine',{n:cnt[0],m:cnt[1]})}</h3><div class="chips">${[['all',T('mkt_f_all')+' · '+M.mine.length],['it',T('mkt_f_items')+' · '+nK('it')],['mat',T('mkt_f_mats')+' · '+nK('mat')],['pet','🐾 '+T('mkt_pets')+' · '+nK('pet')],...(nP||(V&&V.clsOn&&V.pfV)?[['prof','⚒️ '+T('mk_prof')+' · '+nP]]:[])].filter(([k],i)=>i<3||k==='prof'||nK(k)).map(([k,t])=>`<button data-mmf="${k}" class="${mkMineF===k?'act':''}">${t}</button>`).join('')}</div>
+ const nI=M.mine.filter(l=>!isM(l)).length,nM=M.mine.length-nI;
+ modal(`<h3>📦 ${T('mkt_mine',{n:M.mine.length,m:M.maxLots})}</h3><div class="chips">${[['all',T('mkt_f_all')+' · '+M.mine.length],['it',T('mkt_f_items')+' · '+nI],['mat',T('mkt_f_mats')+' · '+nM]].map(([k,t])=>`<button data-mmf="${k}" class="${mkMineF===k?'act':''}">${t}</button>`).join('')}</div>
   <div class="mhist">${L.length?L.map(row).join(''):`<p class="hint">${T(M.mine.length?'mkt_f_none':'mkt_mine_none')}</p>`}</div>`,null,null,()=>{
   document.querySelectorAll('#mbox [data-mmf]').forEach(b=>b.onclick=()=>{mkMineF=b.dataset.mmf;queue.shift();showModal();mktMine()});
   document.querySelectorAll('#mbox [data-mmc]').forEach(b=>b.onclick=()=>{b.disabled=true;mktAct('marketCancel',{lot:+b.dataset.mmc},()=>{toast(T('mkt_cancelled'));queue.shift();showModal();mktMine()})})},'mmine')}
@@ -774,8 +691,6 @@ function mktHist(){api('marketHist').then(r=>{const o=r.out||{},d=x=>{if(!x)retu
 // 24.11 (Влад): ринок вихованців — повтори з Лігва за Попіл, звичайний від 150, рідкісний (Привид, Фенікс) від 300
 const PET_RARE=['ghost','phoenix'],PET_RACE=['cyc'],petMinOf=sp=>{const m=(mktData&&mktData.petMin)||{c:150,r:300};return PET_RARE.includes(sp)?m.r:m.c};
 function lotView(l){const it=l.item||{};
- if(it.kind==='prof'){const n=it.n|0,u=l.price/Math.max(1,n);return {c:'#c9b48a',ic:`<img src="${pfImg(it.k)}" alt="" style="width:100%;height:100%;object-fit:contain">`,nm:pfName(it.k)+' ×'+fmt(n),sub:T('mkt_unit',{p:curIc(l.cur)+' '+(u>=100?fmt(Math.round(u)):String(Math.round(u*100)/100).replace('.',LANG==='en'?'.':','))})+' · '+T('mk_whole'),st:''}} // 13.12: ремесла — цілим лотом
- if(V&&V.clsOn&&SLOT[it.slot]&&it.cl){const t=tierOfIt(it),c=TIERC[t]||RAR[it.r].c,eq=G.eq[it.slot],mineC=it.cl&&it.cl===mkCls();return {c,ic:gearIc(it),nm:`<span style="color:${c}">${itemName(it)}</span>`,sub:'T'+t+(it.cl?' · '+(T('cls_'+it.cl)||it.cl):'')+' · '+T('lvl',{n:it.il})+(it.cl&&!mineC?' · '+T('mk_foreign'):'')+(mineC?powTag(it):''),st:mineC?statLine(it.st,eq?fullSt(eq):{},gemSum(it)):''}} // 13.12: класова річ — тир і клас
  if(it.kind==='pet'){const sp=it.sp,rare=PET_RARE.includes(sp),hv=G.pet&&G.pet.list&&G.pet.list[sp];return {c:rare?'#b06cff':'#6fae6f',ic:petIc(sp,0,1),nm:T('pet_'+sp),sub:T(rare?'pet_kind_r':'pet_kind_c')+(it.b?' · '+T('mkt_pet_b'):''),st:hv&&hv.s<5?'⭐ '+((hv.d||0)>=1?T('mkt_pet_up2',{s2:hv.s+1}):T('mkt_pet_up',{s:hv.s,d:hv.d||0})):hv?'🐾 '+T('mkt_pet_have'):'✨ '+T('mkt_pet_new')}} // 24.11 (Влад «В»): вид нижче ★5 — куплений зливається в зірки
  if(it.kind==='mat'){const u=l.price/Math.max(1,it.n|0);return {c:'#8a7a5a',ic:RIC('m'+((it.m|0)+1)),nm:T('mat_w')+' '+MATN[it.m]+' ×'+fmt(it.n),sub:T('mkt_unit',{p:curIc(l.cur)+' '+(u>=100?fmt(Math.round(u)):String(Math.round(u*100)/100).replace('.',LANG==='en'?'.':','))}),st:''}} // 19.11: ціна за 1 шт
  if(!SLOT[it.slot])return null;const eq=G.eq[it.slot];
@@ -797,24 +712,22 @@ function renderMarket(){
  if(!mktData){mktN=MKT_STEP;if(mktIO){mktIO.disconnect();mktIO=null}el.innerHTML=`<div class="empty">${T('loading')}</div>`;mktLoad();return}
  const M=mktData;
  live('mkt',()=>mktLite().then(x=>{if(x.up>0){mktLoad(1);return null}return x.d}),o=>{if(same(o,mktData))return false;mktData=o;return true},3e4);
- let h=`<div class="chestbar" style="background:var(--panel);border-color:var(--line)">⚱️<span>${fmt(G.ash||0)} · 💰${fmt(G.gold)}</span><button class="btn" id="mMine">📦 ${mkCnt(M)}</button><button class="btn" id="mHist">📜 ${T('mkt_hist')}</button><button class="btn" id="mRef">🔄</button></div><p class="hint">${V&&V.clsOn&&mkCls()?T('mk_hint2',{p:Math.round(M.fee*100),m:((M.rules&&M.rules.tierMin)||[]).slice(1).map((v,i)=>'T'+(i+1)+' '+v).join(' · ')}):T('mkt_hint',{p:Math.round(M.fee*100),r:RAR[M.minR].n})}</p>`; // 13.12: класовому — правила тирів
+ let h=`<div class="chestbar" style="background:var(--panel);border-color:var(--line)">⚱️<span>${fmt(G.ash||0)} · 💰${fmt(G.gold)}</span><button class="btn" id="mMine">📦 ${M.mine.length}/${M.maxLots}</button><button class="btn" id="mHist">📜 ${T('mkt_hist')}</button><button class="btn" id="mRef">🔄</button></div><p class="hint">${T('mkt_hint',{p:Math.round(M.fee*100),r:RAR[M.minR].n})}</p>`;
  const have=(G.mats||[])[mktMat]||0,isMat=mktTab==='mat';
  const isPet=mktTab==='pet';
- {const t4=!!(V&&V.clsOn&&V.pfV),pr=t4&&mktTab==='prof',bs=t4?' style="padding:6px 2px!important;white-space:nowrap;font-size:13px;flex:0 1 auto;min-width:0"':''; // 14.12 (Влад: «підсвічено дві вкладки… все в один рядок»): «Речі» не світиться на «Ремеслах»; 4 вкладки — один рядок без переносу
- h+=`<div class="chips mtabs"${t4?' style="flex-wrap:nowrap;justify-content:space-between;gap:0"':''}><button data-mt="it" class="${isMat||isPet||pr?'':'act'}"${bs}>🗡️ ${T('mkt_items')}</button><button data-mt="mat" class="${isMat?'act':''}"${bs}>${T('mkt_mats')}</button><button data-mt="pet" class="${isPet?'act':''}"${bs}>🐾 ${T('mkt_pets')}</button>${t4?`<button data-mt="prof" class="${pr?'act':''}"${bs}>⚒️ ${T('mk_prof')}</button>`:''}</div>`}
- const isProf=mktTab==='prof'&&V&&V.clsOn;if(isProf)h+=mkProfBody(); // 13.12 переродження: ремесла (лише з класом і ремеслом)
+ h+=`<div class="chips mtabs"><button data-mt="it" class="${isMat||isPet?'':'act'}">🗡️ ${T('mkt_items')}</button><button data-mt="mat" class="${isMat?'act':''}">${T('mkt_mats')}</button><button data-mt="pet" class="${isPet?'act':''}">🐾 ${T('mkt_pets')}</button></div>`;
  if(isPet)h+=petSellCard();
  if(isMat)h+=`<div class="card mmat"><h4>⛏️ ${T('mkt_sell_mats')}</h4><div class="chips">${[0,1,2,3].map(m=>`<button data-mm="${m}" class="${mktMat===m?'act':''}">${MATN[m]} · ${fmt((G.mats||[])[m]||0)}</button>`).join('')}</div>${curChips('mmCur',mktCur,false)}
   <div class="row" style="align-items:center"><input id="mmQty" class="inp" type="number" min="1" inputmode="numeric" placeholder="${T('mkt_qty')} (${fmt(have)})"><input id="mmPrice" class="inp" type="number" min="1" inputmode="numeric" placeholder="${T('mkt_price')}"><button class="btn pri" id="mmGo" ${have?'':'disabled'}>${T('mkt_put')}</button></div></div>`;
  if(isMat)h+=`<div class="chips mtier">${[0,1,2,3,4].map(t=>`<button data-mtt="${t}" class="${(mktF.t||0)===t?'act':''}">${t?RIS('m'+t)+' '+MATN[t-1]:T('mkt_all_tiers')}</button>`).join('')}</div>`; // 19.11 (Влад): матеріали — фільтр за тиром
- if(V&&V.clsOn&&!isMat&&!isPet&&!isProf)h+=mkItemsBar();else if(!isMat&&!isPet&&!isProf)h+=`<div class="mhide bshow"><span>${T('bag_show')}</span>${[2,3,4,5,6].map(r=>`<button data-mh="${r}" class="${mktShow.includes(r)?'on':mktShow.length?'off':''}" style="--rc:${RAR[r].c}">${RAR[r].n}</button>`).join('')}</div>`; // 14.11 (гравці): сховати кілька рідкостей
- if(!isProf)h+=isPet?`<div class="mbar"><label class="msel"><select data-msel="sort">${['price','new'].map(k=>`<option value="${k}" ${mktF.sort===k?'selected':''}>↕ ${T('mkt_sort_'+k)}</option>`).join('')}</select></label></div>`:`<div class="mbar">${isMat?'':`<label class="msel"><select data-msel="slot">${['',...SLOTS].map(f=>`<option value="${f}" ${mktF.slot===f?'selected':''}>${f==='mat'?T('mkt_mats'):f?SLOT[f].n:T('mkt_all_slots')}</option>`).join('')}</select></label>`}
+ if(!isMat&&!isPet)h+=`<div class="mhide bshow"><span>${T('bag_show')}</span>${[2,3,4,5,6].map(r=>`<button data-mh="${r}" class="${mktShow.includes(r)?'on':mktShow.length?'off':''}" style="--rc:${RAR[r].c}">${RAR[r].n}</button>`).join('')}</div>`; // 14.11 (гравці): сховати кілька рідкостей
+ h+=isPet?`<div class="mbar"><label class="msel"><select data-msel="sort">${['price','new'].map(k=>`<option value="${k}" ${mktF.sort===k?'selected':''}>↕ ${T('mkt_sort_'+k)}</option>`).join('')}</select></label></div>`:`<div class="mbar">${isMat?'':`<label class="msel"><select data-msel="slot">${['',...SLOTS].map(f=>`<option value="${f}" ${mktF.slot===f?'selected':''}>${f==='mat'?T('mkt_mats'):f?SLOT[f].n:T('mkt_all_slots')}</option>`).join('')}</select></label>`}
   <label class="msel"><select data-msel="cur">${['','ash','gold'].map(c=>`<option value="${c}" ${mktF.cur===c?'selected':''}>${c?T('cur_'+c):T('mkt_all_cur')}</option>`).join('')}</select></label>
   <label class="msel"><select data-msel="sort">${['price','lvl','new'].map(k=>`<option value="${k}" ${mktF.sort===k?'selected':''}>↕ ${T((isMat?({price:'mkt_sort_unit',lvl:'mkt_sort_qty'})[k]:0)||'mkt_sort_'+k)}</option>`).join('')}</select></label><button class="btn bfreset" id="mRst" ${mktShow.length||(mktF.slot&&!isMat)||(isMat&&mktF.t)||mktF.cur||mktF.sort!=='price'?'':'disabled'}>✕ ${T('bag_reset')}</button></div>`;
  // 01.12 (Влад: «вкладка ринку довго грузиться… щоб по трохи список вигружався»): спершу MKT_STEP лотів, далі ще по MKT_STEP, коли гравець догортає до кінця.
  // Сервер віддає ті самі до 200 лотів (~45 КБ) — довго було малювати 200 карток на телефоні (замір, CPU ×4: 670 мс → ~230 мс).
- const LL=M.lots.filter(l=>{const it=l.item||{},kd=it.kind;return isProf?kd==='prof':isPet?kd==='pet':isMat?kd==='mat':kd!=='mat'&&kd!=='pet'&&kd!=='prof'&&!!SLOT[it.slot]}); // 19.11: сервер не віддає slot у лоті — вид лота видно з item.kind; 24.11 — вихованці окремо; річ без відомого слота lotView не малює
- const mRow=l=>{const v=lotView(l);if(!v)return '';const mi=l.item&&l.item.kind!=='mat'&&l.item.kind!=='pet'&&l.item.kind!=='prof'&&SLOT[l.item.slot]?` data-mi="${l.id}"`:'';return `<div class="item" style="border-left-color:${v.c}"><div class="ic"${mi}>${v.ic}</div><div class="info"><div class="nm"${mi}>${v.nm}</div><div class="sub">${v.sub?v.sub+' · ':''}${esc(l.seller||'')}</div>${v.st?`<div class="st">${v.st}</div>`:''}</div><div class="acts"><button class="btn pri" data-mb="${l.id}" ${curHave(l.cur)>=l.price?'':'disabled'}>${curIc(l.cur)} ${fmt(l.price)}</button></div></div>`};
+ const LL=M.lots.filter(l=>{const it=l.item||{},kd=it.kind;return isPet?kd==='pet':isMat?kd==='mat':kd!=='mat'&&kd!=='pet'&&!!SLOT[it.slot]}); // 19.11: сервер не віддає slot у лоті — вид лота видно з item.kind; 24.11 — вихованці окремо; річ без відомого слота lotView не малює
+ const mRow=l=>{const v=lotView(l);if(!v)return '';const mi=l.item&&l.item.kind!=='mat'&&l.item.kind!=='pet'&&SLOT[l.item.slot]?` data-mi="${l.id}"`:'';return `<div class="item" style="border-left-color:${v.c}"><div class="ic"${mi}>${v.ic}</div><div class="info"><div class="nm"${mi}>${v.nm}</div><div class="sub">${v.sub?v.sub+' · ':''}${esc(l.seller||'')}</div>${v.st?`<div class="st">${v.st}</div>`:''}</div><div class="acts"><button class="btn pri" data-mb="${l.id}" ${curHave(l.cur)>=l.price?'':'disabled'}>${curIc(l.cur)} ${fmt(l.price)}</button></div></div>`};
  mktN=Math.max(MKT_STEP,Math.min(mktN,LL.length));
  h+=LL.slice(0,mktN).map(mRow).join('')+(LL.length>mktN?mktMoreBtn(LL.length-mktN):'');
  if(!LL.length)h+=`<div class="empty">${T('mkt_empty')}</div>`;
@@ -823,14 +736,12 @@ function renderMarket(){
  $('mRef').onclick=()=>{mktData=null;renderMarket()};$('mHist').onclick=mktHist;$('mMine').onclick=()=>mktMine();
  el.querySelectorAll('[data-mtt]').forEach(b=>b.onclick=()=>{mktF.t=+b.dataset.mtt;haptic('light');mktData=null;renderMarket()});el.querySelectorAll('[data-mh]').forEach(b=>b.onclick=()=>{const r=+b.dataset.mh;mktShowSet(mktShow.includes(r)?mktShow.filter(x=>x!==r):[...mktShow,r]);haptic('light');mktData=null;renderMarket()});{const rb=$('mRst');if(rb)rb.onclick=()=>{Object.assign(mktF,{slot:isMat?'mat':'',r:0,t:0,cur:'',sort:'price'});mktShowSet([]);haptic('light');mktData=null;renderMarket()}}
  el.querySelectorAll('[data-msel]').forEach(sel=>sel.onchange=()=>{const k=sel.dataset.msel;mktF[k]=k==='r'?+sel.value:sel.value;mktData=null;renderMarket()});
- if(V&&V.clsOn){mkItemsBind(el);if(isProf)mkProfBind(el)} // 13.12 переродження
  el.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{const t=b.dataset.mt;if(t===mktTab)return;mktTab=t;try{localStorage.setItem('gt_mkt_tab',t)}catch(e){}mktF.slot=t==='mat'||t==='pet'?t:'';if(t==='pet'&&mktF.sort==='lvl')mktF.sort='price';haptic('light');mktData=null;renderMarket()});
  el.querySelectorAll('[data-pss]').forEach(b=>b.onclick=()=>petSellDlg(b.dataset.pss));
  el.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{mktMat=+b.dataset.mm;renderMarket()});
  bindCur('mmCur',c=>mktCur=c);
  if($('mmGo'))$('mmGo').onclick=()=>{const q=Math.floor(+$('mmQty').value||0),p=Math.floor(+$('mmPrice').value||0);if(q<1||q>((G.mats||[])[mktMat]||0)){toast(ERR.no_mats);return}if(p<1){toast(T('mkt_price_bad'));return}if(p>MKT_MAX[mktCur]){toast(T('mkt_price_max',{n:fmt(MKT_MAX[mktCur]),c:curIc(mktCur)}));return}mktAct('marketSell',{kind:'mat',m:mktMat,n:q,price:p,cur:mktCur},()=>toast(T('mkt_listed')))};
  const mBuy=b=>b.onclick=()=>{const l=M.lots.find(x=>x.id===+b.dataset.mb),it=l&&l.item||{},buy=()=>mktAct('marketBuy',{lot:+b.dataset.mb},r=>{const g=r.out&&r.out.bought;toast(g&&g.kind==='pet'?(g.to==='star'?T(g.d?'mkt_pet_got_dup':'mkt_pet_got_up',{p:T('pet_'+g.sp),s:g.s,d:g.d}):T(g.to==='st'?'mkt_pet_got_st':'mkt_pet_got_list',{p:T('pet_'+g.sp)})):T('mkt_bought'));haptic('medium');if(g&&g.kind==='pet')dirty.pet=1});
-  if(V&&V.clsOn&&it.cl&&it.cl!==mkCls())return modal(`<h3>${T('mk_foreign_q')}</h3><p class="hint">${T('mk_foreign_h')}</p>`,`${curIc(l.cur)} ${fmt(l.price)}`,buy); // 13.12: чужий клас — надіти не можна
   if(it.kind!=='pet')return buy(); // 24.11: вихованець — підтвердження: куди він піде
   const hv=G.pet&&G.pet.list&&G.pet.list[it.sp],up=!!hv&&hv.s<5,st=(G.pet&&G.pet.st)||[];if(hv&&!up&&st.length>=pstMax()){toast(errT({message:'pet_store_full'}));return} // 24.11 (Влад «В»): у Лігво — лише вид на ★5
   const s0=up?hv.s:0,d0=up?(hv.d||0):0,d1=d0+1,s2=d1>=2?s0+1:s0,d2=d1>=2?d1-2:d1,nm=T('pet_'+it.sp);
@@ -851,8 +762,7 @@ function sellOneAsk(id){const it=G.inv.find(i=>i.id===id);if(!it)return;if(it.r<
  modal(`<div class="big">${gearIc(it,1)}</div><h3 style="color:${RAR[it.r].c}">${itemName(it)} ${starsOf(it)}</h3><p class="hint">${RAR[it.r].n} · ${T('lvl',{n:it.il})}${it.gm&&it.gm.length?' · 💎×'+it.gm.length:''}</p><p>${T('sell_ask')}</p>`,`${T('sell_yes')} · 💰${fmt(sellPrice(it))}`,()=>sell([id]))}
 function sell(ids){if(!ids.length){toast(T('nothing_sell'));return}act('sell',{ids},r=>toast(T('sold',{g:fmt(r.out.gold)})))}
 // 14.11 (Влад): «Продати гірші» / «Розібрати гірші» — спершу вікно, скільки буде золота / уламків / досвіду; галочка «Більше не питати» (на цьому пристрої)
-const worseIds=()=>{if(G.cls){const c=G.cls.c,tr=i=>i.t||[1,1,1,2,3,4,8][Math.max(0,Math.min(6,i.r))];return G.inv.filter(i=>{const e=G.eq[i.slot];if(!e||!e.cl||i.cl!==c||(i.gm&&i.gm.length)||(i.vs&&i.vs.length)||i.lk||i.sr||i.rr)return false;const a=tr(i),b=tr(e);return a<b||(a===b&&itemScore(i)<=itemScore(e))}).map(i=>i.id)} // 14.12 (Влад): герою з класом — за тиром, як junkIds на сервері
- return G.inv.filter(i=>i.r<4&&!(i.gm&&i.gm.length)&&!i.lk&&G.eq[i.slot]&&itemScore(i)<=itemScore(G.eq[i.slot])).map(i=>i.id)};
+const worseIds=()=>G.inv.filter(i=>i.r<4&&!(i.gm&&i.gm.length)&&!i.lk&&G.eq[i.slot]&&itemScore(i)<=itemScore(G.eq[i.slot])).map(i=>i.id);
 const disXpOf=it=>Math.round(6*0.72*Math.pow(1.07,it.il-1)*3*Math.min(14,RAR[it.r].m)),disShOf=it=>Math.round((it.r+1)*(it.r+1)*(1+it.il/10)); // як disXp / disShards на сервері
 function askOnce(key,html,btn,go){let skip=false;try{skip=localStorage.getItem('gt_noask_'+key)==='1'}catch(e){}if(skip){go();return}
  modal(html+`<label class="noask"><input type="checkbox" id="noAsk"><i></i><span>${T('no_ask')}</span></label>`,btn,()=>{const c=$('noAsk');if(c&&c.checked){try{localStorage.setItem('gt_noask_'+key,'1')}catch(e){}}go()})}
@@ -871,12 +781,6 @@ function disAsk(ids,mode,key,go){if(!ids.length){toast(ERR.no_junk);return}const
 const relicOf=i=>((V.forge&&V.forge.relicAsh)||{})[i.r]||0;
 function relicAsk(ids,key){const its=G.inv.filter(i=>ids.includes(i.id));if(!its.length)return;
  askOnce(key,askBox(its,relicOf,{cls:'ask-a',ic:'⚱️',title:T('ask_relic_t'),q:T('relic_q',{n:its.length}),cur:'⚱️',have:G.ash}),T('relic_btn'),()=>act('relicAsh',{ids},r=>{toast('⚱️ +'+r.out.ash);haptic('medium')}))}
-// 14.12 (Влад): руни 26–35 — Рунними знаками Рунаря, 5 знаків на рівень, +4% за рівень (сервер: profUse g:runesign)
-const RUNE_TX={uk:{t:'Рунні рівні 26–35',h:'Кожен рівень понад 25 дає ще +4% до характеристик усього надітого. 5 Рунних знаків = 1 рівень.',p:'До рівня {n}: знаків {r}/5',have:'Рунних знаків у тебе: {n}',go:'Вставити Рунний знак',src:'Знаки робить Рунар у Ремеслах або купи на ринку.',mk:'Ринок'},
- ru:{t:'Рунные уровни 26–35',h:'Каждый уровень выше 25 даёт ещё +4% к характеристикам всего надетого. 5 Рунных знаков = 1 уровень.',p:'До уровня {n}: знаков {r}/5',have:'Рунных знаков у тебя: {n}',go:'Вставить Рунный знак',src:'Знаки делает Рунар в Ремёслах или купи на рынке.',mk:'Рынок'},
- en:{t:'Rune levels 26–35',h:'Each level above 25 adds another +4% to all equipped stats. 5 Rune signs = 1 level.',p:'To level {n}: signs {r}/5',have:'Rune signs you have: {n}',go:'Insert a Rune sign',src:'The Runesmith crafts signs in Crafts, or buy them on the market.',mk:'Market'}};
-function runeT(k,o){const L=RUNE_TX[LANG]||RUNE_TX.en;let t=L[k];for(const x in o||{})t=t.replace('{'+x+'}',o[x]);return t}
-function runeHtml(){const P=V.pfV||{},n=(P.goods&&P.goods.runesign)||0,rs=P.rs||0,per=P.rsPer||5;return `<div class="rune26"><b>✨ ${runeT('t')}</b><p class="hint">${runeT('h')}</p><div class="r26bar"><i style="width:${Math.round(rs/per*100)}%"></i></div><p>${runeT('p',{n:G.ench+1,r:rs})} · ${runeT('have',{n})}</p><div class="row"><button class="btn pri" id="runeGo" ${n>0?'':'disabled'}>${runeT('go')}</button><button class="btn" id="runeMk">${runeT('mk')}</button></div><p class="hint">${runeT('src')}</p></div>`}
 let mSlot=null,mN=3,mPick=null,aPick=null,fsub='res',gemSel=null,aSlot=null,aSel=null;
 // ── Камені: злиття (картка 2, макет A «компактна таблиця», 08.11) ──
 // Правило й ціни — із сервера (V.gem.merge): need однакових каменів рівня l → 1 рівня l+1 (до V);
@@ -921,18 +825,18 @@ function gemMergeModal(k){const M=gmCfg(),l=+k[1],nk=k[0]+(l+1),L=Math.max(1,G.l
   const go=$('gmmGo');if(go)go.onclick=()=>{const c=gmInfo(k).c,n=q;queue.shift();showModal();act('gemMerge',{k,n,max:c.gold||0},r=>{toast(T('gem_merged',{n:r.out.n,g:gemName(r.out.k)}));haptic('light')})}};
  modal(`<div class="gmm" id="gmmBox">${body()}</div>`,null,null,bind,'gmm')}
 function gemPane(){const C=gemCfg();
- const all=[...eqSl().map(s=>G.eq[s]).filter(Boolean),...G.inv.filter(i=>sockN(i))].filter(i=>sockN(i));
+ const all=[...SLOTS.map(s=>G.eq[s]).filter(Boolean),...G.inv.filter(i=>sockN(i))].filter(i=>sockN(i));
  if(gemSel&&!all.some(i=>i.id===gemSel))gemSel=null;
  let h=gemMergeCard();
  h+=`<div class="card"><h4>${T('gem_items')}</h4><p class="hint" style="color:var(--gold)">💡 ${T('gem_lvl_ex',{l1:Math.max(1,G.lvl-4),v1:gemTxt('a1',Math.max(1,G.lvl-4)),l2:G.lvl,v2:gemTxt('a1',G.lvl)})}</p><p class="hint">${T('gem_hint',{p:C.pts})}</p><p class="hint">${T('gem_items_hint',{o:C.out.join(' / ')})}</p>`;
  {const lo=[...G.inv,...(G.vault||[])].filter(i=>i.gm&&i.gm.length),gn=lo.reduce((a,i)=>a+i.gm.length,0),gc=lo.reduce((a,i)=>a+i.gm.reduce((b,k)=>b+C.out[gemP(k).l-1],0),0);
   if(gn)h+=`<div class="row" style="margin-top:0"><button class="btn" id="gOutAll" data-n="${gn}" data-c="${gc}" data-i="${lo.length}">◆ ${T('gem_out_all',{n:gn})} · ⚱️${fmt(gc)}</button></div>`} // витягнути всі камені з невдягнених речей (05.11)
  if(!all.length)h+=`<p class="hint">${T('gem_no_items')}</p>`;
- for(const it of all){const eqd=eqSl().some(s=>G.eq[s]&&G.eq[s].id===it.id),n=sockN(it),gm=it.gm||[];
+ for(const it of all){const eqd=SLOTS.some(s=>G.eq[s]&&G.eq[s].id===it.id),n=sockN(it),gm=it.gm||[];
   h+=`<div class="item" style="border-left-color:${RAR[it.r].c}"><div class="ic">${gearIc(it)}</div><div class="info"><div class="nm" style="color:${RAR[it.r].c}">${itemName(it)}</div><div class="sub">${RAR[it.r].n} · ${T('lvl',{n:it.il})}${eqd?' · '+T('equipped'):''}</div><div class="socrow">`+
    Array.from({length:n},(_,i)=>gm[i]?`<button class="sock full" data-gr="${it.id}:${i}">${gemIc(gm[i],1)}<small>${gemTxt(gm[i],it.il,it)}</small><small class="out">✕ ⚱️${C.out[gemP(gm[i]).l-1]}</small></button>`:`<button class="sock" data-gi="${it.id}">◇<small>${T('gem_put')}</small></button>`).join('')+'</div></div></div>'}
  return h+'</div>'}
-function gemPick(id){const it=[...eqSl().map(s=>G.eq[s]),...G.inv].find(i=>i&&i.id===id);if(!it)return;const GM=G.gems||{};
+function gemPick(id){const it=[...SLOTS.map(s=>G.eq[s]),...G.inv].find(i=>i&&i.id===id);if(!it)return;const GM=G.gems||{};
  const ks=Object.keys(GM).filter(k=>GM[k]>0).sort((a,b)=>b[1]-a[1]||GEMS.indexOf(a[0])-GEMS.indexOf(b[0]));
  modal(`<div class="big">◆</div><h3 style="color:${RAR[it.r].c}">${itemName(it)}</h3>`+(ks.length?`<div class="gpick">${ks.map(k=>`<button class="btn" data-pk="${k}">${gemIc(k,1)} ${gemName(k)} ×${GM[k]}<small>${gemTxt(k,it.il,it)}</small></button>`).join('')}</div>`:`<p>${T('gem_none')}</p>`),null,()=>{},()=>document.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{queue.shift();showModal();act('gemInsert',{id,k:b.dataset.pk},()=>{toast(T('gem_in',{g:gemName(b.dataset.pk)}));haptic('light')})}),'gempick')} // 05.11: замість «Скасувати» внизу довгого списку — ✕ і тап поза вікном
 function bindGem(){const P=$('p-forge');
@@ -945,7 +849,7 @@ function bindGem(){const P=$('p-forge');
  P.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>gemPick(+b.dataset.gi));
  if($('gOutAll'))$('gOutAll').onclick=()=>{const d=$('gOutAll').dataset,c=+d.c,ok=(G.ash||0)>=c;
   modal(`<div class="big">◆</div><h3>${T('gem_out_all',{n:d.n})}</h3><p>${T('gem_out_all_q',{i:d.i,c:fmt(c)})}</p><p class="hint">${T('gem_have_ash',{a:fmt(G.ash||0)})}</p>`,ok?T('gem_out_btn',{c:fmt(c)}):null,()=>{if(ok)act('gemRemoveAll',{},r=>{haptic('light');toast(T('gem_out_all_ok',{n:r.out.n,c:fmt(r.out.cost)}))})},null,'gemall')};
- P.querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>{const[id,i]=b.dataset.gr.split(':').map(Number);const it=[...eqSl().map(s=>G.eq[s]),...G.inv].find(x=>x&&x.id===id);const k=it&&it.gm&&it.gm[i];if(!k)return;const c=gemCfg().out[gemP(k).l-1];
+ P.querySelectorAll('[data-gr]').forEach(b=>b.onclick=()=>{const[id,i]=b.dataset.gr.split(':').map(Number);const it=[...SLOTS.map(s=>G.eq[s]),...G.inv].find(x=>x&&x.id===id);const k=it&&it.gm&&it.gm[i];if(!k)return;const c=gemCfg().out[gemP(k).l-1];
   modal(`<div class="big">◆</div><h3>${gemName(k)}</h3><p>${T('gem_out_q',{c})}</p>`,T('gem_out_btn',{c}),()=>act('gemRemove',{id,i},()=>toast(T('gem_out_ok',{g:gemName(k)}))))}); // закрити — червоним ✕ (кнопку «Скасувати» прибрано)
  if(gemSel){const e=P.querySelector(`[data-gi="${gemSel}"],[data-gr^="${gemSel}:"]`);if(e)e.scrollIntoView({block:'center'});gemSel=null}}
 // 13.11 (Влад): вибір легендарки, яку спалює руна. Без каменів (як на сервері); за замовчуванням — найслабша, що не краща за надіту
@@ -965,19 +869,17 @@ function renderForge(){
  const extra=Math.max(0,(mPick?mPick.length:mN)-need),fails=G.mythFails||0,chance=Math.min(F.myth.cap,F.myth.base+F.myth.extra*extra+F.myth.fail*fails);
  const il=LG.length?Math.max(...(mPick?LG.filter(i=>mPick.includes(i.id)):LG.slice(0,mN)).map(i=>i.il)):0,souls=Math.round(150+il*5);
  const ec=F.ench,eLegs=enchLegs(),legAll=eLegs.length,eMax=G.ench>=F.enchMax,eIt=enchPicked(eLegs);
- if(V&&V.clsV&&(fsub==='myth'||fsub==='ast'))fsub='res';
- const CLH=!!(V&&V.clsV); /* 14.12 (Влад): герою з класом — лише те, що йому потрібне, без ключів, Самоцвітів, Есенції й матеріалів проривів */
- let h='';if(fsub==='res')h+=`<div class="card"><h4>${T('res')}</h4><div class="resg2">${[['souls','souls',fmt(G.souls)],['ash','ash',fmt(G.ash)],['shards','shards',fmt(G.shards)],...(CLH?[]:[['cat','cats',fmt(G.cat||0)],['ess','ess',fmt(G.ess||0)],['key','res_keys',fmt(Object.values(G.keys||{}).reduce((s,x)=>s+(+x||0),0))]])].map(([k,l,v])=>`<div>${RIC(k)}<b>${v}</b><span>${T(l).replace(/^\S+\s+/,'')}</span></div>`).join('')}</div>${CLH?'':`<h4 style="margin:12px 0 6px">${T('mats')}</h4><div class="resg2 m4">${MATN.map((x,i)=>`<div>${RIC('m'+(i+1))}<b>${fmt((G.mats||[])[i]||0)}</b><span>${T('mat_n',{n:x})}</span></div>`).join('')}</div><p class="hint">${T('mats_hint')}</p>
-  <p class="hint">${T('forge_hint',{r:fmt(F.soulsPerHour)})}</p>`}</div>`;
+ let h='';if(fsub==='res')h+=`<div class="card"><h4>${T('res')}</h4><div class="resg2">${[['souls','souls',fmt(G.souls)],['ash','ash',fmt(G.ash)],['shards','shards',fmt(G.shards)],['cat','cats',fmt(G.cat||0)],['ess','ess',fmt(G.ess||0)],['key','res_keys',fmt(Object.values(G.keys||{}).reduce((s,x)=>s+(+x||0),0))]].map(([k,l,v])=>`<div>${RIC(k)}<b>${v}</b><span>${T(l).replace(/^\S+\s+/,'')}</span></div>`).join('')}</div><h4 style="margin:12px 0 6px">${T('mats')}</h4><div class="resg2 m4">${MATN.map((x,i)=>`<div>${RIC('m'+(i+1))}<b>${fmt((G.mats||[])[i]||0)}</b><span>${T('mat_n',{n:x})}</span></div>`).join('')}</div><p class="hint">${T('mats_hint')}</p>
+  <p class="hint">${T('forge_hint',{r:fmt(F.soulsPerHour)})}</p></div>`;
  if(fsub==='res')h+=`<div class="card"><h4>${T('dis_title')}</h4>
   <div class="chips"><button data-dm="shards" class="${G.dismode!=='xp'?'act':''}">${RIS('shards')}${T('to_shards').replace(/^\S+\s+/,'')}</button><button data-dm="xp" class="${G.dismode==='xp'?'act':''}">${RIS('xp')}${T('to_xp').replace(/^\S+\s+/,'')}</button></div>
   <div class="row"><button class="btn pri" id="disJunk" ${F.junk?'':'disabled'}>${T('dis_junk',{n:F.junk})}</button></div>
   <p class="hint" style="margin:8px 0 4px">${T('dis_rar_t')}</p><div class="row disrar">${[1,2,3].map(r=>{const n=disRarIds(r).length;return `<button class="btn" data-disr="${r}" ${n?'':'disabled'}><i class="dot" style="background:${RAR[r].c}"></i>${T('dis_r'+r)} (${n})</button>`}).join('')}</div>
   <div class="row"><button class="btn" id="smelt" ${G.shards>=(V.smelt||400)?'':'disabled'}>${T('smelt_btn',{s:V.smelt||400})}</button><button class="btn" id="smeltAll" ${G.shards>=(V.smelt||400)*2?'':'disabled'}>${T('smelt_all',{n:Math.min(20,Math.floor(G.shards/(V.smelt||400)))})}</button></div>
   <p class="hint">${T('dis_hint')}</p></div>`;
- if(fsub==='ench')h+=`<div class="card"><h4>${T('ench_title',{l:G.ench,m:V&&V.pfV?35:F.enchMax})}</h4>
-  <p class="hint">${T('ench_hint',{p:Math.round(F.enchStep*100),c:Math.round((Math.min(G.ench,F.enchMax)*F.enchStep+Math.max(0,G.ench-F.enchMax)*0.04)*100)})}</p>
-  ${eMax?(V&&V.pfV&&G.ench<35?runeHtml():`<p>${T('max_reached')}</p>`):`${needRows([['🟧',T('need_leg'),1,legAll],['🔩',T('gem_mm_sh'),ec.shards,G.shards||0],['💰',T('gem_mm_gold'),ec.gold,G.gold||0]])}${!legAll&&G.inv.some(i=>i.r===4)?`<p class="hint" style="margin-top:-4px">${T('need_leg_gm')}</p>`:''}
+ if(fsub==='ench')h+=`<div class="card"><h4>${T('ench_title',{l:G.ench,m:F.enchMax})}</h4>
+  <p class="hint">${T('ench_hint',{p:Math.round(F.enchStep*100),c:Math.round(G.ench*F.enchStep*100)})}</p>
+  ${eMax?`<p>${T('max_reached')}</p>`:`${needRows([['🟧',T('need_leg'),1,legAll],['🔩',T('gem_mm_sh'),ec.shards,G.shards||0],['💰',T('gem_mm_gold'),ec.gold,G.gold||0]])}${!legAll&&G.inv.some(i=>i.r===4)?`<p class="hint" style="margin-top:-4px">${T('need_leg_gm')}</p>`:''}
   ${eIt?`<div class="item" style="border-left-color:${RAR[eIt.r].c};margin:8px 0"><div class="ic">${gearIc(eIt)}</div><div class="info"><div class="sub">🔥 ${T('ench_burn')}</div><div class="nm" style="color:${RAR[eIt.r].c}">${itemName(eIt)} ${starsOf(eIt)}</div><div class="sub">${SLOT[eIt.slot].n} · ${T('lvl',{n:eIt.il})} · ≈ ${T('power',{n:fmt(Math.round(itemVal(eIt)))})}</div></div><div class="act"><button class="btn" id="enchPick">${T('ench_change')}</button></div></div>`:''}
   <div class="row"><button class="btn pri" id="ench" ${eIt&&G.shards>=ec.shards&&G.gold>=ec.gold?'':'disabled'}>${T('ench_btn',{n:G.ench+1})}</button></div>`}</div>`;
  const ST=F.set||{a:0,e:0,n:6},SC=F.setCfg||{anc:{each:6,souls:40,pow:15},eter:{each:16,souls:60,pow:30}};
@@ -987,20 +889,16 @@ function renderForge(){
  const resC=(have,need,ic)=>`<span style="color:${have>=need?'inherit':'var(--red)'}">${ic}${fmt(have)}/${fmt(need)}</span>`;
  const maxExtra=Math.max(0,Math.ceil((F.myth.cap-F.myth.base-F.myth.fail*fails)/F.myth.extra));
  const LGs=[...LG].sort((a,b)=>itemScore(b)-itemScore(a)),onA=mPick?LGs.filter(i=>mPick.includes(i.id)):LGs.slice(0,mN),ilA=onA.length?Math.max(...onA.map(i=>i.il)):0,soA=Math.round(150+ilA*5),eqM=G.eq[mSlot],estM=onA.length?rarEst(onA[0],5):0;
- // 13.12 (гілка «Переробити Кузню», макет artifact/57K4pKbbm6pQesGueeSSyq): ковадло з колом легендарних, смуга шансу з частинами, гнізда ресурсів, кнопка внизу
- const fgOrb=(n,k)=>`style="--a:${Math.round(k*360/Math.max(n,1))}deg"`,fgN=Math.max(need,onA.length);
- if(fsub==='myth')h+=`<div class="card fg">${setBan('anc',RAR[5].c,'◆')}
+ if(fsub==='myth')h+=`<div class="card">${setBan('anc',RAR[5].c,'◆')}
   ${slotG(s=>legs(s).length,mSlot,'data-ms',need)}
-  <div class="fg-stage fg-m" style="--rc:${RAR[5].c}"><div class="fg-ring">${onA.map((it,k)=>`<div class="fg-orb" ${fgOrb(fgN,k)}><div class="atile" style="border-color:${RAR[4].c}">${gearArt(it.slot,it.r,it.nm)}</div></div>`).join('')}${Array.from({length:Math.max(0,need-onA.length)},(_,k)=>`<div class="fg-orb" ${fgOrb(fgN,onA.length+k)}><div class="atile empty">+</div></div>`).join('')}</div>
-   <div class="fg-core">${onA[0]?gearArt(mSlot,5,onA[0].nm):''}<em>${T('lvl',{n:ilA||'—'})}</em></div><span class="fg-cnt">${T('anvil',{a:onA.length,b:need})}${extra?' <b>+'+extra+'</b>':''}</span></div>
-  <div class="anrow"><span>${T('anvil_pick')}</span><button class="btn" id="mMinB">${T('btn_min')}</button><button class="btn" id="mMaxB" ${maxN>need?'':'disabled'}>${T('btn_max')}</button></div>
-  <div class="anvil">${LGs.map(it=>{const on=onA.includes(it);return `<div class="apick${on?' on':''}" data-mp="${it.id}">${tile(it)}<small>${T('lvl',{n:it.il})}</small>${on?'<i>✓</i>':''}</div>`}).join('')}</div>
-  <div class="chbox fg-ch"><div class="chrow"><span>${T('chance_t')}</span><b>${fmtN(chance)}%</b></div><div class="fg-bar"><i style="width:${F.myth.base}%;background:#e8455a"></i><i style="width:${F.myth.extra*extra}%;background:#f2a33a"></i><i style="width:${F.myth.fail*fails}%;background:#b48cff"></i><u style="left:${F.myth.cap}%"></u></div>
+  <div class="anrow"><span>${T('anvil',{a:onA.length,b:need})}${extra?' <b style="color:var(--gold)">+'+extra+'</b>':''}</span><button class="btn" id="mMinB">${T('btn_min')}</button><button class="btn" id="mMaxB" ${maxN>need?'':'disabled'}>${T('btn_max')}</button></div>
+  <p class="hint" style="margin:4px 0">${T('anvil_pick')}</p><div class="anvil">${LGs.map(it=>{const on=onA.includes(it);return `<div class="apick${on?' on':''}" data-mp="${it.id}">${tile(it)}<small>${T('lvl',{n:it.il})}</small>${on?'<i>✓</i>':''}</div>`}).join('')}${Array.from({length:Math.max(0,need-LGs.length)},()=>'<div class="atile empty">+</div>').join('')}</div>
+  <div class="chbox"><div class="chrow"><span>${T('chance_t')}</span><b>${fmtN(chance)}%</b></div><div class="cbar"><i style="width:${chance}%"></i></div>
    <p class="sub">${T('chance_parts',{b:F.myth.base,f:F.myth.fail*fails,e:F.myth.extra*extra,m:F.myth.cap})}</p>
    <div class="getrow"><div><span class="sub">${T('you_get')}</span><b style="color:${RAR[5].c}">${RAR[5].n} · ${T('lvl',{n:ilA||'—'})}</b>${estM?`<span class="sub">≈ ${T('power',{n:fmt(estM)})}</span>`:''}</div><div style="text-align:right"><span class="sub">${T('now_eq')}</span><b>${eqM?T('power',{n:fmt(itemVal(eqM))}):'—'}</b></div></div>
-  </div>${fgNeed([[RIS('cat'),T('cats').replace(/^\S+\s+/,''),1,G.cat||0],[RIS('souls'),T('souls').replace(/^\S+\s+/,''),soA,G.souls||0]])}
-  <details class="fg-more"><summary>${T('fg_how')}</summary><p class="hint">${T('myth_keep',{need})}</p></details>
-  <div class="fg-cta"><button class="btn pri big" id="myth" ${onA.length>=need&&G.cat>=1&&G.souls>=soA?'':'disabled'}>${onA.length<need?T('put_more',{n:need-onA.length}):'◆ '+T('forge_btn',{c:chance})}</button></div></div>`;
+   </div>${needRows([[RIS('cat'),T('cats').replace(/^\S+\s+/,''),1,G.cat||0],[RIS('souls'),T('souls').replace(/^\S+\s+/,''),soA,G.souls||0]])}
+  <p class="hint">${T('myth_keep',{need})}</p>
+  <div class="row"><button class="btn pri big" id="myth" ${onA.length>=need&&G.cat>=1&&G.souls>=soA?'':'disabled'}>${onA.length<need?T('put_more',{n:need-onA.length}):'◆ '+T('forge_btn',{c:chance})}</button></div></div>`;
  const myths=[...SLOTS.map(s=>G.eq[s]).filter(i=>i&&i.r===5),...G.inv.filter(i=>i.r===5)],A=F.ast;
  const mOf=s=>myths.filter(i=>i.slot===s);
  if(!aSlot||!mOf(aSlot).length)aSlot=SLOTS.find(s=>mOf(s).length)||aSlot||'weapon';
@@ -1010,18 +908,15 @@ function renderForge(){
  if(aPick){aPick=aPick.filter(id=>aCand.some(i=>i.id===id));if(!aPick.length)aPick=null} // 21.11 (Влад): свій вибір жертв для вічного, як у прадавнього
  const aSac=aPick?aPick.map(id=>aCand.find(i=>i.id===id)):aCand.slice(0,aNeed),aSacUp=aSac.some(i=>i.sr||i.rr); // перша — найслабша, згорить при невдачі
  const aEs=A.ess||0,aOk=aIt&&aScr>=1&&(G.ess||0)>=aEs&&aSac.length>=aNeed&&G.souls>=aSo&&G.gold>=aEx.gold&&G.shards>=aEx.shards;
- const fgSac=(it,k)=>it?`<div class="fg-sac${k?'':' burn'}"><div class="atile" style="border-color:${RAR[5].c}">${gearArt(it.slot,it.r,it.nm)}</div>${k?'':`<em>💀</em>`}</div>`:`<div class="fg-sac"><div class="atile empty">+</div></div>`;
- if(fsub==='ast')h+=`<div class="card fg">${setBan('eter',RAR[6].c,'✦')}
+ if(fsub==='ast')h+=`<div class="card">${setBan('eter',RAR[6].c,'✦')}
   ${slotG(s=>mOf(s).length,aSlot,'data-as',1)}
-  ${AM.length?`<div class="fg-stage fg-a" style="--rc:${RAR[6].c}">${fgSac(aSac[0],0)}<div class="fg-core" style="--rc:${RAR[5].c}">${aIt?gearArt(aIt.slot,aIt.r,aIt.nm):''}</div>${fgSac(aSac[1],1)}
-   <p class="fg-nm">${aIt?`<b>${itemName(aIt)}</b><span>${RAR[5].n} → <b style="color:${RAR[6].c}">${RAR[6].n}</b> · ${T('lvl',{n:aIt.il})}${aIt?` · ≈ ${T('power',{n:fmt(rarEst(aIt,6))})}`:''}</span>`:''}</p></div>
-   ${AM.length>1?`<p class="hint">${T('ast_one')}</p><div class="anvil ast">${AM.map(it=>`<div class="atile ${aIt&&it.id===aIt.id?'sel':''}" data-asel="${it.id}" style="border-color:${RAR[5].c}">${gearArt(it.slot,it.r,it.nm)}<b>${fmt(itemVal(it))}</b>${eqA&&eqA.id===it.id?`<em class="aon">${T('ast_on')}</em>`:''}${it.gm&&it.gm.length?`<em class="agm">◆${it.gm.length}</em>`:''}</div>`).join('')}</div>`:''}`:`<p class="hint">${T('ast_none')}</p>`}
-  <div class="chbox fg-dialrow"><div class="fg-dial" style="--p:${F.astChance};--c:${A.cap}"><b>${fmtN(F.astChance)}%</b></div><div><span class="sub">${T('chance_t')}</span><p class="sub">${T('chance_ast',{b:A.base,f:F.astChance-A.base,m:A.cap})}</p>${A.rb>0?`<p class="sub sealh">${T('ast_rb',{n:A.rb})}</p>`:''}</div></div>
-  <div class="getrow fg-get"><div><span class="sub">${T('you_get')}</span><b style="color:${RAR[6].c}">${RAR[6].n} · ${T('lvl',{n:aIt?aIt.il:'—'})}</b></div><div style="text-align:right"><span class="sub">${T('now_eq')}</span><b>${eqA?T('power',{n:fmt(itemVal(eqA))}):'—'}</b></div></div>
-  ${fgNeed([[RIS('souls'),T('souls').replace(/^\S+\s+/,''),aSo,G.souls||0],[RIS('scroll'),T('r_scroll'),1,aScr],...(aEs?[[RIS('ess'),T('ess').replace(/^\S+\s+/,''),aEs,G.ess||0]]:[]),[`<img class="hic s" src="assets/items/weapon0_5.webp" alt="">`,T('ast_sac',{n:aNeed}),aNeed,aSac.length]])}
-  ${aIt&&aCand.length?`<p class="hint" style="margin:8px 0 4px">${T('ast_sac_pick',{n:aNeed})}</p><div class="anvil">${aCand.map(it=>{const k=aSac.indexOf(it);return `<div class="apick${k>=0?' on':''}" data-sp="${it.id}"><div class="atile" style="border-color:${RAR[5].c}">${gearArt(it.slot,it.r,it.nm)}<b>${fmt(itemVal(it))}</b></div><small>${T('lvl',{n:it.il})}${it.sr||it.rr?' ★':''}</small>${k>=0?`<i>${k?'✓':'💀'}</i>`:''}</div>`}).join('')}</div>`:''}${aEx.gold?`<div class="chrow"><span class="sub">${T('ast_extra')}</span><span>${resC(G.gold,aEx.gold,'💰')} · ${resC(G.shards,aEx.shards,'🔩')}</span></div>`:''}
-  <details class="fg-more"><summary>${T('fg_how')}</summary><p class="hint">${T('ast_keep')}</p><p class="hint">📜 ${T('ast_scroll_src',{n:aScr})}${V&&V.swamp&&V.swamp.scB>0?' '+T('sw_rb',{n:V.swamp.scB}):''}</p></details>
-  <div class="fg-cta"><button class="btn pri big" id="astGo" ${aOk?'':'disabled'}>${aIt?'✦ '+T('ast_btn',{c:F.astChance}):T('ast_pick')}</button></div></div>`;
+  ${AM.length?`${AM.length>1?`<p class="hint">${T('ast_one')}</p>`:''}<div class="anvil ast">${AM.map(it=>`<div class="atile ${aIt&&it.id===aIt.id?'sel':''}" data-asel="${it.id}" style="border-color:${RAR[5].c}">${gearArt(it.slot,it.r,it.nm)}<b>${fmt(itemVal(it))}</b>${eqA&&eqA.id===it.id?`<em class="aon">${T('ast_on')}</em>`:''}${it.gm&&it.gm.length?`<em class="agm">◆${it.gm.length}</em>`:''}</div>`).join('')}</div>`:`<p class="hint">${T('ast_none')}</p>`}
+  <div class="chbox"><div class="chrow"><span>${T('chance_t')}</span><b>${fmtN(F.astChance)}%</b></div><div class="cbar"><i style="width:${F.astChance}%"></i></div>
+   <p class="sub">${T('chance_ast',{b:A.base,f:F.astChance-A.base,m:A.cap})}</p>${A.rb>0?`<p class="sub sealh">${T('ast_rb',{n:A.rb})}</p>`:''}
+   <div class="getrow"><div><span class="sub">${T('you_get')}</span><b style="color:${RAR[6].c}">${RAR[6].n} · ${T('lvl',{n:aIt?aIt.il:'—'})}</b>${aIt?`<span class="sub">≈ ${T('power',{n:fmt(rarEst(aIt,6))})}</span>`:''}</div><div style="text-align:right"><span class="sub">${T('now_eq')}</span><b>${eqA?T('power',{n:fmt(itemVal(eqA))}):'—'}</b></div></div>
+   ${needRows([[RIS('souls'),T('souls').replace(/^\S+\s+/,''),aSo,G.souls||0],[RIS('scroll'),T('r_scroll'),1,aScr],...(aEs?[[RIS('ess'),T('ess').replace(/^\S+\s+/,''),aEs,G.ess||0]]:[]),[`<img class="hic s" src="assets/items/weapon0_5.webp" alt="">`,T('ast_sac',{n:aNeed}),aNeed,aSac.length]])}${aIt&&aCand.length?`<p class="hint" style="margin:8px 0 4px">${T('ast_sac_pick',{n:aNeed})}</p><div class="anvil">${aCand.map(it=>{const k=aSac.indexOf(it);return `<div class="apick${k>=0?' on':''}" data-sp="${it.id}"><div class="atile" style="border-color:${RAR[5].c}">${gearArt(it.slot,it.r,it.nm)}<b>${fmt(itemVal(it))}</b></div><small>${T('lvl',{n:it.il})}${it.sr||it.rr?' ★':''}</small>${k>=0?`<i>${k?'✓':'💀'}</i>`:''}</div>`}).join('')}</div>`:''}${aEx.gold?`<div class="chrow"><span class="sub">${T('ast_extra')}</span><span>${resC(G.gold,aEx.gold,'💰')} · ${resC(G.shards,aEx.shards,'🔩')}</span></div>`:''}</div>
+  <p class="hint">${T('ast_keep')}</p><p class="hint">📜 ${T('ast_scroll_src',{n:aScr})}${V&&V.swamp&&V.swamp.scB>0?' '+T('sw_rb',{n:V.swamp.scB}):''}</p>
+  <div class="row"><button class="btn pri big" id="astGo" ${aOk?'':'disabled'}>${aIt?'✦ '+T('ast_btn',{c:F.astChance}):T('ast_pick')}</button></div></div>`;
  if(fsub==='gem')h+=gemPane();
  setH($('p-forge'),h);iconize($('p-forge'),1); // 15.11 (Влад): емодзі ресурсів у Кузні → намальовані значки
  if(fsub==='gem')bindGem();
@@ -1030,7 +925,7 @@ function renderForge(){
  if($('disJunk'))$('disJunk').onclick=()=>disAsk(worseIds(),G.dismode,'disJ_'+(G.dismode==='xp'?'xp':'sh'),()=>act('dismantleJunk',{mode:G.dismode},r=>toast(disMsg(r.out))));
  $('p-forge').querySelectorAll('[data-disr]').forEach(b=>b.onclick=()=>disRar(+b.dataset.disr));
  const eb=$('ench');if(eb)eb.onclick=()=>{const it=enchPicked(enchLegs());if(!it)return;act('enchant',{id:it.id},r=>{enchSel=null;toast(T('ench_done',{n:r.out.ench}));haptic('heavy')})};
- if($('runeGo'))$('runeGo').onclick=()=>act('profUse',{g:'runesign'},()=>{haptic&&haptic('medium');renderForge()});if($('runeMk'))$('runeMk').onclick=()=>openTab('market');if($('enchPick'))$('enchPick').onclick=enchPickModal;
+ if($('enchPick'))$('enchPick').onclick=enchPickModal;
  $('p-forge').querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{mSlot=b.dataset.ms;mN=need;mPick=null;renderForge()});
  $('p-forge').querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>{const id=+b.dataset.mp;let P=mPick||LGs.slice(0,mN).map(i=>i.id);if(P.includes(id))P=P.filter(x=>x!==id);else if(P.length<capN)P=[...P,id];else{toast(T('anvil_full',{n:capN}));return}mPick=P;haptic('light');renderForge()}); // 21.11 (гравець): тап по речі — додати/прибрати з ковадла
  if($('mMinB'))$('mMinB').onclick=()=>{mN=need;mPick=null;renderForge()};
@@ -1047,7 +942,6 @@ const MATN=['I','II','III','IV'];
 // матеріали — лише свого тиру (12.11, Влад); hi-гілки нижче — legacy, тепер не спрацьовують
 function matUse(m,n){const M=G.mats||[],u=[];for(let i=m;i<=m&&n>0;i++){ /* 12.11 (Влад): лише свій рівень, вищі не підставляються */const k=Math.min(n,M[i]||0);if(k){u.push([i,k]);n-=k}}return u}
 // 14.11 (Влад: «не видно, чого не вистачає»): потреби таблицею «треба / є» з ✓/✗ і рядок «Бракує: …»
-function fgNeed(L){const lack=L.filter(r=>r[3]<r[2]);return `<div class="fg-need">${L.map(([ic,nm,need,have])=>`<div class="${have>=need?'ok':'no'}"><span class="gmmi">${ic}</span><b>${fmt(Math.min(have,need))}/${fmt(need)}</b><small>${nm}</small></div>`).join('')}</div>${lack.length?`<p class="nr-lack">❗ ${T('need_lack')}: ${lack.map(r=>r[1]+' '+r[0]+fmt(r[2]-r[3])).join(' · ')}</p>`:''}`} // 13.12: гнізда ресурсів у Кузні (зелене — є, червоне — бракує)
 function needRows(L){const lack=L.filter(r=>r[3]<r[2]);return `<div class="gmm-req nr"><div class="gmm-rh">${T('gem_mm_need')}</div>${L.map(([ic,nm,need,have])=>{const y=have>=need;return `<div class="gmm-r ${y?'ok':'no'}"><span class="gmmi">${ic}</span><span>${nm}</span><b>${fmt(need)}</b><em>${T('gem_mm_have',{n:fmt(have)})}</em><i>${y?'✓':'✗'}</i></div>`}).join('')}</div>${lack.length?`<p class="nr-lack">❗ ${T('need_lack')}: ${lack.map(r=>r[1]+' '+r[0]+fmt(r[2]-r[3])).join(' · ')}</p>`:''}`}
 function matTxt(m,n){const u=matUse(m,n),hi=u.some(x=>x[0]>m),have=u.reduce((a,x)=>a+x[1],0);return '⛏️'+MATN[m]+'×'+fmt(n)+(have<n?` <span class="mhi">(${T('mat_lack',{n:fmt(n-have)})})</span>`:hi?` <span class="mhi">(${T('mat_use')}: ${u.map(x=>MATN[x[0]]+'×'+fmt(x[1])).join(', ')})</span>`:'')}
 // годування «до максимуму»: повторюємо цикл сервера (actPetFeed), щоб спитати про всі вищі матеріали, які піде (критик 08.11)
@@ -1156,34 +1050,7 @@ function ddResult(o){const g=o.gain;
 // раз на день — коротка новина про сьогоднішнє підземелля (дзвінок 19.11)
 function ddNews(){const D=V&&V.dd;if(!D||!D.live||!G||G.maxStage<5)return;let k='';try{k=localStorage.getItem('gt_ddn')||''}catch(e){}const day=new Date().toISOString().slice(0,10);if(k===day)return;try{localStorage.setItem('gt_ddn',day)}catch(e){}
  modal(`<div class="nimg" style="background-image:url(assets/dd/${D.k}.jpg?v=1)"></div><h3>${T('dd_news_t')}: ${T('dd_n_'+D.k)}</h3><p>${T('dd_l_'+D.k)}</p><p class="hint">${T('dd_news_h')}</p>`,T('dd_news_go'),()=>{dsub='dd';dirty.dng=1;const b=document.querySelector('.tabs button[data-t="dng"]');if(b)b.click()},null,'ddnews')}
-// 14.12 (Влад: «підземелля для різних ремесел з різними ресурсами, як до переродження, але суто під ресурси»): у героя з класом
-// вкладка Підземелля — 5 підземель ремесел банерами старого екрана; вхід — 1 Ліхтар, бій хвиль, нагорода — сировина свого підземелля
-const pfDng=()=>!!(G&&G.cls&&V&&V.pfV);
-const pfIc=(k,sz)=>typeof pfI==='function'?pfI(k,sz):'';
-let pfK=null;
-function pfDngList(){const P=V.pfV,R=P.ring||{},dg=P.dg||{},lt=P.lt||0,ltb=P.ltb||0,can=lt>=1||ltb>0,tr=T,dk=dg.dk||{lv:[60,80,110],raw:[1,1,1],rare:[dg.rare||0.02,dg.rare||0.02,dg.rare||0.02],xp:[1,1,1],zh:[dg.zh||0,dg.zh||0,dg.zh||0]},km=dg.km??2;
- if(pfK==null||pfK>km)pfK=km;const k=pfK,nOf=b=>Math.max(1,Math.round((b||0)*dk.raw[k])),zh=dk.zh[k]||0,xp=Math.round((dg.xp||0)*dk.xp[k]);
- let h=`<div class="dstat"><div><span>🏮</span><b>${lt}/${P.cap||30}</b><small>${tr('pfd_free')}</small></div><div><span>🏮</span><b>${ltb}</b><small>${tr('pfd_bought')}</small></div><div><span>✨</span><b>${Math.max(0,(P.pity||40)-(P.rp||0))}</b><small>${tr('pfd_pity')}</small></div></div>`;
- h+=`<div class="pfk">${[0,1,2].map(i=>`<button class="btn${i===k?' pri':''}" data-pfk="${i}" ${i>km?'disabled':''}><b>${tr('pfk_'+i)}</b><small>${i>km?'🔒 '+tr('pfk_lv',{n:dk.lv[i]}):dk.lv[i]+'+'}</small></button>`).join('')}</div>`;
- for(const d of ['smith','jewel','alch','tamer','rune']){const D=R[d]||{},own=d===P.p,F=PFD[d];
-  h+=`<div class="dban"><div class="dban-art" style="background-image:url(${IMG(F.bg)})"><div class="dmed">${pfIc(D.raw,30)}</div>${own?`<span class="dres w">${tr('pfd_own')}</span>`:''}<div class="dban-nm"><b>${tr('pf_d_'+d)}</b><span>${tr('pfd_res',{r:tr('pf_'+D.raw)})}</span></div></div>
-   <div class="dban-b"><div class="rtiles sm">${rTile(pfIc(D.raw,22),'×'+nOf(own?dg.own:dg.oth))}${rTile(pfIc(D.rare,22),String(Math.round(dk.rare[k]*1000)/10).replace('.',LANG==='en'?'.':',')+'%')}</div>${zh?`<div class="sub dzh">${RIS('zh')} ${tr('dzh_pts',{n:zh})}</div>`:''}<div class="sub dil">⚔️ ${tr('pfd_waves')}${xp?' · ✦ '+tr('pfd_xp',{n:fmt(xp)}):''}</div>
-   <div class="dbtns"><button class="btn pri dgo" data-pfd="${d}" ${busy||!can?'disabled':''}>${can?tr('pfd_go'):tr('pfx_nolt')}</button></div></div></div>`}
- h+=`<div class="dbtns" style="margin:10px 0 4px"><button class="btn" id="pfdLant">${tr(P.lme&&P.lme<P.lsolo?'pf_lbuy_c':'pf_lbuy',{p:fmt(P.lme||P.lsolo||0)})}</button></div><div class="dbtns" style="margin:0 0 8px"><button class="btn" id="pfdCraft">⚒️ ${tr('pfd_craft')}</button></div>`;
- h+=`<details class="dinfo"><summary>ℹ️ ${tr('dng_how')}</summary><p>${tr('pfd_hint',{p:P.pity||40})}</p></details>`;
- return h}
-function pfDngResult(o){
- const rows=o.rooms.map((x,i)=>`<div><span>${x.boss?T('pf_guard'):T('sw_wave',{n:i+1})}</span><b style="color:#56c271">✓ ❤️${x.hpLeft}%</b></div>`).join('');
- const rw=[`${pfIc(o.raw,22)} ${T('pf_'+o.raw)} <b>+${o.n}</b>`,o.rare?`<span style="color:${RAR[6].c}">${pfIc(o.rare,22)} ${T('pf_'+o.rare)} <b>+1</b></span>`:'',o.xp?`✦ ${T('pfd_xp',{n:fmt(o.xp)})}`:'',o.ups?`⬆️ ${T('lvl',{n:G.cls?G.cls.l:''})}`:''].filter(Boolean).map(x=>`<p>${x}</p>`).join('');
- modal(`<div class="big">🏆</div><h3>${T('pf_d_'+o.d)}: ${T('pfd_win')}</h3>${o.k!=null?`<p class="hint">${T('pfk_'+o.k)}</p>`:''}<div class="rooms">${rows}</div>${rw}<p class="hint">${T('pfd_left',{n:o.lt,b:o.ltb||0})}</p>`,T('ok'));
- document.querySelectorAll('.rooms div').forEach((e,i)=>setTimeout(()=>e.classList.add('show'),200+i*250));
- haptic(o.rare?'heavy':'medium');if(tab==='dng')renderDng()}
 function renderDng(){
- if(pfDng()){setH($('p-dng'),`<div class="dwrap">${pfDngList()}</div>`);
-  $('p-dng').querySelectorAll('[data-pfd]').forEach(b=>b.onclick=()=>act('profDig',{d:b.dataset.pfd,k:pfK},r=>{const o=r.out;haptic('medium');pfPlay(o,()=>pfDngResult(o),pfIc)}));
-  $('p-dng').querySelectorAll('[data-pfk]').forEach(b=>b.onclick=()=>{pfK=+b.dataset.pfk;haptic('light');renderDng()});
-  if($('pfdLant'))$('pfdLant').onclick=()=>act('profLantBuy',{n:1,max:V.pfV.lme||V.pfV.lsolo},r=>{haptic('light');toast(T('pf_lgot',{p:fmt(r.out.lbuy.cost)}));renderDng()});
-  if($('pfdCraft'))$('pfdCraft').onclick=()=>{if(window.pfOpen)window.pfOpen()};return}
  if(dsub==='sw'&&!V.swamp||dsub==='dd'&&!(V.dd&&V.dd.live))dsub='dng';
  const h=`<div class="dwrap">${dsub==='sw'?swampCard():dsub==='dd'?ddCard():dngList()}</div>`;
  setH($('p-dng'),h);
@@ -1199,68 +1066,42 @@ function renderDng(){
   if(!x||!x.open){toast(T('diff_lock',{n:T('diff_'+(k-1))}));return}dngD[t]=k;renderDng()});
 }
 // ---------- підземелля на весь екран: відтворення бою, порахованого сервером ----------
-// 14.12 (Влад: «бої в походах ремесел, як у звичайних підземеллях»): похід за Ліхтар грає той самий екран; монстри — з наявного арту за темою підземелля
-const PFD={smith:{bg:'dbg5',mobs:['digger','skel','imp'],boss:'golem'},jewel:{bg:'dbg6',mobs:['bat','spider','frost'],boss:'garg'},alch:{bg:'sw_bg',mobs:['sw_mire','sw_toad','sw_wisp','sw_mavka'],boss:'sw_witch'},tamer:{bg:'dbg2',mobs:['rat','wolf','ghoul','yeti'],boss:'dhunt'},rune:{bg:'dbg3',mobs:['ghost','doll','fknight','sknight'],boss:'warden'}};
-function mobNm(k){for(const r of REGIONS){const m=r.mobs.find(x=>x[1]===k);if(m)return m[0]}const w=SWM.find(x=>x[1]===k);return w?T(w[0]):k}
-function pfPlay(o,cb,ic){const P=PFD[o.d]||PFD.smith;dngPlay(Object.assign({},o,{pf:{n:T('pf_d_'+o.d),bg:P.bg,mobs:P.mobs.map(k=>[mobNm(k),k]),boss:[T('pfb_'+o.d),P.boss],done:cb,ic}}))}
 function dngPlay(o){
- const sw=!!o.sw,pf=o.pf,res=pf?pf.done:sw?swResult:o.dd?ddResult:dngResult,NR=pf?o.rooms.length:sw?o.rooms.length&&V.swamp?V.swamp.rooms+1:7:6;
+ const sw=!!o.sw,res=sw?swResult:o.dd?ddResult:dngResult,NR=sw?o.rooms.length&&V.swamp?V.swamp.rooms+1:7:6;
  if(!o.rooms||!o.rooms[0]||!o.rooms[0].ev){res(o);return}
- const d=pf?{n:pf.n,bg:pf.bg}:sw?{n:T('sw_name'),bg:'sw_bg'}:DNG[o.t-1],R=pf?{mobs:pf.mobs,boss:pf.boss}:sw?{mobs:SWM.map(x=>[T(x[0]),x[1]]),boss:[T(SWB[0]),SWB[1]]}:REGIONS[(d.reg-1)%REGIONS.length],timers=[];let done=false;
- const C=G.cls&&G.cls.c,hImg=pf&&C?heroImg():skImg(G.sk&&G.sk.on); /* класовий герой — його картинка, як на інших екранах класу */
+ const d=sw?{n:T('sw_name'),bg:'sw_bg'}:DNG[o.t-1],R=sw?{mobs:SWM.map(x=>[T(x[0]),x[1]]),boss:[T(SWB[0]),SWB[1]]}:REGIONS[(d.reg-1)%REGIONS.length],timers=[];let done=false;
  const el=document.createElement('div');el.className='dngv';el.id='dngv';
  el.innerHTML=`<div class="dv-bg" style="background-image:url(${IMG(d.bg)})"></div>
-  <div class="dv-top"><div><b>${esc(d.n)}${pf?'':' · '+(sw?T('sw_floor',{n:o.f}):T('tier',{n:o.t}))+(!sw&&o.d>1?' · '+T('diff_'+o.d):'')}</b><span id="dvRoom"></span></div><button class="btn" id="dvSkip">${T('skip')} ⏭</button></div>
+  <div class="dv-top"><div><b>${esc(d.n)} · ${sw?T('sw_floor',{n:o.f}):T('tier',{n:o.t})}${!sw&&o.d>1?' · '+T('diff_'+o.d):''}</b><span id="dvRoom"></span></div><button class="btn" id="dvSkip">${T('skip')} ⏭</button></div>
   <div class="dv-rooms">${o.rooms.map((x,i)=>`<i id="dvR${i}" class="${x.boss?'b':''}"></i>`).join('')}${o.rooms.length<NR?Array.from({length:NR-o.rooms.length},(_,k)=>`<i class="${o.rooms.length+k===NR-1?'b':''}"></i>`).join(''):''}</div>
-  <div class="dv-f"><div class="f hero"><div class="sprite" id="dvH"><img alt="" src="${hImg}"></div><div class="fname">${esc(pf&&C?T('cls_'+C):G.sk&&G.sk.on?T('sk_n_'+G.sk.on):T('hero_name'))}</div><div class="hpb"><i id="dvHh"></i></div></div>
+  <div class="dv-f"><div class="f hero"><div class="sprite" id="dvH"><img alt="" src="${skImg(G.sk&&G.sk.on)}"></div><div class="fname">${esc(G.sk&&G.sk.on?T('sk_n_'+G.sk.on):T('hero_name'))}</div><div class="hpb"><i id="dvHh"></i></div></div>
   <div class="f mob"><div class="sprite" id="dvM"></div><div class="fname" id="dvMn"></div><div class="hpb"><i id="dvMh"></i></div></div></div>`;
  document.body.appendChild(el);
  const fin=()=>{if(done)return;done=true;timers.forEach(clearTimeout);el.remove();res(o)};
  $('dvSkip').onclick=fin;
- // 14.12 (Влад: «бій простим рухом — мають бути ефекти й анімації атаки, які ми вже відмалювали»): у поході — лялька героя й монстрів
- // (rigfx.js: замах, удар, «боляче»), снаряд класу (fx2d.js: куля Мага, стріла Лучника, душа Некроманта, зілля Знахарки), спалах влучання
- // (vfxst.js). Бібліотек немає чи вимкнено «✨ Анімації» — бій як раніше (CSS-випади).
- const PFC={knight:'#ffd27a',mage:'#9fd8ff',necro:'#86ffb8',archer:'#ffb468',healer:'#b6ff9e'},PFS={mage:'orb',archer:'arrow',necro:'soul',healer:'flask'};
- let FXo=0;const rigLv=pf&&window.RIGFX&&RIGFX.lv&&RIGFX.lv(),rigOn=id=>!!(rigLv&&RIGFX.on&&RIGFX.on($(id)));
- const geo=id=>()=>{const h=$(id);if(!h||!el.isConnected)return null;const q=el.getBoundingClientRect(),b=(h.querySelector('canvas,img')||h).getBoundingClientRect();return {x:b.left-q.left,y:b.top-q.top,w:b.width,h:b.height,dir:id==='dvH'?1:-1}};
- if(pf){if(rigLv&&!(G.sk&&G.sk.on))try{RIGFX.attach($('dvH'),C+'_'+(G.cls.s==='f'?'f':'m'))}catch(e){}
-  const need=[['VFXST','src/vfxst.js?v=1'],['FX2D','src/fx2d.js?v=1']].filter(x=>!window[x[0]]);let n=0;
-  const go=()=>{const V=window.VFXST,F=window.FX2D;if(!V||done)return;try{V.init(el);V.unit('H',geo('dvH'));V.unit('M',geo('dvM'));FXo=1}catch(e){return}
-   const loop=()=>{if(!el.isConnected){try{F&&F.clear()}catch(e){}return}const now=performance.now();try{V.frame(now);if(F)F.draw(el,now)}catch(e){}requestAnimationFrame(loop)};requestAnimationFrame(loop)};
-  if(!need.length)go();else need.forEach(([,u])=>{const e=document.createElement('script');e.src=u;e.onload=e.onerror=()=>{if(++n===need.length)go()};document.head.appendChild(e)})}
- // удар: замах ляльки (або випад), снаряд класу, через політ — спалах і «боляче» в цілі, тоді land() (число й смужка)
- const strike=(from,cr,land)=>{const sid=from==='H'?'dvH':'dvM',tid=from==='H'?'dvM':'dvH',to=from==='H'?'M':'H';
-  if(rigOn(sid))RIGFX.act($(sid),'attack');else hit(sid,from==='H'?'lunge-r':'lunge-l');
-  const V=window.VFXST,F=window.FX2D,k=from==='H'?PFS[C]:null,col=from==='H'?(PFC[C]||'#ffd27a'):'#ff6a4a';let dl=rigOn(sid)?200:90;
-  if(FXo&&k&&F){const fly=k==='flask'?260:300;setTimeout(()=>{if(done)return;const g0=geo(sid)(),g1=geo(tid)();if(!g0||!g1)return;const p0=[g0.x+g0.w*.72,g0.y+g0.h*.38];
-   try{F.shot(k,{p0,tgt:()=>{const g=geo(tid)();return g?[g.x+g.w/2,g.y+g.h*.42]:p0},dur:fly,t0:performance.now(),sc:k==='arrow'?.6:cr?1.25:.95,L:k==='arrow'?70:40,fc:cr?'#ffe680':'#c8442c',gone:()=>!el.isConnected})}catch(e){}},dl);dl+=fly}
-  setTimeout(()=>{if(done)return;if(FXo&&V)try{V.hit(to,performance.now(),cr?'#ffe680':col)}catch(e){}if(rigOn(tid))RIGFX.act($(tid),'hurt');else hit(tid,'hit');land()},dl)};
  const at=(ms,f)=>timers.push(setTimeout(()=>{if(!done)f()},ms));
  const fl=(txt,cls,side)=>{const e=document.createElement('div');e.className='dmg '+cls;e.textContent=txt;e.style.left=(side==='m'?60+Math.random()*20:12+Math.random()*20)+'%';e.style.top=(42+Math.random()*8)+'%';el.appendChild(e);setTimeout(()=>e.remove(),800)};
  const hit=(id,c)=>{const e=$(id);if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),c==='hit'?250:130)};
  // темп: увесь забіг ~12–16 с, але не швидше 110 мс на удар
- const totalEv=o.rooms.reduce((a,x)=>a+x.ev.length,0),step=pf?Math.max(300,Math.min(520,14000/Math.max(1,totalEv))):Math.max(110,Math.min(450,13000/Math.max(1,totalEv))); /* похід: темп під замах і політ снаряда */
+ const totalEv=o.rooms.reduce((a,x)=>a+x.ev.length,0),step=Math.max(110,Math.min(450,13000/Math.max(1,totalEv)));
  let t=300;
  o.rooms.forEach((x,i)=>{
   const mob=x.boss?R.boss:R.mobs[i%R.mobs.length],start=t;
-  at(start,()=>{$('dvRoom').textContent=x.boss?T(pf?'pf_guard':'boss'):T(sw||pf?'sw_wave':'room',{n:i+1});const r=$('dvR'+i);if(r)r.classList.add('cur');
-   const m=$('dvM');m.className='sprite'+(x.boss?' big':'');m.innerHTML=`<img alt="" src="${IMG(mob[1])}">`;void m.offsetWidth;m.classList.add('appear');if(rigLv)try{RIGFX.attach(m,mob[1]);if(RIGFX.enter)RIGFX.enter(m)}catch(e){}
+  at(start,()=>{$('dvRoom').textContent=x.boss?T('boss'):T(sw?'sw_wave':'room',{n:i+1});const r=$('dvR'+i);if(r)r.classList.add('cur');
+   const m=$('dvM');m.className='sprite'+(x.boss?' big':'');m.innerHTML=`<img alt="" src="${IMG(mob[1])}">`;void m.offsetWidth;m.classList.add('appear');
    $('dvMn').textContent=(x.boss?'👑 ':'')+mob[0];$('dvMh').style.width='100%';$('dvHh').style.width=Math.max(0,x.hp0/o.heroHp*100)+'%'});
   let hp=x.hp0,fh=x.foeHp;
   x.ev.forEach((e,k)=>{t+=step;const tt=t;at(tt,()=>{
-   if(pf&&e[1]===0){strike('H',e[3],()=>{fh-=e[2];fl(fmt(e[2])+(e[3]?'!':''),e[3]?'crit':'','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'})}
-   else if(pf&&e[1]===1){strike('M',0,()=>{hp-=e[2];fl('-'+fmt(e[2]),'taken','h');$('dvHh').style.width=Math.max(0,hp/o.heroHp*100)+'%'})}
-   else if(e[1]===0){fh-=e[2];hit('dvH','lunge-r');hit('dvM','hit');fl(fmt(e[2])+(e[3]?'!':''),e[3]?'crit':'','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'}
+   if(e[1]===0){fh-=e[2];hit('dvH','lunge-r');hit('dvM','hit');fl(fmt(e[2])+(e[3]?'!':''),e[3]?'crit':'','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'}
    else if(e[1]===2){fh-=e[2];hit('dvM','hit');fl('🐺'+fmt(e[2]),'crit','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'}
    else if(e[1]===6){fh-=e[2];hit('dvM','hit');fl('👁️'+fmt(e[2]),'crit','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'} // 28.11: Тупіт
    else if(e[1]===3){hit('dvM','lunge-l');fl('👻 '+T('ev_dodge'),'','h')}
    else if(e[1]===4){hit('dvM','lunge-l');fl('🗿 '+T('ev_skin'),'','h')}
    else if(e[1]===5){hp=e[2];fl('🔥 '+T('ev_rebirth'),'crit','h');$('dvHh').style.width=Math.max(0,hp/o.heroHp*100)+'%'}
    else{hp-=e[2];hit('dvM','lunge-l');hit('dvH','hit');fl('-'+fmt(e[2]),'taken','h');$('dvHh').style.width=Math.max(0,hp/o.heroHp*100)+'%'}})});
-  t+=pf?700:500;const te=t;
+  t+=500;const te=t;
   at(te,()=>{const r=$('dvR'+i);if(r){r.classList.remove('cur');r.classList.add(x.win?'ok':'bad')}
-   if(x.win){const m=$('dvM');m.classList.add('die');haptic('light');if(pf&&o.dr&&o.dr[i]){const e=document.createElement('div');e.className='dmg crit';e.innerHTML=(pf.ic?pf.ic(o.raw,26):'')+' +'+o.dr[i];e.style.left='58%';e.style.top='34%';el.appendChild(e);setTimeout(()=>e.remove(),900)}
-    if(pf&&x.boss&&o.rare){const e=document.createElement('div');e.className='dmg crit';e.innerHTML=(pf.ic?pf.ic(o.rare,34):'')+' ✨';e.style.left='52%';e.style.top='24%';el.appendChild(e);setTimeout(()=>e.remove(),1200);haptic('heavy')}}else{const h=$('dvH');h.classList.add('die');haptic('medium')}});
+   if(x.win){const m=$('dvM');m.classList.add('die');haptic('light')}else{const h=$('dvH');h.classList.add('die');haptic('medium')}});
   t+=450;
  });
  at(t+400,fin);
@@ -1448,29 +1289,8 @@ function pgDisAsk(id){const it=((G.pet||{}).inv||[]).find(x=>x.id===id);if(!it||
  const sh=Math.round(pgCost(it.il).shards*0.5*((((V.pet||{}).gear||{}).prar||[])[it.r]||0));
  modal(`<div class="big">${gearIc(it,1)}</div><h3 style="color:${RAR[it.r].c}">${T('pslot_'+it.slot)}</h3><p class="hint">${RAR[it.r].n} · ${T('lvl',{n:it.il})}</p><div class="st">${pgSt(it)}</div><p>${it.r>=5?T('pg_dis_hi',{s:fmt(sh)}):T('pg_dis_ask')}</p>`,`⚒️ ${T('pg_dis')}${sh?' · 🔩'+fmt(sh):''}`,()=>pgDisGo(id),null,'pgdis')}
 const pgSt=it=>[['ab','pg_ab'],['atk','pg_atk'],['hp','pg_hp'],['def','pg_def'],['crit','pg_crit'],['xp','pg_xp'],['gold','pg_gold']].filter(([k])=>it.st[k]).map(([k,t])=>T(t,{v:it.st[k]})).join(' · ');
-// 11.12 (Влад, слайд «Матеріали IV» + «а»): прадавнє й вічне спорядження вихованця. Рівень і розкид речі лишаються, характеристики ×1,25 / ×1,5 від легендарної.
-const pgImg=(slot,r)=>`assets/items/${slot}0_${r}.webp?v=2`,pgScore=it=>(it.st.ab||0)+(it.st.atk||0)+(it.st.hp||0)+(it.st.def||0)+(it.st.crit||0)*2+(it.st.xp||0)*0.5+(it.st.gold||0)*0.5;
-function pgFind(id){const P=G.pet||{};for(const it of P.inv||[])if(it.id===id)return it;for(const sp in P.eqs||{})for(const s of PGSLOTS){const it=(P.eqs[sp]||{})[s];if(it&&it.id===id)return it}return null}
-const pgStK=['ab','atk','hp','def','crit','xp','gold'];
-const pgRows=(a,b)=>pgStK.filter(k=>a[k]||b[k]).map(k=>`<span>${T('pg_'+k,{v:fmtN(a[k]||0)})}</span><i>→</i><b>${T('pg_'+k,{v:fmtN(b[k]||0)})}</b>`).join('');
-function pgForgeDlg(id){const it=pgFind(id);if(!it||(it.r!==4&&it.r!==5))return;const GI=(V.pet||{}).gear||{},F=GI.forge||{},PR=GI.prar||[0,.35,.5,.7,1,1.25,1.5],to=it.r===4?'anc':'eter',c=F[to];if(!c)return;
- const r1=it.r+1,k=PR[r1]/PR[it.r],st1={};for(const q of pgStK)if(it.st[q])st1[q]=Math.round(it.st[q]*k*10)/10;
- const cand=to==='eter'?((G.pet||{}).inv||[]).filter(x=>x.id!==it.id&&x.r===5&&x.slot===it.slot).sort((x,y)=>pgScore(x)-pgScore(y)):[],need=c.sac||0;let sac=cand.slice(0,need).map(x=>x.id);
- const m4=(G.mats||[])[c.mat]||0,okR=()=>m4>=c.matN&&(!c.cat||(G.cat||0)>=c.cat)&&(!c.ess||(G.ess||0)>=c.ess)&&sac.length===need;
- const body=()=>`<div class="pgf-art"><span>${gearIc(it,1)}</span><i>➜</i><span>${gearIc({slot:it.slot,r:r1,nm:it.nm},1)}</span></div><h3 style="color:${RAR[r1].c}">${RAR[r1].n} · ${T('pslot_'+it.slot)}</h3><p class="hint">${T('lvl',{n:it.il})}${it.sp?' · '+T('pet_'+it.sp):''} · ${T('pgf_keep')}</p>
-<div class="afp-g pgf-g">${pgRows(it.st,st1)}</div>${needRows([[MIC(c.mat),T('gem_mm_mat',{m:MATN[c.mat]}),c.matN,m4],...(c.cat?[[RIS('cat'),T('pgm_cat'),c.cat,G.cat||0]]:[]),...(c.ess?[[RIS('ess'),T('ess').replace(/^\S+\s+/,''),c.ess,G.ess||0]]:[]),...(need?[[`<img class="hic s" src="${pgImg(it.slot,5)}" alt="">`,T('pgf_sac',{s:T('pslot_'+it.slot)}),need,sac.length]]:[])])}
-${need?(cand.length?`<p class="hint" style="margin:8px 0 4px">${T('pgf_pick',{n:need})}</p><div class="anvil">${cand.map(x=>{const on=sac.includes(x.id);return `<div class="apick${on?' on':''}" data-pgs="${x.id}"><div class="atile" style="border-color:${RAR[5].c}">${gearArt(x.slot,5,x.nm)}</div><small>${T('lvl',{n:x.il})}${x.sp?' · '+T('pet_'+x.sp):''}</small>${on?'<i>💀</i>':''}</div>`}).join('')}</div>`:`<p class="hint">${T('pgf_none',{n:need})}</p>`):''}`;
- const bind=()=>{const B=$('pgfB');if(!B)return;B.querySelectorAll('[data-pgs]').forEach(b=>b.onclick=()=>{const x=+b.dataset.pgs,i=sac.indexOf(x);if(i>=0)sac.splice(i,1);else{if(sac.length>=need)sac.shift();sac.push(x)}haptic('light');B.innerHTML=body();bind()});const ok=$('mok');if(ok)ok.classList.toggle('dim',!okR())};
- modal(`<div class="pgfw" id="pgfB">${body()}</div>`,'⚒️ '+T('pgf_go',{r:RAR[r1].n}),()=>{if(!okR()){toast(sac.length<need?T('pgf_none',{n:need}):T('pgf_lack'));return false}
-  const o0={st:{...it.st},r:it.r};act('petForge',{id:it.id,to,...(need?{sac}:{})},r=>pgForgeFx(r.out.item||it,o0))},bind,'pgf')}
-function pgForgeFx(it,o0){const P=G.pet||{},eq=!!Object.values(P.eqs||{}).some(e=>e&&e[it.slot]&&e[it.slot].id===it.id),lv=((P.list||{})[P.act]||{}).l||0,canEq=!eq&&(!it.sp||it.sp===P.act)&&it.il<=lv;haptic('heavy');
- const html=`<div class="afp"><div class="afp-tag" style="color:${RAR[it.r].c}">${RAR[it.r].n} · ${T('pslot_'+it.slot)} · ${T('lvl',{n:it.il})}${it.sp?' · '+T('pet_'+it.sp):''}</div><div class="afp-h">${T('afx_stats')}</div><div class="afp-g pgf-g">${pgRows(o0.st,it.st)}</div><p class="afp-k">${eq?T('pgf_on'):T('pgf_keep')}</p></div>`;
- const btn=canEq?'🐾 '+T('pg_equip'):'✦ '+T('afx_great'),onBtn=canEq?()=>act('petEquip',{id:it.id},()=>haptic('light')):null,name=RAR[it.r].n+' · '+T('pslot_'+it.slot),sub=T('pgf_win');
- if(window.astFx&&fxOn())window.astFx({win:true,from:pgImg(it.slot,o0.r),to:pgImg(it.slot,it.r),c0:RAR[o0.r].c,glow:RAR[it.r].c,name,sub,html,btn,onBtn,skip:T('hfx_skip'),close:T('m_close'),haptic});
- else modal(`<div class="big">${gearIc(it,1)}</div><h3 style="color:${RAR[it.r].c}">${name}</h3><p class="hint">${sub}</p>${html}`,btn,onBtn)}
-function pgMasterFx(it){haptic(it.r>=4?'heavy':'medium');modal(`<div class="big">${gearIc(it,1)}</div><h3 style="color:${RAR[it.r].c}">${RAR[it.r].n} · ${T('pslot_'+it.slot)}</h3><p class="hint">⚒️ ${T('pgm_t')} · ${T('lvl',{n:it.il})}</p><div class="st" style="margin:6px 0">${pgSt(it)}</div>${it.r===4?`<p class="hint" style="color:${RAR[5].c}">⬆️ ${T('pgm_next',{r:RAR[5].n})}</p>`:''}`,T('ok'),null,null,'pgm')}
 const petImg=(sp,l)=>IMG('pet_'+sp+(1+petEvoN(l||1)))+'?v=3'; // 06.12: v3 — Привид 3 без білих плям у кільцях ланцюга
-const petIc=(sp,big,l)=>PETIC[sp]?`<img class="pet-ic${big?' big':''}" src="${petImg(sp,l)}" alt="">`:`<span class="pet-ic${big?' big':''}">❔</span>`,eggIc=e=>e==='l'?`<img class="egg-l" src="assets/pet_egg_leg.webp?v=1" alt="🥚">`:`<i class="egg-i" style="display:inline-block;width:22px;height:22px;vertical-align:-5px;background:url(assets/eggs/egg_${e==='r'||e==='f'||e==='y'?e:'c'}.webp?v=1) center/contain no-repeat"></i>`,eggN=e=>T(e==='r'?'egg_r':e==='l'?'egg_l':e==='f'?'egg_f':e==='y'?'egg_y':'egg_c'); // 11.12: Кам'яне яйце (y) — з 20 уламків Лавки арени // 29.11: преміум-яйце (l); 05.12: намальовані яйця, Вогняне (f) — з походу Фенікса
+const petIc=(sp,big,l)=>PETIC[sp]?`<img class="pet-ic${big?' big':''}" src="${petImg(sp,l)}" alt="">`:`<span class="pet-ic${big?' big':''}">❔</span>`,eggIc=e=>e==='l'?`<img class="egg-l" src="assets/pet_egg_leg.webp?v=1" alt="🥚">`:`<i class="egg-i" style="display:inline-block;width:22px;height:22px;vertical-align:-5px;background:url(assets/eggs/egg_${e==='r'||e==='f'?e:'c'}.webp?v=1) center/contain no-repeat"></i>`,eggN=e=>T(e==='r'?'egg_r':e==='l'?'egg_l':e==='f'?'egg_f':'egg_c'); // 29.11: преміум-яйце (l); 05.12: намальовані яйця, Вогняне (f) — з походу Фенікса
 // рамка вихованця за зірками (картка 3, варіант B, 08.11): товста градієнтна рамка, ромби в кутах, стрічка з зірками внизу.
 // ★1 сіра · ★2 зелена · ★3 синя · ★4 фіолетова · ★5 золота з м'яким сяйвом; колір — CSS-змінна --pf у класі .s1…s5
 const petFrame=(sp,l,s,big)=>{s=Math.max(1,Math.min(5,s||1));return `<span class="pfB s${s}${big?' big':''}"><span class="pfB-in"><img src="${petImg(sp,l)}" alt=""></span><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i><span class="pfst">${'★'.repeat(s)}</span></span>`};
@@ -1496,7 +1316,7 @@ function petLayout(h,P,D,I,C,a,now,intro=''){const sec={},ps=h.split(/<!--T:(\w+
  const foldHint=(x,last,k)=>{const m=[...x.matchAll(/<p class="hint">[\s\S]*?<\/p>/g)];if(!m.length)return x;const y=last?m[m.length-1]:m[0];return x.slice(0,y.index)+x.slice(y.index+y[0].length)+`<details class="pinfo"><summary>${T(k)}</summary>${y[0]}</details>`}; // довгі пояснення — під «Як це працює» (Влад 28.11: закреслив їх на скріні)
  if(sec.lair)sec.lair=foldHint(sec.lair,0,'pet_how_lair');if(sec.inc)sec.inc=foldHint(sec.inc,1,'pet_how_inc');
  const TB=[['grow','pt_grow'],['gear','pt_gear'],['trn','pt_trn'],['inc','pt_inc'],['lair','pt_lair']].filter(([k])=>sec[k]);if(!sec[petTab])petTab=(TB[0]||['inc'])[0];
- const sp=P.act,b=a?((D.defs||{})[sp]||{}):{},S=I.sq?sqData(P,D,I,now):null,eggs=(P.eggs.c||0)+(P.eggs.r||0)+(P.eggs.l||0)+(P.eggs.f||0)+(P.eggs.y||0);
+ const sp=P.act,b=a?((D.defs||{})[sp]||{}):{},S=I.sq?sqData(P,D,I,now):null,eggs=(P.eggs.c||0)+(P.eggs.r||0)+(P.eggs.l||0)+(P.eggs.f||0);
  let o=ps[0]+`<div class="pnew"><div class="pshow"><img class="pshow-bg" src="${IMG('pets/den')}" alt=""><i class="pshow-fade"></i><div class="pshow-top"><b class="pshow-t">${T('sub_pet')}</b>${S&&(S.on||S.parts.length)?`<button class="pshow-sq${S.on?' on':''}" data-psq="1">${SQ_SHIELD}${S.on?T('sqv_pill',{n:S.days}):T('sq_t')}</button>`:''}</div>`+
   (a?`<img class="pshow-pet" src="${petImg(sp,a.l)}" alt=""><div class="pshow-in"><div class="pshow-nm">${T('pet_'+sp)}</div><div class="pshow-st">${'★'.repeat(a.s)}${'☆'.repeat(Math.max(0,(C.maxStar||5)-a.s))}</div><div class="pshow-ch"><span>${T('lvl',{n:a.l})}/${C.maxLvl||30} · ${T('pet_form',{f:ROM[petEvoN(a.l)]})}</span><span class="up">${T('petb_'+b.b,{v:(I.bonus||{})[sp]||0})}${b.b2?' · '+T('petb_'+b.b2,{v:(I.bonus||{})[sp]||0}):''}</span></div><div class="pshow-dup">${a.s<(C.maxStar||5)?T('pet_dups',{d:a.d,n:C.dupStar||2}):T('pet_maxstar')}</div>${guardLine(P,D,I,sp)}</div>`:`<div class="pshow-in"><div class="pshow-nm">${T('pt_none')}</div></div>`)+`</div>`;
  o+=pashRow()+intro+`<div class="pstrip">`+PETS_ORD.filter(s=>!PET_GUARD.includes(s)||P.list[s]).map(s=>{const p=P.list[s];return p?`<button class="pst${P.act===s?' act':''}" data-pset="${s}"><img src="${petImg(s,p.l)}" alt=""><b>${T('pet_'+s)}</b><small>${T('lvl',{n:p.l})} · ${p.s}★</small><small class="g">${pctS((I.bonus||{})[s]||0)} ${T(SQK[((D.defs||{})[s]||{}).b])}${((D.defs||{})[s]||{}).b2?' · '+T(SQK[(D.defs||{})[s].b2]):''}</small></button>`:`<div class="pst no"><span>❔</span><b>${T('pet_'+s)}</b><small class="g">${pctS(((D.defs||{})[s]||{}).v||0)} ${T(SQK[((D.defs||{})[s]||{}).b])}</small>${PET_RACE.includes(s)?`<small>${T('pet_race_get')}</small>`:''}</div>`}).join('')+`</div>`;
@@ -1538,18 +1358,16 @@ function renderPet(){const P=G.pet||{list:{},act:null,eggs:{c:0,r:0},inc:null,fn
   // вміння й спорядження вихованця (31.10)
   const GI=D.gear||{},ab=GI.abil,sum=GI.sum||{},PE=(P.eqs||{})[P.act]||{},PI=(P.inv||[]).slice().sort((x,y)=>((x.sp&&x.sp!==P.act)?1:0)-((y.sp&&y.sp!==P.act)?1:0)),cost=GI.cost;
   if(ab)h+=`<div class="card"><h4>✨ ${T('pg_ab_t')}: ${T('ab_'+ab.k)}</h4><p>${T('abd_'+ab.k,{v:ab.v,w:2*ab.v})}</p>${I.ash&&I.ash.sp===P.act?`<h4>⚱️ ${T('pash_t')}</h4><p>${T('abd_pash',{n:I.ash.v})}</p>`:''}</div>`;
-  h+='<!--T:gear-->';h+=`<div class="card"><h4>${T('pg_t')}</h4><p class="hint">${T('pg_hint')}</p><div class="slots">`+PGSLOTS.map(s=>{const it=PE[s];return `<div class="slot" ${it?`style="border-color:${RAR[it.r].c}66"`:''}><div class="ic">${it?gearIc(it,1):PGIC[s]}</div><div class="sn">${T('pslot_'+s)}</div>`+(it?`<div class="it" style="color:${RAR[it.r].c}">${RAR[it.r].n}</div><div class="sn">${T('lvl',{n:it.il})}${it.il>a.l?' ⚠️':''}</div><div class="sn">${pgSt(it)}</div><button class="btn" data-pgoff="${s}" style="margin-top:6px">${T('pg_take_off')}</button>${(((V.pet||{}).gear||{}).forge)&&(it.r===4||it.r===5)?`<button class="btn pgfb" data-pgf="${it.id}" style="color:${RAR[it.r+1].c}">⬆️ ${RAR[it.r+1].n}</button>`:''}`:`<div class="sn" style="margin-top:6px">${T('empty_slot')}</div>`)+'</div>'}).join('')+`</div>`;
+  h+='<!--T:gear-->';h+=`<div class="card"><h4>${T('pg_t')}</h4><p class="hint">${T('pg_hint')}</p><div class="slots">`+PGSLOTS.map(s=>{const it=PE[s];return `<div class="slot" ${it?`style="border-color:${RAR[it.r].c}66"`:''}><div class="ic">${it?gearIc(it,1):PGIC[s]}</div><div class="sn">${T('pslot_'+s)}</div>`+(it?`<div class="it" style="color:${RAR[it.r].c}">${RAR[it.r].n}</div><div class="sn">${T('lvl',{n:it.il})}${it.il>a.l?' ⚠️':''}</div><div class="sn">${pgSt(it)}</div><button class="btn" data-pgoff="${s}" style="margin-top:6px">${T('pg_take_off')}</button>`:`<div class="sn" style="margin-top:6px">${T('empty_slot')}</div>`)+'</div>'}).join('')+`</div>`;
   if(sum.ab||sum.atk||sum.hp||sum.crit||sum.gold||sum.xp)h+=`<div class="st" style="margin-top:8px">${T('pg_sum')}: ${pgSt({st:sum})}</div>`;
   if(cost){// 14.11 (Влад): рівень ковки обирає гравець (1…рівень вихованця); за замовчуванням — найвищий, на який вистачає
    const can=l=>{const c=pgCost(l);return((G.mats||[])[c.mat]||0)>=c.matN&&G.shards>=c.shards};
    if(!pgLv||pgLv>a.l||pgLvFor!==P.act){pgLvFor=P.act;pgLv=a.l;while(pgLv>1&&!can(pgLv))pgLv--;if(!can(pgLv))pgLv=a.l}
    const cost=pgCost(pgLv),ok=can(pgLv),miss=((G.mats||[])[cost.mat]||0)<cost.matN;
    h+=`<h4 style="margin-top:12px">${T('pg_craft_t')}</h4><p class="hint">${T('pg_craft_hint2',{l:a.l})}</p><div class="pglv"><span>${T('pg_lv')}</span><button class="btn" id="pgLvM" ${pgLv>1?'':'disabled'}>−</button><b>${pgLv}</b><button class="btn" id="pgLvP" ${pgLv<a.l?'':'disabled'}>+</button><span class="sub">/ ${a.l}</span></div>${needRows([[MIC(cost.mat),T('gem_mm_mat',{m:MATN[cost.mat]}),cost.matN,(G.mats||[])[cost.mat]||0],['🔩',T('gem_mm_sh'),cost.shards,G.shards||0]])}${miss?`<p class="hint">${MIC(cost.mat)} ${T('mat_src_'+cost.mat)}</p>`:''}<div class="row">`+PGSLOTS.map(s=>`<button class="btn pri" data-pgc="${s}" data-m="${cost.mat}" data-n="${cost.matN}" ${ok?'':'disabled'}>${PGIC[s]} ${T('pslot_'+s)}</button>`).join('')+`<button class="btn pgcat ${pgCat?'on':''}" id="pgCat" ${G.cat>0?'':'disabled'}>${pgCat?'✅':'⬜'} ${T('pg_cat')} ${G.cat||0}</button></div>${pgCat?`<p class="hint" style="color:var(--gold);margin:4px 0 0">💎 ${T('pg_cat_on')}</p>`:''}`}
-  {const MF=(GI.forge||{}).master;if(MF&&a.l>=MF.lvl){const m4=(G.mats||[])[MF.mat]||0,okM=m4>=MF.matN&&(G.cat||0)>=MF.cat; // 11.12 (Влад): майстерне кування за ⛏️IV — лише епічна або легендарна
-   h+=`<h4 style="margin-top:12px">⚒️ ${T('pgm_t')}</h4><p class="hint">${T('pgm_hint',{l:MF.lvl,p:Math.round(MF.leg*100)})}</p>${needRows([[MIC(MF.mat),T('gem_mm_mat',{m:MATN[MF.mat]}),MF.matN,m4],[RIS('cat'),T('pgm_cat'),MF.cat,G.cat||0]])}<div class="row">`+PGSLOTS.map(s=>`<button class="btn pri" data-pgm="${s}" ${okM?'':'disabled'}>${PGIC[s]} ${T('pslot_'+s)}</button>`).join('')+`</div>`}}
   h+=`<h4 style="margin-top:12px">${T('pg_bag')} ${PI.length}/${GI.invMax||30}</h4>`;
   if(GI.best||GI.junk)h+=`<div class="row" style="margin-top:0;margin-bottom:8px">${GI.best?`<button class="btn pri" id="pgBest">${T('pg_best',{n:GI.best})}</button>`:''}${GI.junk?`<button class="btn" id="pgJunk">${T('pg_junk',{n:GI.junk})}</button>`:''}</div>`; // 05.11
-  h+=PI.length?PI.map(it=>`<div class="item" style="border-left-color:${RAR[it.r].c}"><div class="ic">${gearIc(it)}</div><div class="info"><div class="nm" style="color:${RAR[it.r].c}">${it.nw?'🆕 ':''}${T('pslot_'+it.slot)}</div><div class="sub">${it.sp?petIc(it.sp,0,(P.list[it.sp]||{}).l)+' ':''}${RAR[it.r].n} · ${T('lvl',{n:it.il})}${it.sp&&it.sp!==P.act?' · '+T('pg_for',{p:T('pet_'+it.sp)}):it.il>a.l?' · ⚠️ '+T('pg_inactive'):''}</div><div class="st">${pgSt(it)}</div></div><div class="acts"><button class="btn pri" data-pgeq="${it.id}" ${it.il>a.l||(it.sp&&it.sp!==P.act)?'disabled':''}>${T('pg_equip')}</button>${(((V.pet||{}).gear||{}).forge)&&(it.r===4||it.r===5)?`<button class="btn pgfb" data-pgf="${it.id}" style="color:${RAR[it.r+1].c}">⬆️ ${RAR[it.r+1].n}</button>`:''}<button class="btn" data-pgdis="${it.id}">⚒️ ${T('pg_dis')}</button></div></div>`).join(''):`<p class="hint">${T('pg_bag_empty')}</p>`;
+  h+=PI.length?PI.map(it=>`<div class="item" style="border-left-color:${RAR[it.r].c}"><div class="ic">${gearIc(it)}</div><div class="info"><div class="nm" style="color:${RAR[it.r].c}">${it.nw?'🆕 ':''}${T('pslot_'+it.slot)}</div><div class="sub">${it.sp?petIc(it.sp,0,(P.list[it.sp]||{}).l)+' ':''}${RAR[it.r].n} · ${T('lvl',{n:it.il})}${it.sp&&it.sp!==P.act?' · '+T('pg_for',{p:T('pet_'+it.sp)}):it.il>a.l?' · ⚠️ '+T('pg_inactive'):''}</div><div class="st">${pgSt(it)}</div></div><div class="acts"><button class="btn pri" data-pgeq="${it.id}" ${it.il>a.l||(it.sp&&it.sp!==P.act)?'disabled':''}>${T('pg_equip')}</button><button class="btn" data-pgdis="${it.id}">⚒️ ${T('pg_dis')}</button></div></div>`).join(''):`<p class="hint">${T('pg_bag_empty')}</p>`;
   h+=`</div>`}
  // інкубатор
  h+='<!--T:inc-->';h+=`<div class="card"><h4>🥚 ${T('pet_inc')}</h4>`;
@@ -1563,7 +1381,7 @@ function renderPet(){const P=G.pet||{list:{},act:null,eggs:{c:0,r:0},inc:null,fn
   if(!P2)h+=`<div class="petinc inc2 inc2e"><div class="slot2ic ${rl?'on':''}">${rl?'+':'🔒'}</div><div><b>${T('inc2_t')}</b><div class="sub">${rl?T('inc2_on2',{t:hms(rl)}):T('inc2_off2')}</div></div><button class="btn ${rl?'':'pri'}" id="pRent">${rl?T('inc2_more'):T('inc2_buy')}</button></div>`;
   else h+=`<div class="inc2rent"><span>${rl?T('inc2_on2',{t:hms(rl)}):T('inc2_end')}</span><button class="btn" id="pRent">${rl?T('inc2_more'):T('inc2_buy')}</button></div>`;
   var canHatch=!P.inc||(rl>0&&!P2)}
- h+=`<div class="row">${[...((P.eggs.l||0)>0?['l']:[]),...((P.eggs.f||0)>0?['f']:[]),...((P.eggs.y||0)>0?['y']:[]),'c','r'].map(e=>`<button class="btn${e==='l'?' egl':''}" data-hatch="${e}" ${P.eggs[e]>0&&canHatch?'':'disabled'}>${eggIc(e)} ${eggN(e)} ×${P.eggs[e]||0}</button>`).join('')}</div>${(P.eggs.l||0)>0?`<p class="hint">👑 ${T('egg_l_h')}</p>`:''}${(P.eggs.f||0)>0?`<p class="hint">${T('egg_f_h')}</p>`:''}${(P.eggs.y||0)>0?`<p class="hint">${T('egg_y_h')}</p>`:''}<p class="hint">${T('pet_egg_hint',{c:Math.round((C.hatch&&C.hatch.c||216e5)/36e5),r:Math.round((C.hatch&&C.hatch.r||576e5)/36e5)})}</p></div>`;
+ h+=`<div class="row">${[...((P.eggs.l||0)>0?['l']:[]),...((P.eggs.f||0)>0?['f']:[]),'c','r'].map(e=>`<button class="btn${e==='l'?' egl':''}" data-hatch="${e}" ${P.eggs[e]>0&&canHatch?'':'disabled'}>${eggIc(e)} ${eggN(e)} ×${P.eggs[e]||0}</button>`).join('')}</div>${(P.eggs.l||0)>0?`<p class="hint">👑 ${T('egg_l_h')}</p>`:''}${(P.eggs.f||0)>0?`<p class="hint">${T('egg_f_h')}</p>`:''}<p class="hint">${T('pet_egg_hint',{c:Math.round((C.hatch&&C.hatch.c||216e5)/36e5),r:Math.round((C.hatch&&C.hatch.r||576e5)/36e5)})}</p></div>`;
  {let tr='';try{tr=window.trnSec?trnSec():''}catch(e){console.error('trnSec',e)}if(tr)h+='<!--T:trn-->'+tr} // 07.12: Дресирувальник і походи (trnfx.js)
  h+='<!--T:lair-->'+pstCard(P)+'<!--T:end-->'; // 28.11 (Влад «А»): новий вигляд — вкладки, колекція стрічкою (petLayout), Загін — банер і підекран
  const intro=!a&&!P.inc&&!(P.eggs.c||P.eggs.r||P.eggs.l)?`<p class="hint pintro">${T('pet_intro')}</p>`:''; // новачок: пояснення під вітриною, без другої шапки (критик 28.11)
@@ -1592,8 +1410,8 @@ function renderPet(){const P=G.pet||{list:{},act:null,eggs:{c:0,r:0},inc:null,fn
 <div class="afp-h">${T('afx_stats')}</div><div class="afp-g">${rows}</div>
 <p class="afp-k afp-ok">${T('petb_'+df.b,{v:bv1})}${df.b2?' · '+T('petb_'+df.b2,{v:bv1}):''}</p>${(p1.s||1)<mx?`<p class="afp-k">${T('pet_dups',{d:p1.d||0,n:C.dupStar||2})}</p>`:`<p class="afp-k">${T('pet_maxstar')}</p>`}${o.sid?`<p class="afp-k">🐾 ${T('pst_got',{p:T('pet_'+sp),n:(P.st||[]).length,m:pstMax()})}</p>`:''}${o.lost?`<p class="afp-k dn">${T('pst_lost',{p:T('pet_'+sp)})}</p>`:''}${PET_GUARD.includes(sp)?`<p class="afp-k">🛡 ${T('pet_guard')}</p>`:''}</div>`;
    const canSet=o.isNew&&P.act!==sp&&!PET_GUARD.includes(sp);
-   hatchFx({egg:e==='l'?'assets/pet_egg_leg.webp?v=1':`assets/eggs/egg_${e==='r'||e==='f'||e==='y'?e:'c'}.webp?v=1`,pet:petImg(sp,p1.l),name:T('pet_'+sp),sub:o.isNew?T('hfx_new'):o.star?T('pet_star_up',{s:o.star}):T('hfx_dup'),html,
-    btn:canSet?'🐾 '+T('afx_pet_set'):T('take'),onBtn:canSet?()=>act('petSet',{sp},()=>toast(T('pet_set',{p:T('pet_'+sp)}))):null,skip:T('hfx_skip'),close:T('m_close'),glow:e==='l'?'#ffd36a':e==='r'?'#8fb4ff':e==='f'?'#ff7a2f':e==='y'?'#cfc6b2':'#f1dca6',haptic})})};
+   hatchFx({egg:e==='l'?'assets/pet_egg_leg.webp?v=1':`assets/eggs/egg_${e==='r'||e==='f'?e:'c'}.webp?v=1`,pet:petImg(sp,p1.l),name:T('pet_'+sp),sub:o.isNew?T('hfx_new'):o.star?T('pet_star_up',{s:o.star}):T('hfx_dup'),html,
+    btn:canSet?'🐾 '+T('afx_pet_set'):T('take'),onBtn:canSet?()=>act('petSet',{sp},()=>toast(T('pet_set',{p:T('pet_'+sp)}))):null,skip:T('hfx_skip'),close:T('m_close'),glow:e==='l'?'#ffd36a':e==='r'?'#8fb4ff':e==='f'?'#ff7a2f':'#f1dca6',haptic})})};
  if($('pClaim'))$('pClaim').onclick=()=>claimGo(1);if($('pClaim2'))$('pClaim2').onclick=()=>claimGo(2);
  E.querySelectorAll('[data-hatch]').forEach(b=>b.onclick=()=>act('petHatch',{e:b.dataset.hatch},()=>haptic('light')));
  if($('pgLvM'))$('pgLvM').onclick=()=>{pgLv=Math.max(1,pgLv-1);haptic('light');dirty.pet=1;flush()};if($('pgLvP'))$('pgLvP').onclick=()=>{pgLv++;haptic('light');dirty.pet=1;flush()};
@@ -1620,7 +1438,7 @@ function renderProfile(){
   if(!profBusy){profBusy=true;api('profile').then(r=>{profData=r.out}).catch(e=>{toast(errT(e));return slp(5000)}).finally(()=>{profBusy=false;dirty.prof=1})}return}
  const P=profData,R=P.refs,link=inviteLink();
  live('prof',()=>api('profile').then(r=>r.out),o=>{if(same(o,profData))return false;profData=o;return true},3e4);
- let h=(typeof clsCardHtml==='function'?clsCardHtml():'')+profSetHtml()+ideaCardHtml()+`<div class="card"><h4>👤 ${T('profile')}</h4><div class="resg">
+ let h=profSetHtml()+ideaCardHtml()+`<div class="card"><h4>👤 ${T('profile')}</h4><div class="resg">
   <div><span>ID</span><b>${P.id} <a href="#" id="cpId">📋</a></b></div><div><span>${T('joined')}</span><b>${dt(P.joined)}</b></div>
   <div><span>${T('act_days')}</span><b>${P.days}</b></div><div><span>${T('lvl_word')}</span><b>${G.lvl}</b></div>
   <div><span>${T('clan')}</span><b>${P.clan?penI([P.clan,P.clanT,P.clanR],20)+esc(P.clan):'—'}</b></div><div><span>🏆 ${T('top_rating')}</span><b>${P.arena.rating} (${P.arena.w}/${P.arena.l})</b></div></div></div>`;
@@ -1639,7 +1457,7 @@ function renderProfile(){
  {let na=[];try{na=Object.keys(localStorage).filter(k=>k.indexOf('gt_noask_')===0)}catch(e){} // 14.11 (Влад): повернути вікна «Більше не питати»
   h+=`<div class="card"><h4>❓ ${T('ask_t')}</h4><div class="row" style="align-items:center;margin:0"><span class="hint" style="flex:2;margin:0">${na.length?T('ask_off',{n:na.length}):T('ask_on')}</span><button class="btn" id="pAsk" ${na.length?'':'disabled'}>${T('ask_reset')}</button></div></div>`}
  h+=`<div class="row"><button class="btn" id="pRef">🔄 ${T('refresh')}</button><button class="btn" id="pTut">${T('tut_restart')}</button></div>`;
- el.innerHTML=h;refsBind(el,'prof');ideaBind();if(typeof clsBind==='function')clsBind();if(typeof clsStepBind==='function')clsStepBind();if($('pRb'))$('pRb').onclick=rbClaim;
+ el.innerHTML=h;refsBind(el,'prof');ideaBind();if($('pRb'))$('pRb').onclick=rbClaim;
  if($('pRules'))$('pRules').onclick=()=>modal(`<div class="rules"><h3>📜 ${T('rules_t')}</h3><ol>${[1,2,3,4,5,6,7,8,9].map(i=>`<li>${T('rule_'+i)}</li>`).join('')}</ol></div>`,T('ok')); // 14.11 (Влад): правила гри в грі, з пунктом про мультиакаунти
  if($('pAsk'))$('pAsk').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.indexOf('gt_noask_')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}haptic('light');toast(T('ask_done'));renderProfile()};
  $('pTut').onclick=tutRestart;
@@ -1654,11 +1472,10 @@ function renderProfile(){
 // 28.11 (Влад): скіни героя — колекція, «Забрати» безкоштовні (30-й рівень, етап 50, Місячна стежка, зимова подія), за Попіл, платні (магазин → «🎭 Скіни»), надіти / зняти. Бонус рахує сервер (V.sk)
 const SKF={forest:'01_forest',ice:'02_ice',pilgrim:'04_pilgrim',swamp:'05_swamp',harlequin:'06_harlequin',sailor:'07_sailor',candle:'08_candle',abyss:'09_abyss',lamplighter:'10_lamplighter'},SKB=['','bronze','silver','gold'];
 const skImg=id=>id&&SKF[id]?'assets/skins/'+SKF[id]+'.webp?v=1':'assets/hero.webp';
-const heroImg=()=>G.cls&&typeof clsSkImg==='function'?clsSkImg(G.cls.c,G.cls.s,G.sk&&G.sk.on):skImg(G.sk&&G.sk.on);
 const skBdg=b=>SKB[b]?`<img class="skbi" src="assets/skins/badge_${SKB[b]}.webp?v=1" alt="">`:'';
 const skReady=()=>!!(V&&V.sk&&V.sk.list&&V.sk.list.some(x=>x.ok));
 const skPct=x=>{const v=Math.round((x||0)*10)/10;return LANG==='en'?String(v):String(v).replace('.',',')};
-function skHead(){const hi=document.querySelector('#hs img'),src=heroImg() /* 14.12 (Влад: «ти ж промальовував скіни під кожен клас»): герой з класом — у скіні, перемальованому під клас (cls.js clsSkImg) */;if(hi&&hi.getAttribute('src')!==src)hi.setAttribute('src',src);
+function skHead(){const hi=document.querySelector('#hs img'),src=skImg(G.sk&&G.sk.on);if(hi&&hi.getAttribute('src')!==src)hi.setAttribute('src',src);
  const b=(V&&V.sk&&V.sk.badge)||0,bi=$('skb');if(bi){bi.hidden=!b;if(b&&bi.dataset.b!=String(b)){bi.dataset.b=String(b);bi.src='assets/skins/badge_'+SKB[b]+'.webp?v=1'}}
  const me=document.querySelector('#lvlw .lvlme');if(me)me.classList.toggle('skdot',skReady())}
 // 29.11: ефекти скінів на арені (Влад: «гравець зі скіном має сильно виділятися»). ARFX: 1 — лише образ, 2 — + сяйво й частинки, 3 — + поява й удари в кольорі скіна (код 3 лишено на майбутнє)
@@ -1988,7 +1805,7 @@ function adminHtml(){
 }
 // ---------- клан ----------
 let clgRows=null,clgMore=false,clgBusy=false,clgAt=0,clgErr=0,clgCid=0; // 06.12 (Влад «А»): журнал клану за 7 днів
-function clgLoad(more,usr){if(clgBusy||!clanData||!clanData.clan)return;clgBusy=true;const f=clogF,cid=clanData.clan.id,LF={gold:['give'],ash:['giveash','rating'],keys:['craft','kbuy','take','givekey','keygift','lcraft','takelt','givelt'],bld:['build','proj','giveres','relic'],ppl:['igive','join','leave','kick','accept','apply','reject','role','create','settings','tg','desc','mute']},ks=f==='all'?[]:LF[f]||[],before=more&&clgRows&&clgRows.length?clgRows[clgRows.length-1].id:0;
+function clgLoad(more,usr){if(clgBusy||!clanData||!clanData.clan)return;clgBusy=true;const f=clogF,cid=clanData.clan.id,LF={gold:['give'],ash:['giveash','rating'],keys:['craft','kbuy','take','givekey','keygift'],bld:['build','proj','giveres','relic'],ppl:['igive','join','leave','kick','accept','apply','reject','role','create','settings','tg','desc','mute']},ks=f==='all'?[]:LF[f]||[],before=more&&clgRows&&clgRows.length?clgRows[clgRows.length-1].id:0;
  chatApi('clanLogGet',{ks,before}).then(o=>{if(f!==clogF)return;const rw=(o&&Array.isArray(o.rows))?o.rows:[];clgRows=more&&clgCid===cid?(clgRows||[]).concat(rw):rw;clgCid=cid;clgMore=!!(o&&o.more);clgAt=Date.now();clgErr=0}).catch(()=>{clgErr=Date.now()}).finally(()=>{clgBusy=false;if(usr)clanAns();dirty.clan=1;flush()})}
 const RK_TTL=216e5;let RKM={};try{RKM=JSON.parse(localStorage.getItem('gt_rk')||'{}')||{}}catch(e){RKM={}} // 07.12 (Влад «А»): ключ запиту передачі ключів — повтор того самого (обрив мережі) сервер не виконує вдруге
 function rkSave(){try{localStorage.setItem('gt_rk',JSON.stringify(RKM))}catch(e){}} // критики 07.12: переживає перезапуск гри після обриву; живе до успіху, але не довше 6 год (сервер пам'ятає 3 дні, особисті ключі — 7 год; критик F: довше — пастка для свідомого повтору)
@@ -2086,17 +1903,11 @@ function chItem(it,mid){const st=itemScore?Math.round(powDelta(it)||0):0;return 
 // 04.12 (косметичне оновлення, «картка речі»): тап по речі в чаті клану — вікно з усіма характеристиками: база з зірками й каменями,
 // порівняння з власною надітою річчю того ж слота (▲▼ і Сила), властивості, камені. Лише показ — даних з сервера не треба (знімок речі вже в повідомленні).
 const STI={atk:'⚔️',hp:'❤️',def:'🛡️',crit:'🎯'};
-// 13.12 (Влад: «бачити характеристики кожної речі, навіть не знімаючи її»): картка характеристик у вікні речі — і надітої, і в сумці
-function itemInfoHtml(it){if(!it||!it.st)return '';const f=fullSt(it),fv=(k,x)=>k==='crit'?(+x).toFixed(1)+'%':fmt(x);
- const rows=['atk','hp','def','crit'].filter(k=>f[k]).map(k=>`<div class="icr"><span>${STI[k]} ${STATN[k]}</span><b>${fv(k,f[k])}</b><i></i></div>`).join('');
- return `<div class="icard ipanel" style="--rc:${RAR[it.r].c};margin:0 0 8px"><small class="hint">${RAR[it.r].n} · ${SLOT[it.slot].n} · ${T('lvl',{n:it.il})}</small>${typeof clsItemLine==='function'?clsItemLine(it):''}<div class="icst">${rows}</div>${typeof clsItemInfo==='function'?clsItemInfo(it):''}
-  ${it.af&&it.af.length?`<h5>${T('ic_af')}</h5><div class="icaf">${it.af.map(a=>`<div>${afTxt(a)}</div>`).join('')}</div>`:''}
-  ${it.gm&&it.gm.length?`<h5>${T('ic_gm')}</h5><div class="icaf">${it.gm.map(k=>`<div>${gemIc(k)} ${gemName(k)} · ${gemTxt(k,it.il,it)}</div>`).join('')}</div>`:''}</div>`}
 function itemCard(it,who){if(!it||!SLOT[it.slot]||!RAR[it.r]||!it.st)return;const f=fullSt(it),eq=G&&G.eq?G.eq[it.slot]:null,fe=eq?fullSt(eq):{},c=RAR[it.r].c;
  const fv=(k,x)=>k==='crit'?(+x).toFixed(1)+'%':fmt(x);
  const rows=['atk','hp','def','crit'].filter(k=>f[k]||fe[k]).map(k=>{const v=f[k]||0,d=v-(fe[k]||0);return `<div class="icr"><span>${STI[k]} ${STATN[k]}</span><b>${fv(k,v)}</b><i class="${d>0?'up':'dn'}">${eq&&Math.abs(d)>0.001?(d>0?'▲':'▼')+fv(k,Math.abs(d)):''}</i></div>`}).join('');
  const pd=Math.round(powDelta(it)||0);
- modal(`<div class="icard" style="--rc:${c}"><div class="ich">${gearIc(it)}<div><b style="color:${c}">${esc(itemName(it))}</b> ${starsOf(it)}<small>${RAR[it.r].n} · ${SLOT[it.slot].n} · ${T('lvl',{n:it.il})}</small>${who?`<small>${T('ic_of',{n:esc(who)})}</small>`:''}${typeof clsItemLine==='function'?clsItemLine(it):''}</div></div>
+ modal(`<div class="icard" style="--rc:${c}"><div class="ich">${gearIc(it)}<div><b style="color:${c}">${esc(itemName(it))}</b> ${starsOf(it)}<small>${RAR[it.r].n} · ${SLOT[it.slot].n} · ${T('lvl',{n:it.il})}</small>${who?`<small>${T('ic_of',{n:esc(who)})}</small>`:''}</div></div>
   <div class="icst">${rows}</div>${eq?`<p class="hint icvs">${T('ic_vs')}${pd?` · <span class="${pd>0?'up':'dn'}">💪 ${pd>0?'+':'−'}${fmt(Math.abs(pd))}</span>`:''}</p>`:''}
   ${it.af&&it.af.length?`<h5>${T('ic_af')}</h5><div class="icaf">${it.af.map(a=>`<div>${afTxt(a)}</div>`).join('')}</div>`:''}
   ${it.gm&&it.gm.length?`<h5>${T('ic_gm')}</h5><div class="icaf">${it.gm.map(k=>`<div>${gemIc(k)} ${gemName(k)} · ${gemTxt(k,it.il,it)}</div>`).join('')}</div>`:''}</div>`);
@@ -2155,7 +1966,7 @@ function clanInvite(){const w=tg(),sp=(w&&w.initDataUnsafe&&w.initDataUnsafe.sta
   const c=(o.list||[])[0];if(!c){toast(ERR.clan_none||T('err',{e:'clan_none'}));return}const full=c.members>=(c.max||o.max),reqs=(c.min_stage?T('stage',{n:c.min_stage}):'')+(c.min_power?(c.min_stage?' · ':'')+'💪 '+fmt(c.min_power):'');
   modal(`<div class="cinvm"><div class="ic">${penI([c.name,c.pt,c.rp],56)||'🏰'}</div><h3>${esc(c.name)}</h3><p class="hint">${T('cinv_you')}</p><div class="sub">👥 ${c.members}/${c.max||o.max} · ${T('power',{n:fmt(c.power)})} · ${T('clan_mode_'+c.join_mode)}</div>${c.desc?`<div class="cdesc s" style="margin:8px 0">${esc(c.desc)}</div>`:''}${reqs?`<p class="st ${c.ok?'':'dn'}">${T('clan_reqs')}: ${reqs}</p>`:''}${full?`<p class="dn">${ERR.clan_full||T('err',{e:'clan_full'})}</p>`:''}</div>`,
    c.join_mode==='closed'||full||!c.ok?null:(c.join_mode==='apply'?T('apply'):T('join')),()=>act('clanJoin',{id:c.id},x=>{if(x.out)clanData=x.out;profData=null;dirty.clan=1;toast(x.out&&x.out.applied?T('app_sent'):T('cinv_in',{c:c.name}));haptic('heavy');const b=document.querySelector(tabBtn('clan'));if(b)b.click()}))}).catch(e=>toast(errT(e)))}
-function clogTxt(x){const d=x.data||{};if((x.kind==='givelt'||x.kind==='takelt')&&(d.unk||d.back))return '⚠️ '+T('lc_'+x.kind,{n:x.name||'—',w:d.who||'',c:d.n||1})+' · '+T(d.back?'lc_lt_back':'lc_lt_unk'); /* 14.12 (критик 2): невідомий результат видачі — окремо */if(x.kind==='relic'){const k=RELK.includes(d.k)?T('rel_'+d.k):'—';return d.src==='castle'?T('lc_relic_c',{k}):T('lc_relic',{k,t:d.place||'?'})} // 27.11: клан здобув реліквію
+function clogTxt(x){const d=x.data||{};if(x.kind==='relic'){const k=RELK.includes(d.k)?T('rel_'+d.k):'—';return d.src==='castle'?T('lc_relic_c',{k}):T('lc_relic',{k,t:d.place||'?'})} // 27.11: клан здобув реліквію
  if(x.kind==='cyc')return T(d.sc?'lc_sco':'lc_cyc',{n:x.name||'—',c:d.n||1,d:T('cyc_d'+(d.d>=1&&d.d<=3?d.d:1)),p:fmt(d.pts||0)}); // 29.11: похід загону в журналі клану (раніше — сирий ключ; формат як у wip/clan-log-cyc-k)
  if(x.kind==='rating'&&d.kind==='race')return T('lc_race',{t:d.place||'',a:'⚱️'+fmt(d.ash||0)})+(d.place>=1&&d.place<=5?' · '+T('lc_race_i',{i:T('race_ins_'+d.place)}):'');return T('lc_'+x.kind,{n:x.name||'—',w:d.who||'',r:d.role?roleT(d.role):'',g:fmt(d.gold||0),a:d.ash!=null?'⚱️'+fmt(d.ash):'💰'+fmt(d.gold||0),t:d.t||d.place||'',c:d.n||1,k:d.k?(d.k==='sh'?'🔩':/^m\d$/.test(d.k)?'⛏️'+MATN[+d.k[1]]:T('bld_'+d.k)):'',l:d.l||'',x:fmt(d.n||0)})}
 // 16.11: гравець, запрошений посиланням клану, дійшов до етапу вступу — сервер сам приєднав його до клану
@@ -2264,32 +2075,22 @@ function renderClan(){
   <div class="chips" style="margin-top:8px">${['m0','m1','m2','m3','sh'].map(k=>`<button data-rk="${k}" class="${resK===k?'act':''}">${k==='sh'?'🔩 '+fmt(G.shards||0):'⛏️'+MATN[+k[1]]+' '+fmt((G.mats||[])[+k[1]]||0)}</button>`).join('')}</div>
   <div class="row" style="align-items:center"><input id="cRes" class="inp" type="number" min="1" inputmode="numeric" placeholder="${T('amount')}"><button class="btn" id="cResAll">${T('give_all')}</button><button class="btn pri" id="cResGo">${T('give')}</button></div></div>`;
  S.main+=cgCard(C); // 18.11 (Влад): хто скільки й чого вніс у казну
- const tiers=Object.keys(K).filter(t=>t!=='0'&&K[t]>0).sort((a,b)=>a-b),LT=C.lant,cl=!!(G.cls&&LT); // 14.12 (Влад): "0" — Ліхтарі на складі; у героя з класом ключів немає
- const stor=`<div class="card"><h4>🗝️ ${T('clan_keys')}</h4><p class="hint">${T('clan_keys_hint')}</p>`+(tiers.length?tiers.map(t=>`<div class="row" style="margin-top:6px;align-items:center"><span style="flex:1.4">${T('tier',{n:t})}: <b>${K[t]}</b></span>${lead&&!cl?`<input class="inp" data-ktq="${t}" type="number" min="1" max="${K[t]}" value="1" inputmode="numeric" style="width:64px;flex:0 0 64px"><button class="btn pri" data-ct="${t}">${T('take')}</button>${K[t]>1?`<button class="btn" data-cta="${t}">${T('take_all',{n:K[t]})}</button>`:''}`:''}</div>`).join('')+(cl?`<p class="hint" style="margin-top:8px">${T('lt_keys_cls')}</p>`:lead?'':`<p class="hint" style="margin-top:8px">🔒 ${T('clan_take_lead')}</p>`):`<p class="hint">${T('clan_keys_empty')}</p>`)
-  +(lead&&tiers.length?`<h4 style="margin-top:12px">🤝 ${T('key_give_t')}</h4><div class="row" style="align-items:center"><select id="kgP" class="inp"><option value="" disabled selected>${T('key_pick')}</option>${(C.members||[]).filter(m=>!m.cl).map(m=>`<option value="${m.id}">${esc(m.name)}${m.me?' ('+T('you')+')':''}</option>`).join('')}</select><select id="kgT" class="inp" style="flex:0 0 120px"><option value="" disabled hidden selected>— ${T('tier',{n:''}).trim()} —</option>${tiers.map(t=>`<option value="${t}">${T('tier',{n:t})} (${K[t]})</option>`).join('')}</select></div><div class="row" style="align-items:center"><input id="kgN" class="inp" type="number" min="1" value="1" inputmode="numeric" placeholder="${T('key_qty')}"><button class="btn pri" id="kgGo">${T('key_give')}</button></div>`:'')+'</div>';
- if(LT){ // 14.12 (Влад): Ліхтарі в Казні клану — без тирів. Крафт на склад (голова/офіцер), склад, «Купити Ліхтарі собі» (герой з класом)
-  const ca=C.clan.ash||0,a=G.ash||0;
-  if(lead)S.keys+=`<div class="card ltc"><h4>🏮 ${T('lt_craft')}</h4><div class="row"><button class="btn pri" data-lcn="1" ${ca>=LT.ash?'':'disabled'}>×1 · ⚱️${fmt(LT.ash)}</button><button class="btn" data-lcn="5" ${ca>=LT.ash5?'':'disabled'}>×5 · ⚱️${fmt(LT.ash5)}</button></div>
-   <div class="row ckn" style="align-items:center;gap:8px;margin-top:8px"><input id="lcN" class="inp" type="number" min="1" max="500" step="1" inputmode="numeric" placeholder="${T('ckn_ph')}" style="flex:1;min-width:0"><button class="btn" id="lcMax">${T('ckn_max')}</button><button class="btn pri" id="lcGo" disabled>🏮 ×N</button></div><p class="hint">${T('lt_craft_hint',{p:fmt(LT.ash)})}</p></div>`;
-  if(LT.cls)S.keys+=`<div class="card kbuy"><h4>🛒 ${T('lt_buy_t')} <small class="hint">· ${T('kb_own')}</small></h4>`+(LT.pf&&LT.soon>0?`<div class="kbhave"><span>${T('kb_have')}</span><b>⚱️ ${fmt(a)}</b></div><div class="row"><button class="btn pri" data-lbs="1" ${a>=LT.solo?'':'disabled'}>×1 · ⚱️${fmt(LT.solo)}</button></div><p class="hint">${T('lt_soon',{h:Math.max(1,Math.ceil(LT.soon/36e5)),p:fmt(LT.ash)})}</p>`:LT.pf?`<div class="kbhave"><span>${T('kb_have')}</span><b>⚱️ ${fmt(a)}</b></div><div class="kbhave"><span>${T('lt_have')}</span><b>🏮 ${fmt(LT.have||0)}</b></div>
-    <div class="row"><button class="btn pri" data-lbn="1" ${a>=LT.ash?'':'disabled'}>×1 · ⚱️${fmt(LT.ash)}</button><button class="btn" data-lbn="5" ${a>=LT.ash5?'':'disabled'}>×5 · ⚱️${fmt(LT.ash5)}</button></div>
-    <div class="row ckn" style="align-items:center;gap:8px;margin-top:8px"><input id="lbN" class="inp" type="number" min="1" max="${LT.max}" step="1" inputmode="numeric" placeholder="${T('lt_n_ph',{m:LT.max})}" style="flex:1;min-width:0"><button class="btn" id="lbMax">${T('ckn_max')}</button><button class="btn pri" id="lbGo" disabled>🛒 ×N</button></div><p class="hint">${T('lt_buy_hint')}</p>`:`<p class="hint">${T('lt_nopf_h')}</p>`)+`</div>`;
-  if(lead||LT.cls)S.keys+=`<div class="card"><h4>🏮 ${T('lt_store')}: <b>${fmt(LT.st)}</b></h4><p class="hint">${T(lead?'lt_store_hint':'lt_store_hint_m')}</p>`+(lead&&LT.st>0?(LT.cls&&LT.pf?`<div class="row" style="align-items:center"><input class="inp" id="ltQ" type="number" min="1" max="${LT.st}" value="1" inputmode="numeric" style="width:64px;flex:0 0 64px"><button class="btn pri" id="ltTake">${T('take')}</button>${LT.st>1?`<button class="btn" id="ltAll">${T('take_all',{n:LT.st})}</button>`:''}</div>`:'')
-   +`<h4 style="margin-top:12px">🤝 ${T('lt_give_t')}</h4><div class="row" style="align-items:center"><select id="lgP" class="inp"><option value="" disabled selected>${T('key_pick')}</option>${(C.members||[]).filter(m=>m.cl).map(m=>`<option value="${m.id}">${esc(m.name)}${m.me?' ('+T('you')+')':''}</option>`).join('')}</select></div><div class="row" style="align-items:center"><input id="lgN" class="inp" type="number" min="1" value="1" inputmode="numeric" placeholder="${T('key_qty')}"><button class="btn pri" id="lgGo">${T('key_give')}</button></div><p class="hint">${T('lt_give_hint')}</p>`:'')+'</div>';
- }
- if(lead){const opts=C.craft.filter(x=>x.can); /* 14.12 (критик): голова з класом теж крафтить ключі — для учасників без класу */if(!opts.some(x=>x.t===craftT)&&opts.length)craftT=opts[opts.length-1].t;
+ const tiers=Object.keys(K).filter(t=>K[t]>0).sort((a,b)=>a-b);
+ const stor=`<div class="card"><h4>🗝️ ${T('clan_keys')}</h4><p class="hint">${T('clan_keys_hint')}</p>`+(tiers.length?tiers.map(t=>`<div class="row" style="margin-top:6px;align-items:center"><span style="flex:1.4">${T('tier',{n:t})}: <b>${K[t]}</b></span>${lead?`<input class="inp" data-ktq="${t}" type="number" min="1" max="${K[t]}" value="1" inputmode="numeric" style="width:64px;flex:0 0 64px"><button class="btn pri" data-ct="${t}">${T('take')}</button>${K[t]>1?`<button class="btn" data-cta="${t}">${T('take_all',{n:K[t]})}</button>`:''}`:''}</div>`).join('')+(lead?'':`<p class="hint" style="margin-top:8px">🔒 ${T('clan_take_lead')}</p>`):`<p class="hint">${T('clan_keys_empty')}</p>`)
+  +(lead&&tiers.length?`<h4 style="margin-top:12px">🤝 ${T('key_give_t')}</h4><div class="row" style="align-items:center"><select id="kgP" class="inp"><option value="" disabled selected>${T('key_pick')}</option>${(C.members||[]).map(m=>`<option value="${m.id}">${esc(m.name)}${m.me?' ('+T('you')+')':''}</option>`).join('')}</select><select id="kgT" class="inp" style="flex:0 0 120px"><option value="" disabled hidden selected>— ${T('tier',{n:''}).trim()} —</option>${tiers.map(t=>`<option value="${t}">${T('tier',{n:t})} (${K[t]})</option>`).join('')}</select></div><div class="row" style="align-items:center"><input id="kgN" class="inp" type="number" min="1" value="1" inputmode="numeric" placeholder="${T('key_qty')}"><button class="btn pri" id="kgGo">${T('key_give')}</button></div>`:'')+'</div>';
+ if(lead){const opts=C.craft.filter(x=>x.can);if(!opts.some(x=>x.t===craftT)&&opts.length)craftT=opts[opts.length-1].t;
   const cur=C.craft.find(x=>x.t===craftT);
   S.keys+=`<div class="card"><h4>⚒️ ${T('clan_craft')}</h4>`+(opts.length?`<div class="chips">${C.craft.map(x=>x.can?`<button data-cc="${x.t}" class="${x.t===craftT?'act':''}">${T('tier',{n:x.t})}</button>`:`<button disabled title="${esc(T('craft_lock',{n:x.t-1}))}">🔒 ${T('tier',{n:x.t})}</button>`).join('')}</div>${C.craft.some(x=>!x.can)?`<p class="hint">${T('craft_lock',{n:C.craft.find(x=>!x.can).t-1})}</p>`:''}
    <div class="row"><button class="btn pri" data-cn="1" ${(C.clan.ash||0)>=cur.ash?'':'disabled'}>×1 · ⚱️${fmt(cur.ash)}</button><button class="btn" data-cn="5" ${(C.clan.ash||0)>=cur.ash5?'':'disabled'}>×5 · ⚱️${fmt(cur.ash5)}</button></div>
    <div class="row ckn" style="align-items:center;gap:8px;margin-top:8px"><input id="cKN" class="inp" type="number" min="1" max="500" step="1" inputmode="numeric" placeholder="${T('ckn_ph')}" style="flex:1;min-width:0"><button class="btn" id="cKMax">${T('ckn_max')}</button><button class="btn pri" id="cKGo" data-k1="${cur.ash}" disabled>⚒️ ×N</button></div><p class="hint">${T('clan_craft_hint')}</p>`:`<p class="hint">${T('clan_craft_none')}</p>`)+'</div>'}
- if(!cl){const opts=C.craft.filter(x=>x.can); // 16.11 (Влад, ідея Влада-менеджера): кожен учасник купує ключі собі за свій Попіл — ціна як у казни
+ {const opts=C.craft.filter(x=>x.can); // 16.11 (Влад, ідея Влада-менеджера): кожен учасник купує ключі собі за свій Попіл — ціна як у казни
   if(opts.length){if(!opts.some(x=>x.t===kbT))kbT=opts[opts.length-1].t;const cur=C.craft.find(x=>x.t===kbT),a=G.ash||0;
    S.keys+=`<div class="card kbuy"><h4>🛒 ${T('kb_t')} <small class="hint">· ${T('kb_own')}</small></h4><div class="kbhave"><span>${T('kb_have')}</span><b>⚱️ ${fmt(a)}</b></div>
     <div class="chips">${C.craft.map(x=>x.can?`<button data-kbt="${x.t}" class="${x.t===kbT?'act':''}">${T('tier',{n:x.t})}</button>`:`<button disabled>🔒 ${T('tier',{n:x.t})}</button>`).join('')}</div>
     <div class="row"><button class="btn pri" data-kbn="1" ${a>=cur.ash?'':'disabled'}>×1 · ⚱️${fmt(cur.ash)}</button><button class="btn" data-kbn="5" ${a>=cur.ash5?'':'disabled'}>×5 · ⚱️${fmt(cur.ash5)}</button></div>
     <div class="row ckn" style="align-items:center;gap:8px;margin-top:8px"><input id="kbN" class="inp" type="number" min="1" max="500" step="1" inputmode="numeric" placeholder="${T('ckn_ph')}" style="flex:1;min-width:0"><button class="btn" id="kbMax">${T('ckn_max')}</button><button class="btn pri" id="kbGo" data-k1="${cur.ash}" disabled>🛒 ×N</button></div>
     <p class="hint">${T('kb_hint')}</p></div>`}}
- if(!cl||lead)S.keys+=stor; // 09.11 (Влад): крафт — над складом, щоб кнопки не з'їжджали вниз, коли на складі з'являються ключі
+ S.keys+=stor; // 09.11 (Влад): крафт — над складом, щоб кнопки не з'їжджали вниз, коли на складі з'являються ключі
  const BL=C.builds||[],RS=C.clan.res||{m:[0,0,0,0],sh:0};
  const bldOk=c=>(C.clan.bank||0)>=c.gold&&(RS.m[c.mat]||0)>=c.matN&&(RS.sh||0)>=c.sh;
  const PJ=C.proj; // 10.11 (Влад): проєкт тижня клану
@@ -2315,10 +2116,10 @@ function renderClan(){
  const MS=[...C.members].sort((a,b)=>(isOn(b.seen)-isOn(a.seen))),onN=MS.filter(m=>isOn(m.seen)).length; // 15.11: хто в грі — нагорі
  S.members+=`<div class="card"><h4>👥 ${T('members')}<span class="conl">🟢 ${T('m_onn',{n:onN})}</span></h4><p class="hint" style="margin:0 0 6px">${T('ch_write_h')}</p><details class="rkh"><summary>${T('rank_h_t')}</summary><p class="hint">${T('rank_h')}</p></details>`+MS.map(m=>{
   const canKick=!m.me&&(C.role==='leader'&&m.role!=='leader'||C.role==='officer'&&(m.role==='member'||m.role==='knight')),canRole=!m.me&&C.role==='leader';
-  return `<div class="item${isOn(m.seen)?' mon':''}" style="border-left-color:${m.role==='leader'?'#f2a33a':m.role==='officer'?'#e2703a':m.role==='knight'?'#9aa7b8':'#555'}"><div class="cmrow"${m.me?'':` data-cmsg="${m.id}" data-cn="${esc(m.name)}"`}><div class="ic cav" data-mcard="${m.id}">${pAva(m.pf&&m.pf.av,m.pf&&m.pf.fr,44)}${isOn(m.seen)?'<i class="ondot"></i>':''}</div><div class="info"><div class="nm">${esc(m.name)}${m.me?' ('+T('you')+')':''}</div><div class="sub">${rankT(m)} · ${T('lvl',{n:m.lvl})} · ${T('stage',{n:m.stage})} · ${seenTxt(m.seen)}</div>${m.cl===undefined?'':`<div class="cmcls">${m.cl&&m.cl.c?`<img src="assets/cls/${m.cl.c}_${m.cl.s}.webp" alt=""><b>${esc(T('cls_'+m.cl.c+(m.cl.s==='f'?'_f':'')))}</b> · ✦ ${T('cm_cls_l',{n:m.cl.l})}`:m.cl?`<b>✦ ${T('cm_cls_y')}</b>`:`<span class="hint">${T('cm_nocls')}</span>`}</div>`}<div class="st">${T('power',{n:fmt(m.power)})} · ${T('given',{n:'💰'+fmt(m.given||0)+(m.givenAsh?' · ⚱️'+fmt(m.givenAsh):'')})}</div><div class="cmw">${m.me?'':`💬 ${T('ch_write')} · `}<span class="cmcard" data-mcard="${m.id}">🪪 ${T('pf_card')}</span></div></div></div>
+  return `<div class="item${isOn(m.seen)?' mon':''}" style="border-left-color:${m.role==='leader'?'#f2a33a':m.role==='officer'?'#e2703a':m.role==='knight'?'#9aa7b8':'#555'}"><div class="cmrow"${m.me?'':` data-cmsg="${m.id}" data-cn="${esc(m.name)}"`}><div class="ic cav" data-mcard="${m.id}">${pAva(m.pf&&m.pf.av,m.pf&&m.pf.fr,44)}${isOn(m.seen)?'<i class="ondot"></i>':''}</div><div class="info"><div class="nm">${esc(m.name)}${m.me?' ('+T('you')+')':''}</div><div class="sub">${rankT(m)} · ${T('lvl',{n:m.lvl})} · ${T('stage',{n:m.stage})} · ${seenTxt(m.seen)}</div><div class="st">${T('power',{n:fmt(m.power)})} · ${T('given',{n:'💰'+fmt(m.given||0)+(m.givenAsh?' · ⚱️'+fmt(m.givenAsh):'')})}</div><div class="cmw">${m.me?'':`💬 ${T('ch_write')} · `}<span class="cmcard" data-mcard="${m.id}">🪪 ${T('pf_card')}</span></div></div></div>
    <div class="acts">${canRole&&m.role!=='officer'?`<button class="btn" data-cr="${m.id}" data-r="${m.role==='member'?'knight':'officer'}" title="${T('role_'+(m.role==='member'?'knight':'officer'))}">⬆️</button>`:''}${canRole&&m.role!=='member'?`<button class="btn" data-cr="${m.id}" data-r="${m.role==='officer'?'knight':'member'}" title="${T('role_'+(m.role==='officer'?'knight':'bearer'))}">⬇️</button>`:''}${canKick?`<button class="btn" data-ck="${m.id}" data-cn="${esc(m.name)}">✖</button>`:''}</div></div>`}).join('')+'</div>';
  // 14.11 (гравці): фільтри журналу клану за типом подій
- const LOGF={gold:['give'],ash:['giveash','rating'],keys:['craft','kbuy','take','givekey','keygift','lcraft','takelt','givelt'],bld:['build','proj','giveres','relic'],ppl:['igive','join','leave','kick','accept','apply','reject','role','create','settings','tg','desc','mute']};
+ const LOGF={gold:['give'],ash:['giveash','rating'],keys:['craft','kbuy','take','givekey','keygift'],bld:['build','proj','giveres','relic'],ppl:['igive','join','leave','kick','accept','apply','reject','role','create','settings','tg','desc','mute']};
  const LG0=(C.log||[]).filter(x=>clogF==='all'||(LOGF[clogF]||[]).includes(x.kind)); // 06.12 (Влад «А»): 7 днів — з сервера (clanLogGet), поки вантажиться — 24 год з клану
  if(clogOpen&&!clgBusy&&(!clgRows||clgCid!==C.clan.id||Date.now()-clgAt>60e3)&&Date.now()-clgErr>15e3)setTimeout(()=>clgLoad(0),0);
  const LG=clgRows&&clgCid===C.clan.id?clgRows:LG0;let cday='';
@@ -2377,21 +2178,6 @@ function renderClan(){
  if($('cAshGo'))$('cAshGo').onclick=()=>{const a=Math.floor(+$('cAsh').value||0);if(a<1)return;if(a>(G.ash||0)){toast(ERR.no_ash+': ⚱️'+fmtX(G.ash));return}clanAct('clanGiveAsh',{amt:a})};
  if($('cGiveGo'))$('cGiveGo').onclick=()=>{const a=Math.floor(+$('cGive').value||0);if(a<1)return;if(a>G.gold){toast(ERR.no_gold);return}clanAct('clanGive',{amt:a})};
  el.querySelectorAll('[data-cc]').forEach(b=>b.onclick=()=>{craftT=+b.dataset.cc;renderClan()});
- {const LT=clanData.lant;if(LT){ // 14.12: Ліхтарі в Казні клану
-  const lc=n=>{haptic('light');return clanAct('clanCraft',{lt:1,n,max:n*LT.ash},()=>toast(T('lt_craft_ok',{n})))?.finally?.(()=>{dirty.clan=1;flush()})};
-  el.querySelectorAll('[data-lcn]').forEach(b=>b.onclick=()=>{if(b.disabled)return;el.querySelectorAll('[data-lcn]').forEach(x=>x.disabled=true);b.textContent='⏳';lc(+b.dataset.lcn)});
-  const ci=$('lcN');if(ci){const go=$('lcGo'),ca=(clanData.clan&&clanData.clan.ash)||0,mx=Math.max(0,Math.min(500,Math.floor(ca/LT.ash)));const upd=()=>{const n=Math.floor(+ci.value||0);go.disabled=!(n>=1&&n<=mx);go.textContent=n>=1?`🏮 ×${fmt(n)} · ⚱️${fmt(n*LT.ash)}`:'🏮 ×N'};ci.oninput=upd;upd();$('lcMax').onclick=()=>{ci.value=mx||'';upd();if(!mx)toast(ERR.clan_no_ash||T('err',{e:'clan_no_ash'}))};go.onclick=()=>{const n=Math.floor(+ci.value||0);if(go.disabled||n<1)return;go.disabled=true;go.textContent='⏳';lc(n)}}
-  const lb=n=>{const c=n*LT.ash,a=G.ash||0;if(!(n>=1))return;if(c>a){toast(ERR.no_ash+': ⚱️'+fmt(a));return}
-   modal(`<div class="big">🏮</div><h3>${T('lt_buy_q',{n})}</h3><div class="kbsum"><div><span class="hint">${T('kb_price')}</span><b>⚱️ ${fmt(c)}</b></div><div><span class="hint">${T('kb_left')}</span><b>⚱️ ${fmt(a-c)}</b></div></div><p class="hint">${T('lt_buy_note')}</p>`,T('kb_buy'),()=>act('profLantBuy',{n,max:c},r=>{const o=r.out&&r.out.lbuy;haptic('medium');toast(T('lt_buy_ok',{n:o?o.n:n,a:fmt(o?o.cost:c)}));clanAt=0;dirty.clan=1}),null,'ltbuy')};
-  el.querySelectorAll('[data-lbn]').forEach(b=>b.onclick=()=>lb(+b.dataset.lbn));
-  el.querySelectorAll('[data-lbs]').forEach(b=>b.onclick=()=>act('profLantBuy',{n:1,max:LT.solo},r=>{haptic('light');toast(T('pf_lgot',{p:fmt(r.out.lbuy.cost)}));clanAt=0;dirty.clan=1})); // 14.12 (Влад «А»): першу добу в клані — соло-ціна
-  const bi=$('lbN');if(bi){const go=$('lbGo'),mx=Math.min(LT.max,Math.floor((G.ash||0)/LT.ash));const upd=()=>{const n=Math.floor(+bi.value||0);go.disabled=!(n>=1&&n<=mx);go.textContent=n>=1?`🛒 ×${n} · ⚱️${fmt(n*LT.ash)}`:'🛒 ×N'};bi.oninput=upd;upd();$('lbMax').onclick=()=>{bi.value=mx||'';upd();if(!mx)toast(ERR.no_ash)};go.onclick=()=>lb(Math.floor(+bi.value||0))}
-  const tk=(n,all)=>{const sig='lt'+(all?'a':n);clanAct('clanTake',all?{t:0,all:1,rk:rkFor(sig)}:{t:0,n,rk:rkFor(sig)},r=>{rkDone(sig,r);toast(r&&r.out&&r.out.dup?T('kg_dup'):T('lt_take_ok'))})};
-  if($('ltTake'))$('ltTake').onclick=()=>{const n=Math.floor(+$('ltQ').value||0);if(!(n>=1)){toast(T('bad_amount'));return}tk(n)};
-  if($('ltAll'))$('ltAll').onclick=()=>tk(0,1);
-  if($('lgGo'))$('lgGo').onclick=()=>{if(!$('lgP').value){toast(T('key_pick_err'));return}const n=Math.floor(+$('lgN').value||0);if(!(n>=1)){toast(T('bad_amount'));return}
-   const pid=+$('lgP').value,who=(clanData.members||[]).find(m=>m.id===pid),sig='lg'+pid+'_'+n;clanAct('clanGiveKeys',{pid,t:0,n,rk:rkFor(sig)},r=>{rkDone(sig,r);haptic('light');toast(r&&r.out&&r.out.dup?T('kg_dup'):T('lt_sent',{n,who:esc(who?who.name:'')}));const p=$('lgP'),q=$('lgN');if(p&&+p.value===pid)p.value='';if(q&&Math.floor(+q.value||0)===n)q.value=q.defaultValue})};
- }}
  el.querySelectorAll('[data-kbt]').forEach(b=>b.onclick=()=>{kbT=+b.dataset.kbt;renderClan()});
  {const kc=(clanData.craft||[]).find(x=>x.t===kbT);if(kc){const k1=kc.ash,inp=$('kbN'),go=$('kbGo'),mx=Math.min(500,Math.floor((G.ash||0)/k1));
   const upd=()=>{const n=Math.floor(+inp.value||0);go.disabled=!(n>=1&&n<=mx);go.textContent=n>=1?`🛒 ×${n} · ⚱️${fmt(n*k1)}`:'🛒 ×N'};
@@ -2413,33 +2199,6 @@ function renderClan(){
 
 // ---------- арена й рейтинги ----------
 let arenaInfo=null,arenaLoaded=false,topKind='stage',topBusy=false;const topData={};
-// 11.12 (Влад «а, а, а»): Лавка арени — підвкладка з картками, ліміт кожного товару на тиждень (пн 00:00 UTC), уламки яєць → яйце
-let arSub='fight';
-const LV_IMG={chest:'res/chest3',gem:'res/cat',stone:'gems/a1',tmk:'res/tmk',egg:'eggs/egg_c',egg_r:'eggs/egg_r',ess:'res/ess',fl:'eggs/frag_l',fy:'eggs/frag_y'},LV_GEM=['a','h','d','c'];
-const lvImg=(k,g)=>`<img src="assets/${k==='stone'&&g?'gems/'+g+'1':LV_IMG[k]}.webp?v=1" alt="">`;
-const lvWeekEnd=()=>{const d=new Date(),w=(d.getUTCDay()+6)%7;return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-w+7)};
-function lavkaHtml(A){const S=A.lavka;if(!S)return `<p class="hint">${T('loading')}</p>`;
- let h=`<div class="card lvk"><div class="lvh"><div><h4>🏪 ${T('lv_t')}</h4><p class="hint">${T('lv_hint',{t:tLeft(lvWeekEnd()-Date.now())})}</p></div><div class="lvpts"><b>🎖️ ${A.pts}</b><span>${T('arena_pts')}</span></div></div><div class="lvgrid">`;
- for(const k of S.order||[]){const it=S.items[k];if(!it)continue;const out=it.left<=0,cant=A.pts<it.pts;
-  h+=`<button class="lvt${out?' out':''}${k==='fl'||k==='fy'?' lvfr':''}" data-lv="${k}" ${out?'disabled':''}><span class="lvi">${lvImg(k)}${it.n>1?`<em>×${it.n}</em>`:''}</span><b>${T('lv_'+k)}</b><small>${out?T('lv_out'):T('lv_left',{n:it.left,m:it.w})}</small><span class="lvp${cant&&!out?' no':''}">🎖️ ${it.pts}</span></button>`}
- h+=`</div></div><div class="card lvk"><h4>🥚 ${T('lv_frag_t')}</h4>`+['l','y'].map(e=>{const n=(S.eggf||{})[e]||0,need=S.frag||20,ok=n>=need;
-  return `<div class="lvfrag"><span class="lvi">${lvImg('f'+e)}</span><div class="lvfi"><b>${T('lv_f'+e)}</b><div class="cbar"><i style="width:${Math.min(100,n/need*100)}%"></i></div><small>${n} / ${need} · ${T('lv_f'+e+'_h')}</small></div><button class="btn${ok?' pri':''}" data-lvx="${e}" ${ok?'':'disabled'}>${T('lv_swap')}</button></div>`}).join('')+`</div>`;
- return h}
-function lavkaBuy(k){const A=V.arena,S=A&&A.lavka,it=S&&S.items[k];if(!it||it.left<=0)return;let n=1,g='';
- const mx=()=>Math.max(1,Math.min(it.left,Math.floor(A.pts/it.pts)||1)),cost=()=>n*it.pts;
- const upd=()=>{const N=$('lvN'),Sm=$('lvS'),ok=$('mok'),art=$('lvArt');if(N)N.textContent=n;if(Sm)Sm.innerHTML=`🎖️ ${cost()}`;if(art)art.innerHTML=lvImg(k,g);if(ok){ok.textContent='🛒 '+T('lv_buy')+' · 🎖️'+cost();ok.classList.toggle('dim',A.pts<cost())}
-  document.querySelectorAll('#mbox [data-lvg]').forEach(b=>b.classList.toggle('act',b.dataset.lvg===g));if($('lvM'))$('lvM').disabled=n<=1;if($('lvP'))$('lvP').disabled=n>=it.left};
- const html=`<div class="lvbuy"><div class="lvbig" id="lvArt">${lvImg(k,g)}</div><h3>${T('lv_'+k)}${it.n>1?' ×'+it.n:''}</h3><p class="hint">${T('lvd_'+k,{s:G.maxStage})}</p>${k==='stone'?`<div class="chips lvg">${LV_GEM.map(t=>`<button data-lvg="${t}">${gemIc(t+'1')} ${T('gem_'+t)}</button>`).join('')}<button data-lvg="">🎲 ${T('lv_rnd')}</button></div>`:''}
-${it.left>1?`<div class="pglv lvq"><span>${T('lv_qty')}</span><button class="btn" id="lvM">−</button><b id="lvN">1</b><button class="btn" id="lvP">+</button><button class="btn" id="lvMax">${T('lv_max')}</button></div>`:''}
-<div class="chrow lvsum"><span>${T('lv_total')}: <b id="lvS">🎖️ ${it.pts}</b></span><span class="sub">${T('lv_have')}: 🎖️ ${A.pts} · ${T('lv_left',{n:it.left,m:it.w})}</span></div></div>`;
- modal(html,'🛒 '+T('lv_buy'),()=>{if(A.pts<cost()){toast(T('lv_no_pts',{n:cost()-A.pts}));return false}const q=n,gg=g;
-  act('arenaShop',{item:k,n:q,...(k==='stone'&&gg?{g:gg}:{})},r=>{const o=r.out||{};haptic('light');
-   if(k==='fl'||k==='fy'){const e=k==='fl'?'l':'y',have=(((V.arena||{}).lavka||{}).eggf||{})[e]||0;toast(T('lv_frag_got',{x:T('lv_'+k),n:have,m:(S.frag||20)}));return}
-   toast('✓ '+T('lv_'+k)+(it.n>1?' ×'+(it.n*q):q>1?' ×'+q:'')+(o.got?' '+o.got.map(x=>gemIc(x)).join(''):''))})},
-  ()=>{if($('lvM'))$('lvM').onclick=()=>{n=Math.max(1,n-1);haptic('light');upd()};if($('lvP'))$('lvP').onclick=()=>{n=Math.min(it.left,n+1);haptic('light');upd()};if($('lvMax'))$('lvMax').onclick=()=>{n=mx();haptic('light');upd()};
-   document.querySelectorAll('#mbox [data-lvg]').forEach(b=>b.onclick=()=>{g=b.dataset.lvg;haptic('light');upd()});upd()},'lvbuy')}
-function lavkaSwap(e){act('eggFrag',{e},()=>{haptic('heavy');
- modal(`<div class="lvbuy"><div class="lvbig lvegg">${e==='l'?'<img src="assets/pet_egg_leg.webp?v=1" alt="">':`<img src="assets/eggs/egg_y.webp?v=1" alt="">`}</div><h3>${T('lv_egg_got',{e:eggN(e)})}</h3><p class="hint">${T('lv_egg_got_h',{e:eggN(e)})}</p></div>`,'🐣 '+T('lv_to_inc'),()=>{const keep=lastSub.bag;petView='main';petTab='inc';lastSub.bag='pet';document.querySelector(tabBtn('bag')).click();lastSub.bag=keep},null,'lvegg')})}
 function renderArena(){
  const A=V.arena,el=$('p-arena');
  if(!A||G.maxStage<A.stage){el.innerHTML=`<div class="empty">${T('arena_unlock',{n:A?A.stage:10})}</div>`;return}
@@ -2447,18 +2206,14 @@ function renderArena(){
  const dv=arenaInfo?T('div_'+arenaInfo.div)+' · '+T('top_pct',{p:arenaInfo.top}):'';
  let h=`<div class="card arenah"><div><b>🏆 ${A.rating}</b><span>${dv}</span></div><div><b>⚔️ ${A.left}/${A.daily}</b><span>${T('fights_left')}</span></div><div><b>🎖️ ${A.pts}</b><span>${T('arena_pts')}</span></div></div>
  <div class="row" style="margin:0 0 8px;align-items:center"><span class="hint" style="flex:2;margin:0">${T('arena_w_l',{w:A.w,l:A.l})}</span><button class="btn" id="aRef">🔄 ${T('refresh')}</button></div>`;
- h+=`<div class="chips mtabs arsub"><button data-arsub="fight" class="${arSub==='fight'?'act':''}">⚔️ ${T('sub_pvp')}</button><button data-arsub="shop" class="${arSub==='shop'?'act':''}">🏪 ${T('lv_tab')}</button></div>`;
- if(arSub==='shop'&&A.lavka){h+=lavkaHtml(A);el.innerHTML=h;el.querySelectorAll('[data-arsub]').forEach(b=>b.onclick=()=>{arSub=b.dataset.arsub;haptic('light');renderArena()});$('aRef').onclick=()=>act('arenaRefresh',{},r=>{arenaInfo=r.out});
-  el.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{haptic('light');lavkaBuy(b.dataset.lv)});el.querySelectorAll('[data-lvx]').forEach(b=>b.onclick=()=>lavkaSwap(b.dataset.lvx));return}
  const myF=A.myFp||H.power;if(A.myFp)h+=`<p class="hint" style="margin:0 0 8px">${T('arena_myfp',{n:fmt(A.myFp)})}</p>`; // 26.11 (Влад «А»): Сила в бою — без вихованця й урону по босах
   A.opps.forEach((o,i)=>{const of=o.fp||o.power,c=of>myF*1.05?'#e0484e':of<myF*0.95?'#56c271':'#f2c14e';
   h+=`<div class="item${o.sk?' arsk-it':''}" style="border-left-color:${c}">${o.sk?arSkIc(o.sk):`<div class="ic">${penI(o.pn,30)||'🛡️'}</div>`}<div class="info"><div class="nm">${o.sk&&o.pn?penI(o.pn,16):''}${o.sb?skBdg(o.sb):''}${esc(o.name)}</div><div class="sub">${T('lvl',{n:o.lvl})} · 🏆 ${o.rating}</div><div class="st" style="color:${c}">${o.fp?T('arena_fp',{n:fmt(o.fp)}):T('power',{n:fmt(o.power)})}</div></div><div class="acts"><button class="btn arcard" data-aoc="${i}" title="${T('pf_card')}">🪪</button><button class="btn pri" data-af="${i}" ${A.left&&!busy?'':'disabled'}>${T('to_fight')}</button></div></div>`});
- h+=`<div class="card"><h4>🎖️ ${T('arena_shop')}</h4><div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">🎟️ ${T('ticket')}<br><span class="hint" style="margin:0">${T('ticket_hint')}</span></span><button class="btn" id="aTk" ${G.ash>=A.ticket&&!busy?'':'disabled'}>⚱️ ${A.ticket}</button></div>`+(A.lavka?`<div class="row" style="margin-top:8px"><button class="btn pri" id="aLv">🏪 ${T('lv_open')} · 🎖️ ${A.pts}</button></div>`:'')+Object.entries(A.lavka?{}:A.shop).map(([k,v])=>`<div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">${T('shop_'+k)}</span><button class="btn" data-ab="${k}" ${A.pts>=v.pts?'':'disabled'}>🎖️ ${v.pts}</button></div>`).join('')+'</div>';
+ h+=`<div class="card"><h4>🎖️ ${T('arena_shop')}</h4><div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">🎟️ ${T('ticket')}<br><span class="hint" style="margin:0">${T('ticket_hint')}</span></span><button class="btn" id="aTk" ${G.ash>=A.ticket&&!busy?'':'disabled'}>⚱️ ${A.ticket}</button></div>`+Object.entries(A.shop).map(([k,v])=>`<div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">${T('shop_'+k)}</span><button class="btn" data-ab="${k}" ${A.pts>=v.pts?'':'disabled'}>🎖️ ${v.pts}</button></div>`).join('')+'</div>';
  h+=`<div class="card"><h4>🗓️ ${T('season')}</h4><p class="hint" style="margin:0">${T('season_hint',{t:tLeft(A.seasonEnd-Date.now())})}</p></div>`;
  h+=`<p class="hint">${T('arena_hint',{n:A.daily,w:A.win,l:A.lose})}</p>`;
  el.innerHTML=h;
  $('aRef').onclick=()=>act('arenaRefresh',{},r=>{arenaInfo=r.out});
- el.querySelectorAll('[data-arsub]').forEach(b=>b.onclick=()=>{arSub=b.dataset.arsub;haptic('light');renderArena()});if($('aLv'))$('aLv').onclick=()=>{arSub='shop';haptic('light');renderArena()};
  $('aTk').onclick=()=>act('arenaTicket',{},r=>{toast('🎟️ +1 · ⚱️ −'+r.out.price);haptic('light')});
  el.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>act('arenaFight',{i:+b.dataset.af},r=>pvpResult(r.out)));
  el.querySelectorAll('[data-aoc]').forEach(b=>b.onclick=()=>{const o=A.opps[+b.dataset.aoc];if(o)openCard({ao:+b.dataset.aoc,n:o.name})}); // 04.12: картка суперника
@@ -2557,7 +2312,7 @@ function renderRank(){
   if(topKind==='race')h+=raceCard(d); // 23.11 (Влад): гонка кланів окремо в Рейтингах
   else if(d.prizes){const ms=Math.max(0,d.resetIn||0),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4);
    h+=`<div class="card"><h4>🏆 ${T('prize_t')}</h4><p class="hint">${T('prize_hint')}</p>${hasPrize?`<div class="chips">${P.map(q=>`<span class="chip">${q.from===q.to?q.from:q.from+'–'+q.to}: ⚱️${q.ash}</span>`).join('')}</div>`:`<p class="hint">${T('prize_none')}</p>`}
-   ${aw?`<p class="hint">${T('top_rating_w',{n:d.arenaMin||20})}</p><p class="hint">${T('top_rating_f',{f:d.me?Number(d.me.f)||0:0,n:d.arenaMin||20})}</p>`:''}${d.pot>0&&topKind!=='zh'?`<p class="hint">${T('cash_rank',{s:usdF(d.pot),n:d.cn||20})}</p>`:(Date.now()>=1797199200000&&Date.now()<1797804000000?`<p class="hint">${T('cash_pause')}</p>`:'')}<p class="sub">⏳ ${T('prize_reset',{t:T('dhm',{d:dd,h:hh,m:mm})})}</p>${(d.last||[]).length?`<p class="sub">${T('prize_last')} ${(d.last||[]).map(x=>x.kind==='racem'?'🏰 '+T('cyc_race')+' #'+x.place+' ⚱️'+x.ash:x.kind==='race'?'':/^zh\d$/.test(x.kind)?(String(x.week||'')>='2026-12-07'?T('top_zh'):'🌾 '+T('zh_dv_n',{d:ZH_DV[+x.kind[2]-1]}))+' #'+x.place:T('top_'+(x.kind==='max_stage'?'stage':x.kind))+' #'+x.place+' ⚱️'+x.ash).filter(Boolean).join(', ')}</p>`:''}</div>`}
+   ${aw?`<p class="hint">${T('top_rating_w',{n:d.arenaMin||20})}</p><p class="hint">${T('top_rating_f',{f:d.me?Number(d.me.f)||0:0,n:d.arenaMin||20})}</p>`:''}${d.pot>0&&topKind!=='zh'?`<p class="hint">${T('cash_rank',{s:usdF(d.pot),n:d.cn||20})}</p>`:''}<p class="sub">⏳ ${T('prize_reset',{t:T('dhm',{d:dd,h:hh,m:mm})})}</p>${(d.last||[]).length?`<p class="sub">${T('prize_last')} ${(d.last||[]).map(x=>x.kind==='racem'?'🏰 '+T('cyc_race')+' #'+x.place+' ⚱️'+x.ash:x.kind==='race'?'':/^zh\d$/.test(x.kind)?(String(x.week||'')>='2026-12-07'?T('top_zh'):'🌾 '+T('zh_dv_n',{d:ZH_DV[+x.kind[2]-1]}))+' #'+x.place:T('top_'+(x.kind==='max_stage'?'stage':x.kind))+' #'+x.place+' ⚱️'+x.ash).filter(Boolean).join(', ')}</p>`:''}</div>`}
   const row=r=>{const pl=aw?(r.cp||0):r.place;return `<div class="${r.me?'me':''}${rcrC(r.pn)}${r.ck?' pck':''}"${r.ck?` data-ck="${r.ck}"`:''}${aw&&!r.cp?' style="opacity:.55"':''}><b>${r.cash?'<small>💵'+r.cash+'</small>':!pl?'—':pl<=3?['🥇','🥈','🥉'][pl-1]:pl}</b>${r.pf?pAva(r.pf.av,r.pf.fr,32):''}${rpenI(r.pn)}<span>${r.frm==='moon'&&!r.pf?FRM_MOON:''}${r.sb?skBdg(r.sb):''}${esc(r.name)}${r.pf&&r.pf.tt?pTitle(r.pf.tt,1):''}${hasPrize&&(aw?r.cp&&prizeOf(r.cp):prizeOf(r.place))?` <small style="color:var(--gold)">⚱️${prizeOf(aw?r.cp:r.place)}</small>`:''}${topKind==='zh'&&r.dv&&!d.one?` <small style="opacity:.6">· ${ZH_DV[r.dv-1]}</small>`:''}${topKind==='race'?raceSub(r):''}${r.usd?` <small style="color:#7ee08a">${usdF(r.usd)}</small>`:''}</span><i>${val(r)}</i></div>`};
   if(topKind==='zh'){let zc='',zl='';try{zc=zhCard(d)}catch(e){console.error('zhCard',e)}try{zl=zhList(d)}catch(e){console.error('zhList',e)}h=h.replace('<div class="card">',zc+'<div class="card">')+zl} // 24.11: збій картки Жнив не ламає всю вкладку й кнопки
   if(topKind==='race'&&(!('my' in d)||d.err)){el.innerHTML=h.replace(raceCard(d),'')+`<div class="empty">${T('race_soon')}</div>`;el.querySelectorAll('[data-tk]').forEach(b=>b.onclick=()=>{topKind=b.dataset.tk;renderRank()});return} // 23.11: сервер ще без гонки / збій
@@ -2586,14 +2341,12 @@ const queue=[];
 function gemMoveAsk(o){if(!o||!o.pairs)return;const n=o.moved+o.back,bk=o.back?`<p class="hint">${T('gm_mv_back',{b:o.back})}</p>`:'';
  if((G.ash||0)<o.cost){modal(`<div class="big">💎</div><p>${T('gm_mv_noash',{n,c:fmt(o.cost)})}</p>`,'OK',null,null,'gmmv');return}
  modal(`<div class="big">💎</div><p>${T('gm_mv_q',{n,c:fmt(o.cost)})}</p>${bk}`,T('gm_mv_go'),()=>act('gemMove',{pairs:o.pairs},r=>{haptic('light');toast(T('gm_mv_ok',{m:r.out.moved,c:fmt(r.out.cost)})+(r.out.back?' · '+T('gm_mv_bk',{b:r.out.back}):''))}),null,'gmmv')}
-function modal(html,btn,cb,on,tag){if(window.__gtRe&&queue.length){Object.assign(queue[0],{html,btn,cb,on,tag});showModal();return} /* 14.12: оновити верхнє вікно на місці, без закриття (Ремесло блимало) */if(tag&&queue.some(q=>q.tag===tag))return;queue.push({html,btn,cb,on,tag});if(queue.length===1)showModal()} // on — підключити обробники саме цього вікна, коли воно показане (05.11); tag — не відкривати те саме вікно двічі
+function modal(html,btn,cb,on,tag){if(tag&&queue.some(q=>q.tag===tag))return;queue.push({html,btn,cb,on,tag});if(queue.length===1)showModal()} // on — підключити обробники саме цього вікна, коли воно показане (05.11); tag — не відкривати те саме вікно двічі
 // вікно з дією (cb) завжди можна закрити без дії: червоний ✕ у куті або тап поза вікном (04.11)
-const MFULL=new Set(['pf']);window.__mfull=MFULL; // 14.12: вікна на весь екран (Кузню класу можна додати тегом 'clsForge')
-function showModal(){const q=queue[0];if(!q){$('modal').classList.remove('show');return}const cl=true; /* 14.12 (Влад: «неможливо закрити вікно»): ✕ і тап поза вікном — у кожному вікні */const full=MFULL.has(q.tag);{const m=$('modal'),t=document.querySelector('.top');m.classList.toggle('mfull',full);if(full)m.style.setProperty('--mtop',(t?Math.max(0,Math.round(t.getBoundingClientRect().bottom)):0)+'px')} /* 14.12 (Влад: «Ремесло краще на весь екран»): вікна з MFULL — на весь екран під шапкою, кнопка «Табір» знизу */$('mbox').innerHTML=(cl?`<button class="mx" id="mcl" aria-label="${T('m_close')}">✕</button>`:'')+(full?`<button class="mfback" id="mfBack" type="button"><img src="assets/clan/castle.webp?v=1" alt=""><span>${T('tb_back')}</span></button>`:'')+q.html+(q.btn?`<div class="row"><button class="btn pri" id="mok">${q.btn}</button></div>`:'');$('modal').classList.add('show');if(q.btn)$('mok').onclick=()=>{if(q.cb&&q.cb()===false)return;queue.shift();showModal()}; // cb може повернути false — вікно лишається (напр., не обрано отримувача)
- const close=()=>{queue.shift();showModal()};if(cl)$('mcl').onclick=close;if(full)$('mfBack').onclick=()=>{haptic('light');close()};$('modal').onclick=e=>{if(cl&&e.target===$('modal'))close()};if(q.on)q.on()}
+function showModal(){const q=queue[0];if(!q){$('modal').classList.remove('show');return}const cl=!!q.cb||!q.btn;$('mbox').innerHTML=(cl?`<button class="mx" id="mcl" aria-label="${T('m_close')}">✕</button>`:'')+q.html+(q.btn?`<div class="row"><button class="btn pri" id="mok">${q.btn}</button></div>`:'');$('modal').classList.add('show');if(q.btn)$('mok').onclick=()=>{if(q.cb&&q.cb()===false)return;queue.shift();showModal()}; // cb може повернути false — вікно лишається (напр., не обрано отримувача)
+ const close=()=>{queue.shift();showModal()};if(cl)$('mcl').onclick=close;$('modal').onclick=e=>{if(cl&&e.target===$('modal'))close()};if(q.on)q.on()}
 let dailyShown='',clanInvBusy=0;
 function afterSync(r){
- if(typeof clsAfter==='function')clsAfter(r);
  const p=r.prog;if(G&&G.maxStage>=(V.clanStage||5)&&!clanInvBusy){try{if(localStorage.getItem('gt_cinv_p')){clanInvBusy=1;setTimeout(()=>{clanInvBusy=0;clanInvite()},1500)}}catch(e){}}
  if(G&&(G.buyN||0)>(G.buySeen||0)){modal(`<div class="big">🎁</div><h3>${T('shop_ok_t')}</h3><p>${T('shop_ok')}</p>`,'OK',null,null,'buy');api('buySeen').catch(()=>{});shopData=null}
  if(r.news)showNews(r.news);
@@ -2613,7 +2366,7 @@ function afterSync(r){
 function applyLang(){
  L=I18N[LANG];
  REGIONS.forEach((r,i)=>{const x=L.regions[i];r.n=x[0];r.mobs.forEach((m,j)=>m[0]=x[1][j]);r.boss[0]=x[2]});
- CLS_SLOTS.forEach(s=>{if(L.slot[s])SLOT[s].n=L.slot[s];if(L.items[s])SLOT[s].names=L.items[s]});
+ SLOTS.forEach(s=>{SLOT[s].n=L.slot[s];SLOT[s].names=L.items[s]});
  RAR.forEach((r,i)=>r.n=L.rar[i]);
  Object.keys(STATN).forEach(k=>STATN[k]=L.stat[k]);
  UPG.forEach(u=>{u.n=L.upg[u.k][0];u.d=L.upg[u.k][1]});
@@ -2906,7 +2659,7 @@ const avaBg=a=>{a=String(a||'d');let src='',c=null;if(a.indexOf('sk:')===0&&SKF[
  if(!c)return 'url(assets/icon-ava.png) center/cover';const s=c[2],p=v=>((v-s/2)/(1-s)*100).toFixed(1)+'%';return `url(${src}) ${p(c[0])} ${p(c[1])}/${(100/s).toFixed(1)}%`};
 const FRMI={bronze:'skins/badge_bronze',silver:'skins/badge_silver',gold:'skins/badge_gold',vip:'frm/vip',moon:'frm/moon',winter:'frm/winter',champ:'frm/champ',m1:'frm/m1'},FRM_ALL=['bronze','silver','gold','vip','moon','winter','champ'];
 const pAva=(a,f,sz)=>`<span class="pav f-${FRMI[f]?f:'none'}" style="width:${sz}px;height:${sz}px"><span class="ava" style="background:${avaBg(a)}"></span>${FRMI[f]?`<img class="frm" src="assets/${FRMI[f]}.webp?v=1" alt="">`:''}</span>`;
-const TTL_A={horde:['kills',4],abyss:['stage',11],vet:['lvl',8],bhunt:['bosses',4],dlord:['dng',5],glad:['arena',3],tres:['chests',5],legend:['leg',5],mythm:['myth',5],stub:['mythF',4],esmith:['ast',4],eappr:['astF',3],tamer:['pets',3],collr:['coll',5],bscourge:['wb',3],slayer:['wbk',1],arenaw:['arena'],zhw:['chests'],reborn:['lvl'],pioneer:['coll']}; // 13.12 fs.js: титули-подарунки «Перших кроків»
+const TTL_A={horde:['kills',4],abyss:['stage',11],vet:['lvl',8],bhunt:['bosses',4],dlord:['dng',5],glad:['arena',3],tres:['chests',5],legend:['leg',5],mythm:['myth',5],stub:['mythF',4],esmith:['ast',4],eappr:['astF',3],tamer:['pets',3],collr:['coll',5],bscourge:['wb',3],slayer:['wbk',1],arenaw:['arena'],zhw:['chests']};
 const pTitle=(id,sm)=>id&&TTL_A[id]?`<span class="ptitle${sm?' sm':''}"><img src="assets/ach/${TTL_A[id][0]}.webp?v=1" alt="">${esc(T('ttl_'+id))}</span>`:'';
 // вікно поверх відкритого (річ із картки гравця): після ✕ знову видно картку
 function modalOver(fn){const q=queue.shift();const n=queue.length;fn();if(queue.length>n){const it=queue.pop();queue.unshift(it);if(q)queue.splice(1,0,q)}else if(q)queue.unshift(q);showModal()}
@@ -3123,19 +2876,8 @@ function renderColl(){
  let h=`<div class="collban"><div class="cb-n">+${fmtN(C.total)}%</div><div><b>${T('coll_total')}</b><span>${T('coll_total_d',{m:max})}</span></div></div><p class="hint">${T('coll_how')}</p>`;
  for(const r of rs){const got=C.slots.filter(s=>has(s,r)).length,full=got===C.slots.length;
   h+=`<div class="crow ${full?'done':''}" style="--rc:${RAR[r].c}"><div class="crh"><b style="color:${RAR[r].c}">${RAR[r].n}</b><span class="crp">${got}/${C.slots.length}</span><span class="crb">${full?'✓ ':''}+${fmtN(C.b[r])}%</span></div><div class="crbar"><i style="width:${got/C.slots.length*100}%"></i></div><div class="crs">${C.slots.map(s=>`<div class="ccell ${has(s,r)?'got':'miss'}" title="${SLOT[s].n}">${gearIc({slot:s,r,nm:0})}${has(s,r)?'':'<i class="clock">🔒</i>'}<small>${SLOT[s].n}</small></div>`).join('')}</div></div>`}
- if(C.cls)h+=csetHtml(C);
  el.innerHTML=h;
 }
-// 14.12 (Влад): класові сети у вікні Колекції — 3 форми класу, свої малюнки, надіто/було, сходинки 3/5/повний з бонусом за тиром (CLS_SET сервера)
-const CTC={1:'#4f93f2',2:'#ad66f5',3:'#f2a33a',4:'#e8455a',5:'#ff6b3d',6:'#f5c542',7:'#a37bff',8:'#3fd0d4',9:'#7b7dff',10:'#e9d8ff'};
-function csetHtml(C){const K=C.cls,S=K.slots||C.slots,m=S.length,rT=t=>[2,3,4,5,5,4,3,6,3,6][Math.max(1,Math.min(10,t))-1],nm=f=>typeof setName==='function'?setName(K.c,f):'#'+(f+1);
- let h=`<h3 style="margin:16px 0 2px">✨ ${T('cset_t')}</h3><p class="hint">${T('cset_how')}</p><p class="hint" style="margin-top:-4px"><b>${T('cset_now',{p:fmtN(Math.max(K.p,K.sp))})}</b>${K.sp?T('cset_leg',{n:K.sp}):''}</p>`;
- for(let f=0;f<3;f++){const n=K.n[f],got=S.filter(s=>K.m[f+s]).length,full=got===m,hv=S.map(s=>K.m[f+s]).filter(Boolean),lo=n?K.lo[f]:hv.length?Math.min(...hv):1,c=CTC[lo]||'#9d909f';
-  const steps=K.at.map((a,i)=>{const on=n>=a,v=K.pow[i][lo];return `<span style="flex:1;text-align:center;padding:5px 4px;border-radius:10px;font-size:12px;${on?`background:${c}33;color:${c};font-weight:700;box-shadow:inset 0 0 0 1px ${c}`:'background:#ffffff0d;color:#9d909f'}">${a===m?T('cset_stepf',{n:a}):T('cset_step',{n:a})} · +${v}%</span>`}).join('');
-  h+=`<div class="crow cs7 ${full?'done':''}" style="--rc:${c}"><div class="crh"><b style="color:${c}">${esc(nm(f))}</b><span class="crp">${T('cset_eq',{n,m})}</span><span class="crb">${full?'✓ '+T('cset_full'):got+'/'+m}</span></div><div class="crbar"><i style="width:${n/m*100}%"></i></div>`+
-   `<div class="crs">${S.map(s=>{const e=K.eq[s],on=e&&e[0]===f,t=on?e[1]:K.m[f+s]||0;return `<div class="ccell ${t?'got':'miss'}" title="${SLOT[s].n}">${gearIc({slot:s,r:rT(t||lo),cl:K.c,f,t:t||lo})}${t?'':'<i class="clock">🔒</i>'}<small>${on?'✓ ':''}${t?'T'+t:SLOT[s].n}</small></div>`}).join('')}</div>`+
-   `<div style="display:flex;gap:6px;margin-top:8px">${steps}</div><p class="hint" style="margin:4px 0 0;font-size:11px">${T('cset_tier',{t:lo})}</p></div>`}
- return h}
 let wbData=null,wbBusy=false,wbAt=0;
 const wbArt=()=>V&&V.wb&&(V.wb.id==='cerber'||V.wb.id==='starmaw')?V.wb.id:'upyr'; // 06.12: starmaw — Зоряний Пожирач (14–20.12) // 29.11 (Влад «1.б»): тиждень 30.11–06.12 — Цербер; арт за id боса з сервера
 const wbArtFix=()=>{if(wbArt()==='upyr')return;const a='assets/boss/'+wbArt()+'_poster.jpg';document.querySelectorAll('.sbr-b').forEach(i=>{i.src=a+'?v=1'});for(const q of queue)if(q&&typeof q.html==='string')q.html=q.html.replace('assets/boss/upyr_poster.jpg',a)}; // вікно результату удару (wbResult не чіпаємо — його міняє нічна викладка Циклопеняти)
@@ -3203,7 +2945,7 @@ function renderWb(){
 (function(){const s=document.createElement('script');s.src='src/hatchfx.js?v=3';s.async=true;document.head.appendChild(s)})();
 (function(){const ok=()=>{try{window.trnMod&&window.trnMod({G:()=>G,V:()=>V,busy:()=>busy,sync:(f)=>sync(f),T,act,api,modal,toast,haptic,fmt,hms,esc,petImg,RIS,RIC,PETS_ORD,PET_GUARD,PETIC,dirty,flush,errT,tLeft,LOGT,LGF,itImg,RAR,fxOn,adGo:k=>{adEggAt=Date.now();adEggK=k;watchAd()},noAd:()=>noAdOn(),errCtx:c=>{errCtx=c},lang:()=>LANG})}catch(e){console.error('trnMod',e)}try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,D.err)}catch(e){}try{dirty.pet=1;dirty.log=1;renderSub();flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/trnfx.js?v=15'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 07.12 (Влад 04.12): Дресирувальник, походи, Арена звірів — модуль і тексти
 (function(){const s=document.createElement('script');s.src='src/astfx.js?v=5';s.async=true;document.head.appendChild(s)})(); // 01.12 (Влад): кування вічної на весь екран — модуль вантажимо так само, як hatchfx // 29.11 (Влад): анімація вилуплення преміум-яйця — модуль вантажимо звідси, без рядка в index.html (як cerfx/scfx)
-(function(){const ok=()=>{try{window.zpMod&&window.zpMod({V:()=>V,T,api,modal,toast,haptic,iconize,RIS,RIC,chestIc,eggIc,tLeft,errT,FRMI,FRM_ALL,LOGT,LGF,lang:()=>LANG})}catch(e){console.error('zpMod',e)}try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,langErr())}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/zpfx.js?v=4'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 06.12 (Влад «підготуй а і б вже»): «Зорепад» — плашка, вікно івенту, рамка й журнал (як trnfx: контекст через zpMod); без V.zp модуль нічого не показує
+(function(){const ok=()=>{try{window.zpMod&&window.zpMod({V:()=>V,T,api,modal,toast,haptic,iconize,RIS,RIC,chestIc,eggIc,tLeft,errT,FRMI,FRM_ALL,LOGT,LGF,lang:()=>LANG})}catch(e){console.error('zpMod',e)}try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,langErr())}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/zpfx.js?v=3'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 06.12 (Влад «підготуй а і б вже»): «Зорепад» — плашка, вікно івенту, рамка й журнал (як trnfx: контекст через zpMod); без V.zp модуль нічого не показує
 (function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err&&D.err.cyc_off)ERR.cyc_off=D.err.cyc_off}catch(e){}try{scOn();dirty.clan=1;dirty.log=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/scfx.js?v=3'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11 (Влад): Піщаний скорпіон — модуль і тексти вантажимо звідси, без рядка в index.html
 let cerLv=0;const cerLvOf=W=>{const C=W.cer;if(!cerLv||cerLv<C.min||cerLv>C.max)cerLv=C.lv;return cerLv}; // 29.11: обраний рівень лютості (за замовчуванням — останній з сервера)
 let wbCdT=0;const mmss=ms=>{ms=Math.max(0,Math.ceil(ms/1e3));return Math.floor(ms/60)+':'+String(ms%60).padStart(2,'0')};
@@ -3226,7 +2968,6 @@ const groupOf=t=>['bag','market','pet','train'].includes(t)?'bag':['prof','skins
 // 23.11 (Влад): Сумка — лише речі (Сумка · Ринок); Профіль · Вивід · Журнал — з рівня в шапці; Рейтинги — окреме вікно з кнопки на «Герої»; в Арені — лише бої
 const SHEETS=['bag','me','top'];const openTab=t=>{tab=t;lastSub[groupOf(t)]=t;showPane()};
 function setScene(){const g=groupOf(tab),sc=g==='forge'||g==='clan'||g==='dng'?g:'';if(sc)document.body.dataset.scene=sc;else delete document.body.dataset.scene;const b=$('scene');b.style.backgroundImage='';
- if(sc==='dng'&&pfDng()){b.style.backgroundImage=`radial-gradient(ellipse at center,#000a 0%,#0005 45%,transparent 75%),linear-gradient(0deg,#0b0a0fcc,transparent 40%),url(${IMG((PFD[V.pfV.p]||PFD.smith).bg)})`;b.innerHTML=`<div><b>${T('pfd_scene')}</b><span>${T('pfd_scene_s')}</span></div>`;return} /* 14.12: підземелля ремесел */
  if(sc==='dng'){const sw=dsub==='sw'&&V&&V.swamp,D=V&&V.dng,op=D?D.tiers.filter(x=>x.open):[],bg=sw?'sw_bg':DNG[((op.length?op[op.length-1].t:1)-1)].bg; // 15.11: сцена Підземелля — малюнок найвищого відкритого тиру, Болота — болото
   b.style.backgroundImage=`radial-gradient(ellipse at center,#000a 0%,#0005 45%,transparent 75%),linear-gradient(0deg,#0b0a0fcc,transparent 40%),url(${IMG(bg)})`;
   b.innerHTML=`<div><b>${T(sw?'sw_name':'scene_dng')}</b><span>${T(sw?'scene_sw_s':'scene_dng_s')}</span></div>`;return}
@@ -3260,7 +3001,7 @@ function subDots(){const P=V&&V.pass,C=V&&V.cards;return{skins:skReady(),tasks:!
 function renderSub(){
  setScene();
  const g=groupOf(tab),e=$('subtabs');
- const items=g==='hero'?null:g==='arena'?(()=>{const L=[['arena','sub_pvp'],...(V&&V.wb&&V.wb.off&&!V.wb.gone||wbHide()?[]:[['wboss','sub_wb']]),...(window.trnOn&&trnOn()?[['parena','sub_parena']]:[])];return L.length>1?L:null})():g==='quest'?[['tasks','sub_tasks'],['quest','sub_pass'],['ach','sub_ach'],['coll','sub_coll'],['ptn','sub_ptn']]:g==='bag'?[['bag','sub_bag'],['market','sub_market']]:g==='me'?[['prof','sub_prof'],...(V&&V.sk?[['skins','sub_skins']]:[]),['wd','sub_wd'],['log','sub_log']]:g==='top'?null:g==='shop'?[['deal','ssub_deal'],['ash','ssub_ash'],['vip','ssub_vip'],...(V&&V.sk?[['skin','ssub_skin']]:[]),['conv','ssub_conv'],['mine','ssub_mine']]:g==='forge'?(V&&V.clsV?['res','gem','ench']:['res','gem','ench','myth','ast']).map(k=>[k,'sub_'+k]) /* 14.12 (Влад): герою з класом старого кування прадавніх і вічних немає — для класових речей Кузня класу */:g==='clan'&&clanData&&clanData.clan?['castle','main','fight','members','chat'].map(k=>[k,'csub_'+k]):g==='dng'&&V&&!pfDng()&&(V.swamp||V.dd&&V.dd.live)?[['dng','dsub_dng'],...(V.dd&&V.dd.live&&G&&G.maxStage>=5?[['dd','dsub_dd']]:[]),...(V.swamp?[['sw','dsub_sw']]:[])]:null;
+ const items=g==='hero'?null:g==='arena'?(()=>{const L=[['arena','sub_pvp'],...(V&&V.wb&&V.wb.off&&!V.wb.gone||wbHide()?[]:[['wboss','sub_wb']]),...(window.trnOn&&trnOn()?[['parena','sub_parena']]:[])];return L.length>1?L:null})():g==='quest'?[['tasks','sub_tasks'],['quest','sub_pass'],['ach','sub_ach'],['coll','sub_coll'],['ptn','sub_ptn']]:g==='bag'?[['bag','sub_bag'],['market','sub_market']]:g==='me'?[['prof','sub_prof'],...(V&&V.sk?[['skins','sub_skins']]:[]),['wd','sub_wd'],['log','sub_log']]:g==='top'?null:g==='shop'?[['deal','ssub_deal'],['ash','ssub_ash'],['vip','ssub_vip'],...(V&&V.sk?[['skin','ssub_skin']]:[]),['conv','ssub_conv'],['mine','ssub_mine']]:g==='forge'?['res','gem','ench','myth','ast'].map(k=>[k,'sub_'+k]):g==='clan'&&clanData&&clanData.clan?['castle','main','fight','members','chat'].map(k=>[k,'csub_'+k]):g==='dng'&&V&&(V.swamp||V.dd&&V.dd.live)?[['dng','dsub_dng'],...(V.dd&&V.dd.live&&G&&G.maxStage>=5?[['dd','dsub_dd']]:[]),...(V.swamp?[['sw','dsub_sw']]:[])]:null;
  if(!items){e.style.display='none';return}
  const cur=g==='forge'?fsub:g==='clan'?(fightIn()?'fight':csub==='keys'?'main':csub==='log'?'members':csub):g==='shop'?ssub:g==='dng'?dsub:tab;e.style.display='flex'; // 27.11: «Битви» підсвічені і в Гонці, і в Циклопі
  const sd=g==='quest'?subDots():{};e.innerHTML=items.map(([k,l])=>`<button data-s="${k}" class="${k===cur?'act':''}${sd[k]||(k==='chat'&&chatU&&cur!=='chat')?' sdot':''}${g==='clan'||g==='dng'||g==='forge'?' csb':''}">${g==='clan'?cIc(k)+T(l).replace(/^\S+\s+/,''):g==='dng'?DIC(k)+T(l):g==='forge'?`<img class="cic" src="assets/forge/${k}.webp?v=1" alt="">`+T(l):T(l)}</button>`).join(''); // 15.11: у клані — намальовані значки
@@ -3429,7 +3170,6 @@ setInterval(()=>{const n=performance.now();let dt=Math.min(1,(n-lt)/1000);lt=n;
  if(G){renderTop();if(dirty[tab])flush()}},100);
 setInterval(sync,SYNC_MS);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lt=performance.now();sync()}});
-window.__G=()=>G;window.__B=B;window.__bfxCol=()=>skCol(G&&G.sk&&G.sk.on);window.__H=()=>H;window.__rep=r=>startReplay(r,null); // 11.12: колір скіна для btlfx.js; показ бою з босом у тестах
-window.__gt={V:()=>V,G:()=>G,T,pfPlay,modal,modalOver,act,$,esc,toast,haptic,fmt,showModal,closeTop:()=>{if(queue.length){queue.shift();showModal()}},redraw:()=>{dirty.prof=1;flush()},name:it=>itemName(it),lang:()=>LANG,api,openTab:t=>openTab(t),forgeSub:k=>{fsub=k;openTab('forge')}}; // переродження (cls.js, приватний патч): міст до внутрішніх функцій гри
+window.__G=()=>G;window.__B=B;
 start();
 })();
