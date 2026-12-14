@@ -650,14 +650,14 @@ function vsCss(){if(document.getElementById('vsCss'))return;const s=document.cre
 @keyframes vsSlash{0%{transform:rotate(-70deg) scale(.6);opacity:1}100%{transform:rotate(80deg) scale(1.05);opacity:0}}
 @keyframes vsPop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.15);opacity:1}100%{transform:scale(1)}}`;document.head.appendChild(s)}
 // L/R: {img,name,sub,cls,boss}; ids смужок здоров'я передаються, щоб старий код оновлення лишився робочим
-/* 14.12 (критик): у бою свій герой — ім'я гравця (нік або ім'я в Telegram), як у суперників, а не «Мандрівник» */const vsMe=()=>{const G=window.__gt.G()||{},w=window.Telegram&&Telegram.WebApp,u=(w&&w.initDataUnsafe&&w.initDataUnsafe.user)||{};return String(G.nick||u.first_name||gT('hero_name')).slice(0,16)};
+/* 14.12 (критик): у бою свій герой — ім'я гравця (нік або ім'я в Telegram), як у суперників, а не «Мандрівник» */const vsMe=x=>{const G=window.__gt.G()||{},w=window.Telegram&&Telegram.WebApp,u=(w&&w.initDataUnsafe&&w.initDataUnsafe.user)||{};return String((x&&x.name)||G.nick||u.first_name||gT('hero_name')).slice(0,16)};
 function vsHtml(L,R,hl,hr,ml){vsCss();const u=(x,side,hid,mid)=>`<div class="vsU ${side}${x.boss?' boss':''}" id="vs${side}"><div class="vsHd"><b>${gEsc(x.name||'')}</b>${x.sub?' · '+gEsc(x.sub):''}</div>
  <div class="vsBar"><i id="${hid}" style="background:linear-gradient(90deg,${side==='l'?'#2f9a52,#5fd07c':'#a5281e,#e2574c'})"></i></div>${mid?`<div class="vsBar" style="height:5px"><i id="${mid}" style="background:#2e86de"></i></div>`:''}
  <div class="vsIc" id="vsI${side}"></div><div class="vsIm"><img src="${x.img}" alt=""></div></div>`;
  return `<div class="vsSt" id="vsSt">${u(L,'l',hl,ml)}${u(R,'r',hr)}</div>`}
 // 14.12 (критик стенду): після бою вікно мовчки поверталось до списку, тост перекривався — екран підсумку
-function vsResult(win,L,R,lines,next){vsCss();const card=(x,w)=>`<div style="flex:1;text-align:center;min-width:0"><div style="height:118px;display:flex;align-items:flex-end;justify-content:center"><img src="${x.img}" alt="" style="max-height:118px;max-width:100%;object-fit:contain;${x.flip?'transform:scaleX(-1);':''}${w?'filter:drop-shadow(0 0 10px #ffd24a)':'filter:grayscale(1) brightness(.55)'}"></div><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${gEsc(x.name||'')}</b><small class="hint">${gEsc(x.sub||'')}</small></div>`;
- gModal(`<div style="text-align:center"><div class="big">${win?'🏆':'💀'}</div><h3 style="margin:2px 0 8px;color:${win?'#ffd24a':'#d0d0d0'}">${gT(win?'vs_win':'vs_lose')}</h3><div style="display:flex;gap:6px;align-items:flex-end">${card(L,win)}<b style="font-size:22px;padding-bottom:40px">⚔️</b>${card(R,!win)}</div>${lines.map(x=>`<p style="margin:6px 0;font-size:16px">${x}</p>`).join('')}</div>`,gT('vs_next'),()=>{if(next)setTimeout(next,120)},null,'vsRes')}
+function vsResult(win,L,R,lines,next,bt){vsCss();const card=(x,w)=>`<div style="flex:1;text-align:center;min-width:0"><div style="height:118px;display:flex;align-items:flex-end;justify-content:center"><img src="${x.img}" alt="" style="max-height:118px;max-width:100%;object-fit:contain;${x.flip?'transform:scaleX(-1);':''}${w?'filter:drop-shadow(0 0 10px #ffd24a)':'filter:grayscale(1) brightness(.55)'}"></div><b style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${gEsc(x.name||'')}</b><small class="hint">${gEsc(x.sub||'')}</small></div>`;
+ gModal(`<div style="text-align:center"><div class="big">${win?'🏆':'💀'}</div><h3 style="margin:2px 0 8px;color:${win?'#ffd24a':'#d0d0d0'}">${gT(win?'vs_win':'vs_lose')}</h3><div style="display:flex;gap:6px;align-items:flex-end">${card(L,win)}<b style="font-size:22px;padding-bottom:40px">⚔️</b>${card(R,!win)}</div>${lines.map(x=>`<p style="margin:6px 0;font-size:16px">${x}</p>`).join('')}</div>`,gT(bt||'vs_next'),()=>{if(next)setTimeout(next,120)},null,'vsRes')}
 // 14.12 (Влад: «на таких боях має бути анімація тих чи інших скілів»): ефекти з прототипу рейду — src/vfxst.js (стани над ціллю, удари, лікування,
 // руни слуг, знак замаху) і src/fx2d.js (снаряди класу: куля, стріла, душа, зілля). Вантажаться окремо; не завантажились — лишаються прості ефекти сцени.
 const LV_SHOT={mage:'orb',archer:'arrow',necro:'soul',healer:'flask'},LV_FLY={mage:350,necro:300,archer:300,healer:150};
@@ -709,7 +709,7 @@ function vsMk(gl,gr,cl,cr){ // gl/gr — функції, що повертают
   en:{t:{vl_go:'Fight!',vl_draw:'🏹 Hold — release on time',vl_warn:'⚠️ Wind-up!',vl_end:'Fight over',vl_h:'You fight yourself: tap skills as soon as they are ready and ⚔️ Strike in between. Dodge, parry and interrupt in time.'}}};
  X.es=X.en;for(const k in X)if(window.I18N&&I18N[k])Object.assign(I18N[k].t,X[k].t);
 })();
-function vaeLoad(cb){if(window.VAE)return cb();const s=document.createElement('script');s.src='src/vae.js?v=4';s.onload=cb;s.onerror=()=>gToast('⚠️');document.head.appendChild(s)}
+function vaeLoad(cb){if(window.VAE)return cb();const s=document.createElement('script');s.src='src/vae.js?v=5';s.onload=cb;s.onerror=()=>gToast('⚠️');document.head.appendChild(s)}
 // сцена живого бою: герої видно (Влад 14.12: «на арені немає героїв, просто текст»)
 function lvStage(L,R,flipR){return `<div style="position:relative;height:178px;margin:6px 0;border-radius:12px;overflow:hidden;background:#1a1220 url(assets/bg1.webp?v=1) center 40%/cover;box-shadow:inset 0 -40px 40px #000a"><img id="lvL" src="${L}" alt="" style="position:absolute;left:2%;bottom:0;height:94%;max-width:48%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 6px 8px #000c);transition:transform .12s,filter .12s"><b style="position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);font-size:26px;opacity:.85">⚔️</b><img id="lvR" src="${R}" alt="" style="position:absolute;right:2%;bottom:0;height:94%;max-width:48%;object-fit:contain;object-position:bottom;${flipR?'transform:scaleX(-1);':''}filter:drop-shadow(0 6px 8px #000c);transition:transform .12s,filter .12s"></div>`}
 function lvHit(id,flip){const e=g$(id);if(!e)return;e.style.filter='drop-shadow(0 6px 8px #000c) brightness(1.9)';e.style.transform=(flip?'scaleX(-1) ':'')+'translateX('+(id==='lvL'?-6:6)+'px)';setTimeout(()=>{e.style.filter='drop-shadow(0 6px 8px #000c)';e.style.transform=flip?'scaleX(-1)':''},140)}
@@ -750,11 +750,11 @@ function vaLive(o,oi){vaeLoad(()=>{const E=window.VAE,q=Math.pow(Math.max(0.1,Ma
  const bar=(id,c)=>`<div style="height:10px;background:#0004;border-radius:5px;overflow:hidden;margin:2px 0"><i id="${id}" style="display:block;height:100%;width:100%;background:${c}"></i></div>`;
  const mySex=(window.__gt.G().cls||{}).s,op=oi||{},oSex=o.opp.s||op.s||'m';
  // 14.12 (Влад: «на арені немає героїв, просто текст»): сцена з обома героями — смужки над головами, числа шкоди, удари, стани, нокаут
- const scene=vsHtml({img:lvImg(o.me.c,mySex,mySk()),name:vsMe(),sub:clsName(o.me.c,mySex)},{img:lvImg(o.opp.c,oSex,o.opp.sk||op.sk),name:o.opp.name,sub:clsName(o.opp.c,oSex)+(op.cl!=null?' · '+gT('va_lvl',{l:op.cl}):'')},'vlHa','vlHd','vlMa');
+ const scene=vsHtml({img:lvImg(o.me.c,mySex,mySk()),name:vsMe(o.me),sub:clsName(o.me.c,mySex)},{img:lvImg(o.opp.c,oSex,o.opp.sk||op.sk),name:o.opp.name,sub:clsName(o.opp.c,oSex)+(op.cl!=null?' · '+gT('va_lvl',{l:op.cl}):'')},'vlHa','vlHd','vlMa');
  gModal(`${scene}<p class="hint" id="vlWarn" style="min-height:1.2em;margin:2px 0;text-align:center"></p><div style="display:flex;flex-wrap:wrap">${btns}</div><p class="hint">${gT('vl_h')}</p>`,null,null, /* 14.12: «Бій!» закривав вікно й здавав бій — бій іде сам, ✕ = достроково */()=>{const box=g$('mbox');const S=vsMk(()=>a,()=>d,o.me.c,o.opp.c);
   box.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>push(e.dataset.k));bkSkFill(o.me.c,a.kit);
   const AQ=vsAtkQ(E,a,'vlAtk',push);const dr=g$('vlDraw');if(dr){dr.onpointerdown=()=>push('draw');dr.onpointerup=dr.onpointerleave=()=>{if(a.cast&&a.cast.draw)push('rel')}}
-  const fin=()=>{if(done)return;done=true;clearInterval(tm);gAct('vaFinish',{inp},r=>{const f=r.out;gHap(f.win?'heavy':'light');clsClose();vsResult(!!f.win,{img:lvImg(o.me.c,mySex,mySk()),name:vsMe(),sub:clsName(o.me.c,mySex)},{img:lvImg(o.opp.c,oSex,o.opp.sk||op.sk),name:o.opp.name,sub:clsName(o.opp.c,oSex),flip:1},[`🏆 ${gT('vs_rt')} <b style="color:${f.delta>=0?'#6dff8e':'#ff7a6e'}">${f.delta>0?'+':''}${f.delta}</b>`,`🎖️ <b>+${f.pts}</b> ${gT('vs_pts')}`],vaOpen)})};
+  const fin=()=>{if(done)return;done=true;clearInterval(tm);gAct('vaFinish',{inp},r=>{const f=r.out;gHap(f.win?'heavy':'light');clsClose();vsResult(!!f.win,{img:lvImg(o.me.c,mySex,mySk()),name:vsMe(o.me),sub:clsName(o.me.c,mySex)},{img:lvImg(o.opp.c,oSex,o.opp.sk||op.sk),name:o.opp.name,sub:clsName(o.opp.c,oSex),flip:1},[`🏆 ${gT('vs_rt')} <b style="color:${f.delta>=0?'#6dff8e':'#ff7a6e'}">${f.delta>0?'+':''}${f.delta}</b>`,`🎖️ <b>+${f.pts}</b> ${gT('vs_pts')}`],vaOpen)})};
   tm=setInterval(()=>{if(!g$('vlHa')){fin();return}AQ(d.hp>0);if(E.step(a,d)){clearInterval(tm);S.tick(performance.now());S.end(E.result(a,d)>=1);setTimeout(fin,1300);return}
    S.tick(performance.now());vsW('vlHa',a.hp/a.maxhp);vsW('vlHd',d.hp/d.maxhp);vsW('vlMa',a.mana/a.manaMax);
    vsT(g$('vlWarn'),d.cast&&(d.cast.danger||d.cast.kind==='cast'||d.cast.kind==='hit')?gT('vl_warn'):'');
@@ -769,20 +769,33 @@ function rdLive(o){vaeLoad(()=>{const E=window.VAE;E.stepInit();E.seed(o.seed);
  const inp=[];let done=false,tm=null;const push=id=>{if(done)return;const t=E.now();inp.push([t,id]);h.inp.push([t,id]);gHap('light')};
  const btns=h.kit.map(s=>`<button class="btn" data-k="${s.id}" style="flex:1;min-width:30%;margin:2px">${bkSkNow(o.c,h.kit,s)}${gEsc(window.bkNm?window.bkNm(s.n||s.id):(s.n||s.id))}<br><small class="hint" data-cd="${s.id}"></small></button>`).join('')+(h.draw?`<button class="btn pri" id="rlDraw" style="width:100%;margin:2px">${gT('vl_draw')}</button>`:vsAtkB('rlAtk'));
  const bar=(id,c)=>`<div style="height:10px;background:#0004;border-radius:5px;overflow:hidden;margin:2px 0"><i id="${id}" style="display:block;height:100%;width:100%;background:${c}"></i></div>`;
- const mySex=(window.__gt.G().cls||{}).s,scene=vsHtml({img:lvImg(o.c,mySex,mySk()),name:vsMe(),sub:clsName(o.c,mySex)},{img:'assets/vir/knyaz.webp?v=1',name:gT('rl_t'),boss:1},'rlH','rlB','rlM');
+ const mySex=(window.__gt.G().cls||{}).s,scene=vsHtml({img:lvImg(o.c,mySex,mySk()),name:vsMe(o),sub:clsName(o.c,mySex)},{img:'assets/vir/knyaz.webp?v=1',name:gT('rl_t'),boss:1},'rlH','rlB','rlM');
  gModal(`${scene}<p class="hint" id="rlWarn" style="min-height:1.2em;margin:2px 0;text-align:center"></p><p class="hint" style="margin:0">${gT('rl_party')}</p>${bar('rlP','#e67e22')}<div id="rlMates" class="hint" style="display:flex;flex-wrap:wrap;gap:4px 10px;margin:2px 0;min-height:1.2em"></div><div style="display:flex;flex-wrap:wrap">${btns}</div><p class="hint">${gT('vl_h')}</p>`,null,null, /* 14.12: «Бій!» закривав вікно й здавав бій — бій іде сам, ✕ = достроково */()=>{const box=g$('mbox');let LB=null;const S=vsMk(()=>h,()=>E.curBoss()||LB,o.c,'boss'); /* 14.12: після кінця бою рушій скидає боса (BOSS=null) — тримаємо останнього, щоб показати нокаут і банер */
   box.querySelectorAll('[data-k]').forEach(e=>e.onclick=()=>push(e.dataset.k));bkSkFill(o.c,h.kit);
   const AQ=vsAtkQ(E,h,'rlAtk',push);const dr=g$('rlDraw');if(dr){dr.onpointerdown=()=>push('draw');dr.onpointerup=dr.onpointerleave=()=>{if(h.cast&&h.cast.draw)push('rel')}}
   // товариші: хто ще б'ється, хто переміг (лише читання, раз на 8 с; Влад 13.12 — загін має бачити одне одного)
   const peek=()=>{if(done||!g$('rlMates'))return;const a=window.__gt.api;if(!a)return;a('raidPeek',{id:o.id}).then(r=>{const el=g$('rlMates');if(!el||!r||!r.out)return;el.innerHTML=(r.out.mates||[]).map(m=>`<span>${m.done?(m.win?'✅':'💀'):'⚔️'} ${gEsc(m.name)}</span>`).join('')}).catch(()=>{})};
   peek();const pt=setInterval(()=>{if(done||!g$('rlMates')){clearInterval(pt);return}peek()},8000);
-  const fin=()=>{if(done)return;done=true;clearInterval(tm);clearInterval(pt);gAct('raidFinish',{id:o.id,inp},r=>{const x=r.out;gHap(x.mine.win?'heavy':'light');rdGot(x.got);if(!(x.got||[]).length)gToast(gT('rl_wait'));clsClose()})};
+  const fin=()=>{if(done)return;done=true;clearInterval(tm);clearInterval(pt);gAct('raidFinish',{id:o.id,inp},r=>{const x=r.out;gHap(x.mine.win?'heavy':'light');clsClose();rdEnd(o,x,mySex)})};
   tm=setInterval(()=>{if(!g$('rlH')){fin();return}{const B0=E.curBoss();AQ(!!B0&&B0.hp>0)}const st=g.next();const B=E.curBoss()||LB;if(B)LB=B;
    if(st.done||!B){clearInterval(tm);if(B){S.tick(performance.now());S.end(st.done&&st.value?!!st.value.win:B.hp<=0)}setTimeout(fin,B?1300:0);return}
    S.tick(performance.now());vsW('rlH',h.hp/h.maxhp);vsW('rlM',h.mana/h.manaMax);vsW('rlB',B.hp/B.maxhp);vsW('rlP',B.party.hp/B.party.max);
    vsT(g$('rlWarn'),B.cast&&B.cast.danger?gT('vl_warn'):'');
    vsCd(box,h)},50);
  },'rdLive');})}
+
+// 14.12 (критик стенду, коло 6): після бою рейду — екран результату (як в Арені Вирію), а не тихе закриття в табір.
+// Моя частина: перемога/поразка й скільки лишилось у Князя; підсумок загону — якщо вже є (got), інакше «чекаємо решту».
+(function(){const X={uk:{rl_boss_left:'👑 У Князя лишилось <b>{p}%</b>',rl_boss_down:'👑 Князя повалено у твоїй частині',rl_party_win:'Загін переміг!',rl_party_lose:'Загін не впорався',rl_xp:'✨ Досвід класу <b>+{x}</b>',rl_item:'🎁 Річ з боса: <b>T{t}</b>',rl_next:'До рейду'},
+ ru:{rl_boss_left:'👑 У Князя осталось <b>{p}%</b>',rl_boss_down:'👑 Князь повержен в твоей части',rl_party_win:'Отряд победил!',rl_party_lose:'Отряд не справился',rl_xp:'✨ Опыт класса <b>+{x}</b>',rl_item:'🎁 Вещь с босса: <b>T{t}</b>',rl_next:'К рейду'},
+ en:{rl_boss_left:'👑 The Prince has <b>{p}%</b> left',rl_boss_down:'👑 You brought the Prince down in your part',rl_party_win:'The party won!',rl_party_lose:'The party fell',rl_xp:'✨ Class XP <b>+{x}</b>',rl_item:'🎁 Boss item: <b>T{t}</b>',rl_next:'Back to raid'}};
+ X.es=X.en;for(const k in X)if(window.I18N&&I18N[k])Object.assign(I18N[k].t,X[k])})();
+function rdEnd(o,x,mySex){const m=x.mine||{},g=(x.got||[]).find(q=>q.id===o.id)||(x.got||[])[0],L=[];
+ L.push(m.win?gT('rl_boss_down'):gT('rl_boss_left',{p:Math.max(1,Math.round((m.boss||0)*100))}));
+ if(g){L.push(`<b style="color:${g.win?'#6dff8e':'#ff7a6e'}">${gT(g.win?'rl_party_win':'rl_party_lose')}</b>`);if(g.xp)L.push(gT('rl_xp',{x:gFmt(g.xp)}));(g.items||[]).forEach(it=>L.push(gT('rl_item',{t:it.t})));
+  (x.got||[]).filter(q=>q!==g).forEach(q=>{if(q.win)gToast(gT('rd_win',{x:gFmt(q.xp)}))})}
+ else L.push(`<small class="hint">${gT('rl_wait')}</small>`);
+ vsResult(!!m.win,{img:lvImg(o.c,mySex,mySk()),name:vsMe(),sub:clsName(o.c,mySex)},{img:'assets/vir/knyaz.webp?v=1',name:gT('rl_t'),flip:0},L,rdOpen,'rl_next')}
 
 // ===== Книга вмінь (Влад 13.12: 1А аркуші-знахідки, 2А 3 закладки поза боєм, 3А зірка = 1 очко, 4Б аркуші земель 4–6 чекають) =====
 // Сервер перевіряє все (bkLearn); тут лише план: дотики додають зірки, «Вивчити» зберігає закладку одним запитом. ⏳ описи вмінь — українською з пісочниці
