@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=16'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=17'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -1633,7 +1633,8 @@ function petPackCard(it,soon,S){const P=PET_PK[it.k],pk=it.pk||{f:P.n,s:P.n,h:P.
   <p class="hint pkhint">${T(done?'pk_done':'pk_note')}</p>
   ${shopPayBtns(it,soon||done,S,T('pk_buy'))}</div>`}
 function ashShopCard(it,soon,S){const b=it.bon||0,tot=it.ash+b,xb=it.xb||0,xd=it.xd||0,pr=!!it.prem,bs=XPB(),mine=bs.find(x=>x.p===xb),top=bs[0];
- const weak=xb&&top&&top.p>xb?`<p class="hint ashinfo">⚡ ${T('ash_xp_weak',{p:top.p,t:tLeft(top.end-Date.now())})}</p>`:'',ext=mine?`<p class="hint ashinfo on">⚡ ${T('ash_xp_on',{p:xb,t:tLeft(mine.end-Date.now()),d:xd})}</p>`:'';
+ const now=Date.now(),own=x=>xpbOwn(bs,x,now); // 14.12 (Влад «А», 0145): бусти — черга, слабший чекає після сильніших
+ const weak=xb&&top&&top.p>xb&&!mine?`<p class="hint ashinfo">⚡ ${T('ash_xp_weak',{p:top.p,t:tLeft(top.end-now)})}</p>`:xb&&top&&xb>top.p?`<p class="hint ashinfo">⚡ ${T('ash_xp_pause',{p:top.p})}</p>`:'',ext=!mine?'':mine===top?`<p class="hint ashinfo on">⚡ ${T('ash_xp_on',{p:xb,t:tLeft(mine.end-now),d:xd})}</p>`:`<p class="hint ashinfo on">⚡ ${T('ash_xp_qon',{p:xb,t:tLeft(own(mine)),d:xd})}</p>`;
  return `<div class="card shopc sqcard ashcard${pr?' ashprem':''}"><div class="sqthumb ashthumb"><img class="sqbg" src="assets/offer/ash_${it.ash}.webp?v=1" alt="" loading="lazy" decoding="async"><i class="sqshade"></i><i class="sqsheen"></i>
    ${pr?`<span class="sqtag2 ashtagp">👑 ${T('ash_prem_tag')}</span>`:b>0?`<span class="sqtag2 ashtagb">🔥 ${T('shop_bon_tag')}</span>`:''}${xb?`<span class="ashxpbadge">${RIS('xp')} +${xb}%</span>`:''}
    <div class="sqcap"><div class="ashamt">${RIC('ash')}<b>${n3(tot)}</b></div>${b>0?`<div class="ashsub"><s>${n3(it.ash)}</s><em>+${n3(b)} ${T('ash_today')}</em></div>`:pr&&it.base?`<div class="ashsub"><s>${n3(it.base)}</s><em>×2</em></div>`:''}</div></div>
@@ -1653,7 +1654,9 @@ function vipShopCard(it,soon,S,isBest,save,perDay){const d=VIP_D[it.k],va=it.va|
   ${shopPayBtns(it,soon,S,T(on?'vip_ext':'vip_buy'))}</div>`}
 // 06.12: буст досвіду з пакетів Попелу — значок біля Сили (діє найсильніший), тап — усі таймери
 let xpbLast=null;function xpbPaint(){const c=$('xpBst');if(!c)return;const b=XPB()[0],k=b?b.p:0;if(k===xpbLast)return;xpbLast=k;c.hidden=!b;const bar=c.parentNode;if(bar)bar.classList.toggle('boost',!!b);if(b)c.textContent=`⚡+${b.p}%`} // критик 06.12: перемальовувати лише при зміні
-function xpbOpen(){const bs=XPB();if(!bs.length)return;haptic('light');modal(`<div class="big">⚡</div><h3>${T('xpb_t')}</h3><div class="xpbl">${bs.map((x,i)=>`<div class="${i?'off':'on'}"><b>+${x.p}%</b><span>${T('xpb_left',{t:tLeft(x.end-Date.now())})}</span>${i?'':`<em>${T('xpb_now')}</em>`}</div>`).join('')}</div><p class="hint">${T('xpb_note')}</p>`,null,null,null,'xpb')}
+// 14.12 (0145): свій час буста в черзі = кінець − max(зараз, кінці сильніших); сервер кладе таймери один за одним
+function xpbOwn(bs,x,now){let m=now;for(const y of bs){if(y===x)break;if(y.end>m)m=y.end}return Math.max(0,x.end-m)}
+function xpbOpen(){const bs=XPB(),now=Date.now();if(!bs.length)return;haptic('light');modal(`<div class="big">⚡</div><h3>${T('xpb_t')}</h3><div class="xpbl">${bs.map((x,i)=>`<div class="${i?'off':'on'}"><b>+${x.p}%</b><span>${i?T('xpb_q',{t:tLeft(xpbOwn(bs,x,now))}):T('xpb_left',{t:tLeft(x.end-now)})}</span>${i?'':`<em>${T('xpb_now')}</em>`}</div>`).join('')}</div><p class="hint">${T('xpb_note')}</p>`,null,null,null,'xpb')}
 function renderShop(){
  const el=$('p-shop');if(!el)return;
  if(!shopData){el.innerHTML=`<div class="empty">${T('loading')}</div>`;
