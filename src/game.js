@@ -3025,7 +3025,7 @@ setTimeout(rkLoad,4000);setInterval(rkLoad,18e4);setInterval(rkPaint,5e3);
 // 15.11 (Влад): анонс боса сервера — хто він, поки таємниця; поява — з новим ігровим днем (00:00 UTC = 02:00 Київ). Сам бос ще неактивний (рішення в Штабі)
 const SBOSS={at:Date.UTC(2026,11,7,0,0,0),on:0}; // 06.12 (Влад «усе з 07.12»): Зоряний Пожирач — пн 07.12 00:00 UTC (Цербер — 30.11) // 29.11: тизер до появи Цербера (пн 00:00 UTC) — з відліком
 // 23.11 (Влад: «плашка Графа ще лишилась»): після закриття тижня 16–22.11 (нд 19:00 UTC) — ні плашки, ні підвкладки боса; призи тижня видно в Рейтингах
-const wbHide=()=>!!(V&&V.wb&&V.wb.gone)&&Date.now()>=(V.wb.id==='starmaw'?Date.UTC(2026,11,14,19,0,0):V.wb.id==='cerber'?Date.UTC(2026,11,7,19,0,0):Date.UTC(2026,10,22,19,0,0)); // 06.12: Пожирач іде 20.12 о 19:00 UTC — ще добу видно підсумки // Цербер іде 06.12 о 19:00 UTC — ще добу видно підсумки
+const wbHide=()=>!!(V&&V.wb&&V.wb.gone)&&Date.now()>=(V.wb.id==='starmaw'?Date.UTC(2026,11,14,12,0,0):V.wb.id==='cerber'?Date.UTC(2026,11,7,19,0,0):Date.UTC(2026,10,22,19,0,0)); // 06.12: Пожирач іде 20.12 о 19:00 UTC — ще добу видно підсумки; 14.12 (Влад «забери зараз»): підсумки Пожирача сховано з 12:00 UTC // Цербер іде 06.12 о 19:00 UTC — ще добу видно підсумки
 const sbLeft=()=>Math.max(0,SBOSS.at-Date.now());
 const sbHms=ms=>{const s=Math.floor(ms/1e3),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+String(m).padStart(2,'0')+':'+String(x).padStart(2,'0')};
 function sbPaint(){const b=$('sBos');if(!b)return;if(!G||wbHide()){b.style.display='none';return}b.style.display='';
