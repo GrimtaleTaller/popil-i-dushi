@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=19'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=20'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -2205,6 +2205,34 @@ function renderClan(){
 
 // ---------- арена й рейтинги ----------
 let arenaInfo=null,arenaLoaded=false,topKind='stage',topBusy=false;const topData={};
+/* 14.12 (Влад «А де оновлений магазин арени!?»): Лавку повернуто після відкату — сервер її не відкочував */
+// 11.12 (Влад «а, а, а»): Лавка арени — підвкладка з картками, ліміт кожного товару на тиждень (пн 00:00 UTC), уламки яєць → яйце
+let arSub='fight';
+const LV_IMG={chest:'res/chest3',gem:'res/cat',stone:'gems/a1',tmk:'res/tmk',egg:'eggs/egg_c',egg_r:'eggs/egg_r',ess:'res/ess',fl:'eggs/frag_l',fy:'eggs/frag_y'},LV_GEM=['a','h','d','c'];
+const lvImg=(k,g)=>`<img src="assets/${k==='stone'&&g?'gems/'+g+'1':LV_IMG[k]}.webp?v=1" alt="">`;
+const lvWeekEnd=()=>{const d=new Date(),w=(d.getUTCDay()+6)%7;return Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate()-w+7)};
+function lavkaHtml(A){const S=A.lavka;if(!S)return `<p class="hint">${T('loading')}</p>`;
+ let h=`<div class="card lvk"><div class="lvh"><div><h4>🏪 ${T('lv_t')}</h4><p class="hint">${T('lv_hint',{t:tLeft(lvWeekEnd()-Date.now())})}</p></div><div class="lvpts"><b>🎖️ ${A.pts}</b><span>${T('arena_pts')}</span></div></div><div class="lvgrid">`;
+ for(const k of S.order||[]){const it=S.items[k];if(!it)continue;const out=it.left<=0,cant=A.pts<it.pts;
+  h+=`<button class="lvt${out?' out':''}${k==='fl'||k==='fy'?' lvfr':''}" data-lv="${k}" ${out?'disabled':''}><span class="lvi">${lvImg(k)}${it.n>1?`<em>×${it.n}</em>`:''}</span><b>${T('lv_'+k)}</b><small>${out?T('lv_out'):T('lv_left',{n:it.left,m:it.w})}</small><span class="lvp${cant&&!out?' no':''}">🎖️ ${it.pts}</span></button>`}
+ h+=`</div></div><div class="card lvk"><h4>🥚 ${T('lv_frag_t')}</h4>`+['l','y'].map(e=>{const n=(S.eggf||{})[e]||0,need=S.frag||20,ok=n>=need;
+  return `<div class="lvfrag"><span class="lvi">${lvImg('f'+e)}</span><div class="lvfi"><b>${T('lv_f'+e)}</b><div class="cbar"><i style="width:${Math.min(100,n/need*100)}%"></i></div><small>${n} / ${need} · ${T('lv_f'+e+'_h')}</small></div><button class="btn${ok?' pri':''}" data-lvx="${e}" ${ok?'':'disabled'}>${T('lv_swap')}</button></div>`}).join('')+`</div>`;
+ return h}
+function lavkaBuy(k){const A=V.arena,S=A&&A.lavka,it=S&&S.items[k];if(!it||it.left<=0)return;let n=1,g='';
+ const mx=()=>Math.max(1,Math.min(it.left,Math.floor(A.pts/it.pts)||1)),cost=()=>n*it.pts;
+ const upd=()=>{const N=$('lvN'),Sm=$('lvS'),ok=$('mok'),art=$('lvArt');if(N)N.textContent=n;if(Sm)Sm.innerHTML=`🎖️ ${cost()}`;if(art)art.innerHTML=lvImg(k,g);if(ok){ok.textContent='🛒 '+T('lv_buy')+' · 🎖️'+cost();ok.classList.toggle('dim',A.pts<cost())}
+  document.querySelectorAll('#mbox [data-lvg]').forEach(b=>b.classList.toggle('act',b.dataset.lvg===g));if($('lvM'))$('lvM').disabled=n<=1;if($('lvP'))$('lvP').disabled=n>=it.left};
+ const html=`<div class="lvbuy"><div class="lvbig" id="lvArt">${lvImg(k,g)}</div><h3>${T('lv_'+k)}${it.n>1?' ×'+it.n:''}</h3><p class="hint">${T('lvd_'+k,{s:G.maxStage})}</p>${k==='stone'?`<div class="chips lvg">${LV_GEM.map(t=>`<button data-lvg="${t}">${gemIc(t+'1')} ${T('gem_'+t)}</button>`).join('')}<button data-lvg="">🎲 ${T('lv_rnd')}</button></div>`:''}
+${it.left>1?`<div class="pglv lvq"><span>${T('lv_qty')}</span><button class="btn" id="lvM">−</button><b id="lvN">1</b><button class="btn" id="lvP">+</button><button class="btn" id="lvMax">${T('lv_max')}</button></div>`:''}
+<div class="chrow lvsum"><span>${T('lv_total')}: <b id="lvS">🎖️ ${it.pts}</b></span><span class="sub">${T('lv_have')}: 🎖️ ${A.pts} · ${T('lv_left',{n:it.left,m:it.w})}</span></div></div>`;
+ modal(html,'🛒 '+T('lv_buy'),()=>{if(A.pts<cost()){toast(T('lv_no_pts',{n:cost()-A.pts}));return false}const q=n,gg=g;
+  act('arenaShop',{item:k,n:q,...(k==='stone'&&gg?{g:gg}:{})},r=>{const o=r.out||{};haptic('light');
+   if(k==='fl'||k==='fy'){const e=k==='fl'?'l':'y',have=(((V.arena||{}).lavka||{}).eggf||{})[e]||0;toast(T('lv_frag_got',{x:T('lv_'+k),n:have,m:(S.frag||20)}));return}
+   toast('✓ '+T('lv_'+k)+(it.n>1?' ×'+(it.n*q):q>1?' ×'+q:'')+(o.got?' '+o.got.map(x=>gemIc(x)).join(''):''))})},
+  ()=>{if($('lvM'))$('lvM').onclick=()=>{n=Math.max(1,n-1);haptic('light');upd()};if($('lvP'))$('lvP').onclick=()=>{n=Math.min(it.left,n+1);haptic('light');upd()};if($('lvMax'))$('lvMax').onclick=()=>{n=mx();haptic('light');upd()};
+   document.querySelectorAll('#mbox [data-lvg]').forEach(b=>b.onclick=()=>{g=b.dataset.lvg;haptic('light');upd()});upd()},'lvbuy')}
+function lavkaSwap(e){act('eggFrag',{e},()=>{haptic('heavy');
+ modal(`<div class="lvbuy"><div class="lvbig lvegg">${e==='l'?'<img src="assets/pet_egg_leg.webp?v=1" alt="">':`<img src="assets/eggs/egg_y.webp?v=1" alt="">`}</div><h3>${T('lv_egg_got',{e:eggN(e)})}</h3><p class="hint">${T('lv_egg_got_h',{e:eggN(e)})}</p></div>`,'🐣 '+T('lv_to_inc'),()=>{const keep=lastSub.bag;petView='main';petTab='inc';lastSub.bag='pet';document.querySelector(tabBtn('bag')).click();lastSub.bag=keep},null,'lvegg')})}
 function renderArena(){
  const A=V.arena,el=$('p-arena');
  if(!A||G.maxStage<A.stage){el.innerHTML=`<div class="empty">${T('arena_unlock',{n:A?A.stage:10})}</div>`;return}
@@ -2212,14 +2240,18 @@ function renderArena(){
  const dv=arenaInfo?T('div_'+arenaInfo.div)+' · '+T('top_pct',{p:arenaInfo.top}):'';
  let h=`<div class="card arenah"><div><b>🏆 ${A.rating}</b><span>${dv}</span></div><div><b>⚔️ ${A.left}/${A.daily}</b><span>${T('fights_left')}</span></div><div><b>🎖️ ${A.pts}</b><span>${T('arena_pts')}</span></div></div>
  <div class="row" style="margin:0 0 8px;align-items:center"><span class="hint" style="flex:2;margin:0">${T('arena_w_l',{w:A.w,l:A.l})}</span><button class="btn" id="aRef">🔄 ${T('refresh')}</button></div>`;
+ h+=`<div class="chips mtabs arsub"><button data-arsub="fight" class="${arSub==='fight'?'act':''}">⚔️ ${T('sub_pvp')}</button><button data-arsub="shop" class="${arSub==='shop'?'act':''}">🏪 ${T('lv_tab')}</button></div>`;
+ if(arSub==='shop'&&A.lavka){h+=lavkaHtml(A);el.innerHTML=h;el.querySelectorAll('[data-arsub]').forEach(b=>b.onclick=()=>{arSub=b.dataset.arsub;haptic('light');renderArena()});$('aRef').onclick=()=>act('arenaRefresh',{},r=>{arenaInfo=r.out});
+  el.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{haptic('light');lavkaBuy(b.dataset.lv)});el.querySelectorAll('[data-lvx]').forEach(b=>b.onclick=()=>lavkaSwap(b.dataset.lvx));return}
  const myF=A.myFp||H.power;if(A.myFp)h+=`<p class="hint" style="margin:0 0 8px">${T('arena_myfp',{n:fmt(A.myFp)})}</p>`; // 26.11 (Влад «А»): Сила в бою — без вихованця й урону по босах
   A.opps.forEach((o,i)=>{const of=o.fp||o.power,c=of>myF*1.05?'#e0484e':of<myF*0.95?'#56c271':'#f2c14e';
   h+=`<div class="item${o.sk?' arsk-it':''}" style="border-left-color:${c}">${o.sk?arSkIc(o.sk):`<div class="ic">${penI(o.pn,30)||'🛡️'}</div>`}<div class="info"><div class="nm">${o.sk&&o.pn?penI(o.pn,16):''}${o.sb?skBdg(o.sb):''}${esc(o.name)}</div><div class="sub">${T('lvl',{n:o.lvl})} · 🏆 ${o.rating}</div><div class="st" style="color:${c}">${o.fp?T('arena_fp',{n:fmt(o.fp)}):T('power',{n:fmt(o.power)})}</div></div><div class="acts"><button class="btn arcard" data-aoc="${i}" title="${T('pf_card')}">🪪</button><button class="btn pri" data-af="${i}" ${A.left&&!busy?'':'disabled'}>${T('to_fight')}</button></div></div>`});
- h+=`<div class="card"><h4>🎖️ ${T('arena_shop')}</h4><div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">🎟️ ${T('ticket')}<br><span class="hint" style="margin:0">${T('ticket_hint')}</span></span><button class="btn" id="aTk" ${G.ash>=A.ticket&&!busy?'':'disabled'}>⚱️ ${A.ticket}</button></div>`+Object.entries(A.shop).map(([k,v])=>{const lv=A.lavka&&A.lavka.items&&A.lavka.items[k],lf=lv?lv.left:null;return `<div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">${T('shop_'+k)}${lv?`<br><span class="hint" style="margin:0">${T('shop_left',{n:lf,w:lv.w})}</span>`:''}</span><button class="btn" data-ab="${k}" ${A.pts>=v.pts&&lf!==0?'':'disabled'}>🎖️ ${v.pts}</button></div>`}).join('')/* 14.12: тижневий ліміт Лавки (сервер lavka) */+'</div>';
+ h+=`<div class="card"><h4>🎖️ ${T('arena_shop')}</h4><div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">🎟️ ${T('ticket')}<br><span class="hint" style="margin:0">${T('ticket_hint')}</span></span><button class="btn" id="aTk" ${G.ash>=A.ticket&&!busy?'':'disabled'}>⚱️ ${A.ticket}</button></div>`+(A.lavka?`<div class="row" style="margin-top:8px"><button class="btn pri" id="aLv">🏪 ${T('lv_open')} · 🎖️ ${A.pts}</button></div>`:'')+Object.entries(A.lavka?{}:A.shop).map(([k,v])=>`<div class="row" style="margin-top:6px;align-items:center"><span style="flex:2">${T('shop_'+k)}</span><button class="btn" data-ab="${k}" ${A.pts>=v.pts?'':'disabled'}>🎖️ ${v.pts}</button></div>`).join('')+'</div>';
  h+=`<div class="card"><h4>🗓️ ${T('season')}</h4><p class="hint" style="margin:0">${T('season_hint',{t:tLeft(A.seasonEnd-Date.now())})}</p></div>`;
  h+=`<p class="hint">${T('arena_hint',{n:A.daily,w:A.win,l:A.lose})}</p>`;
  el.innerHTML=h;
  $('aRef').onclick=()=>act('arenaRefresh',{},r=>{arenaInfo=r.out});
+ el.querySelectorAll('[data-arsub]').forEach(b=>b.onclick=()=>{arSub=b.dataset.arsub;haptic('light');renderArena()});if($('aLv'))$('aLv').onclick=()=>{arSub='shop';haptic('light');renderArena()};
  $('aTk').onclick=()=>act('arenaTicket',{},r=>{toast('🎟️ +1 · ⚱️ −'+r.out.price);haptic('light')});
  el.querySelectorAll('[data-af]').forEach(b=>b.onclick=()=>act('arenaFight',{i:+b.dataset.af},r=>pvpResult(r.out)));
  el.querySelectorAll('[data-aoc]').forEach(b=>b.onclick=()=>{const o=A.opps[+b.dataset.aoc];if(o)openCard({ao:+b.dataset.aoc,n:o.name})}); // 04.12: картка суперника

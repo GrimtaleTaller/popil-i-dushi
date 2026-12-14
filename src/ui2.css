@@ -1422,3 +1422,24 @@ details.clogd[open]>summary{margin-bottom:8px}
 .idrow .qq{font-size:13px;color:#f2e3b8;margin:6px 0;font-style:italic}.idrow textarea{min-height:44px;font-size:13.5px;padding:8px 10px;border-radius:10px}
 .idrow .btn{margin-top:6px;width:100%;padding:7px 0}.idgift{color:#f2c14e;font-weight:700}
 .iddot{display:inline-block;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#e0484e;color:#fff;font-size:11px;line-height:18px;font-weight:800;text-align:center;margin-left:6px;vertical-align:1px}
+/* 14.12 (Влад «А де оновлений магазин арени!?»): Лавка арени після відкату — стилі як у нічній викладці */
+/* 11.12 (Влад «а, а, а»): Лавка арени — картки товарів з тижневим лімітом, уламки яєць; перекування спорядження вихованця */
+.arsub{margin:0 0 8px}
+.lvk h4{margin:0}.lvh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.lvh .hint{margin:3px 0 0}
+.lvpts{display:flex;flex-direction:column;align-items:flex-end;flex:0 0 auto}.lvpts b{font-size:18px;color:var(--gold);white-space:nowrap}.lvpts span{font-size:11px;color:var(--mut)}
+.lvgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.lvt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px 7px;border-radius:12px;background:linear-gradient(180deg,#221c26,#17131b);border:1px solid #ffffff12;color:var(--txt);min-height:132px;text-align:center;font:inherit;transition:transform .15s,border-color .2s}
+.lvt:active{transform:scale(.97)}.lvt b{font-size:11.5px;line-height:1.2;min-height:28px;display:flex;align-items:center}.lvt small{font-size:10.5px;color:var(--mut)}
+.lvt.lvfr{border-color:#c9a24a55;background:linear-gradient(180deg,#2a2218,#17131b)}
+.lvt.out{opacity:.45}.lvt.out small{color:#e07a52}
+.lvi{position:relative;display:block;width:54px;height:54px;flex:0 0 54px}.lvi img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 4px #000c)}
+.lvi em{position:absolute;right:-6px;bottom:-2px;font-style:normal;font-size:11px;font-weight:800;color:#fff;background:#000a;border-radius:6px;padding:0 4px}
+.lvp{margin-top:3px;font-weight:800;font-size:13px;color:var(--gold)}.lvp.no{color:#e07a52}
+.lvfrag{display:flex;align-items:center;gap:10px;margin-top:10px}.lvfi{flex:1;min-width:0}.lvfi b{font-size:13px}.lvfi small{display:block;font-size:11px;color:var(--mut);margin-top:3px}.lvfi .cbar{margin-top:5px}
+.lvfrag .btn{flex:0 0 auto;font-size:12px}
+.lvbuy{text-align:center}.lvbig{width:110px;height:110px;margin:4px auto 6px}.lvbig img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 10px #000d) drop-shadow(0 0 14px #e0a05233)}
+.lvbig.lvegg{width:150px;height:150px}.lvbuy h3{margin:0 0 4px}.lvg{justify-content:center}.lvg button{display:inline-flex;align-items:center;gap:4px}
+.lvq{justify-content:center}.lvsum{margin-top:6px;flex-wrap:wrap;justify-content:center;gap:4px 12px;font-size:13px}
+.btn.dim{opacity:.5}
+@media (max-width:340px){.lvgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lvp.no{color:#e8455a;opacity:.85}.lvt.lvfr .lvi img{transform:scale(1.22)}
