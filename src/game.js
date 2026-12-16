@@ -1671,7 +1671,7 @@ function renderShop(){
  if(ssub!=='deal')h=''; // шапка з пулом — лише на «Вигідне»
  if(ssub==='deal')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_deal_h')}</p>`;
  if(ssub==='deal')for(const it of S.items.filter(x=>PET_PK[x.k]))h+=petPackCard(it,soon,S); // 11.12: акція тижня — першою у «Вигідному»
- if(ssub==='deal'&&MP&&!MP.prem)h+=mpShopCard(MP);
+ if(ssub==='deal'&&MP)h+=MP.prem?mpOnCard(MP):mpShopCard(MP); // 16.12 (Влад «А»): куплена стежка не зникає з магазину — показуємо, до коли відкрита
  if(ssub==='deal'&&SQ_DEAL){const q=S.items.find(x=>x.k==='pets30');if(q)h+=sqShopCard(q,soon,S)} // 29.11 (Влад): Загін — і у «Вигідному», не лише у VIP
  if(ssub==='skin')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_skin_h')}</p>`;
  if(ssub==='ash')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_ash_h',{a:fmt(G.ash||0)})}</p><p class="hint" style="margin:0 4px 10px">🔥 ${T('shop_d_ash')}</p>`;
@@ -1702,6 +1702,7 @@ function renderShop(){
  el.innerHTML=h;
  el.querySelectorAll('[data-cardc]').forEach(b=>b.onclick=cardClaim);
  el.querySelectorAll('[data-mpopen]').forEach(b=>b.onclick=mpOpen);
+ el.querySelectorAll('[data-mpgo]').forEach(b=>b.onclick=mpGo);
  el.querySelectorAll('[data-sqopen]').forEach(b=>b.onclick=sqOpen);
  el.querySelectorAll('[data-buy]').forEach(b=>b.onclick=()=>{const k=b.dataset.buy,m=b.dataset.m;
   // USDT у мережі TON: перед першою оплатою пояснюємо, що потрібно трохи GRAM на комісію і звідки списуються гроші (08.11, Влад: «А»)
@@ -3113,6 +3114,12 @@ function mpShopCard(o){const promo=o.until>Date.now(),S=mpSum(o.rw),gr=((shopDat
   <p class="shash">${promo?`<s>$${o.old}</s> `:''}<b>$${(promo?o.usd:o.old).toFixed(2)}</b></p>
   <div class="row shopb"><button class="btn pri" data-buy="mpass" data-m="stars">⭐ ${promo?o.stars:o.ostars}</button>${gr?`<button class="btn" data-buy="mpass" data-m="gram">💎 ${gr} GRAM</button>`:''}<button class="btn" data-buy="mpass" data-m="usdt">💵 ${(promo?o.usd:o.old).toFixed(2)} USDT</button></div>${balBtn('mpass',promo?o.usd:o.old,V.launch&&!V.isAdmin,'data-bal')}
   <button class="btn shoth" data-other="mpass">${T('shop_other_link')} ›</button><button class="btn shoth" data-mpopen>${T('mp_more')} ›</button></div>`}
+// 16.12 (Влад «А»): гравець, у якого стежка діє, не бачив її в магазині й думав, що її прибрали (Uns, 16.12) — тепер картка «Відкрита до …» з переходом до стежки
+function mpOnCard(o){const d=new Date(o.end),dd=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0'),c=mpCan(o);
+ return `<div class="card shopc mpcard mpon"><div class="mpthumb" data-mpgo><img src="assets/offer/mpass.webp?v=1" alt=""><span class="mptag2">🌙 ${T('mp_on_t',{d:dd})}</span></div>
+  <h4 class="shh"><span>${T('mp_t')}</span></h4><p class="hint">${T('mp_on_lv',{n:o.lv,m:o.max,t:tLeft(o.end-Date.now())})}${c?` · <b>${T('mp_on_claim',{n:c})}</b>`:''}</p>
+  <div class="row shopb"><button class="btn pri" data-mpgo>🌙 ${T('mp_on_go')} ›</button></div><p class="hint" style="margin-top:6px">${T('mp_on_new')}</p></div>`}
+function mpGo(){haptic('light');passView='m';tab='quest';lastSub.quest='quest';document.querySelector(tabBtn('quest')).click();dirty.quest=1;setTimeout(()=>{window.scrollTo(0,0);const q=$('p-quest');if(q)q.scrollTop=0},60)} // угору стежки — до «Забрати» (без цього лишалась прокрутка магазину)
 const mpCan=o=>o&&o.prem?Math.max(0,o.lv-(o.got||[]).filter(l=>l<=o.lv).length):0;
 const FRM_MOON='<img class="frmm" src="assets/offer/moon_frame.webp?v=1" alt="🌙">'; // 16.11: рамка «Місячна» (45-й рівень Місячної стежки) — біля ніка в рейтингах і біля рівня в шапці
 function mpRoad(){const o=MP;if(!o)return '';const inLv=o.lv>=o.max?o.per:o.pts-o.lv*o.per,pct=o.lv>=o.max?100:Math.max(0,Math.min(100,inLv/o.per*100)),promo=o.until>Date.now();
