@@ -166,6 +166,8 @@ body[data-scene=clan] .scene{background-image:radial-gradient(ellipse at center,
 @keyframes tpulse{50%{border-color:#fff3}}
 .tbub{position:fixed;left:12px;right:12px;max-width:440px;margin:0 auto;background:var(--panel2);border:1px solid var(--gold);border-radius:12px;padding:12px 14px;pointer-events:auto;box-shadow:0 6px 24px #000c}
 .tbub p{margin:0 0 10px;line-height:1.4}.tstep{font-size:12px;color:var(--mut);margin-bottom:4px}
+/* 17.12: «Перші кроки» новачка */
+.nstc{padding:10px 12px;margin:0 0 10px;border:1px solid #f2c14e88}.nsth{display:flex;align-items:center;gap:8px}.nsth b{font-size:15px;color:var(--gold)}.nsth span{color:var(--mut);font-size:13px}.nstall{margin-left:auto;background:none;border:0;color:var(--gold);font:inherit;font-size:13px;padding:4px 0;cursor:pointer}.nstbar{height:6px;border-radius:3px;background:#0008;margin:6px 0 8px;overflow:hidden}.nstbar i{display:block;height:100%;background:var(--gold);border-radius:3px}.nstrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line)}.nstc .nstrow{border-top:0;padding:2px 0}.nsti,.nstrow>.chimg,.nstrow>.svi{width:42px;height:42px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 3px #000c)}.nstx{flex:1;min-width:0;line-height:1.3}.nstx small{display:block;color:var(--mut);font-size:12px;margin-top:1px}.nstx .nstrw{display:flex;gap:10px;flex-wrap:wrap;color:var(--text)}.nstr{display:inline-flex;align-items:center;gap:2px}.nstr .hic{width:16px;height:16px;margin:0}.nstr .svi{width:18px;height:18px}.nstrow .btn{flex:none;min-width:84px;padding:8px 10px;margin:0}.nstrow.got{opacity:.5}.nstrow.lock{opacity:.6}.nstrow.lock .nsti{filter:grayscale(1)}.nstok{color:var(--green);font-size:20px;width:84px;text-align:center;flex:none}#nstScr{position:fixed;inset:0;z-index:18;background:var(--bg);overflow-y:auto;padding:14px 12px 28px}.nsts{max-width:520px;margin:0 auto}.nsts .nsth b{font-size:18px}.nsts .mx{position:static;margin-left:auto}.nsts .hint{margin:6px 0 2px}
 .newsb{text-align:left;max-height:55vh;overflow:auto;line-height:1.45;margin:6px 0 4px}
 .setban{display:flex;gap:10px;align-items:center;border:1px solid;border-radius:12px;padding:10px 12px;margin-bottom:10px;background:#2a1820;font-size:13px;line-height:1.35}.setban>span{font-size:20px}
 .slotg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}.slotg button{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--mut);padding:8px 4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px}.slotg button .svi{width:26px;height:26px}.slotg button.act{border-color:var(--gold);color:#fff}.slotg i{position:absolute;top:4px;right:6px;font-style:normal;font-weight:800;font-size:11px;background:#ffffff1a;border-radius:9px;padding:1px 6px}.slotg i.ok{background:var(--green);color:#0e0c10}
@@ -564,11 +566,11 @@ body[data-scene=clan] .scene{background-image:radial-gradient(ellipse at center,
 <div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
 <div class="toast" id="toast"></div>
 
-<script src="src/i18n.js?v=280"></script>
-<script>/* 06.12: додаткові мови — файл лише тим, кому треба (та сама логіка, що detectLang у game.js) */(function(){var X={es:'src/i18n_es.js?v=22'};try{var v=null;try{v=localStorage.getItem('gt_lang')}catch(e){}if(v&&!X[v]&&['uk','en','ru'].indexOf(v)>=0)return;var w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user,c=X[v]?v:String((u&&u.language_code)||navigator.language||'').slice(0,2).toLowerCase();if(X[c])document.write('<script src="'+X[c]+'"><\/script>')}catch(e){}})();</script>
+<script src="src/i18n.js?v=281"></script>
+<script>/* 06.12: додаткові мови — файл лише тим, кому треба (та сама логіка, що detectLang у game.js) */(function(){var X={es:'src/i18n_es.js?v=23'};try{var v=null;try{v=localStorage.getItem('gt_lang')}catch(e){}if(v&&!X[v]&&['uk','en','ru'].indexOf(v)>=0)return;var w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user,c=X[v]?v:String((u&&u.language_code)||navigator.language||'').slice(0,2).toLowerCase();if(X[c])document.write('<script src="'+X[c]+'"><\/script>')}catch(e){}})();</script>
 <script src="src/gear.js?v=9"></script>
 <script src="src/pen.js?v=4"></script>
 <script src="src/cycfx.js?v=4"></script>
-<script src="src/game.js?v=420"></script>
+<script src="src/game.js?v=421"></script>
 </body>
 </html>

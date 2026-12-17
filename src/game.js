@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=21'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=23'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -459,7 +459,7 @@ function invite(){
  try{navigator.clipboard.writeText(link);toast(T('link_copied'))}catch(e){toast(link)}
 }
 function renderHero(){
- let h=`<div class="qrow">${[['bag','🎒',T('sub_bag')],['pet','🐾',T('sub_pet')],['train','💪',T('sub_train')],['market','⚖️',T('sub_market')],['top','🏆',T('sub_top')]].map(([k,i,n])=>`<button class="qb" data-hq="${k}"><span class="qbi"><img src="assets/hero/${k}.webp?v=1" alt="${i}" onerror="this.replaceWith(this.alt)"></span>${n}${k==='bag'&&G.inv.some(x=>x.nw)||k==='pet'&&(pashInfo()||{}).ready?'<i class="qdot"></i>':''}</button>`).join('')}</div><div class="row" style="margin:0 0 10px"><button class="btn pri" id="bestBtn">${T('equip_best')}</button><button class="btn" id="invBtn">${T('invite')}</button></div><div class="slots">`;
+ let h=nstCard()+`<div class="qrow">${[['bag','🎒',T('sub_bag')],['pet','🐾',T('sub_pet')],['train','💪',T('sub_train')],['market','⚖️',T('sub_market')],['top','🏆',T('sub_top')]].map(([k,i,n])=>`<button class="qb" data-hq="${k}"><span class="qbi"><img src="assets/hero/${k}.webp?v=1" alt="${i}" onerror="this.replaceWith(this.alt)"></span>${n}${k==='bag'&&G.inv.some(x=>x.nw)||k==='pet'&&(pashInfo()||{}).ready?'<i class="qdot"></i>':''}</button>`).join('')}</div><div class="row" style="margin:0 0 10px"><button class="btn pri" id="bestBtn">${T('equip_best')}</button><button class="btn" id="invBtn">${T('invite')}</button></div><div class="slots">`;
  for(const s of SLOTS){const it=G.eq[s];
   h+=`<div class="slot" ${it?`data-rf="${it.id}" style="border-color:${RAR[it.r].c}66"`:''}><div class="ic">${it?gearIc(it,1):SLOT[s].ic}</div><div class="sn">${SLOT[s].n}</div>`+
    (it?`<div class="it" style="color:${RAR[it.r].c}">${itemName(it)} ${starsOf(it)}</div><div class="sn">${T('lvl',{n:it.il})} ${sockView(it)}</div>${refOk(it)?`<div class="sn ref">⬆️ ${T('ref_btn')}</div>`:''}`:`<div class="sn" style="margin-top:6px">${T('empty_slot')}</div>`)+'</div>'}
@@ -475,7 +475,7 @@ function renderHero(){
  setH($('p-hero'),h);$('hStats').ontoggle=e=>{statsOpen=e.target.open}; /* характеристики згорнуті внизу (04.11), стан пам'ятаємо між оновленнями */$('invBtn').onclick=invite;$('bestBtn').onclick=()=>act('equipBest',{},r=>{toast(r.out.n?T('equipped_n',{n:r.out.n}):T('all_best'));gemMoveAsk(r.out.gm)});
  $('p-hero').querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
  $('p-hero').querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>refineDlg(+b.dataset.rf));
- $('p-hero').querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>{const k=b.dataset.hq,keep=lastSub.bag;if(k==='top'){openTab('top');return}lastSub.bag=k;document.querySelector(tabBtn('bag')).click();if(k==='pet'||k==='train')lastSub.bag=keep});
+ $('p-hero').querySelectorAll('[data-hq]').forEach(b=>b.onclick=()=>{const k=b.dataset.hq,keep=lastSub.bag;if(k==='top'){openTab('top');return}lastSub.bag=k;document.querySelector(tabBtn('bag')).click();if(k==='pet'||k==='train')lastSub.bag=keep});nstBind($('p-hero')); // 17.12: «Перші кроки»
 }
 // Вдосконалення речі (04.11): +1 рівень предмета за золото й уламки, до (найвищий етап − 15)
 const refK=r=>((V.refine&&V.refine.m)||[0,0,0,1,2,5,15])[r]||1; // множник ціни за рідкістю (04.11: вічна в 7,5 раза дорожча за легендарку)
@@ -1459,11 +1459,11 @@ function renderProfile(){
  h+=`<div class="card"><h4>✨ ${T('fx_t')}</h4><div class="row" style="align-items:center;margin:0"><span class="hint" style="flex:2;margin:0">${T('fx_hint')}</span><button class="btn" id="pFx">${fxOn()?T('fx_on'):T('fx_off')}</button></div></div>`; // 02.12: вимикач анімацій
  {let na=[];try{na=Object.keys(localStorage).filter(k=>k.indexOf('gt_noask_')===0)}catch(e){} // 14.11 (Влад): повернути вікна «Більше не питати»
   h+=`<div class="card"><h4>❓ ${T('ask_t')}</h4><div class="row" style="align-items:center;margin:0"><span class="hint" style="flex:2;margin:0">${na.length?T('ask_off',{n:na.length}):T('ask_on')}</span><button class="btn" id="pAsk" ${na.length?'':'disabled'}>${T('ask_reset')}</button></div></div>`}
- h+=`<div class="row"><button class="btn" id="pRef">🔄 ${T('refresh')}</button><button class="btn" id="pTut">${T('tut_restart')}</button></div>`;
+ h+=`<div class="row"><button class="btn" id="pRef">🔄 ${T('refresh')}</button><button class="btn" id="pTut">${T('tut_restart')}</button><button class="btn" id="pTutOff">${T(tutOff()?'tut_on':'tut_off')}</button></div>`;
  el.innerHTML=h;refsBind(el,'prof');ideaBind();if($('pRb'))$('pRb').onclick=rbClaim;
  if($('pRules'))$('pRules').onclick=()=>modal(`<div class="rules"><h3>📜 ${T('rules_t')}</h3><ol>${[1,2,3,4,5,6,7,8,9].map(i=>`<li>${T('rule_'+i)}</li>`).join('')}</ol></div>`,T('ok')); // 14.11 (Влад): правила гри в грі, з пунктом про мультиакаунти
  if($('pAsk'))$('pAsk').onclick=()=>{try{Object.keys(localStorage).filter(k=>k.indexOf('gt_noask_')===0).forEach(k=>localStorage.removeItem(k))}catch(e){}haptic('light');toast(T('ask_done'));renderProfile()};
- $('pTut').onclick=tutRestart;
+ $('pTut').onclick=tutRestart;$('pTutOff').onclick=()=>{const on=tutOff();act('tut',{k:on?'on':'off'},()=>{if(on)tutLocal.delete('off');else{tutLocal.add('off');tutHide()}toast(T(on?'tut_on_ok':'tut_off_ok'));dirty.prof=1})}; // 17.12: перемикач підказок
  $('pCh').onclick=openCh;$('pChat').onclick=openChat;$('pBot').onclick=()=>{const w=tg();if(V&&V.pm===0&&w&&typeof w.requestWriteAccess==='function'){try{w.requestWriteAccess(ok=>{if(ok)api('botHello').catch(()=>{});openBot()});return}catch(e){}}openBot()};
  $('pNtf').onclick=()=>act('notify',{on:G.ntf===0},()=>{dirty.prof=1});
  $('pFx').onclick=()=>{const on=!fxOn();try{localStorage.setItem('gt_fx',on?'1':'0')}catch(e){}toast(T(on?'fx_t_on':'fx_t_off'));haptic('light');dirty.prof=1;flush()};
@@ -2433,19 +2433,22 @@ const tutHas=k=>tutLocal.has(k)||((G&&G.tut)||[]).includes(k);
 const tutOff=()=>tutHas('off');
 function tutMark(k){if(tutHas(k))return;tutLocal.add(k);api('tut',{k}).catch(()=>{})}
 const TUT_INTRO=[['ti_1','#arena'],['ti_2','#bossBtn'],['ti_4','.cur'],['ti_5','.tabs']];
-const TUT_PANES=['bag','market','train','pet','res','gem','ench','myth','ast','dng','arena','top','clan','prof','wd'];
+const TUT_PANES=['bag','market','train','pet','res','gem','ench','myth','ast','dng','arena','top','clan','prof','wd','quest','shop']; // 17.12: + Завдання й Магазин
 const tabBtn=t=>'.tabs button[data-t="'+t+'"]';
 // вказівники: умова, куди показати, після якого пояснення розділу крок уже не потрібен; all — і для старих гравців (нові функції)
+// 17.12 (Влад: «нові гравці не розуміють, що робити»): ms — з якого етапу вказівник для новачка (вовк є в кожного з першої хвилини —
+// раніше новачок одразу після вступу бачив «У тебе є яйце» і «Куй Сідло в Стайні»); у вказівнику кнопка «Перейти»; між вказівниками пауза TUT_GAP
 const TUT_GOALS=[
  {k:'bag',tab:'bag',p:'bag',c:()=>G.inv.length>0},
  {k:'train',tab:'hero',q:1,p:'train',c:()=>G.maxStage>=2&&G.gold>=150},
+ {k:'quest',tab:'quest',p:'quest',ms:2,c:()=>!!V.pass},
  {k:'forge',tab:'forge',p:'res',c:()=>G.maxStage>=4},
  {k:'dng',tab:'dng',p:'dng',c:()=>V.dng&&G.maxStage>=V.dng.unlockStage},
  {k:'arena',tab:'arena',p:'arena',c:()=>V.arena&&G.maxStage>=V.arena.stage},
  {k:'clan',tab:'clan',p:'clan',c:()=>G.maxStage>=(V.clanStage||5)},
- {k:'pet',tab:'hero',q:1,p:'pet',all:1,c:()=>{const P=G.pet;return !!P&&(P.eggs.c+P.eggs.r+(P.eggs.l||0)>0||!!P.inc||Object.keys(P.list).length>0)}},
+ {k:'pet',tab:'hero',q:1,p:'pet',all:1,ms:10,c:()=>{const P=G.pet;return !!P&&(P.eggs.c+P.eggs.r+(P.eggs.l||0)>0||!!P.inc)}} /* 17.12: без «є вихованець» — вовк є в кожного, а текст про яйце */,
  {k:'gem',tab:'forge',p:'gem',all:1,c:()=>Object.values(G.gems||{}).some(n=>n>0)},
- {k:'pgear',tab:'hero',q:1,p:'pet',all:1,np:1,c:()=>{const P=G.pet;return !!P&&!!P.act&&!P.craft}},
+ {k:'pgear',tab:'hero',q:1,p:'pet',all:1,np:1,ms:15,c:()=>{const P=G.pet;return !!P&&!!P.act&&!P.craft}},
 ];
 function tutEl(){let e=$('tut');if(!e){e=document.createElement('div');e.id='tut';e.innerHTML='<div class="tring" id="tring"></div><div class="tbub" id="tbub"></div>';document.body.appendChild(e)}return e}
 function tutHide(){tutCur=null;const e=$('tut');if(e)e.className=''}
@@ -2464,41 +2467,66 @@ function tutPlace(){
 function tutShow(o){
  tutCur=o;const e=tutEl();e.className='show'+(o.block?' block':'');
  const step=o.n?`<div class="tstep">${T('tut_step',{i:o.i,n:o.n})}</div>`:'';
- $('tbub').innerHTML=`${step}<p>${T(o.txt)}</p><div class="row"><button class="btn pri" id="tutOk">${T(o.n&&o.i<o.n?'tut_next':'tut_ok')}</button>${o.skip?`<button class="btn" id="tutSkip">${T('tut_skip')}</button>`:''}</div>`;
+ // 17.12: «Пропустити» — лише вступ (раніше один тап вимикав усі підказки назавжди); вимкнути все — перемикач у Профілі
+ const b1=o.go?`<button class="btn pri" id="tutGo">${T('tut_go')}</button><button class="btn" id="tutOk">${T('tut_ok')}</button>`:`<button class="btn pri" id="tutOk">${T(o.n&&o.i<o.n?'tut_next':'tut_ok')}</button>`;
+ $('tbub').innerHTML=`${step}<p>${T(o.txt)}</p><div class="row">${b1}${o.skip?`<button class="btn" id="tutSkip">${T('tut_skip_intro')}</button>`:''}</div>`;
  $('tutOk').onclick=()=>{const c=tutCur;tutHide();c&&c.ok()};
- if(o.skip)$('tutSkip').onclick=()=>{tutHide();tutMark('off')};
+ if(o.go)$('tutGo').onclick=()=>{const c=tutCur;tutHide();if(c){c.ok();c.go()}};
+ if(o.skip)$('tutSkip').onclick=()=>{tutHide();introI=0;tutMark('intro');tutGap=Date.now()+TUT_GAP};
  tutPlace();
 }
-let introI=0;
+let introI=0,tutGap=0;const TUT_GAP=30000; // 17.12: вказівники не сиплються один за одним — пауза 30 с після кожного
 const curPane=()=>groupOf(tab)==='forge'?fsub:tab;
 const tipPending=()=>{const k=curPane();return TUT_PANES.includes(k)&&!tutHas('p_'+k)};
 function tutCheck(){
  if(!G||!V)return;
  if(tutOff()){if(tutCur)tutHide();return}
- const blocked=B.rep||$('dngv')||$('boot')||document.querySelector('.modal.show');
+ const blocked=B.rep||$('dngv')||$('boot')||$('nstScr')||document.querySelector('.modal.show'); // 17.12: і поверх «Перших кроків» не показуємо
  if(blocked){if(tutCur)tutHide();return}
  if(tutCur){if(tutCur.still&&!tutCur.still())tutHide();else{tutPlace();return}}
  const old=tutHas('old');
  if(!old&&!tutHas('intro')){
   if(SHEETS.includes(groupOf(tab)))return; // вступ показуємо на головному екрані, не у вікні-шторці
   const [txt,sel]=TUT_INTRO[introI]||TUT_INTRO[0];
-  tutShow({txt,sel,block:1,skip:1,i:introI+1,n:TUT_INTRO.length,ok:()=>{introI++;if(introI>=TUT_INTRO.length){introI=0;tutMark('intro')}}});return;
+  tutShow({txt,sel,block:1,skip:1,i:introI+1,n:TUT_INTRO.length,ok:()=>{introI++;if(introI>=TUT_INTRO.length){introI=0;tutMark('intro');tutGap=Date.now()+TUT_GAP}}});return;
  }
  const pk=curPane();
  if(tipPending()){
   const sel=$('subtabs').style.display!=='none'?'#subtabs':'#p-'+tab;
-  tutShow({txt:'tp_'+pk,sel,skip:!old,still:()=>curPane()===pk,ok:()=>tutMark('p_'+pk)});return;
+  tutShow({txt:'tp_'+pk,sel,still:()=>curPane()===pk,ok:()=>tutMark('p_'+pk)});return;
  }
+ if(Date.now()<tutGap)return;
  for(const g of TUT_GOALS){
-  if((old&&!g.all)||tutHas('tg_'+g.k)||(tutHas('p_'+g.p)&&!g.np))continue;
+  if((old&&!g.all)||tutHas('tg_'+g.k)||(tutHas('p_'+g.p)&&!g.np)||(!old&&g.ms&&G.maxStage<g.ms))continue;
   let ok=false;try{ok=g.c()}catch(e){}
   if(!ok)continue;
   const inG=groupOf(tab)===g.tab;if(!inG&&SHEETS.includes(groupOf(tab)))continue; // 23.11: у шторці не вказуємо на кнопки під нею
   const sel=inG?(g.q?`#p-hero [data-hq="${g.p}"]`:`#subtabs button[data-s="${g.p}"]`):tabBtn(g.tab);
-  tutShow({txt:'tg_'+g.k,sel,skip:!old,still:()=>(groupOf(tab)===g.tab)===inG&&curPane()!==g.p&&!tipPending(),ok:()=>tutMark('tg_'+g.k)});return;
+  tutShow({txt:'tg_'+g.k,sel,still:()=>(groupOf(tab)===g.tab)===inG&&curPane()!==g.p&&!tipPending(),ok:()=>{tutMark('tg_'+g.k);tutGap=Date.now()+TUT_GAP},go:()=>{const t=document.querySelector(sel);if(t)t.click()}});return;
  }
 }
 function tutRestart(){tutLocal.clear();introI=0;api('tut',{reset:true}).then(()=>{toast(T('tut_restarted'));tab='hero';document.querySelector(tabBtn('hero')).click()}).catch(e=>toast(errT(e)))}
+// ---------- 17.12 «Перші кроки» новачка (Влад: «нові гравці не розуміють, що і як робити») ----------
+// Сервер (nst.ts) дає V.nst: кроки етапів 1–10 зі станом lock/todo/ok/got і нагородою; картка на екрані героя веде до наступного кроку, «Усі кроки» — повний екран.
+const NST_IC={eq:'hero/bag',boss:'ach/bosses',train:'hero/train',dis:'res/dis',quest:'ach/chests',st5:'ach/stage',dng:'ach/dng',clan:'clan',st10:'ach/stage',arena:'ach/arena'};
+const nstIc=k=>`<img class="nsti" src="assets/${NST_IC[k]||'ach/lvl'}.webp?v=1" alt="">`;
+const nstTab=t=>{const b=document.querySelector(tabBtn(t));if(b)b.click()};
+const NST_GO={eq:()=>nstTab('bag'),dis:()=>nstTab('bag'),boss:()=>{nstTab('hero');scrollTo(0,0);toast(T('nst_boss_h'))},train:()=>{nstTab('hero');setTimeout(()=>{const b=document.querySelector('#p-hero [data-hq="train"]');if(b)b.click()},60)},
+ quest:()=>nstTab('quest'),dng:()=>nstTab('dng'),clan:()=>nstTab('clan'),arena:()=>nstTab('arena')};
+function nstRw(r){r=r||{};const a=[];if(r.g)a.push(`<span class="nstr"><img class="hic" src="assets/res/gold.webp?v=1" alt="">${fmt(r.g)}</span>`);if(r.sh)a.push(`<span class="nstr"><img class="hic" src="assets/res/shards.webp?v=1" alt="">${fmt(r.sh)}</span>`);if(r.ch)a.push(`<span class="nstr">${chestIc(r.ch[0])}×${r.ch[1]}</span>`);return a.join('')}
+const nstNext=N=>N.st.find(s=>s.s==='ok')||N.st.find(s=>s.s==='todo')||N.st.find(s=>s.s==='lock');
+function nstBtn(x){return x.s==='ok'?`<button class="btn pri" data-nst="${x.k}">${T('nst_claim')}</button>`:x.s==='got'?`<span class="nstok">✓</span>`:x.s==='todo'&&NST_GO[x.k]?`<button class="btn" data-nstgo="${x.k}">${T('nst_go')}</button>`:''}
+function nstRow(x){return `<div class="nstrow${x.s==='got'?' got':x.s==='lock'?' lock':''}">${nstIc(x.k)}<div class="nstx"><div>${T('nst_'+x.k)}</div><small>${x.s==='lock'?T('nst_lock',{s:x.at}):T('nst_'+x.k+'_h')}</small>${x.s==='got'?'':`<small class="nstrw">${nstRw(x.r)}</small>`}</div>${nstBtn(x)}</div>`}
+function nstCard(){const N=V&&V.nst;if(!N)return '';const d=N.st.filter(s=>s.s==='got').length,n=N.st.length;
+ const body=N.fin?`<div class="nstrow">${chestIc(N.done.ch[0])}<div class="nstx"><div>${T('nst_fin')}</div><small class="nstrw">${nstRw(N.done)}</small></div><button class="btn pri" data-nst="*">${T('nst_claim')}</button></div>`:nstRow(nstNext(N));
+ return `<div class="card nstc"><div class="nsth"><b>${T('nst_t')}</b><span>${d}/${n}</span><button class="nstall" id="nstAll">${T('nst_all')} ›</button></div><div class="nstbar"><i style="width:${Math.round(d/n*100)}%"></i></div>${body}</div>`}
+function nstBind(el){if(!el)return;el.querySelectorAll('[data-nst]').forEach(b=>b.onclick=()=>nstClaim(b.dataset.nst));el.querySelectorAll('[data-nstgo]').forEach(b=>b.onclick=()=>{nstClose();NST_GO[b.dataset.nstgo]()});const a=el.querySelector('#nstAll');if(a)a.onclick=nstOpen}
+function nstClaim(k){act('nstClaim',{k},r=>{haptic('heavy');const g=(r.out&&r.out.got)||{};toast(T('nst_got')+' '+nstRw({g:g.gold,sh:g.shards,ch:g.ch}));if(k==='*')nstClose();setTimeout(nstPaint,0)})}
+function nstPaint(){const e=$('nstScr');if(!e)return;const N=V&&V.nst;if(!N){nstClose();return}const d=N.st.filter(s=>s.s==='got').length;
+ e.innerHTML=`<div class="nsts"><div class="nsth"><b>${T('nst_t')}</b><span>${d}/${N.st.length}</span><button class="mx" id="nstX" aria-label="${T('m_close')}">✕</button></div><p class="hint">${T('nst_h')}</p><div class="nstbar"><i style="width:${Math.round(d/N.st.length*100)}%"></i></div>${N.st.map(nstRow).join('')}<div class="nstrow fin${N.fin?'':' lock'}">${chestIc(N.done.ch[0])}<div class="nstx"><div>${T('nst_fin')}</div><small class="nstrw">${nstRw(N.done)}</small></div>${N.fin?`<button class="btn pri" data-nst="*">${T('nst_claim')}</button>`:''}</div></div>`;
+ $('nstX').onclick=nstClose;nstBind(e)}
+function nstOpen(){haptic('light');let e=$('nstScr');if(!e){e=document.createElement('div');e.id='nstScr';document.body.appendChild(e)}nstPaint()}
+function nstClose(){const e=$('nstScr');if(e)e.remove()}
 // новина з бота: показуємо один раз
 function newsHtml(s){s=String(s||'');let img='';const m=/^\s*<a href="(https:\/\/grimtaletaller\.github\.io\/popil-i-dushi\/[\w\/.-]+\.(?:jpe?g|png|webp|gif))">[^<]*<\/a>\s*/i.exec(s);if(m&&!m[1].includes('..')){img=`<img class="newsimg" src="${m[1]}" alt="">`;s=s.slice(m[0].length)} // 14.11: картинка новини; 29.11 — будь-яка папка assets (cyc, scorp…), не лише news|dd
  s=s.replace(/<a href="[^"]*">\s*(?:&#8203;|​)?\s*<\/a>\s*/gi,''); // 29.11: невідома картинка — прибрати посилання, а не показувати код
