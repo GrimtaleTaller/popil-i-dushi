@@ -2439,6 +2439,7 @@ const tabBtn=t=>'.tabs button[data-t="'+t+'"]';
 // 17.12 (Влад: «нові гравці не розуміють, що робити»): ms — з якого етапу вказівник для новачка (вовк є в кожного з першої хвилини —
 // раніше новачок одразу після вступу бачив «У тебе є яйце» і «Куй Сідло в Стайні»); у вказівнику кнопка «Перейти»; між вказівниками пауза TUT_GAP
 const TUT_GOALS=[
+ {k:'boss1',tab:'hero',sel:'#bossBtn',c:()=>G.maxStage<=1&&G.kills>=WAVES}, // 17.12: база — 91% новачків за 14 днів не перемогли боса етапу 1 (758 мали 10+ перемог і не натиснули «Бос»)
  {k:'bag',tab:'bag',p:'bag',c:()=>G.inv.length>0},
  {k:'train',tab:'hero',q:1,p:'train',c:()=>G.maxStage>=2&&G.gold>=150},
  {k:'quest',tab:'quest',p:'quest',ms:2,c:()=>!!V.pass},
@@ -2501,7 +2502,7 @@ function tutCheck(){
   let ok=false;try{ok=g.c()}catch(e){}
   if(!ok)continue;
   const inG=groupOf(tab)===g.tab;if(!inG&&SHEETS.includes(groupOf(tab)))continue; // 23.11: у шторці не вказуємо на кнопки під нею
-  const sel=inG?(g.q?`#p-hero [data-hq="${g.p}"]`:`#subtabs button[data-s="${g.p}"]`):tabBtn(g.tab);
+  const sel=g.sel&&inG?g.sel:inG?(g.q?`#p-hero [data-hq="${g.p}"]`:`#subtabs button[data-s="${g.p}"]`):tabBtn(g.tab);
   tutShow({txt:'tg_'+g.k,sel,still:()=>(groupOf(tab)===g.tab)===inG&&curPane()!==g.p&&!tipPending(),ok:()=>{tutMark('tg_'+g.k);tutGap=Date.now()+TUT_GAP},go:()=>{const t=document.querySelector(sel);if(t)t.click()}});return;
  }
 }
