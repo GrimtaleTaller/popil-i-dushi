@@ -1524,7 +1524,7 @@ function renderProfile(){
  if(V.isAdmin&&!adminData)api('admin').then(r=>{adminData=r.out;dirty.prof=1}).catch(e=>toast(errT(e)));
 }
 // 28.11 (Влад): скіни героя — колекція, «Забрати» безкоштовні (30-й рівень, етап 50, Місячна стежка, зимова подія), за Попіл, платні (магазин → «🎭 Скіни»), надіти / зняти. Бонус рахує сервер (V.sk)
-const SKF={forest:'01_forest',ice:'02_ice',pilgrim:'04_pilgrim',swamp:'05_swamp',harlequin:'06_harlequin',sailor:'07_sailor',candle:'08_candle',abyss:'09_abyss',lamplighter:'10_lamplighter'},SKB=['','bronze','silver','gold'];
+const SKF={forest:'01_forest',ice:'02_ice',caroler:'03_caroler',pilgrim:'04_pilgrim',swamp:'05_swamp',harlequin:'06_harlequin',sailor:'07_sailor',candle:'08_candle',abyss:'09_abyss',lamplighter:'10_lamplighter'},SKB=['','bronze','silver','gold'];
 const skImg=id=>id&&SKF[id]?'assets/skins/'+SKF[id]+'.webp?v=1':'assets/hero.webp';
 const skBdg=b=>SKB[b]?`<img class="skbi" src="assets/skins/badge_${SKB[b]}.webp?v=1" alt="">`:'';
 const skReady=()=>!!(V&&V.sk&&V.sk.list&&V.sk.list.some(x=>x.ok));
@@ -1534,7 +1534,7 @@ function skHead(){const hi=document.querySelector('#hs img'),src=skImg(G.sk&&G.s
  const me=document.querySelector('#lvlw .lvlme');if(me)me.classList.toggle('skdot',skReady())}
 // 29.11: ефекти скінів на арені (Влад: «гравець зі скіном має сильно виділятися»). ARFX: 1 — лише образ, 2 — + сяйво й частинки, 3 — + поява й удари в кольорі скіна (код 3 лишено на майбутнє)
 const ARFX=2; // Влад 29.11 «б»: варіант Б «аура» — образ скіна + сяйво й частинки (без спалаху появи й кольорових іскор)
-const SKFX={forest:['#9be36b','spore'],ice:['#c4ecff','flake'],pilgrim:['#ff8a3d','ember'],swamp:['#e0405e','mist'],harlequin:['#d2b8ff','shard'],sailor:['#6fe8d8','bubble'],candle:['#ffd27a','flame'],abyss:['#b07bff','soul'],lamplighter:['#ffd45c','gold']};
+const SKFX={forest:['#9be36b','spore'],ice:['#c4ecff','flake'],caroler:['#ffcf6b','star'],pilgrim:['#ff8a3d','ember'],swamp:['#e0405e','mist'],harlequin:['#d2b8ff','shard'],sailor:['#6fe8d8','bubble'],candle:['#ffd27a','flame'],abyss:['#b07bff','soul'],lamplighter:['#ffd45c','gold']};
 function skFx(id,n){if(ARFX<2||!SKFX[id])return'';const[c,p]=SKFX[id];let h=`<i class="skaura" style="--c:${c}"></i><span class="fxw">`;
  for(let i=0;i<n;i++){const x=(i*37+11)%92+4,y=(i*53+7)%70+6,d=(i*0.71)%3.2,sz=0.7+((i*29)%7)/10;h+=`<i class="fxp fx-${p}" style="--c:${c};--x:${x}%;--y:${y}%;--d:-${d.toFixed(2)}s;--s:${sz.toFixed(2)}"></i>`}
  return h+'</span>'}
@@ -1556,7 +1556,7 @@ function renderSkins(){
   else if(x.ok)btn=`<button class="btn pri" data-skc="${id}">🎁 ${T('sk_claim')}</button>`;
   else if(x.src==='ash')btn=`<button class="btn pri" data-ska="${id}"${(G.ash||0)>=x.n?'':' disabled'}>⚱️ ${fmt(x.n)}</button>`;
   else if(x.src==='shop')btn=`<button class="btn pri" data-skb="${id}">$${x.usd}</button>`;
-  else if(x.src==='event')btn=`<button class="btn" disabled>❄️ ${T('sk_soon')}</button>`;
+  else if(x.src==='event')btn=`<button class="btn" onclick="window.kolOpen&&window.kolOpen()">⭐ ${fmtN(x.c||0)}/${fmtN(x.n||0)}</button>`; // 17.12: Колядник — за шкалу «Коляди Попелу» (вікно події)
   else btn=`<div class="skp"><i style="width:${Math.min(100,Math.round((x.c||0)/(x.n||1)*100))}%"></i></div>`;
   return `<div class="skc${on?' on':''}${own?'':' lock'}${x&&(x.src==='shop'||x.src==='ash')?' buy':''}${x&&x.ok?' rdy':''}"><div class="ski" style="--c:${skCol(id)}"><img src="${skImg(id)}" alt="" loading="lazy"></div><b>${T('sk_n_'+(id||'base'))}</b><small>${src}</small>${btn}</div>`};
  h+=card('',null)+S.list.map(x=>card(x.id,x)).join('')+`</div><p class="hint" style="margin:10px 4px">${T('sk_note')}</p>`;
@@ -3054,6 +3054,7 @@ function renderWb(){
 (function(){const s=document.createElement('script');s.src='src/hatchfx.js?v=3';s.async=true;document.head.appendChild(s)})();
 (function(){const ok=()=>{try{window.trnMod&&window.trnMod({G:()=>G,V:()=>V,busy:()=>busy,sync:(f)=>sync(f),T,act,api,modal,toast,haptic,fmt,hms,esc,petImg,RIS,RIC,PETS_ORD,PET_GUARD,PETIC,dirty,flush,errT,tLeft,LOGT,LGF,itImg,RAR,fxOn,adGo:k=>{adEggAt=Date.now();adEggK=k;watchAd()},noAd:()=>noAdOn(),errCtx:c=>{errCtx=c},lang:()=>LANG})}catch(e){console.error('trnMod',e)}try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,D.err)}catch(e){}try{dirty.pet=1;dirty.log=1;renderSub();flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/trnfx.js?v=17'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 07.12 (Влад 04.12): Дресирувальник, походи, Арена звірів — модуль і тексти
 (function(){const s=document.createElement('script');s.src='src/astfx.js?v=5';s.async=true;document.head.appendChild(s)})(); // 01.12 (Влад): кування вічної на весь екран — модуль вантажимо так само, як hatchfx // 29.11 (Влад): анімація вилуплення преміум-яйця — модуль вантажимо звідси, без рядка в index.html (як cerfx/scfx)
+(function(){const ok=()=>{try{window.kolMod&&window.kolMod({V:()=>V,T,api,modal,toast,haptic,tLeft,errT,LOGT,LGF,lang:()=>LANG})}catch(e){console.error('kolMod',e)}try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,langErr())}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/kolfx.js?v=1'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 17.12 (Влад «новорічні івенти»): «Коляда Попелу» — плашка, вікно події, сніг і гірлянда; без V.kol модуль нічого не показує
 (function(){const ok=()=>{try{window.zpMod&&window.zpMod({V:()=>V,T,api,modal,toast,haptic,iconize,RIS,RIC,chestIc,eggIc,tLeft,errT,FRMI,FRM_ALL,LOGT,LGF,lang:()=>LANG})}catch(e){console.error('zpMod',e)}try{const D=I18N[LANG]||I18N.uk;if(D&&D.err)Object.assign(ERR,langErr())}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/zpfx.js?v=4'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 06.12 (Влад «підготуй а і б вже»): «Зорепад» — плашка, вікно івенту, рамка й журнал (як trnfx: контекст через zpMod); без V.zp модуль нічого не показує
 (function(){const ok=()=>{try{const D=I18N[LANG]||I18N.uk;if(D&&D.err&&D.err.cyc_off)ERR.cyc_off=D.err.cyc_off}catch(e){}try{scOn();dirty.clan=1;dirty.log=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/scfx.js?v=3'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 29.11 (Влад): Піщаний скорпіон — модуль і тексти вантажимо звідси, без рядка в index.html
 let cerLv=0;const cerLvOf=W=>{const C=W.cer;if(!cerLv||cerLv<C.min||cerLv>C.max)cerLv=C.lv;return cerLv}; // 29.11: обраний рівень лютості (за замовчуванням — останній з сервера)
