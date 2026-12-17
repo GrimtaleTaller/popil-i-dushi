@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=25'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=26'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -1180,6 +1180,9 @@ const LOGT={
  pet:a=>T(a[3]?'log_pet_gift':a[1]?'log_pet_new':'log_pet_dup',{p:petIc(a[0])+' '+T('pet_'+a[0]),s:a[2]?' ★'+a[2]:''}),
  chest2:a=>T('log_chest2',{n:a[0]}),pash:a=>T('log_pash',{n:a[0]}),petEvo:a=>T('log_pet_evo',{p:petIc(a[0])+' '+T('pet_'+a[0]),f:ROM[a[1]]}),
  pcraft:a=>T('log_pcraft',{r:RAR[a[0]].n,s:T('pslot_'+a[1]),l:a[2]}),
+ petBank:a=>T('log_pbank',{n:a[0]})+(a[1]?' · '+String(a[1]).split(',').map(x=>{const m=x.match(/^([a-z]+)(\d+)$/);return m?T('pet_'+m[1])+' ★'+m[2]:x}).join(', '):''),
+ pmyth:a=>T(a[0]?'log_pf_w':'log_pf_f',{r:RAR[5].n,s:T('pslot_'+a[1]),c:a[2]}),
+ past:a=>T(a[0]?'log_pf_w':'log_pf_f',{r:RAR[6].n,s:T('pslot_'+a[1]),c:a[2]}),
  dis:a=>T('log_dis',{n:a[0],v:fmt(a[1])+' '+(a[2]==='xp'?'✨':'🔩')}),
  ench:a=>T('log_ench',{n:a[0]}),
  arena:a=>T('log_arena',{r:T(a[0]?'pvp_win':'pvp_lose'),n:esc(a[1]),d:(a[2]>=0?'+':'')+a[2]}),
@@ -1193,7 +1196,7 @@ LOGT.upgrst=a=>T('lg_upgrst',{s:SLOT[a[0]]?SLOT[a[0]].n:a[0]}); // 29.11: ски
 LOGT.reforge=a=>`<span style="color:${RAR[6].c}">${T(a[1]===2?'lg_rf2':a[1]?'lg_rf1':'lg_rf0',{s:SLOT[a[0]]?SLOT[a[0]].n:a[0],k:STATN[a[2]]||a[2]||''})}</span>`; // 02.12: перековка вічної (0 — нова пропозиція, 1 — лишено нове, 2 — друга характеристика)
 // 02.12 (Влад: «щоб у журналі були дії по фільтру, як у клані, і більше ніж 12 годин… найкраще для гравців»): журнал за 7 днів із сервера (logGet, таблиця player_log),
 // фільтр-чипи, дні з заголовками «Сьогодні / Вчора / дата», «Показати ще» по 100; поки вантажиться — останні записи зі збереження
-const LGF={fight:['boss','bossDeath','bossTimeout','wb','sco','arena','dng','gate','swamp'],loot:['loot','bagfull','offline','lvl','start','scroll','chest2'],forge:['refine','star','ench','astral','myth','dis','upgrst','reforge'],pet:['pet','petEvo','pcraft','adEgg'],trade:['mp','mpAuto','igive','igot','skin','skinAsh','skinBuy'],rew:['daily','reward','relic','pass','passAuto','dqAll','bio','tgn','ad','adTask','adTaskDup','card','sub','subLost','ptn','ach','rb']};
+const LGF={fight:['boss','bossDeath','bossTimeout','wb','sco','arena','dng','gate','swamp'],loot:['loot','bagfull','offline','lvl','start','scroll','chest2'],forge:['refine','star','ench','astral','myth','dis','upgrst','reforge'],pet:['pet','petEvo','pcraft','adEgg','petBank','pmyth','past'],trade:['mp','mpAuto','igive','igot','skin','skinAsh','skinBuy'],rew:['daily','reward','relic','pass','passAuto','dqAll','bio','tgn','ad','adTask','adTaskDup','card','sub','subLost','ptn','ach','rb']};
 let lgF='all',lgRows=null,lgMore=false,lgBusy=false,lgAt=0,lgErr=0;
 const lgOk=e=>lgF==='all'||(LGF[lgF]||[]).includes(e.k);
 function lgLoad(more){if(lgBusy)return;lgBusy=true;const f=lgF,ks=f==='all'?[]:LGF[f],before=more&&lgRows&&lgRows.length?lgRows[lgRows.length-1].t:0;
@@ -1303,16 +1306,44 @@ const petImg=(sp,l)=>IMG('pet_'+sp+(1+petEvoN(l||1)))+'?v=3'; // 06.12: v3 — �
 const petIc=(sp,big,l)=>PETIC[sp]?`<img class="pet-ic${big?' big':''}" src="${petImg(sp,l)}" alt="">`:`<span class="pet-ic${big?' big':''}">❔</span>`,eggIc=e=>e==='l'?`<img class="egg-l" src="assets/pet_egg_leg.webp?v=1" alt="🥚">`:`<i class="egg-i" style="display:inline-block;width:22px;height:22px;vertical-align:-5px;background:url(assets/eggs/egg_${e==='r'||e==='f'||e==='y'?e:'c'}.webp?v=1) center/contain no-repeat"></i>`,eggN=e=>T(e==='r'?'egg_r':e==='l'?'egg_l':e==='f'?'egg_f':e==='y'?'egg_y':'egg_c'); // 29.11: преміум-яйце (l); 05.12: намальовані яйця, Вогняне (f) — з походу Фенікса
 // рамка вихованця за зірками (картка 3, варіант B, 08.11): товста градієнтна рамка, ромби в кутах, стрічка з зірками внизу.
 // ★1 сіра · ★2 зелена · ★3 синя · ★4 фіолетова · ★5 золота з м'яким сяйвом; колір — CSS-змінна --pf у класі .s1…s5
-const petFrame=(sp,l,s,big)=>{s=Math.max(1,Math.min(5,s||1));return `<span class="pfB s${s}${big?' big':''}"><span class="pfB-in"><img src="${petImg(sp,l)}" alt=""></span><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i><span class="pfst">${'★'.repeat(s)}</span></span>`};
-const petEvoN=l=>l>=20?2:l>=10?1:0,stars=(s,m=5)=>'<span class="stars">'+'★'.repeat(s)+'<i>'+'★'.repeat(m-s)+'</i></span>';
+const petFrame=(sp,l,s,big)=>{const s0=Math.max(1,Math.min(10,s||1));s=Math.min(5,s0);return `<span class="pfB s${s}${big?' big':''}"><span class="pfB-in"><img src="${petImg(sp,l)}" alt=""></span><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i><span class="pfst">${s0>5?s0+'★':'★'.repeat(s)}</span></span>`}; // 17.12: ★6–10 — числом
+const petEvoN=l=>l>=20?2:l>=10?1:0,stars=(s,m=5)=>{s=s||0;if(s>5)m=10;return '<span class="stars">'+'★'.repeat(Math.min(5,s))+(s>5?'<b style="color:#3fd0d4">'+'★'.repeat(s-5)+'</b>':'')+'<i>'+'★'.repeat(Math.max(0,m-s))+'</i></span>'}; // 17.12: ★6–10 бірюзові
 const dur=ms=>{const m=Math.round(ms/60000);return m%60?hms(ms):T('t_hh',{h:m/60})}; // тривалість без «0 хв»
 const hms=ms=>{const m=Math.ceil(ms/60000),h=Math.floor(m/60);return h?T('t_hm',{h,m:m%60}):T('t_m',{m})};
 function petFighter(){const e=$('petf');if(!e)return;const P=G&&G.pet;if(P&&P.act){const p=P.list[P.act];e.innerHTML=`<img src="${petImg(P.act,p.l)}" alt="">`;e.className='petf evo'+petEvoN(p.l)+' ps-'+P.act;e.style.display=''}else e.style.display='none'}
 // 15.11 (Влад): Лігво вихованців (15 місць) — повтори виду, який уже на ★5 (раніше пропадали в лічильнику). Продаж з Лігва — пізніше (сервер: PET.storeMax, pet.st)
 const pstMax=()=>(((V.pet||{}).cfg||{}).storeMax)||15;
-function pstCard(P){const st=P.st||[],m=pstMax();if(!st.length)return '';const g={};for(const x of st)g[x.sp]=(g[x.sp]||0)+1;
- return `<div class="card"><h4>🐾 ${T('pst_t',{n:st.length,m})}</h4><p class="hint">${T('pst_hint')}</p>${st.length>=m?`<p class="hint" style="color:var(--gold)">⚠️ ${T('pst_full')}</p>`:''}`+
-  Object.keys(g).map(sp=>{const nb=st.filter(x=>x.sp===sp&&x.b).length;return `<div class="item"><div class="ic">${petIc(sp,0,1)}</div><div class="info"><div class="nm">${T('pet_'+sp)}${g[sp]>1?' ×'+g[sp]:''}</div><div class="sub">${T('pst_sub')}${nb?' · '+T('pst_sub_b',{n:nb}):''}${sp==='cyc'?' · '+T('pet_race_only'):PET_NOTRADE.includes(sp)?' · '+T('pet_prem_only'):''}</div></div>${PET_NOTRADE.includes(sp)?'':`<div class="acts"><button class="btn" data-pss="${sp}">⚖️ ${T('mkt_put')}</button></div>`}</div>`}).join('')+'</div>'} // 24.11 (Влад): з Лігва — на ринок
+const p2=()=>(((V.pet||{}).info||{}).p2)||{max:10,per:5},pbank=()=>(((V.pet||{}).info||{}).bank)||{};
+const pbRoom=(P,sp)=>{const p=(P.list||{})[sp],c=p2();return p&&p.s>=5&&p.s<c.max?(c.max-p.s)*c.per-(pbank()[sp]||0):0}; // 17.12: скільки дублів ще влізе в банку виду до ★10
+function pstCard(P){const st=P.st||[],m=pstMax(),B=pbank(),c2=p2();const g={};for(const x of st)g[x.sp]=(g[x.sp]||0)+1;const bk=Object.keys(B).filter(sp=>B[sp]>0);if(!st.length&&!bk.length)return '';const anyB=Object.keys(g).some(sp=>pbRoom(P,sp)>0);
+ return `<div class="card"><h4>🐾 ${T('pst_t',{n:st.length,m})}</h4><p class="hint">${T('pst_hint')}</p><p class="hint">🫙 ${T('pbk_hint',{n:c2.per,m:c2.max})}</p>${anyB?`<div class="row"><button class="btn pri" id="pbkAll">🫙 ${T('pbk_all')}</button></div>`:''}${bk.filter(sp=>!g[sp]).map(sp=>`<div class="item"><div class="ic">${petIc(sp,0,1)}</div><div class="info"><div class="nm">${T('pet_'+sp)}</div><div class="sub">🫙 ${T('pbk_sub',{b:B[sp],n:c2.per,s:((P.list[sp]||{}).s||5)+1})}</div></div></div>`).join('')}${st.length>=m?`<p class="hint" style="color:var(--gold)">⚠️ ${T('pst_full')}</p>`:''}`+
+  Object.keys(g).map(sp=>{const nb=st.filter(x=>x.sp===sp&&x.b).length;return `<div class="item"><div class="ic">${petIc(sp,0,1)}</div><div class="info"><div class="nm">${T('pet_'+sp)}${g[sp]>1?' ×'+g[sp]:''}</div><div class="sub">${T('pst_sub')}${nb?' · '+T('pst_sub_b',{n:nb}):''}${B[sp]||pbRoom(P,sp)?' · 🫙 '+T('pbk_sub',{b:B[sp]||0,n:c2.per,s:((P.list[sp]||{}).s||5)+1}):''}${sp==='cyc'?' · '+T('pet_race_only'):PET_NOTRADE.includes(sp)?' · '+T('pet_prem_only'):''}</div></div><div class="acts">${pbRoom(P,sp)>0?`<button class="btn pri" data-pbk="${sp}">🫙 ${T('pbk_put',{n:Math.min(g[sp],pbRoom(P,sp))})}</button>`:''}${PET_NOTRADE.includes(sp)?'':`<button class="btn" data-pss="${sp}">⚖️ ${T('mkt_put')}</button>`}</div></div>`}).join('')+'</div>'} // 24.11 (Влад): з Лігва — на ринок
+// 17.12 (Влад): кування спорядження вихованця 5-ї (прадавнє, з ★7) і 6-ї (вічне, з ★10) рідкості — як речі героя, але Матеріал IV і без Сувоїв
+let pfSlot='saddle',pfN=3;
+const pscoreC=it=>(it.st.ab||0)+(it.st.atk||0)+(it.st.hp||0)+(it.st.def||0)+(it.st.crit||0)*2+(it.st.xp||0)*0.5+(it.st.gold||0)*0.5;
+function pfPlan(P,PE,PI,I){const c=p2(),M=c.myth||{need:3,mat4:200,base:30,extra:10,fail:5,cap:80},A=c.ast||{sac:2,mat4:600,base:35,fail:10,cap:80},own=it=>!it.sp||it.sp===P.act;
+ const legs=PI.filter(it=>it.r===4&&it.slot===pfSlot&&own(it)).sort((x,y)=>pscoreC(y)-pscoreC(x)),n=Math.max(M.need,Math.min(pfN,M.need+2,legs.length)),mOn=legs.slice(0,n),mc=Math.min(M.cap,M.base+M.extra*Math.max(0,n-M.need)+M.fail*(P.mf||0));
+ const inv5=PI.filter(it=>it.r===5&&it.slot===pfSlot&&own(it)).sort((x,y)=>pscoreC(y)-pscoreC(x)),am=PE[pfSlot]&&PE[pfSlot].r===5?PE[pfSlot]:inv5[0],asac=inv5.filter(it=>!am||it.id!==am.id).sort((x,y)=>pscoreC(x)-pscoreC(y)).slice(0,A.sac); // головна — надіта прадавня (як у героя), інакше найкраща з сумки; жертви — найслабші з сумки
+ return {c,M,A,legs,mOn,mc,am,asac,ac:Math.min(A.cap,A.base+A.fail*(P.af||0)),m4:(G.mats||[])[3]||0}}
+function pfCard(P,a,PE,PI,I){const c=p2(),g=c.gear||{5:7,6:10};if(a.s<5)return '';const L=pfPlan(P,PE,PI,I);
+ let h=`<h4 style="margin-top:12px">◆ ${T('pf_t')}</h4><p class="hint">${T('pf_hint',{a:g[5],b:g[6]})}</p><div class="row">${PGSLOTS.map(s=>`<button class="btn${s===pfSlot?' pri':''}" data-pfs="${s}">${PGIC[s]} ${T('pslot_'+s)}</button>`).join('')}</div>`;
+ if(a.s<g[5])return h+`<p class="hint">🔒 ${T('pf_lock',{s:g[5]})}</p>`;
+ h+=`<div class="chbox"><div class="chrow"><span style="color:${RAR[5].c}">${T('pf_myth')}</span><b>${fmtN(L.mc)}%</b></div><div class="cbar"><i style="width:${L.mc}%"></i></div><p class="sub">${T('pf_myth_d',{n:L.M.need,e:L.M.extra,f:L.M.fail,m:L.M.cap})}</p>
+  ${needRows([[MIC(3),T('gem_mm_mat',{m:MATN[3]}),L.M.mat4,L.m4],['🐴',T('pf_legs',{s:T('pslot_'+pfSlot)}),L.M.need,L.legs.length]])}
+  <div class="row"><button class="btn" id="pfNm" ${pfN>L.M.need?'':'disabled'}>−</button><span class="sub" style="align-self:center">${T('pf_on',{n:L.mOn.length})}</span><button class="btn" id="pfNp" ${pfN<L.M.need+2&&L.legs.length>pfN?'':'disabled'}>+</button></div>
+  <div class="row"><button class="btn pri big" id="pfMy" ${L.legs.length>=L.M.need&&L.m4>=L.M.mat4?'':'disabled'}>◆ ${T('pf_go',{c:fmtN(L.mc)})}</button></div><p class="hint">${T('pf_myth_keep',{n:L.M.need})}</p></div>`;
+ if(a.s<g[6])return h+`<p class="hint">🔒 ${T('pf_lock6',{s:g[6]})}</p>`;
+ h+=`<div class="chbox"><div class="chrow"><span style="color:${RAR[6].c}">${T('pf_ast')}</span><b>${fmtN(L.ac)}%</b></div><div class="cbar"><i style="width:${L.ac}%"></i></div><p class="sub">${T('pf_ast_d',{n:L.A.sac,f:L.A.fail,m:L.A.cap})}</p>
+  ${L.am?`<div class="st">${T('pf_main')}: ${RAR[5].n} · ${T('lvl',{n:L.am.il})} · ${pgSt(L.am)}</div>`:''}
+  ${needRows([[MIC(3),T('gem_mm_mat',{m:MATN[3]}),L.A.mat4,L.m4],['◆',T('pf_sacs',{s:T('pslot_'+pfSlot)}),L.A.sac,L.asac.length]])}
+  <div class="row"><button class="btn pri big" id="pfAs" ${L.am&&L.asac.length>=L.A.sac&&L.m4>=L.A.mat4?'':'disabled'}>✦ ${T('pf_go',{c:fmtN(L.ac)})}</button></div><p class="hint">${T('pf_ast_keep')}</p></div>`;
+ return h}
+function pfBind(E,P,PE,PI,I){
+ E.querySelectorAll('[data-pfs]').forEach(b=>b.onclick=()=>{pfSlot=b.dataset.pfs;pfN=3;dirty.pet=1;flush()});
+ if($('pfNm'))$('pfNm').onclick=()=>{pfN--;dirty.pet=1;flush()};if($('pfNp'))$('pfNp').onclick=()=>{pfN++;dirty.pet=1;flush()};
+ if($('pfMy'))$('pfMy').onclick=()=>{const L=pfPlan(P,PE,PI,I);act('petMyth',{ids:L.mOn.map(i=>i.id)},r=>{const o=r.out;pfN=3;toast(o.win?T('pf_win',{r:RAR[5].n}):T('pf_fail',{n:o.burned}));haptic(o.win?'heavy':'light')})};
+ if($('pfAs'))$('pfAs').onclick=()=>{const L=pfPlan(P,PE,PI,I);modal(`<h3>✦ ${T('pf_ast')}</h3><p>${T('pf_ast_ask',{c:fmtN(L.ac)})}</p>`,T('ast_ex_ask_ok'),()=>act('petAst',{id:L.am.id,sac:L.asac.map(i=>i.id)},r=>{const o=r.out;toast(o.win?T('pf_win',{r:RAR[6].n}):T('pf_fail',{n:o.burned}));haptic(o.win?'heavy':'light')}))};
+}
 let petTab='grow',petView='main'; // 28.11 (Влад «А»): Вихованці — вкладка нового вигляду і підекран «Загін»
 const SQ_POS=[[50,58],[30,62],[70,62],[13,69],[87,69]],SQK={atk:'sqk_atk',def:'sqk_def',gold:'sqk_gold',xp:'sqk_xp',off:'sqk_off',souls:'sqk_souls',hp:'sqk_hp'}; // постаменти зали Загону, % кадру squad_hall (від центру до країв)
 const SQ_SHIELD='<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z"/></svg>',pctS=v=>'+'+fmtN(v)+'%';
@@ -1375,6 +1406,7 @@ function renderPet(){const P=G.pet||{list:{},act:null,eggs:{c:0,r:0},inc:null,fn
    if(!pgLv||pgLv>a.l||pgLvFor!==P.act){pgLvFor=P.act;pgLv=a.l;while(pgLv>1&&!can(pgLv))pgLv--;if(!can(pgLv))pgLv=a.l}
    const cost=pgCost(pgLv),ok=can(pgLv),miss=((G.mats||[])[cost.mat]||0)<cost.matN;
    h+=`<h4 style="margin-top:12px">${T('pg_craft_t')}</h4><p class="hint">${T('pg_craft_hint2',{l:a.l})}</p><div class="pglv"><span>${T('pg_lv')}</span><button class="btn" id="pgLvM" ${pgLv>1?'':'disabled'}>−</button><b>${pgLv}</b><button class="btn" id="pgLvP" ${pgLv<a.l?'':'disabled'}>+</button><span class="sub">/ ${a.l}</span></div>${needRows([[MIC(cost.mat),T('gem_mm_mat',{m:MATN[cost.mat]}),cost.matN,(G.mats||[])[cost.mat]||0],['🔩',T('gem_mm_sh'),cost.shards,G.shards||0]])}${miss?`<p class="hint">${MIC(cost.mat)} ${T('mat_src_'+cost.mat)}</p>`:''}<div class="row">`+PGSLOTS.map(s=>`<button class="btn pri" data-pgc="${s}" data-m="${cost.mat}" data-n="${cost.matN}" ${ok?'':'disabled'}>${PGIC[s]} ${T('pslot_'+s)}</button>`).join('')+`<button class="btn pgcat ${pgCat?'on':''}" id="pgCat" ${G.cat>0?'':'disabled'}>${pgCat?'✅':'⬜'} ${T('pg_cat')} ${G.cat||0}</button></div>${pgCat?`<p class="hint" style="color:var(--gold);margin:4px 0 0">💎 ${T('pg_cat_on')}</p>`:''}`}
+  h+=pfCard(P,a,PE,PI,I); // 17.12 (Влад): прадавнє на ★7, вічне на ★10 — Матеріал IV, без Сувоїв
   h+=`<h4 style="margin-top:12px">${T('pg_bag')} ${PI.length}/${GI.invMax||30}</h4>`;
   if(GI.best||GI.junk)h+=`<div class="row" style="margin-top:0;margin-bottom:8px">${GI.best?`<button class="btn pri" id="pgBest">${T('pg_best',{n:GI.best})}</button>`:''}${GI.junk?`<button class="btn" id="pgJunk">${T('pg_junk',{n:GI.junk})}</button>`:''}</div>`; // 05.11
   h+=PI.length?PI.map(it=>`<div class="item" style="border-left-color:${RAR[it.r].c}"><div class="ic">${gearIc(it)}</div><div class="info"><div class="nm" style="color:${RAR[it.r].c}">${it.nw?'🆕 ':''}${T('pslot_'+it.slot)}</div><div class="sub">${it.sp?petIc(it.sp,0,(P.list[it.sp]||{}).l)+' ':''}${RAR[it.r].n} · ${T('lvl',{n:it.il})}${it.sp&&it.sp!==P.act?' · '+T('pg_for',{p:T('pet_'+it.sp)}):it.il>a.l?' · ⚠️ '+T('pg_inactive'):''}</div><div class="st">${pgSt(it)}</div></div><div class="acts"><button class="btn pri" data-pgeq="${it.id}" ${it.il>a.l||(it.sp&&it.sp!==P.act)?'disabled':''}>${T('pg_equip')}</button><button class="btn" data-pgdis="${it.id}">⚒️ ${T('pg_dis')}</button></div></div>`).join(''):`<p class="hint">${T('pg_bag_empty')}</p>`;
@@ -1426,6 +1458,7 @@ function renderPet(){const P=G.pet||{list:{},act:null,eggs:{c:0,r:0},inc:null,fn
  E.querySelectorAll('[data-hatch]').forEach(b=>b.onclick=()=>act('petHatch',{e:b.dataset.hatch},()=>haptic('light')));
  if($('pgLvM'))$('pgLvM').onclick=()=>{pgLv=Math.max(1,pgLv-1);haptic('light');dirty.pet=1;flush()};if($('pgLvP'))$('pgLvP').onclick=()=>{pgLv++;haptic('light');dirty.pet=1;flush()};
  if($('pgCat'))$('pgCat').onclick=()=>{pgCat=!pgCat;haptic('light');dirty.pet=1;flush()}; // 13.11: було видно лише клас 'on' без стилю — гравці думали, що кнопка не натискається
+ pfBind(E,P,(P.eqs||{})[P.act]||{},P.inv||[],I); // 17.12
  E.querySelectorAll('[data-pgc]').forEach(b=>b.onclick=()=>matAsk(+b.dataset.m,+b.dataset.n,()=>act('petCraft',{slot:b.dataset.pgc,cat:pgCat,l:pgLv},r=>{const it=r.out.item;pgCat=pgCat&&G.cat>0;toast(`${RAR[it.r].n} ${T('pslot_'+it.slot)} · ${T('lvl',{n:it.il})}`);haptic(it.r>=3?'heavy':'light')})));
  E.querySelectorAll('[data-pgeq]').forEach(b=>b.onclick=()=>act('petEquip',{id:+b.dataset.pgeq},()=>haptic('light')));
  E.querySelectorAll('[data-pgoff]').forEach(b=>b.onclick=()=>act('petUnequip',{slot:b.dataset.pgoff},()=>haptic('light')));
@@ -1433,6 +1466,9 @@ function renderPet(){const P=G.pet||{list:{},act:null,eggs:{c:0,r:0},inc:null,fn
  if($('pgJunk'))$('pgJunk').onclick=()=>modal(`<div class="big">🔩</div><h3>${T('pg_junk',{n:(D.gear||{}).junk||0})}</h3><p class="hint">${T('pg_junk_q')}</p>`,T('pg_dis'),()=>act('petDisJunk',{},r=>toast(T('pg_dis_done',{n:r.out.n,s:fmt(r.out.shards)}))));
  E.querySelectorAll('[data-pgdis]').forEach(b=>b.onclick=()=>pgDisAsk(+b.dataset.pgdis)); // 12.12: епічна й краща — спершу вікно підтвердження
  E.querySelectorAll('[data-pss]').forEach(b=>b.onclick=()=>petSellDlg(b.dataset.pss)); // 24.11: з Лігва — на ринок
+ const pbkGo=(ids,n)=>modal(`<h3>🫙 ${T('pbk_ask_t',{n})}</h3><p>${T('pbk_ask_d',{n:p2().per})}</p>`,T('pbk_ok'),()=>act('petBank',{ids},r=>{const u=r.out.up||{},k=Object.keys(u);toast(k.length?k.map(sp=>T('pbk_up',{p:T('pet_'+sp),s:u[sp]})).join(' · '):T('pbk_done',{n:r.out.n}));if(k.length)haptic('heavy')})); // 17.12: дублі в банку — назад не повертаються, тож перепитуємо
+ E.querySelectorAll('[data-pbk]').forEach(b=>b.onclick=()=>{const sp=b.dataset.pbk,ids=(P.st||[]).filter(x=>x.sp===sp).slice(0,pbRoom(P,sp)).map(x=>x.id);if(ids.length)pbkGo(ids,ids.length)});
+ if($('pbkAll'))$('pbkAll').onclick=()=>{const left={};const n=(P.st||[]).filter(x=>{const r=left[x.sp]??pbRoom(P,x.sp);if(r<=0)return false;left[x.sp]=r-1;return true}).length;if(n)pbkGo('all',n)};
  E.querySelectorAll('[data-pset]').forEach(b=>b.onclick=()=>{if(P.act===b.dataset.pset)return;act('petSet',{sp:b.dataset.pset},()=>toast(T('pet_set',{p:T('pet_'+b.dataset.pset)})))});
 }
 // 09.12 (Влад «Лише нове»): бонус за активних друзів — друг дійшов до рівня 10 / 30 / 50 / 70 (без двійників і заблокованих), лише прогрес після запуску
