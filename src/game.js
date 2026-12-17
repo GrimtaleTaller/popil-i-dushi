@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=26'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=27'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -1328,21 +1328,23 @@ function pfPlan(P,PE,PI,I){const c=p2(),M=c.myth||{need:3,mat4:200,base:30,extra
 function pfCard(P,a,PE,PI,I){const c=p2(),g=c.gear||{5:7,6:10};if(a.s<5)return '';const L=pfPlan(P,PE,PI,I);
  let h=`<h4 style="margin-top:12px">◆ ${T('pf_t')}</h4><p class="hint">${T('pf_hint',{a:g[5],b:g[6]})}</p><div class="row">${PGSLOTS.map(s=>`<button class="btn${s===pfSlot?' pri':''}" data-pfs="${s}">${PGIC[s]} ${T('pslot_'+s)}</button>`).join('')}</div>`;
  if(a.s<g[5])return h+`<p class="hint">🔒 ${T('pf_lock',{s:g[5]})}</p>`;
- h+=`<div class="chbox"><div class="chrow"><span style="color:${RAR[5].c}">${T('pf_myth')}</span><b>${fmtN(L.mc)}%</b></div><div class="cbar"><i style="width:${L.mc}%"></i></div><p class="sub">${T('pf_myth_d',{n:L.M.need,e:L.M.extra,f:L.M.fail,m:L.M.cap})}</p>
+ const fx=L.M.base>=100; // 17.12 (Влад «В»): без шансу, лише ціна
+ h+=`<div class="chbox"><div class="chrow"><span style="color:${RAR[5].c}">${T('pf_myth')}</span>${fx?'':`<b>${fmtN(L.mc)}%</b>`}</div>${fx?`<p class="sub">${T('pf_myth_fx',{n:L.M.need})}</p>`:`<div class="cbar"><i style="width:${L.mc}%"></i></div><p class="sub">${T('pf_myth_d',{n:L.M.need,e:L.M.extra,f:L.M.fail,m:L.M.cap})}</p>`}
   ${needRows([[MIC(3),T('gem_mm_mat',{m:MATN[3]}),L.M.mat4,L.m4],['🐴',T('pf_legs',{s:T('pslot_'+pfSlot)}),L.M.need,L.legs.length]])}
-  <div class="row"><button class="btn" id="pfNm" ${pfN>L.M.need?'':'disabled'}>−</button><span class="sub" style="align-self:center">${T('pf_on',{n:L.mOn.length})}</span><button class="btn" id="pfNp" ${pfN<L.M.need+2&&L.legs.length>pfN?'':'disabled'}>+</button></div>
-  <div class="row"><button class="btn pri big" id="pfMy" ${L.legs.length>=L.M.need&&L.m4>=L.M.mat4?'':'disabled'}>◆ ${T('pf_go',{c:fmtN(L.mc)})}</button></div><p class="hint">${T('pf_myth_keep',{n:L.M.need})}</p></div>`;
+  ${fx?'':`<div class="row"><button class="btn" id="pfNm" ${pfN>L.M.need?'':'disabled'}>−</button><span class="sub" style="align-self:center">${T('pf_on',{n:L.mOn.length})}</span><button class="btn" id="pfNp" ${pfN<L.M.need+2&&L.legs.length>pfN?'':'disabled'}>+</button></div>`}
+  <div class="row"><button class="btn pri big" id="pfMy" ${L.legs.length>=L.M.need&&L.m4>=L.M.mat4?'':'disabled'}>◆ ${fx?T('pf_go_fx'):T('pf_go',{c:fmtN(L.mc)})}</button></div>${fx?'':`<p class="hint">${T('pf_myth_keep',{n:L.M.need})}</p>`}</div>`;
  if(a.s<g[6])return h+`<p class="hint">🔒 ${T('pf_lock6',{s:g[6]})}</p>`;
- h+=`<div class="chbox"><div class="chrow"><span style="color:${RAR[6].c}">${T('pf_ast')}</span><b>${fmtN(L.ac)}%</b></div><div class="cbar"><i style="width:${L.ac}%"></i></div><p class="sub">${T('pf_ast_d',{n:L.A.sac,f:L.A.fail,m:L.A.cap})}</p>
+ const fa=L.A.base>=100;
+ h+=`<div class="chbox"><div class="chrow"><span style="color:${RAR[6].c}">${T('pf_ast')}</span>${fa?'':`<b>${fmtN(L.ac)}%</b>`}</div>${fa?`<p class="sub">${T('pf_ast_fx',{n:L.A.sac})}</p>`:`<div class="cbar"><i style="width:${L.ac}%"></i></div><p class="sub">${T('pf_ast_d',{n:L.A.sac,f:L.A.fail,m:L.A.cap})}</p>`}
   ${L.am?`<div class="st">${T('pf_main')}: ${RAR[5].n} · ${T('lvl',{n:L.am.il})} · ${pgSt(L.am)}</div>`:''}
   ${needRows([[MIC(3),T('gem_mm_mat',{m:MATN[3]}),L.A.mat4,L.m4],['◆',T('pf_sacs',{s:T('pslot_'+pfSlot)}),L.A.sac,L.asac.length]])}
-  <div class="row"><button class="btn pri big" id="pfAs" ${L.am&&L.asac.length>=L.A.sac&&L.m4>=L.A.mat4?'':'disabled'}>✦ ${T('pf_go',{c:fmtN(L.ac)})}</button></div><p class="hint">${T('pf_ast_keep')}</p></div>`;
+  <div class="row"><button class="btn pri big" id="pfAs" ${L.am&&L.asac.length>=L.A.sac&&L.m4>=L.A.mat4?'':'disabled'}>✦ ${fa?T('pf_go_fx'):T('pf_go',{c:fmtN(L.ac)})}</button></div>${fa?'':`<p class="hint">${T('pf_ast_keep')}</p>`}</div>`;
  return h}
 function pfBind(E,P,PE,PI,I){
  E.querySelectorAll('[data-pfs]').forEach(b=>b.onclick=()=>{pfSlot=b.dataset.pfs;pfN=3;dirty.pet=1;flush()});
  if($('pfNm'))$('pfNm').onclick=()=>{pfN--;dirty.pet=1;flush()};if($('pfNp'))$('pfNp').onclick=()=>{pfN++;dirty.pet=1;flush()};
  if($('pfMy'))$('pfMy').onclick=()=>{const L=pfPlan(P,PE,PI,I);act('petMyth',{ids:L.mOn.map(i=>i.id)},r=>{const o=r.out;pfN=3;toast(o.win?T('pf_win',{r:RAR[5].n}):T('pf_fail',{n:o.burned}));haptic(o.win?'heavy':'light')})};
- if($('pfAs'))$('pfAs').onclick=()=>{const L=pfPlan(P,PE,PI,I);modal(`<h3>✦ ${T('pf_ast')}</h3><p>${T('pf_ast_ask',{c:fmtN(L.ac)})}</p>`,T('ast_ex_ask_ok'),()=>act('petAst',{id:L.am.id,sac:L.asac.map(i=>i.id)},r=>{const o=r.out;toast(o.win?T('pf_win',{r:RAR[6].n}):T('pf_fail',{n:o.burned}));haptic(o.win?'heavy':'light')}))};
+ if($('pfAs'))$('pfAs').onclick=()=>{const L=pfPlan(P,PE,PI,I);modal(`<h3>✦ ${T('pf_ast')}</h3><p>${L.A.base>=100?T('pf_ast_ask_fx',{n:L.A.sac}):T('pf_ast_ask',{c:fmtN(L.ac)})}</p>`,T('ast_ex_ask_ok'),()=>act('petAst',{id:L.am.id,sac:L.asac.map(i=>i.id)},r=>{const o=r.out;toast(o.win?T('pf_win',{r:RAR[6].n}):T('pf_fail',{n:o.burned}));haptic(o.win?'heavy':'light')}))};
 }
 let petTab='grow',petView='main'; // 28.11 (Влад «А»): Вихованці — вкладка нового вигляду і підекран «Загін»
 const SQ_POS=[[50,58],[30,62],[70,62],[13,69],[87,69]],SQK={atk:'sqk_atk',def:'sqk_def',gold:'sqk_gold',xp:'sqk_xp',off:'sqk_off',souls:'sqk_souls',hp:'sqk_hp'}; // постаменти зали Загону, % кадру squad_hall (від центру до країв)
