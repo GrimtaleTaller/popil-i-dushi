@@ -178,6 +178,7 @@ function spawn(){
  const s=G.stage,{r,tier}=region(s);
  const m=pick(r.mobs);
  B.m={n:m[0]+(tier?' '+ROMAN[tier]:''),sp:m[1],hp:mobHp(s)*rnd(0.9,1.1),max:0,atk:mobAtk(s),gold:mobGold(s),xp:mobXp(s),boss:false};
+ try{window.kolSpawn&&window.kolSpawn(B.m)}catch(e){} // 18.12: «Зимова Зоря» — кожен сотий ворог дня стає Гремліном-крадієм (лише вигляд, зірку рахує сервер)
  B.m.max=B.m.hp;B.mt=0.6;B.ht=0;showMob();
 }
 function showMob(){

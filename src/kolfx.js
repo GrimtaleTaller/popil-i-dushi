@@ -18,13 +18,14 @@
       kol_shop_t: 'Святкова лавка', kol_shop_h: 'За зірки. Ліміт — на всю подію.', kol_buy: '⭐ {s}', kol_sold: 'розібрано', kol_lim: 'лишилось {n}',
       kol_frag: 'Уламки яєць: 👑 {l}/{m} · 🪨 {y}/{m}', kol_frag_go: '🥚 Обміняти {m} → яйце',
       kol_g_nick: 'Ніч Дарувальника', kol_g_xmas: 'Різдво', kol_g_ny: 'Новий рік', kol_g_kutia: 'Ніч Зорі',
-      kol_g_nick_h: 'Зимовий Дарувальник залишив подарунок під подушкою. Хто вчора забрав щоденну нагороду — отримує одразу, решта — крижинку.',
+      kol_g_nick_h: 'Зимовий Дарувальник залишив подарунок під подушкою. Хто вчора забрав щоденну нагороду — отримує одразу, решта — крижинку. Що в подарунку, залежить від твого етапу й серії щоденних нагород (від 3 і від 7 днів — більше).',
       kol_g_h: 'Святковий подарунок — забери, поки свято: ще {t}.', kol_g_take: '🎁 Забрати подарунок', kol_g_got: '✓ подарунок забрано',
       kol_rz: '🧊 Під подушкою — крижинка. Виконай {n} завдання Зорі сьогодні, і вона розтане на подарунок.', kol_rz_ok: '🎁 Крижинка розтанула — ось подарунок!',
       kol_cal: 'Святковий календар', kol_cal_nick: 'сб 19.12 – нд 20.12', kol_cal_xmas: '25–26.12', kol_cal_ny: '01–02.01', kol_cal_kutia: '07–08.01',
       kol_snow_on: '❄️ Сніг: увімк', kol_snow_off: '❄️ Сніг: вимк',
       kol_how: 'Як це працює', kol_how1: 'Щодня — 3 завдання зі звичайної гри (той самий набір у всіх). Зірки нараховуються одразу, щойно завдання виконано.',
       kol_how2: '50 зірок на день: за 20 днів з 23 набереш 1 000 і отримаєш «Носія Зорі» (+1% Сили, +3% золота й досвіду, як кожен скін) і Зимову рамку. Пропустив кілька днів — не страшно.',
+      kol_gr_n: 'Гремлін-крадій', kol_gr_t: '🧌 Гремлін-крадій спійманий: +{n} ⭐', kol_gr_c: '🧌 Гремліни сьогодні: {n}/{m}', kol_how4: 'Гремлін-крадій ховається серед звичайних ворогів на будь-якому етапі: кожен сотий ворог дня — він. За кожного +1 зірка, до 10 на день.',
       kol_how3: 'Подія триває до неділі 10.01, 21:00 за Києвом. Нічого платного в ній немає.',
       kol_skin: 'Скін «Носій Зорі»', kol_fr: 'Рамка «Зимова»', kol_fl: 'уламок Коронного яйця', kol_fy: 'уламок Кам\'яного яйця',
       log_kol_ms: '⭐ Зимова Зоря: віха {n} зірок', log_kol_gift: '🎁 Зимова Зоря: {g}', log_kol_rz: '🧊 Зимова Зоря: крижинка під подушкою', log_kol_shop: '⭐ Святкова лавка: {x} ×{n}',
@@ -43,13 +44,14 @@
       kol_shop_t: 'Праздничная лавка', kol_shop_h: 'За звёзды. Лимит — на всё событие.', kol_buy: '⭐ {s}', kol_sold: 'разобрано', kol_lim: 'осталось {n}',
       kol_frag: 'Осколки яиц: 👑 {l}/{m} · 🪨 {y}/{m}', kol_frag_go: '🥚 Обменять {m} → яйцо',
       kol_g_nick: 'Ночь Дарителя', kol_g_xmas: 'Рождество', kol_g_ny: 'Новый год', kol_g_kutia: 'Ночь Звезды',
-      kol_g_nick_h: 'Зимний Даритель оставил подарок под подушкой. Кто вчера забрал ежедневную награду — получает сразу, остальные — льдинку.',
+      kol_g_nick_h: 'Зимний Даритель оставил подарок под подушкой. Кто вчера забрал ежедневную награду — получает сразу, остальные — льдинку. Что в подарке, зависит от твоего этапа и серии ежедневных наград (от 3 и от 7 дней — больше).',
       kol_g_h: 'Праздничный подарок — забери, пока праздник: ещё {t}.', kol_g_take: '🎁 Забрать подарок', kol_g_got: '✓ подарок забран',
       kol_rz: '🧊 Под подушкой — льдинка. Выполни {n} задания Звезды сегодня, и она растает в подарок.', kol_rz_ok: '🎁 Льдинка растаяла — вот подарок!',
       kol_cal: 'Праздничный календарь', kol_cal_nick: 'сб 19.12 – вс 20.12', kol_cal_xmas: '25–26.12', kol_cal_ny: '01–02.01', kol_cal_kutia: '07–08.01',
       kol_snow_on: '❄️ Снег: вкл', kol_snow_off: '❄️ Снег: выкл',
       kol_how: 'Как это работает', kol_how1: 'Каждый день — 3 задания из обычной игры (одинаковый набор у всех). Звёзды начисляются сразу, как только задание выполнено.',
       kol_how2: '50 звёзд в день: за 20 дней из 23 наберёшь 1 000 и получишь «Несущего Звезду» (+1% Силы, +3% золота и опыта, как каждый скин) и Зимнюю рамку. Пропустил несколько дней — не страшно.',
+      kol_gr_n: 'Гремлин-воришка', kol_gr_t: '🧌 Гремлин-воришка пойман: +{n} ⭐', kol_gr_c: '🧌 Гремлины сегодня: {n}/{m}', kol_how4: 'Гремлин-воришка прячется среди обычных врагов на любом этапе: каждый сотый враг дня — он. За каждого +1 звезда, до 10 в день.',
       kol_how3: 'Событие длится до воскресенья 10.01, 21:00 по Киеву. Ничего платного в нём нет.',
       kol_skin: 'Скин «Несущий Звезду»', kol_fr: 'Рамка «Зимняя»', kol_fl: 'осколок Коронного яйца', kol_fy: 'осколок Каменного яйца',
       log_kol_ms: '⭐ Зимняя Звезда: веха {n} звёзд', log_kol_gift: '🎁 Зимняя Звезда: {g}', log_kol_rz: '🧊 Зимняя Звезда: льдинка под подушкой', log_kol_shop: '⭐ Праздничная лавка: {x} ×{n}',
@@ -68,13 +70,14 @@
       kol_shop_t: 'Holiday shop', kol_shop_h: 'For stars. Limits are for the whole event.', kol_buy: '⭐ {s}', kol_sold: 'sold out', kol_lim: '{n} left',
       kol_frag: 'Egg shards: 👑 {l}/{m} · 🪨 {y}/{m}', kol_frag_go: '🥚 Trade {m} → egg',
       kol_g_nick: 'Gift-Giver\'s Night', kol_g_xmas: 'Christmas', kol_g_ny: 'New Year', kol_g_kutia: 'Star Night',
-      kol_g_nick_h: 'The Winter Gift-Giver left a present under your pillow. If you claimed yesterday\'s daily reward, it is yours right away; everyone else finds an icicle.',
+      kol_g_nick_h: 'The Winter Gift-Giver left a present under your pillow. If you claimed yesterday\'s daily reward, it is yours right away; everyone else finds an icicle. The gift depends on your stage and daily reward streak (3+ and 7+ days give more).',
       kol_g_h: 'Holiday gift: claim it while the holiday lasts, {t} left.', kol_g_take: '🎁 Claim the gift', kol_g_got: '✓ gift claimed',
       kol_rz: '🧊 There is an icicle under your pillow. Complete {n} star tasks today and it melts into a gift.', kol_rz_ok: '🎁 The icicle melted into a gift!',
       kol_cal: 'Holiday calendar', kol_cal_nick: 'Sat 19.12 – Sun 20.12', kol_cal_xmas: '25–26.12', kol_cal_ny: '01–02.01', kol_cal_kutia: '07–08.01',
       kol_snow_on: '❄️ Snow: on', kol_snow_off: '❄️ Snow: off',
       kol_how: 'How it works', kol_how1: 'Every day there are 3 tasks from normal play (the same set for everyone). Stars are added as soon as a task is done.',
       kol_how2: '50 stars a day: in 20 of the 23 days you reach 1,000 and get the “Star Bearer” (+1% Power, +3% gold and XP, like every skin) and the Winter frame. Missing a few days is fine.',
+      kol_gr_n: 'Gift-Thief Gremlin', kol_gr_t: '🧌 Gift-Thief Gremlin caught: +{n} ⭐', kol_gr_c: '🧌 Gremlins today: {n}/{m}', kol_how4: 'The Gift-Thief Gremlin hides among ordinary enemies on any stage: every 100th enemy of the day is him. +1 star each, up to 10 a day.',
       kol_how3: 'The event lasts until Sunday 10.01, 19:00 UTC. Nothing in it is paid.',
       kol_skin: '“Star Bearer” skin', kol_fr: '“Winter” frame', kol_fl: 'Crown egg shard', kol_fy: 'Stone egg shard',
       log_kol_ms: '⭐ Winter Star: {n} stars milestone', log_kol_gift: '🎁 Winter Star: {g}', log_kol_rz: '🧊 Winter Star: an icicle under the pillow', log_kol_shop: '⭐ Holiday shop: {x} ×{n}',
@@ -120,6 +123,14 @@
 .kolgot{border-radius:12px;padding:8px;margin:0 0 8px;background:#4f9a5a33;border:1px solid #4f9a5a;animation:kolpop .5s ease both}.kolgot div{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
 .kolsnow{position:absolute;inset:0;pointer-events:none;z-index:3;overflow:hidden}.kolgar{position:absolute;left:0;right:0;top:-2px;height:14px;pointer-events:none;z-index:4;opacity:.9}
 .kolgar i{position:absolute;top:var(--y);left:var(--x);width:6px;height:8px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 8px var(--c);animation:kolblink 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.kolfrost{position:fixed;left:0;top:0;pointer-events:none;z-index:60;opacity:.9}
+body.kolon .tabs{background:linear-gradient(180deg,#17253d,#0f1828);border-top:1px solid #9fd8ff55;border-bottom-color:#9fd8ff33}
+body.kolon .tabs button{color:#a9c3da}body.kolon .tabs button.act{color:#eaf7ff;border-color:#8fd3ff;text-shadow:0 0 8px #8fd3ff88}
+body.kolon .tabs button.tshop i{box-shadow:0 0 16px #9fdcffaa,0 2px 0 #00000080;border-color:#e6f6ff}body.kolon .tabs button.tshop span{color:#ffe7a0}
+body.kolon .qrow .qb{position:relative;border-color:#8fd3ff55;background:linear-gradient(180deg,#1b2a42,#141b29)}
+body.kolon .qrow .qb::before{content:"";position:absolute;left:6px;right:6px;top:-3px;height:7px;border-radius:7px 7px 50% 50%/7px 7px 6px 6px;background:linear-gradient(#ffffff,#dcefff);box-shadow:0 1px 2px #0006;pointer-events:none}
+body.kolon .slot{border-color:#8fd3ff40!important}
+.kolgr{display:flex;gap:8px;align-items:center;margin:8px 0 0;padding:6px 8px;border-radius:10px;background:#0f1828;border:1px solid #8fd3ff33;text-align:left;font-size:13px}.kolgr img{width:40px;height:auto;flex:none}.kolgr small{font-size:11.5px}
 body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe8ff22}
 @keyframes kolfall{from{transform:translateY(-10px)}to{transform:translateY(120px)}}@keyframes kolspin{to{transform:rotate(360deg)}}@keyframes kolblink{0%,100%{opacity:1}50%{opacity:.35}}@keyframes kolpop{from{transform:scale(.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){.kolb .st,.kolb .sn i,.kolgar i,.kolgot{animation:none!important}}`;
@@ -132,8 +143,9 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
   const zi = (src, c) => `<img class="${c || ''}" src="${src}" alt="">`;
   const rw = (r) => [r.s ? `<span class="kz">⭐${r.s}</span>` : '', r.ash ? `<span class="kz">${zi('assets/res/ash.webp?v=1')}${r.ash}</span>` : '', r.ch ? `<span class="kz">${zi(`assets/res/chest${r.ch[0]}.webp?v=1`)}×${r.ch[1]}</span>` : '',
     r.cat ? `<span class="kz">${zi('assets/res/cat.webp?v=1')}×${r.cat}</span>` : '', r.fl ? `<span class="kz">${zi('assets/eggs/frag_l.webp?v=1')}×${r.fl}</span>` : '', r.fy ? `<span class="kz">${zi('assets/eggs/frag_y.webp?v=1')}×${r.fy}</span>` : '',
-    r.egg ? `<span class="kz">${zi('assets/eggs/egg_r.webp?v=1', 'eg')}</span>` : '', r.skin ? `<span class="kz">${zi('assets/skins/03_caroler.webp?v=1', 'sk')}</span>` : '', r.frame ? `<span class="kz">${zi(`assets/frm/${r.frame}.webp?v=1`, 'fr')}</span>` : ''].filter(Boolean).join('');
-  const SH_IMG = { chest: 'res/chest3', cat: 'res/cat', fl: 'eggs/frag_l', fy: 'eggs/frag_y', egg: 'eggs/egg_r' };
+    r.egg ? `<span class="kz">${zi(`assets/eggs/egg_${r.egg}.webp?v=1`, 'eg')}</span>` : '', r.skin ? `<span class="kz">${zi('assets/skins/03_caroler.webp?v=1', 'sk')}</span>` : '', r.frame ? `<span class="kz">${zi(`assets/frm/${r.frame}.webp?v=1`, 'fr')}</span>` : ''].filter(Boolean).join('');
+  const shN = (r) => { const n = r ? (r.cat || r.ash || (r.ch && r.ch[1]) || 0) : 0; return n > 1 ? ' ×' + n : ''; };
+  const SH_IMG = { chest: 'res/chest3', cat: 'res/cat', fl: 'eggs/frag_l', fy: 'eggs/frag_y', egg: 'eggs/egg_r', ash: 'res/ash' };
   let got = null, gmsg = '';
 
   // журнал і фільтр «нагороди» — у таблицях game.js
@@ -145,7 +157,7 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
   for (const l of Object.keys(TX)) if (I18N[l] && I18N[l].t) {
     const D = I18N[l].t; D.kol_sh_chest = D.kol_sh_chest || ({ uk: 'Епічна скриня', ru: 'Эпический сундук', en: 'Epic chest' }[l] || 'Epic chest');
     D.kol_sh_cat = D.kol_sh_cat || ({ uk: 'Самоцвіт', ru: 'Самоцвет', en: 'Gemstone' }[l] || 'Gemstone'); D.kol_sh_fl = D.kol_fl; D.kol_sh_fy = D.kol_fy;
-    D.kol_sh_egg = D.kol_sh_egg || ({ uk: 'Рідкісне яйце', ru: 'Редкое яйцо', en: 'Rare egg' }[l] || 'Rare egg');
+    D.kol_sh_egg = ({ uk: 'Рідкісне яйце', ru: 'Редкое яйцо', en: 'Rare egg', es: 'Huevo raro' }[l] || 'Rare egg'); D.kol_sh_ash = ({ uk: 'Попіл', ru: 'Пепел', en: 'Ash', es: 'Ceniza' }[l] || 'Ash');
   }
   window.kolMod = function (ctx) { H = ctx; hooks(); try { pill(); decor(); } catch (e) { /* ще немає екрана */ } };
 
@@ -156,11 +168,22 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
     if (cv || !host) return; cv = document.createElement('canvas'); cv.className = 'kolsnow'; host.appendChild(cv);
     const rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const fit = () => { cv.width = host.clientWidth; cv.height = host.clientHeight; }; fit();
-    fl = Array.from({ length: rm ? 0 : 36 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, v: .15 + Math.random() * .35, w: Math.random() * 6.28 }));
+    // 18.12 (Влад: «кращих сніжинок»): шестипроменеві сніжинки трьох розмірів (намальовані раз) + дрібний сніг для глибини
+    const SP = [4, 6, 9].map((r) => { const o = document.createElement('canvas'), d = Math.ceil(r * 2 + 6); o.width = o.height = d; const x = o.getContext('2d');
+      x.translate(d / 2, d / 2); x.strokeStyle = '#f4fbff'; x.lineCap = 'round'; x.lineWidth = r > 9 ? 1.6 : 1.2; x.shadowColor = '#bfe6ff'; x.shadowBlur = 3;
+      for (let i = 0; i < 6; i++) { x.save(); x.rotate(i * Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -r);
+        for (const q of [.45, .72]) { const b = r * (q > .5 ? .22 : .3); x.moveTo(0, -r * q); x.lineTo(b, -r * q - b); x.moveTo(0, -r * q); x.lineTo(-b, -r * q - b); }
+        x.stroke(); x.restore(); }
+      x.fillStyle = '#ffffff'; x.beginPath(); x.arc(0, 0, r > 9 ? 1.8 : 1.2, 0, 6.29); x.fill(); return o; });
+    fl = Array.from({ length: rm ? 0 : 44 }, (_, i) => { const big = i < 16; return { x: Math.random(), y: Math.random(), s: big ? SP[i % 3] : null, r: big ? 0 : .8 + Math.random() * 1.4,
+      v: big ? .22 + Math.random() * .3 + (i % 3) * .08 : .12 + Math.random() * .2, w: Math.random() * 6.28, a: Math.random() * 6.28, va: (Math.random() - .5) * .04, o: big ? .75 + Math.random() * .25 : .55 }; });
     const c = cv.getContext('2d'); let t0 = 0;
     const step = (t) => { raf = requestAnimationFrame(step); if (t - t0 < 33) return; t0 = t; // ~30 кадрів/с — легко для слабких телефонів
-      if (cv.width !== host.clientWidth) fit(); c.clearRect(0, 0, cv.width, cv.height); c.fillStyle = 'rgba(255,255,255,.85)';
-      for (const f of fl) { f.y += f.v / cv.height * 3; f.w += .03; if (f.y > 1.02) { f.y = -.02; f.x = Math.random(); } c.beginPath(); c.arc((f.x + Math.sin(f.w) * .01) * cv.width, f.y * cv.height, f.r, 0, 6.29); c.fill(); } };
+      if (cv.width !== host.clientWidth) fit(); c.clearRect(0, 0, cv.width, cv.height); c.fillStyle = '#fff';
+      for (const f of fl) { f.y += f.v / cv.height * 3; f.w += .03; f.a += f.va; if (f.y > 1.04) { f.y = -.04; f.x = Math.random(); }
+        const X = (f.x + Math.sin(f.w) * .012) * cv.width, Y = f.y * cv.height; c.globalAlpha = f.o;
+        if (f.s) { c.save(); c.translate(X, Y); c.rotate(f.a); c.drawImage(f.s, -f.s.width / 2, -f.s.height / 2); c.restore(); } else { c.beginPath(); c.arc(X, Y, f.r, 0, 6.29); c.fill(); } }
+      c.globalAlpha = 1; };
     if (!rm) raf = requestAnimationFrame(step);
   }
   function snowStop() { if (raf) cancelAnimationFrame(raf); raf = 0; if (cv) cv.remove(); cv = null; }
@@ -170,12 +193,40 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
     for (let i = 0; i < 16; i++) { const x = (i + .5) / 16, ph = (x * 4) % 1, y = 2 + 8 * 4 * ph * (1 - ph) * .9; h += `<i style="--x:calc(${(x * 100).toFixed(1)}% - 4px);--y:${y.toFixed(1)}px;--c:${C[i % 4]};--d:${(i % 4) * .6}s"></i>`; }
     g.innerHTML = h; host.appendChild(g);
   }
+  // 18.12 (Влад: «невеликий заморозок по краям екрану»): іній по периметру — дрібні крижані кристали густіше біля краю, малюються раз (і при зміні розміру)
+  function frostDraw(cvf) {
+    const W = window.innerWidth, H2 = window.innerHeight, dp = Math.min(2, window.devicePixelRatio || 1); cvf.width = W * dp; cvf.height = H2 * dp; cvf.style.width = W + 'px'; cvf.style.height = H2 + 'px';
+    const x = cvf.getContext('2d'); x.scale(dp, dp); let sd = 11; const R = () => ((sd = (sd * 16807) % 2147483647) / 2147483647);
+    // м'яке біле світіння краю
+    for (const [x0, y0, x1, y1, w, h, sx, sy] of [[0, 0, 0, 26, W, 26, 0, 0], [0, H2, 0, H2 - 26, W, 26, 0, H2 - 26], [0, 0, 22, 0, 22, H2, 0, 0], [W, 0, W - 22, 0, 22, H2, W - 22, 0]]) {
+      const g = x.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, 'rgba(220,242,255,.42)'); g.addColorStop(1, 'rgba(220,242,255,0)'); x.fillStyle = g; x.fillRect(sx, sy, w, h); }
+    x.lineCap = 'round';
+    const flake = (cx, cy, r, a, al) => { x.strokeStyle = `rgba(240,250,255,${al})`; x.lineWidth = r > 5 ? 1 : .8;
+      for (let i = 0; i < 6; i++) { const t = a + i * Math.PI / 3, ex = cx + Math.cos(t) * r, ey = cy + Math.sin(t) * r; x.beginPath(); x.moveTo(cx, cy); x.lineTo(ex, ey);
+        if (r > 4) { const mx = cx + Math.cos(t) * r * .55, my = cy + Math.sin(t) * r * .55, b = r * .3; x.moveTo(mx, my); x.lineTo(mx + Math.cos(t + .7) * b, my + Math.sin(t + .7) * b); x.moveTo(mx, my); x.lineTo(mx + Math.cos(t - .7) * b, my + Math.sin(t - .7) * b); }
+        x.stroke(); } };
+    const n = Math.round((W + H2) * .35);
+    for (let i = 0; i < n; i++) { const side = R() * (2 * W + 2 * H2), d = -Math.log(1 - R() * .97) * 9; let cx, cy;
+      if (side < W) { cx = side; cy = d; } else if (side < 2 * W) { cx = side - W; cy = H2 - d; } else if (side < 2 * W + H2) { cx = d; cy = side - 2 * W; } else { cx = W - d; cy = side - 2 * W - H2; }
+      // у кутах густіше: другий кристал поруч
+      const corner = (cx < 70 || cx > W - 70) && (cy < 70 || cy > H2 - 70);
+      const al = Math.max(.12, .75 - d / 45); flake(cx, cy, 2.5 + R() * (corner ? 7 : 5), R() * 6.28, al);
+      if (corner) flake(cx + (R() - .5) * 30, cy + (R() - .5) * 30, 2 + R() * 4, R() * 6.28, al * .8); }
+  }
+  let frostRz = null;
+  function frost(on) {
+    let f = document.getElementById('kolFrost'); if (!on) { if (f) f.remove(); if (frostRz) window.removeEventListener('resize', frostRz); frostRz = null; return; } if (f) return;
+    f = document.createElement('canvas'); f.id = 'kolFrost'; f.className = 'kolfrost'; document.body.appendChild(f);
+    try { frostDraw(f); } catch (e) { f.remove(); return; }
+    let tm = 0; frostRz = () => { clearTimeout(tm); tm = setTimeout(() => { try { frostDraw(f); } catch (e) { /* */ } }, 200); }; window.addEventListener('resize', frostRz);
+  }
   function decor() {
     const k = Kv(), live = !!(k && k.live), a = document.getElementById('arena');
     document.body.classList.toggle('kolon', live);
     if (!a) return; if (live && getComputedStyle(a).position === 'static') a.style.position = 'relative';
     if (live) garland(a); else { const g = a.querySelector('.kolgar'); if (g) g.remove(); }
     if (live && snowOn()) snowStart(a); else snowStop();
+    frost(live && snowOn());
   }
 
   // ---------- вікно події ----------
@@ -197,6 +248,7 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
       h += `<div class="card kolc"><h4>📜 ${T('kol_q_t')}</h4><p class="hint" style="margin:0 0 4px">${T('kol_q_h', { s: k.qS, a: k.allS })}</p>`;
       k.q.forEach((q, i) => { h += `<div class="kolq${q.ok ? ' ok' : ''}"><div class="n">${q.ok ? '✓' : i + 1}</div><div class="b"><b>${T('kol_q_' + q.k, { n: nf(q.n) })}</b><div class="pb"><i style="width:${Math.round(q.c / q.n * 100)}%"></i></div></div><div class="s">${q.ok ? '✓' : nf(q.c) + '/' + nf(q.n)} · ⭐${k.qS}</div></div>`; });
       if (k.all) h += `<p class="hint" style="margin:4px 0 0;color:#9be36b">${T('kol_q_all', { a: k.allS })}</p>`;
+      if (k.gr) h += `<div class="kolgr"><img src="assets/kol/gremlin.webp?v=1" alt=""><span>${T('kol_gr_c', { n: k.gr.n, m: k.gr.max })}<br><small class="hint">${T('kol_how4')}</small></span></div>`;
       h += `</div>`;
     }
     h += `<div class="card kolc"><h4>⭐ ${T('kol_ms_t')}</h4><div class="kolme"><b>${nf(k.tot)}</b><span>${T('kol_stars')}</span><small>${T('kol_bal', { n: nf(k.bal) })}</small></div>
@@ -206,12 +258,12 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
     const cl = k.ms.filter((v, i) => k.tot >= v && !(k.got & (1 << i))).length;
     h += `<p class="hint" style="margin:6px 0">${T('kol_ms_h')}</p><button class="btn pri" data-kol="claim" style="width:100%" ${cl ? '' : 'disabled'}>${cl ? T('kol_claim', { n: cl }) : T('kol_none')}</button></div>`;
     h += `<div class="card kolc"><h4>🛍️ ${T('kol_shop_t')}</h4><p class="hint" style="margin:0 0 6px">${T('kol_shop_h')}<br><b style="color:#ffd36b">⭐ ${nf(k.bal)}</b></p><div class="kolsh">`;
-    k.shop.forEach((s) => { h += `<div class="it"><img src="assets/${SH_IMG[s.k]}.webp?v=1" alt=""><div>${T('kol_sh_' + s.k)}</div><small class="hint">${s.left > 0 ? T('kol_lim', { n: s.left }) : T('kol_sold')}</small><button class="btn${k.bal >= s.s && s.left > 0 ? ' pri' : ''}" data-kolb="${s.k}" ${k.bal >= s.s && s.left > 0 ? '' : 'disabled'}>${T('kol_buy', { s: s.s })}</button></div>`; });
-    const m = 20, ef = k.eggf || {}; h += `</div><p class="hint" style="margin:8px 0 4px">${T('kol_frag', { l: ef.l || 0, y: ef.y || 0, m })}</p>`;
+    k.shop.forEach((s) => { h += `<div class="it"><img src="assets/${SH_IMG[s.k]}.webp?v=1" alt=""><div>${T('kol_sh_' + s.k)}${shN(s.r)}</div><small class="hint">${s.left > 0 ? T('kol_lim', { n: s.left }) : T('kol_sold')}</small><button class="btn${k.bal >= s.s && s.left > 0 ? ' pri' : ''}" data-kolb="${s.k}" ${k.bal >= s.s && s.left > 0 ? '' : 'disabled'}>${T('kol_buy', { s: s.s })}</button></div>`; });
+    const m = 20, ef = k.eggf || {}; h += '</div>'; if ((ef.l || 0) >= m || (ef.y || 0) >= m) h += `<p class="hint" style="margin:8px 0 4px">${T('kol_frag', { l: ef.l || 0, y: ef.y || 0, m })}</p>`;
     if ((ef.l || 0) >= m || (ef.y || 0) >= m) h += `<button class="btn" data-kolf="${(ef.l || 0) >= m ? 'l' : 'y'}" style="width:100%">${T('kol_frag_go', { m })}</button>`;
     h += `</div><div class="card kolc"><h4>📅 ${T('kol_cal')}</h4><div class="kolcal">${k.gifts.map((g) => `<div class="${g.got === 2 ? 'got' : t >= g.from && t < g.to ? 'now' : ''}"><b>${T('kol_g_' + g.id)}</b>${T('kol_cal_' + g.id)}${g.got === 2 ? ' ✓' : ''}</div>`).join('')}</div></div>`;
     h += `<button class="btn" data-kol="snow" style="width:100%;margin:2px 0 8px">${snowOn() ? T('kol_snow_on') : T('kol_snow_off')}</button>
-<details class="dinfo"><summary>ℹ️ ${T('kol_how')}</summary><p>${T('kol_how1')}</p><p>${T('kol_how2')}</p><p>${T('kol_how3')}</p></details></div>`;
+<details class="dinfo"><summary>ℹ️ ${T('kol_how')}</summary><p>${T('kol_how1')}</p><p>${T('kol_how2')}</p><p>${T('kol_how4')}</p><p>${T('kol_how3')}</p></details></div>`;
     return h;
   }
   let busy = false;
@@ -247,7 +299,18 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
     if (k.gift && k.gift.got === 2 && rzSeen === 'rz') { rzSeen = true; toast(T('kol_rz_ok')); } else if (k.gift && k.gift.rz) rzSeen = 'rz';
     const tm = document.querySelector('#mbox .kolw .koltm'); if (tm) tm.textContent = '⏳ ' + (k.live ? T('kol_left', { t: tLeft(k.end - now()) }) : T('kol_over', { t: tLeft(k.claimEnd - now()) }));
   }
-  setInterval(() => { try { pill(); decor(); } catch (e) { /* game.js ще не готовий */ } }, 1000);
+  // ---------- Гремлін-крадій (18.12): вигляд у бою й повідомлення про зірку ----------
+  // Сервер рахує вбитих за день (gr.c) і гремлінів (gr.n). Клієнт між оновленнями лічить появи ворогів і показує гремліна там, де має бути сотий.
+  let grSeen = -1, grSp = 0, grN = -1, grShown = -1;
+  window.kolSpawn = function (m) {
+    const k = Kv(), g = k && k.live && k.gr; if (!g || g.n >= g.max || !m || m.boss) return;
+    if (g.c !== grSeen) { grSeen = g.c; grSp = 0; } grSp++;
+    const next = g.every * (g.n + 1); if (g.c + grSp >= next && grShown !== next) { grShown = next; m.n = T('kol_gr_n'); m.sp = 'kol/gremlin'; m.gr = 1; }
+  };
+  function grTick() {
+    const k = Kv(), g = k && k.gr; if (!g) return; if (grN >= 0 && g.n > grN && H && H.toast) { try { H.toast(T('kol_gr_t', { n: (g.n - grN) * (g.s || 1) })); } catch (e) { /* */ } } grN = g.n;
+  }
+  setInterval(() => { try { pill(); decor(); grTick(); } catch (e) { /* game.js ще не готовий */ } }, 1000);
   let last = '';
   setInterval(() => { try { const k = Kv(); const s = k ? JSON.stringify([k.tot, k.bal, k.got, k.q, k.gift, k.shop]) : ''; if (s !== last) { last = s; if (!busy && !got && !gmsg) draw(); } } catch (e) { /* немає вікна */ } }, 2000);
 })();
