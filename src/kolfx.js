@@ -26,6 +26,7 @@
       kol_how: 'Як це працює', kol_how1: 'Щодня — 3 завдання зі звичайної гри (той самий набір у всіх). Зірки нараховуються одразу, щойно завдання виконано.',
       kol_how2: '50 зірок на день: за 20 днів з 23 набереш 1 000 і отримаєш «Носія Зорі» (+1% Сили, +3% золота й досвіду, як кожен скін) і Зимову рамку. Пропустив кілька днів — не страшно.',
       kol_g_n0: '📜 Дарувальник ледве тебе знайшов: каже, ти заходиш рідше, ніж він. Подарунок скромний, зате чесний. Заходь частіше — він памʼятливий.', kol_g_n1: '📜 Записка від Дарувальника: «Непогано! Ще трохи старанності — і наступного року мішок буде важчим. Я все бачу. Ну, майже все».', kol_g_n2: '📜 Дарувальник записав тебе в Книгу Найчемніших. Каже, біля щоденної нагороди тебе бачили частіше, ніж його біля каміна. Мішок для тебе — найважчий.', kol_rz2: '🧊 Під подушкою — крижинка й записка: «Вчора тебе тут не було. Виконай {n} завдання Зорі сьогодні — і вона розтане на подарунок. Без образ!»',
+      kol_gl_n: 'Сніговий голем', kol_gl_t: '❄️ Сніговий голем повалений: +{n} ⭐', kol_gl_c: '❄️ Големи сьогодні: {n}/{m} (кожен 500-й ворог, +{s} ⭐)',
       kol_gr_n: 'Гремлін-крадій', kol_gr_t: '🧌 Гремлін-крадій спійманий: +{n} ⭐', kol_gr_c: '🧌 Гремліни сьогодні: {n}/{m}', kol_how4: 'Гремлін-крадій ховається серед звичайних ворогів на будь-якому етапі: кожен сотий ворог дня — він. За кожного +1 зірка, до 10 на день.',
       kol_how3: 'Подія триває до неділі 10.01, 21:00 за Києвом. Нічого платного в ній немає.',
       kol_skin: 'Скін «Носій Зорі»', kol_fr: 'Рамка «Зимова»', kol_fl: 'уламок Коронного яйця', kol_fy: 'уламок Кам\'яного яйця',
@@ -53,6 +54,7 @@
       kol_how: 'Как это работает', kol_how1: 'Каждый день — 3 задания из обычной игры (одинаковый набор у всех). Звёзды начисляются сразу, как только задание выполнено.',
       kol_how2: '50 звёзд в день: за 20 дней из 23 наберёшь 1 000 и получишь «Несущего Звезду» (+1% Силы, +3% золота и опыта, как каждый скин) и Зимнюю рамку. Пропустил несколько дней — не страшно.',
       kol_g_n0: '📜 Дарователь еле тебя нашёл: говорит, ты заходишь реже, чем он. Подарок скромный, зато честный. Заходи почаще — он памятливый.', kol_g_n1: '📜 Записка от Дарователя: «Неплохо! Ещё немного старания — и в следующем году мешок будет тяжелее. Я всё вижу. Ну, почти всё».', kol_g_n2: '📜 Дарователь записал тебя в Книгу Самых Послушных. Говорит, у ежедневной награды тебя видели чаще, чем его у камина. Мешок для тебя — самый тяжёлый.', kol_rz2: '🧊 Под подушкой — льдинка и записка: «Вчера тебя тут не было. Выполни {n} задания Звезды сегодня — и она растает в подарок. Без обид!»',
+      kol_gl_n: 'Снежный голем', kol_gl_t: '❄️ Снежный голем повержен: +{n} ⭐', kol_gl_c: '❄️ Големы сегодня: {n}/{m} (каждый 500-й враг, +{s} ⭐)',
       kol_gr_n: 'Гремлин-воришка', kol_gr_t: '🧌 Гремлин-воришка пойман: +{n} ⭐', kol_gr_c: '🧌 Гремлины сегодня: {n}/{m}', kol_how4: 'Гремлин-воришка прячется среди обычных врагов на любом этапе: каждый сотый враг дня — он. За каждого +1 звезда, до 10 в день.',
       kol_how3: 'Событие длится до воскресенья 10.01, 21:00 по Киеву. Ничего платного в нём нет.',
       kol_skin: 'Скин «Несущий Звезду»', kol_fr: 'Рамка «Зимняя»', kol_fl: 'осколок Коронного яйца', kol_fy: 'осколок Каменного яйца',
@@ -80,6 +82,7 @@
       kol_how: 'How it works', kol_how1: 'Every day there are 3 tasks from normal play (the same set for everyone). Stars are added as soon as a task is done.',
       kol_how2: '50 stars a day: in 20 of the 23 days you reach 1,000 and get the “Star Bearer” (+1% Power, +3% gold and XP, like every skin) and the Winter frame. Missing a few days is fine.',
       kol_g_n0: '📜 The Gift-Giver barely found you: he says you drop by less often than he does. The gift is modest but honest. Come by more often, he remembers.', kol_g_n1: '📜 A note from the Gift-Giver: “Not bad! A bit more effort and next year the sack will be heavier. I see everything. Well, almost.”', kol_g_n2: '📜 The Gift-Giver put you in the Book of the Very Good. He says you were seen at the daily reward more often than he is seen by the fireplace. Your sack is the heaviest.', kol_rz2: '🧊 Under your pillow: an icicle and a note. “You were not here yesterday. Complete {n} star tasks today and it melts into a gift. No hard feelings!”',
+      kol_gl_n: 'Snow Golem', kol_gl_t: '❄️ Snow Golem defeated: +{n} ⭐', kol_gl_c: '❄️ Golems today: {n}/{m} (every 500th enemy, +{s} ⭐)',
       kol_gr_n: 'Gift-Thief Gremlin', kol_gr_t: '🧌 Gift-Thief Gremlin caught: +{n} ⭐', kol_gr_c: '🧌 Gremlins today: {n}/{m}', kol_how4: 'The Gift-Thief Gremlin hides among ordinary enemies on any stage: every 100th enemy of the day is him. +1 star each, up to 10 a day.',
       kol_how3: 'The event lasts until Sunday 10.01, 19:00 UTC. Nothing in it is paid.',
       kol_skin: '“Star Bearer” skin', kol_fr: '“Winter” frame', kol_fl: 'Crown egg shard', kol_fy: 'Stone egg shard',
@@ -92,6 +95,7 @@
     kol_ms_t: 'Camino de la Estrella', kol_claim: '🎁 Reclamar ({n})', kol_none: 'Nada que reclamar aún', kol_shop_t: 'Tienda festiva', kol_g_take: '🎁 Reclamar el regalo',
     kol_g_nick: 'Noche del Dador', kol_g_xmas: 'Navidad', kol_g_ny: 'Año Nuevo', kol_g_kutia: 'Noche de la Estrella', kol_snow_on: '❄️ Nieve: sí', kol_snow_off: '❄️ Nieve: no',
     kol_g_n0: '📜 El Dador casi no te encuentra: dice que vienes menos que él. El regalo es modesto pero honesto. Ven más a menudo, tiene buena memoria.', kol_g_n1: '📜 Nota del Dador: «¡Nada mal! Un poco más de empeño y el año que viene el saco pesará más. Lo veo todo. Bueno, casi».', kol_g_n2: '📜 El Dador te apuntó en el Libro de los Más Buenos. Dice que te vieron en la recompensa diaria más que a él junto a la chimenea. Tu saco es el más pesado.', kol_rz2: '🧊 Bajo la almohada: un carámbano y una nota. «Ayer no estabas. Completa {n} tareas de la Estrella hoy y se derretirá en un regalo. ¡Sin rencor!»',
+    kol_gl_n: 'Gólem de nieve', kol_gl_t: '❄️ Gólem de nieve derrotado: +{n} ⭐', kol_gl_c: '❄️ Gólems hoy: {n}/{m} (cada enemigo 500, +{s} ⭐)',
     sk_n_caroler: 'Portador de la Estrella', sk_src_event: 'Estrella de Invierno · 1.000 ⭐',
   });
   for (const l of Object.keys(TX)) if (I18N[l] && I18N[l].t) Object.assign(I18N[l].t, TX[l]);
@@ -253,7 +257,7 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
       h += `<div class="card kolc"><h4>📜 ${T('kol_q_t')}</h4><p class="hint" style="margin:0 0 4px">${T('kol_q_h', { s: k.qS, a: k.allS })}</p>`;
       k.q.forEach((q, i) => { h += `<div class="kolq${q.ok ? ' ok' : ''}"><div class="n">${q.ok ? '✓' : i + 1}</div><div class="b"><b>${T('kol_q_' + q.k, { n: nf(q.n) })}</b><div class="pb"><i style="width:${Math.round(q.c / q.n * 100)}%"></i></div></div><div class="s">${q.ok ? '✓' : nf(q.c) + '/' + nf(q.n)} · ⭐${k.qS}</div></div>`; });
       if (k.all) h += `<p class="hint" style="margin:4px 0 0;color:#9be36b">${T('kol_q_all', { a: k.allS })}</p>`;
-      if (k.gr) h += `<div class="kolgr"><img src="assets/kol/gremlin.webp?v=1" alt=""><span>${T('kol_gr_c', { n: k.gr.n, m: k.gr.max })}<br><small class="hint">${T('kol_how4')}</small></span></div>`;
+      if (k.gr) h += `<div class="kolgr"><img src="assets/kol/gremlin.webp?v=1" alt=""><span>${T('kol_gr_c', { n: k.gr.n, m: k.gr.max })}${k.gr.lmax ? '<br>' + T('kol_gl_c', { n: k.gr.ln || 0, m: k.gr.lmax, s: k.gr.ls }) : ''}<br><small class="hint">${T('kol_how4')}</small></span></div>`;
       h += `</div>`;
     }
     h += `<div class="card kolc"><h4>⭐ ${T('kol_ms_t')}</h4><div class="kolme"><b>${nf(k.tot)}</b><span>${T('kol_stars')}</span><small>${T('kol_bal', { n: nf(k.bal) })}</small></div>
@@ -306,14 +310,18 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
   }
   // ---------- Гремлін-крадій (18.12): вигляд у бою й повідомлення про зірку ----------
   // Сервер рахує вбитих за день (gr.c) і гремлінів (gr.n). Клієнт між оновленнями лічить появи ворогів і показує гремліна там, де має бути сотий.
-  let grSeen = -1, grSp = 0, grN = -1, grShown = -1;
+  let grSeen = -1, grSp = 0, grN = -1, grShown = -1, glN = -1, glShown = -1;
   window.kolSpawn = function (m) {
-    const k = Kv(), g = k && k.live && k.gr; if (!g || g.n >= g.max || !m || m.boss) return;
+    const k = Kv(), g = k && k.live && k.gr; if (!g || !m || m.boss) return;
     if (g.c !== grSeen) { grSeen = g.c; grSp = 0; } grSp++;
+    // 18.12: Сніговий голем — кожен 500-й ворог дня, до lmax на день
+    if (g.lev && (g.ln || 0) < g.lmax) { const nl = g.lev * ((g.ln || 0) + 1); if (g.c + grSp >= nl && glShown !== nl) { glShown = nl; m.n = T('kol_gl_n'); m.sp = 'kol/golem'; m.gl = 1; return; } }
+    if (g.n >= g.max) return;
     const next = g.every * (g.n + 1); if (g.c + grSp >= next && grShown !== next) { grShown = next; m.n = T('kol_gr_n'); m.sp = 'kol/gremlin'; m.gr = 1; }
   };
   function grTick() {
     const k = Kv(), g = k && k.gr; if (!g) return; if (grN >= 0 && g.n > grN && H && H.toast) { try { H.toast(T('kol_gr_t', { n: (g.n - grN) * (g.s || 1) })); } catch (e) { /* */ } } grN = g.n;
+    if (glN >= 0 && (g.ln || 0) > glN && H && H.toast) { try { H.toast(T('kol_gl_t', { n: ((g.ln || 0) - glN) * (g.ls || 5) })); } catch (e) { /* */ } } glN = g.ln || 0;
   }
   setInterval(() => { try { pill(); decor(); grTick(); } catch (e) { /* game.js ще не готовий */ } }, 1000);
   let last = '';
