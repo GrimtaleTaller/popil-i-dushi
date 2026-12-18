@@ -149,8 +149,8 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
   const rw = (r) => [r.s ? `<span class="kz">⭐${r.s}</span>` : '', r.ash ? `<span class="kz">${zi('assets/res/ash.webp?v=1')}${r.ash}</span>` : '', r.ch ? `<span class="kz">${zi(`assets/res/chest${r.ch[0]}.webp?v=1`)}×${r.ch[1]}</span>` : '',
     r.cat ? `<span class="kz">${zi('assets/res/cat.webp?v=1')}×${r.cat}</span>` : '', r.fl ? `<span class="kz">${zi('assets/eggs/frag_l.webp?v=1')}×${r.fl}</span>` : '', r.fy ? `<span class="kz">${zi('assets/eggs/frag_y.webp?v=1')}×${r.fy}</span>` : '',
     r.egg ? `<span class="kz">${zi(`assets/eggs/egg_${r.egg}.webp?v=1`, 'eg')}</span>` : '', r.ec ? `<span class="kz">${zi('assets/eggs/egg_c.webp?v=1', 'eg')}${r.ec > 1 ? '×' + r.ec : ''}</span>` : '', r.er ? `<span class="kz">${zi('assets/eggs/egg_r.webp?v=1', 'eg')}${r.er > 1 ? '×' + r.er : ''}</span>` : '', r.skin ? `<span class="kz">${zi('assets/skins/03_caroler.webp?v=1', 'sk')}</span>` : '', r.frame ? `<span class="kz">${zi(`assets/frm/${r.frame}.webp?v=1`, 'fr')}</span>` : ''].filter(Boolean).join('');
-  const shN = (r) => { const n = r ? (r.cat || r.ash || (r.ch && r.ch[1]) || 0) : 0; return n > 1 ? ' ×' + n : ''; };
-  const SH_IMG = { chest: 'res/chest3', cat: 'res/cat', fl: 'eggs/frag_l', fy: 'eggs/frag_y', egg: 'eggs/egg_r', ash: 'res/ash' };
+  const shN = (r) => { const n = r ? (r.cat || r.ash || (r.ch && r.ch[1]) || r.ec || 0) : 0; return n > 1 ? ' ×' + n : ''; };
+  const SH_IMG = { chest: 'res/chest3', cat: 'res/cat', fl: 'eggs/frag_l', fy: 'eggs/frag_y', egg: 'eggs/egg_r', eggc: 'eggs/egg_c', ash: 'res/ash' };
   let got = null, gmsg = '';
 
   // журнал і фільтр «нагороди» — у таблицях game.js
@@ -162,7 +162,7 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
   for (const l of Object.keys(TX)) if (I18N[l] && I18N[l].t) {
     const D = I18N[l].t; D.kol_sh_chest = D.kol_sh_chest || ({ uk: 'Епічна скриня', ru: 'Эпический сундук', en: 'Epic chest' }[l] || 'Epic chest');
     D.kol_sh_cat = D.kol_sh_cat || ({ uk: 'Самоцвіт', ru: 'Самоцвет', en: 'Gemstone' }[l] || 'Gemstone'); D.kol_sh_fl = D.kol_fl; D.kol_sh_fy = D.kol_fy;
-    D.kol_sh_egg = ({ uk: 'Рідкісне яйце', ru: 'Редкое яйцо', en: 'Rare egg', es: 'Huevo raro' }[l] || 'Rare egg'); D.kol_sh_ash = ({ uk: 'Попіл', ru: 'Пепел', en: 'Ash', es: 'Ceniza' }[l] || 'Ash');
+    D.kol_sh_egg = ({ uk: 'Рідкісне яйце', ru: 'Редкое яйцо', en: 'Rare egg', es: 'Huevo raro' }[l] || 'Rare egg'); D.kol_sh_eggc = ({ uk: 'Звичайне яйце', ru: 'Обычное яйцо', en: 'Common egg', es: 'Huevo común' }[l] || 'Common egg'); D.kol_sh_ash = ({ uk: 'Попіл', ru: 'Пепел', en: 'Ash', es: 'Ceniza' }[l] || 'Ash');
   }
   window.kolMod = function (ctx) { H = ctx; hooks(); try { pill(); decor(); } catch (e) { /* ще немає екрана */ } };
 
