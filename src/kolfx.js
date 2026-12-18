@@ -29,7 +29,7 @@
       kol_gl_n: 'Сніговий голем', kol_gl_t: '❄️ Сніговий голем повалений: +{n} ⭐', kol_gl_c: '❄️ Големи сьогодні: {n}/{m} (кожен 500-й ворог, +{s} ⭐)',
       kol_gr_n: 'Гремлін-крадій', kol_how4: 'На час свята всі звичайні вороги — Гремліни-крадії (ті самі сила й здобич). Сніговий голем — кожен 500-й ворог дня, лише в бою на екрані: офлайн і без дотиків його немає.',
       kol_how3: 'Подія триває до неділі 10.01, 21:00 за Києвом. Нічого платного в ній немає.',
-      kol_skin: 'Скін «Носій Зорі»', kol_fr: 'Рамка «Зимова»', kol_fl: 'уламок Коронного яйця', kol_fy: 'уламок Кам\'яного яйця',
+      kol_pm_t: 'Королівський мішок', kol_pm_h: 'Другий ряд тих самих віх Шляху: рідкісні яйця, Самоцвіти, 850 Попелу й образ «Крижаний Владар» з рамкою «Іній Владаря». Купиш пізніше — забереш усе вже пройдене. Діє до кінця події.', kol_pm_on: 'Мішок твій: королівські нагороди забираються разом зі звичайними.', kol_pm_buy: '👑 Відкрити за {s} ⭐', sk_n_vladar: 'Крижаний Владар', pf_fr_vladar: 'Іній Владаря', pf_fr_vladar_h: 'Королівський мішок', sk_src_kpass: 'Королівський мішок Зимової Зорі', kol_skin: 'Скін «Носій Зорі»', kol_fr: 'Рамка «Зимова»', kol_fl: 'уламок Коронного яйця', kol_fy: 'уламок Кам\'яного яйця',
       log_kol_ms: '⭐ Зимова Зоря: віха {n} зірок', log_kol_gift: '🎁 Зимова Зоря: {g}', log_kol_rz: '🧊 Зимова Зоря: крижинка під подушкою', log_kol_shop: '⭐ Святкова лавка: {x} ×{n}',
       sk_n_caroler: 'Носій Зорі', sk_src_event: 'Зимова Зоря · 1 000 ⭐',
     },
@@ -57,7 +57,7 @@
       kol_gl_n: 'Снежный голем', kol_gl_t: '❄️ Снежный голем повержен: +{n} ⭐', kol_gl_c: '❄️ Големы сегодня: {n}/{m} (каждый 500-й враг, +{s} ⭐)',
       kol_gr_n: 'Гремлин-воришка', kol_how4: 'На время праздника все обычные враги — Гремлины-воришки (та же сила и добыча). Снежный голем — каждый 500-й враг дня, только в бою на экране: офлайн и без касаний его нет.',
       kol_how3: 'Событие длится до воскресенья 10.01, 21:00 по Киеву. Ничего платного в нём нет.',
-      kol_skin: 'Скин «Несущий Звезду»', kol_fr: 'Рамка «Зимняя»', kol_fl: 'осколок Коронного яйца', kol_fy: 'осколок Каменного яйца',
+      kol_pm_t: 'Королевский мешок', kol_pm_h: 'Второй ряд тех же вех Пути: редкие яйца, Самоцветы, 850 Пепла и образ «Ледяной Владыка» с рамкой «Иней Владыки». Купишь позже — заберёшь всё уже пройденное. Действует до конца события.', kol_pm_on: 'Мешок твой: королевские награды забираются вместе с обычными.', kol_pm_buy: '👑 Открыть за {s} ⭐', sk_n_vladar: 'Ледяной Владыка', pf_fr_vladar: 'Иней Владыки', pf_fr_vladar_h: 'Королевский мешок', sk_src_kpass: 'Королевский мешок Зимней Звезды', kol_skin: 'Скин «Несущий Звезду»', kol_fr: 'Рамка «Зимняя»', kol_fl: 'осколок Коронного яйца', kol_fy: 'осколок Каменного яйца',
       log_kol_ms: '⭐ Зимняя Звезда: веха {n} звёзд', log_kol_gift: '🎁 Зимняя Звезда: {g}', log_kol_rz: '🧊 Зимняя Звезда: льдинка под подушкой', log_kol_shop: '⭐ Праздничная лавка: {x} ×{n}',
       sk_n_caroler: 'Несущий Звезду', sk_src_event: 'Зимняя Звезда · 1 000 ⭐',
     },
@@ -85,7 +85,7 @@
       kol_gl_n: 'Snow Golem', kol_gl_t: '❄️ Snow Golem defeated: +{n} ⭐', kol_gl_c: '❄️ Golems today: {n}/{m} (every 500th enemy, +{s} ⭐)',
       kol_gr_n: 'Gift-Thief Gremlin', kol_how4: 'During the holiday every ordinary enemy is a Gift-Thief Gremlin (same strength and loot). The Snow Golem is every 500th enemy of the day, only while you watch the fight: none offline or when idle.',
       kol_how3: 'The event lasts until Sunday 10.01, 19:00 UTC. Nothing in it is paid.',
-      kol_skin: '“Star Bearer” skin', kol_fr: '“Winter” frame', kol_fl: 'Crown egg shard', kol_fy: 'Stone egg shard',
+      kol_pm_t: 'Royal Sack', kol_pm_h: 'A second row on the same Path milestones: rare eggs, Gems, 850 Ash and the Ice Sovereign skin with the Sovereign Frost frame. Buy later and you still get everything already reached. Lasts until the event ends.', kol_pm_on: 'The Sack is yours: royal rewards are claimed together with the regular ones.', kol_pm_buy: '👑 Unlock for {s} ⭐', sk_n_vladar: 'Ice Sovereign', pf_fr_vladar: 'Sovereign Frost', pf_fr_vladar_h: 'Royal Sack', sk_src_kpass: 'Winter Star Royal Sack', kol_skin: '“Star Bearer” skin', kol_fr: '“Winter” frame', kol_fl: 'Crown egg shard', kol_fy: 'Stone egg shard',
       log_kol_ms: '⭐ Winter Star: {n} stars milestone', log_kol_gift: '🎁 Winter Star: {g}', log_kol_rz: '🧊 Winter Star: an icicle under the pillow', log_kol_shop: '⭐ Holiday shop: {x} ×{n}',
       sk_n_caroler: 'Star Bearer', sk_src_event: 'Winter Star · 1,000 ⭐',
     },
@@ -123,7 +123,7 @@
 .kolbar{position:relative;height:10px;border-radius:5px;background:#ffffff14;margin:10px 12px 16px}.kolbar>i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#c0392b,#e5b04a,#ffd36b)}
 .kolbar u{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#2a2030;border:2px solid #e5b04a66;text-decoration:none}.kolbar u.on{background:#ffd36b;border-color:#fff3}
 .kolr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #ffffff12}.kolr .n{width:54px;flex:none;font-weight:800;color:#ffd36b;font-size:13px;white-space:nowrap}.kolr .rw{flex:1;justify-content:flex-start;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.kolr .s{font-size:11px;opacity:.8;white-space:nowrap}
-.kolr.got{opacity:.55}.kolr.ok .s{color:#9be36b;opacity:1;font-weight:800}
+.kolpm{border-color:#7fb4ff66;background:linear-gradient(180deg,#1c2a4ccc,#141a2acc)}.kolpmban{position:relative;height:104px;border-radius:12px;overflow:hidden;margin:-2px 0 8px;background:linear-gradient(90deg,#0b1330ee 0,#0b133088 45%,transparent 70%),url(assets/kol/pm_banner.webp?v=1) right center/cover;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:0 12px}.kolpmban b{font-size:18px;max-width:58%;line-height:1.15;color:#dff0ff;text-shadow:0 2px 6px #000}.kolpmban span{margin-top:4px;font-weight:800;color:#ffd36b;font-size:15px;text-shadow:0 1px 4px #000}.kolpm.on{border-color:#ffd36b88}.kolpmb{background:linear-gradient(180deg,#5b8cff,#3a5bd6)!important;color:#fff!important}.kolr.got{opacity:.55}.kolr.ok .s{color:#9be36b;opacity:1;font-weight:800}
 .kz{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:13px}.kz img{width:22px;height:22px;object-fit:contain}.kz img.eg{width:20px;height:24px}.kz img.sk{width:30px;height:30px;border-radius:8px;background:#ffcf6b22}.kz img.fr{width:26px;height:26px}
 .kolg{border:1.5px solid #e5b04a;border-radius:14px;padding:10px;margin:0 0 8px;background:linear-gradient(135deg,#3a1418,#1c1a33)}.kolg h4{margin:0 0 4px;color:#ffe7a0}.kolg p{margin:0 0 6px;font-size:13px}.kolg .gv{float:right;height:74px;margin:-4px -2px 0 6px}.kolg .rw{clear:both;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
 .kolsh{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}.kolsh .it{border:1px solid #ffffff1a;border-radius:10px;padding:6px;text-align:center;font-size:12px}.kolsh .it img{width:34px;height:34px;object-fit:contain;display:block;margin:0 auto 2px}.kolsh .it .btn{width:100%;margin-top:4px;padding:5px 0;font-size:12px}
@@ -152,7 +152,7 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
   const zi = (src, c) => `<img class="${c || ''}" src="${src}" alt="">`;
   const rw = (r) => [r.s ? `<span class="kz">⭐${r.s}</span>` : '', r.ash ? `<span class="kz">${zi('assets/res/ash.webp?v=1')}${r.ash}</span>` : '', r.ch ? `<span class="kz">${zi(`assets/res/chest${r.ch[0]}.webp?v=1`)}×${r.ch[1]}</span>` : '',
     r.cat ? `<span class="kz">${zi('assets/res/cat.webp?v=1')}×${r.cat}</span>` : '', r.fl ? `<span class="kz">${zi('assets/eggs/frag_l.webp?v=1')}×${r.fl}</span>` : '', r.fy ? `<span class="kz">${zi('assets/eggs/frag_y.webp?v=1')}×${r.fy}</span>` : '',
-    r.egg ? `<span class="kz">${zi(`assets/eggs/egg_${r.egg}.webp?v=1`, 'eg')}</span>` : '', r.ec ? `<span class="kz">${zi('assets/eggs/egg_c.webp?v=1', 'eg')}${r.ec > 1 ? '×' + r.ec : ''}</span>` : '', r.er ? `<span class="kz">${zi('assets/eggs/egg_r.webp?v=1', 'eg')}${r.er > 1 ? '×' + r.er : ''}</span>` : '', r.skin ? `<span class="kz">${zi('assets/skins/03_caroler.webp?v=1', 'sk')}</span>` : '', r.frame ? `<span class="kz">${zi(`assets/frm/${r.frame}.webp?v=1`, 'fr')}</span>` : ''].filter(Boolean).join('');
+    r.egg ? `<span class="kz">${zi(`assets/eggs/egg_${r.egg}.webp?v=1`, 'eg')}</span>` : '', r.ec ? `<span class="kz">${zi('assets/eggs/egg_c.webp?v=1', 'eg')}${r.ec > 1 ? '×' + r.ec : ''}</span>` : '', r.er ? `<span class="kz">${zi('assets/eggs/egg_r.webp?v=1', 'eg')}${r.er > 1 ? '×' + r.er : ''}</span>` : '', r.skin ? `<span class="kz">${zi(`assets/skins/${r.skin === 'vladar' ? '11_vladar' : '03_caroler'}.webp?v=1`, 'sk')}</span>` : '', r.frame ? `<span class="kz">${zi(`assets/frm/${r.frame}.webp?v=1`, 'fr')}</span>` : ''].filter(Boolean).join('');
   const shN = (r) => { const n = r ? (r.cat || r.ash || (r.ch && r.ch[1]) || r.ec || 0) : 0; return n > 1 ? ' ×' + n : ''; };
   const SH_IMG = { chest: 'res/chest3', cat: 'res/cat', fl: 'eggs/frag_l', fy: 'eggs/frag_y', egg: 'eggs/egg_r', eggc: 'eggs/egg_c', ash: 'res/ash' };
   let got = null, gmsg = '';
@@ -264,8 +264,15 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
 <div class="kolbar"><i style="width:${pct.toFixed(1)}%"></i>${k.ms.map((v, i) => `<u class="${k.tot >= v ? 'on' : ''}" style="left:${(v / top * 100).toFixed(1)}%"></u>`).join('')}</div>`;
     k.ms.forEach((v, i) => { const gt = !!(k.got & (1 << i)), can = !gt && k.tot >= v;
       h += `<div class="kolr${gt ? ' got' : can ? ' ok' : ''}"><div class="n">⭐${nf(v)}</div><div class="rw">${rw(k.msR[i])}</div><div class="s">${gt ? T('kol_done') : can ? T('kol_can') : T('kol_lock', { n: nf(v - k.tot) })}</div></div>`; });
-    const cl = k.ms.filter((v, i) => k.tot >= v && !(k.got & (1 << i))).length;
+    const P = k.pass, cl = k.ms.filter((v, i) => k.tot >= v && !(k.got & (1 << i))).length + (P && P.prem ? k.ms.filter((v, i) => k.tot >= v && !(P.got & (1 << i))).length : 0);
     h += `<p class="hint" style="margin:6px 0">${T('kol_ms_h')}</p><button class="btn pri" data-kol="claim" style="width:100%" ${cl ? '' : 'disabled'}>${cl ? T('kol_claim', { n: cl }) : T('kol_none')}</button></div>`;
+    if (P) { // 18.12: «Королівський мішок» — другий ряд тих самих віх
+      h += `<div class="card kolc kolpm${P.prem ? ' on' : ''}"><div class="kolpmban"><b>👑 ${T('kol_pm_t')}</b>${P.buy ? `<span>⭐ ${nf(P.stars)}</span>` : P.prem ? `<span>✓</span>` : ''}</div><p class="hint" style="margin:0 0 4px">${T(P.prem ? 'kol_pm_on' : 'kol_pm_h')}</p>`;
+      k.ms.forEach((v, i) => { const gt = !!(P.got & (1 << i)), can = P.prem && !gt && k.tot >= v;
+        h += `<div class="kolr${gt ? ' got' : can ? ' ok' : ''}"><div class="n">⭐${nf(v)}</div><div class="rw">${rw(P.r[i])}</div><div class="s">${gt ? T('kol_done') : !P.prem ? '🔒' : can ? T('kol_can') : T('kol_lock', { n: nf(v - k.tot) })}</div></div>`; });
+      if (P.buy) h += `<button class="btn pri kolpmb" data-kolpm="1" style="width:100%;margin-top:6px">${T('kol_pm_buy', { s: nf(P.stars) })}</button>`;
+      h += `</div>`;
+    }
     h += `<div class="card kolc"><h4>🛍️ ${T('kol_shop_t')}</h4><p class="hint" style="margin:0 0 6px">${T('kol_shop_h')}<br><b style="color:#ffd36b">⭐ ${nf(k.bal)}</b></p><div class="kolsh">`;
     k.shop.forEach((s) => { h += `<div class="it"><img src="assets/${SH_IMG[s.k]}.webp?v=1" alt=""><div>${T('kol_sh_' + s.k)}${shN(s.r)}</div><small class="hint">${s.left > 0 ? T('kol_lim', { n: s.left }) : T('kol_sold')}</small><button class="btn${k.bal >= s.s && s.left > 0 ? ' pri' : ''}" data-kolb="${s.k}" ${k.bal >= s.s && s.left > 0 ? '' : 'disabled'}>${T('kol_buy', { s: s.s })}</button></div>`; });
     const m = 20, ef = k.eggf || {}; h += '</div>'; if ((ef.l || 0) >= m || (ef.y || 0) >= m) h += `<p class="hint" style="margin:8px 0 4px">${T('kol_frag', { l: ef.l || 0, y: ef.y || 0, m })}</p>`;
@@ -282,9 +289,10 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
   }
   function bind(el) {
     const on = (s, f) => el.querySelectorAll(s).forEach((b) => { b.onclick = () => f(b); });
-    on('[data-kol="claim"]', () => run('kolClaim', {}, (o) => { got = (o.got || []).map((x) => x.r); gmsg = ''; }));
+    on('[data-kol="claim"]', () => run('kolClaim', {}, (o) => { got = [...(o.got || []), ...(o.pm || [])].map((x) => x.r); gmsg = ''; }));
     on('[data-kol="gift"]', () => run('kolGift', {}, (o) => { if (o.rz) { got = null; gmsg = '🌿 ' + T('kol_rz', { n: o.need || 3 }); } else { got = [o.r || {}]; gmsg = ''; } }));
     on('[data-kolb]', (b) => run('kolShop', { k: b.dataset.kolb, n: 1 }, (o) => { const s = (Kv().shop || []).find((x) => x.k === o.k); got = s ? [s.r] : null; gmsg = ''; }));
+    on('[data-kolpm]', () => { try { H.shopBuy('kolpass', 'stars'); } catch (e) { toast(errT(e)); } });
     on('[data-kolf]', (b) => run('eggFrag', { e: b.dataset.kolf }, () => { got = [{ egg: 'r' }]; gmsg = ''; }));
     on('[data-kol="snow"]', () => { try { localStorage.setItem('kolSnow', snowOn() ? '0' : '1'); } catch (e) { /* без сховища */ } decor(); draw(); });
   }
