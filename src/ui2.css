@@ -1443,3 +1443,8 @@ details.clogd[open]>summary{margin-bottom:8px}
 .btn.dim{opacity:.5}
 @media (max-width:340px){.lvgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .lvp.no{color:#e8455a;opacity:.85}.lvt.lvfr .lvi img{transform:scale(1.22)}
+/* 18.12 (Влад): перемикач «на уламки / на досвід» у Сумці й поле внеску в казну з множником */
+.dmbag{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:13px;color:var(--mut)}.dmbag .chips{margin:0}
+.bdisr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px}.bdisr .btn{padding:6px 4px;font-size:12px;min-height:0;white-space:normal;line-height:1.2}
+.cgbox .row{gap:6px}.cgbox .inp{flex:1;min-width:0}.cgbox .chips{margin:4px 0}.cgbox .cgu{flex-wrap:nowrap}.cgbox .cgu button{min-width:30px}
+.cgsum{flex:1;font-size:13px;line-height:1.3}.cgsum small{color:var(--mut);font-size:11px;display:block}

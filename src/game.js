@@ -164,7 +164,8 @@ function zhZero(o,n){if(!o||!n||!n.live||!n.c||!n.norm)return;for(const k in n.c
 function apply(v){
  {const zo=V&&V.zh&&V.zh.live&&V.zh.c;if(zo&&v&&v.zh)zhZero(zo,v.zh)}
  if(v&&v.now){const d=v.now-__now0();SKEW=Math.abs(d)>6e4?d:0}
- V=v;G=v.s;H=v.hero;if(v&&'cu' in v)chatU=+v.cu||0;try{wcBtnSet()}catch(e){}if(v&&'hum' in v)humF=+v.hum||0;if(v&&'cu' in v)nbSet(v.newb);if(v&&'mp' in v){MP=v.mp||null;if(MP&&!MP.prem&&MP.until>Date.now()&&!mpShown){mpShown=1;if(!NB)mpAuto(0)}}if(v&&v.pjoin)pjoinShow(v.pjoin);if(v&&v.cinv)cinvShow(v.cinv);heroPen();raceWinChk();if(!afkAgain)afkLoc=0;afkPill();wdChip(v.usd);giftShow(v.gmsg);twinShow(v.twin);lnchSet(v.launch);{const lv=$('lvl');if(lv)lv.classList.toggle('vip',(G.vip||0)>Date.now())}pend={gold:0,xp:0,kills:0};
+ V=v;G=v.s;H=v.hero;try{const dm=localStorage.getItem('gt_dismode');if(G&&(dm==='xp'||dm==='shards'))G.dismode=dm}catch(e){} // 18.12 (Влад): вибір «на уламки / на досвід» з Сумки й Кузні пам'ятаємо на пристрої
+ if(v&&'cu' in v)chatU=+v.cu||0;try{wcBtnSet()}catch(e){}if(v&&'hum' in v)humF=+v.hum||0;if(v&&'cu' in v)nbSet(v.newb);if(v&&'mp' in v){MP=v.mp||null;if(MP&&!MP.prem&&MP.until>Date.now()&&!mpShown){mpShown=1;if(!NB)mpAuto(0)}}if(v&&v.pjoin)pjoinShow(v.pjoin);if(v&&v.cinv)cinvShow(v.cinv);heroPen();raceWinChk();if(!afkAgain)afkLoc=0;afkPill();wdChip(v.usd);giftShow(v.gmsg);twinShow(v.twin);lnchSet(v.launch);{const lv=$('lvl');if(lv)lv.classList.toggle('vip',(G.vip||0)>Date.now())}pend={gold:0,xp:0,kills:0};
  Object.keys(dirty).forEach(k=>dirty[k]=1);renderBoss();paintArena();petFighter();
 }
 const ERR={dng_locked:'Цей данж ще закритий',bag_full:'Сумка повна',no_chests:'Скринь немає',not_mythic:'Потрібен міфічний предмет',no_essence:'Потрібна Астральна есенція (з глибоких данжів)',no_shards:'Не вистачає уламків',no_legendary:'Потрібна легендарка в сумці',no_catalyst:'Потрібен каталізатор (падає з босів)',no_souls:'Не вистачає Душ',no_junk:'Нема непотрібних речей',not_legendary:'Потрібні лише легендарки',mixed_slots:'Легендарки мають бути одного слота',no_item:'Предмет не знайдено',no_gold:'Не вистачає золота',max:'Максимальний рівень',boss_locked:'Спершу переможи 10 ворогів',daily_taken:'Нагороду вже забрано',net:'Немає зв’язку з сервером',auth:'Відкрий гру через Telegram',server:'Помилка сервера, спробуй ще раз',busy:'Сервер зайнятий, спробуй ще раз'};
@@ -609,7 +610,8 @@ function renderBag(){
  +keysBar()+(cc?`<div class="chestbar"><span>${(()=>{const cg=chestGroups();return [3,2,1].filter(g=>cg[g]).map(g=>`<span class="chg" style="color:${RAR[g].c}">${chestIc(g)} ${T('chest_'+g)} ×${cg[g]}</span>`).join('')})()}</span><button class="btn pri" id="openC">${T('open')}</button></div>`:'')+`<div class="filter">${['all',...SLOTS].map(f=>`<button data-f="${f}" class="${bagFilter===f?'act':''}">${f==='all'?T('all'):SLOT[f].ic+' '+SLOT[f].n}</button>`).join('')}</div>
  <div class="mhide bshow"><span>${T('bag_show')}</span>${[0,1,2,3,4,5,6].filter(r=>RAR[r]).map(r=>`<button data-bh="${r}" class="${bagF.show.includes(r)?'on':bagF.show.length?'off':''}" style="--rc:${RAR[r].c}">${RAR[r].n}</button>`).join('')}</div>
  <div class="mbar"><label class="msel"><select data-bsel="sort">${['def','pow','r','lvl'].map(k=>`<option value="${k}" ${bagF.sort===k?'selected':''}>↕ ${T('bag_sort_'+k)}</option>`).join('')}</select></label><button class="btn bfreset" id="bagRst" ${bagF.show.length||bagF.sort!=='def'||bagFilter!=='all'?'':'disabled'}>✕ ${T('bag_reset')}</button></div>
- <div class="bagact"><button class="btn" id="sellC">${RIS('gold')}${T('sell_common')}</button><button class="btn" id="sellW">${RIS('gold')}${T('sell_worse')}</button><button class="btn" id="disW" ${V.forge&&V.forge.junk?'':'disabled'}>🔩 ${T('dis_worse',{n:(V.forge&&V.forge.junk)||0})}</button><button class="btn ${G.autoSell?'on':''}" id="autoS">${G.autoSell?'✅':'⬜'} ${T('autosell',{s:T(G.autoSell?'yes':'no')})}</button>${V.forge&&V.forge.relic?`<button class="btn wide" id="relJ">⚱️ ${T('relic_junk',{n:V.forge.relic})}</button>`:''}</div><p class="hint" style="margin:-4px 0 10px">${T('bag_act_hint')}</p>
+ <div class="dmbag"><span>${T('dis_to')}</span><div class="chips"><button data-bdm="shards" class="${G.dismode!=='xp'?'act':''}">${RIS('shards')}${T('to_shards').replace(/^\S+\s+/,'')}</button><button data-bdm="xp" class="${G.dismode==='xp'?'act':''}">${RIS('xp')}${T('to_xp').replace(/^\S+\s+/,'')}</button></div></div>
+ <div class="bagact"><button class="btn" id="sellC">${RIS('gold')}${T('sell_common')}</button><button class="btn" id="sellW">${RIS('gold')}${T('sell_worse')}</button><button class="btn" id="disW" ${V.forge&&V.forge.junk?'':'disabled'}>${G.dismode==='xp'?'✨':'🔩'} ${T('dis_worse',{n:(V.forge&&V.forge.junk)||0})}</button><button class="btn ${G.autoSell?'on':''}" id="autoS">${G.autoSell?'✅':'⬜'} ${T('autosell',{s:T(G.autoSell?'yes':'no')})}</button>${V.forge&&V.forge.relic?`<button class="btn wide" id="relJ">⚱️ ${T('relic_junk',{n:V.forge.relic})}</button>`:''}</div><div class="row disrar bdisr">${[1,2,3].map(r=>{const n=disRarIds(r).length;return `<button class="btn" data-bdisr="${r}" ${n?'':'disabled'} style="color:${RAR[r].c};border-color:${RAR[r].c}55">${G.dismode==='xp'?'✨':'🔩'} ${T('dis_r'+r)} ${n}</button>`}).join('')}</div><p class="hint" style="margin:-4px 0 10px">${T('bag_act_hint')}</p>
  <div class="row" style="margin:0 0 6px;align-items:center"><span class="hint" style="flex:2;margin:0">${T('items_n',{n:G.inv.length,m:V.inv?V.inv.max:INV_MAX})}</span>${V.inv&&V.inv.cost!=null?`<button class="btn" id="bagUp" ${G.souls>=V.inv.cost?'':'disabled'}>🎒 +${V.inv.step} · ${RIS('souls')}${fmt(V.inv.cost)}</button>`:''}</div>`;
  const bsh=bagF.show,bs=bagF.sort;
  let list=G.inv.filter(i=>(bagFilter==='all'||i.slot===bagFilter)&&(!bsh.length||bsh.includes(i.r)));
@@ -643,7 +645,9 @@ function renderBag(){
  $('p-bag').querySelectorAll('[data-lk]').forEach(b=>b.onclick=()=>{const id=+b.dataset.lk,it=G.inv.find(i=>i.id===id);if(!it)return;act('lock',{id,on:!it.lk},r=>{haptic('light');toast(T(r.out&&r.out.lk?'lk_done':'lk_undone'))})}); // 21.11 (гравчиня Sonia): 📌 закріпити річ — не продасться й не розбереться
  $('p-bag').querySelectorAll('[data-gsock]').forEach(b=>b.onclick=()=>{fsub='gem';gemSel=+b.dataset.gsock;document.querySelector('.tabs button[data-t="forge"]').click()});
  $('sellC').onclick=()=>sellAsk(G.inv.filter(i=>i.r===0&&!(i.gm&&i.gm.length)&&!i.lk).map(i=>i.id),'sellC');
- $('disW').onclick=()=>{const n=(V.forge&&V.forge.junk)||0;if(!n){toast(ERR.no_junk);return}disAsk(worseIds(),'shards','disW',()=>act('dismantleJunk',{mode:'shards'},r=>toast(disMsg(r.out))))}; // 09.11 (Влад): розбір гірших (без легендарних) на уламки прямо в Сумці
+ $('disW').onclick=()=>{const n=(V.forge&&V.forge.junk)||0;if(!n){toast(ERR.no_junk);return}const m=G.dismode==='xp'?'xp':'shards';disAsk(worseIds(),m,m==='xp'?'disW_xp':'disW',()=>act('dismantleJunk',{mode:m},r=>toast(disMsg(r.out))))};
+ $('p-bag').querySelectorAll('[data-bdm]').forEach(b=>b.onclick=()=>disModeSet(b.dataset.bdm)); // 18.12 (Влад): розбирати на досвід прямо в Сумці
+ $('p-bag').querySelectorAll('[data-bdisr]').forEach(b=>b.onclick=()=>disRar(+b.dataset.bdisr)); // 09.11 (Влад): розбір гірших (без легендарних) на уламки прямо в Сумці
  $('sellW').onclick=()=>sellAsk(worseIds(),'sellW');
  $('autoS').onclick=()=>act('settings',{autoSell:!G.autoSell});
 }
@@ -757,6 +761,7 @@ function disRarIds(r){return G.inv.filter(i=>i.r===r&&!(i.gm&&i.gm.length)&&!i.l
 function disRar(r){const ids=disRarIds(r);if(!ids.length)return;const keep=G.inv.filter(i=>i.r===r&&!ids.includes(i.id)).length;
  const its=G.inv.filter(i=>ids.includes(i.id)),xp=G.dismode==='xp',sh=its.reduce((a,i)=>a+Math.round((i.r+1)*(i.r+1)*(1+i.il/10)),0);
  modal(`<div class="big">⚒️</div><p>${T('dis_rar_q',{n:ids.length,w:T('dis_r'+r).toLowerCase()})}</p>${xp?`<p class="hint">${T('to_xp')}</p>`:`<p><b>🔩 +${fmt(sh)}</b></p>`}${keep?`<p class="hint">${T('dis_rar_keep',{n:keep})}</p>`:''}`,T('dis_go'),()=>act('dismantle',{ids,mode:G.dismode},x=>{toast(disMsg(x.out));haptic('medium')}))}
+function disModeSet(m){G.dismode=m==='xp'?'xp':'shards';try{localStorage.setItem('gt_dismode',G.dismode)}catch(e){}dirty.bag=1;dirty.forge=1;if($('p-bag')&&$('p-bag').offsetParent)renderBag();haptic('light')}
 function dismantle(ids){act('dismantle',{ids,mode:G.dismode},r=>toast(disMsg(r.out)))}
 // 14.11 (прохання Хасана): легендарну й вище — лише після підтвердження
 function sellOneAsk(id){const it=G.inv.find(i=>i.id===id);if(!it)return;if(it.r<4){sell([id]);return}
@@ -924,7 +929,7 @@ function renderForge(){
  if(fsub==='gem')h+=gemPane();
  setH($('p-forge'),h);iconize($('p-forge'),1); // 15.11 (Влад): емодзі ресурсів у Кузні → намальовані значки
  if(fsub==='gem')bindGem();
- $('p-forge').querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{G.dismode=b.dataset.dm;renderForge();dirty.bag=1});
+ $('p-forge').querySelectorAll('[data-dm]').forEach(b=>b.onclick=()=>{disModeSet(b.dataset.dm);renderForge()});
  if($('smelt')){$('smelt').onclick=()=>act('smelt',{n:1},r=>toast(T('smelted',{n:r.out.n})));$('smeltAll').onclick=()=>act('smelt',{n:20},r=>toast(T('smelted',{n:r.out.n})))}
  if($('disJunk'))$('disJunk').onclick=()=>disAsk(worseIds(),G.dismode,'disJ_'+(G.dismode==='xp'?'xp':'sh'),()=>act('dismantleJunk',{mode:G.dismode},r=>toast(disMsg(r.out))));
  $('p-forge').querySelectorAll('[data-disr]').forEach(b=>b.onclick=()=>disRar(+b.dataset.disr));
@@ -1865,6 +1870,24 @@ function rkFor(sig){const n=Date.now();for(const k in RKM)if(!RKM[k]||!RKM[k].rk
 function rkDone(sig,r){const o=r&&r.out;if(o&&o.dup&&RKM[sig]){RKM[sig].at=Date.now()-RK_TTL+6e4;rkSave();return}delete RKM[sig];rkSave()} // 07.12 (критик C): після «вже виконано» той самий ключ ще 60 с — нетерплячий тап, поки перший запит іде, не виконає вдруге
 let clanAt=0,clogF='all';let clanUsrAt=0,clanPtrAt=0,clanPtrUp=0,clanPtrDown=0,clanInpAt=0,clanFocAt=0,clanClkAt=0,clanRefoc=0,clanByUsr=0,clanHoldAt=0,clanHoldT=0,clanAnsAt=0,clanPaintAt=0;
 function clanAns(){clanAnsAt=Date.now()} // 07.12 (критик 3): прийшла відповідь на дію гравця (дія, «Показати внески», журнал, Гонка) — малюємо, навіть якщо курсор у полі // 07.12 (Макс): клан не перемальовується сам, поки гравець заповнює поле чи тримає палець на екрані
+// 18.12 (Влад: «дуже складно вкласти в казну 10T»): золото рахується трильйонами — поле з множником K/M/B/T, швидкі частки (10/25/50 %/Усе), внесок для Жнив і підсумок «внесеш 💰…» перед кнопкою
+let cgU=0,cgX=0,cgV='';const CG_U=['','K','M','B','T','Qa'];
+function cgAmt(){if(cgX)return cgX;const v=parseFloat(String(cgV).replace(',','.').replace(/\s/g,''));return v>0?Math.floor(v*1000**cgU+1e-6):0}
+function cgBox(){const g=Math.floor(G.gold||0),top=Math.max(1,Math.min(CG_U.length-1,Math.floor(Math.log10(Math.max(1000,g))/3))),zc=V&&V.zh&&V.zh.live&&V.zh.cm,zk=(V&&V.zh&&V.zh.norm&&V.zh.norm.clan&&V.zh.norm.clan[0])||3;
+ return `<div class="cgbox"><div class="row" style="align-items:center"><input id="cGive" class="inp" type="text" inputmode="decimal" autocomplete="off" placeholder="${T('amount')}" value="${esc(cgX?'':cgV)}"><div class="chips cgu">${CG_U.slice(0,top+1).map((u,i)=>`<button data-cgu="${i}" class="${!cgX&&cgU===i?'act':''}">${u||'×1'}</button>`).join('')}</div></div>
+ <div class="chips cgq">${[10,25,50].map(p=>`<button data-cgq="${p}">${p}%</button>`).join('')}<button data-cgq="100">${T('give_all')}</button>${zc&&zc.gold?`<button data-cgz="${zc.gold*zk}">${RIS('zh')}×${zk}</button>`:''}</div>
+ <div class="row" style="align-items:center"><span class="cgsum" id="cgSum"></span><button class="btn pri" id="cGiveGo">${T('give')}</button></div></div>`}
+function cgShow(){const a=cgAmt(),e=$('cgSum'),b=$('cGiveGo');if(!e)return;e.innerHTML=a>0?`${T('cg_will')} <b style="color:${a>G.gold?'var(--red,#e8455a)':'var(--gold)'}">${RIS('gold')}${fmt(a)}</b>${a>=1000?` <small>(${a.toLocaleString('uk-UA')})</small>`:''}`:`<span class="hint">${T('cg_have',{g:fmt(G.gold||0)})}</span>`;if(b)b.disabled=!(a>=1&&a<=G.gold)}
+function cgBind(){const inp=$('cGive');if(!inp)return;
+ inp.oninput=()=>{cgV=inp.value;cgX=0;inp.closest('.cgbox').querySelectorAll('[data-cgu]').forEach(x=>x.classList.toggle('act',+x.dataset.cgu===cgU));cgShow()};
+ document.querySelectorAll('[data-cgu]').forEach(b=>b.onclick=()=>{cgU=+b.dataset.cgu;if(cgX){cgX=0;cgV=''}inp.value=cgV;document.querySelectorAll('[data-cgu]').forEach(x=>x.classList.toggle('act',x===b));cgShow();inp.focus()});
+ const exact=a=>{cgX=Math.max(0,Math.floor(a));cgV='';inp.value='';inp.placeholder=fmt(cgX);document.querySelectorAll('[data-cgu]').forEach(x=>x.classList.remove('act'));cgShow()};
+ document.querySelectorAll('[data-cgq]').forEach(b=>b.onclick=()=>exact(G.gold*(+b.dataset.cgq)/100));
+ document.querySelectorAll('[data-cgz]').forEach(b=>b.onclick=()=>exact(Math.min(G.gold,+b.dataset.cgz)));
+ if(cgX)inp.placeholder=fmt(cgX);cgShow();
+ $('cGiveGo').onclick=()=>{const a=cgAmt();if(a<1)return;if(a>G.gold){toast(ERR.no_gold);return}
+  const go=()=>{cgX=0;cgV='';clanAct('clanGive',{amt:a})};
+  if(a>=G.gold*0.25&&a>=1e6)modal(`<div class="big">🏦</div><p>${T('cg_ask',{g:fmt(a)})}</p><p class="hint">${a.toLocaleString('uk-UA')} · ${T('cg_left',{g:fmt(G.gold-a)})}</p>`,`${T('give')} · 💰${fmt(a)}`,go);else go()}}
 function clanHold(el){if(!el.dataset.chold){el.dataset.chold=1;const up=()=>{if(clanPtrDown){clanPtrDown=0;clanPtrUp=Date.now()}};
  el.addEventListener('pointerdown',()=>{clanPtrDown=1;clanPtrAt=Date.now()},true);window.addEventListener('pointerup',up,true);window.addEventListener('pointercancel',up,true);
  el.addEventListener('click',e=>{const t=e.target;if(!(t&&t.closest&&t.closest('input,select,textarea,label,option')))clanUsrAt=Date.now()},true); // будь-який тап поза полями — дія гравця (критик 07.12: «Сховати» внесків — h4)
@@ -2120,7 +2143,7 @@ function renderClan(){
  else if(C.role==='leader')cdH+=`<button class="cdescadd" id="cDescEd">📜 ${T('clan_desc_add')}</button>`; // 14.11 (Влад): окреме вікно опису для голови
  const bank=C.clan.bank||0;
  S.main+=`<div class="card"><h4>🏦 ${T('clan_bank')}: <span style="color:var(--gold)">💰${fmt(bank)}</span></h4><p class="hint">${T('clan_bank_hint')}</p>${V&&V.zh&&V.zh.live&&V.zh.cm?`<p class="sub dzh">${RIS('zh')} ${T('zh_clan_hint',{g:fmt(V.zh.cm.gold),a:V.zh.cm.ash,n:V.zh.cm.mn,m:MATN[V.zh.cm.m],s:fmt(V.zh.cm.sh),k:(V.zh.norm&&V.zh.norm.clan&&V.zh.norm.clan[0])||3})}</p>`:''}
-  <div class="row" style="align-items:center"><input id="cGive" class="inp" type="number" min="1" inputmode="numeric" placeholder="${T('amount')}"><button class="btn" id="cGiveAll">${T('give_all')}</button><button class="btn pri" id="cGiveGo">${T('give')}</button></div>
+  ${cgBox()}
   <h4 style="margin-top:12px">⚱️ ${T('clan_ash')}: <span style="color:var(--gold)">${fmt(C.clan.ash||0)}</span></h4>
   <div class="row" style="align-items:center"><input id="cAsh" class="inp" type="number" min="1" inputmode="numeric" placeholder="⚱️ ${fmtX(G.ash)}"><button class="btn" id="cAshAll">${T('give_all')}</button><button class="btn pri" id="cAshGo">${T('give')}</button></div>
   <h4 style="margin-top:12px">📦 ${T('clan_res')}</h4><div class="mats">${[0,1,2,3].map(i=>`<div><b>⛏️ ${MATN[i]}</b><span>${fmt((C.clan.res||{m:[]}).m[i]||0)}</span></div>`).join('')}<div><b>🔩</b><span>${fmt((C.clan.res||{}).sh||0)}</span></div></div>
@@ -2218,7 +2241,7 @@ function renderClan(){
  if($('cTgSave'))$('cTgSave').onclick=()=>{const v=$('cTg2').value.trim(),CL2=C.clan;if(!v&&!CL2.tg){toast(T('ctg_empty'));return}clanAct('clanSettings',{mode:CL2.mode,minStage:CL2.minStage||0,minPower:CL2.minPower||0,tg:v},()=>{toast(T(v?'ctg_saved':'ctg_removed'));haptic('medium')})};
  if($('cTgGo'))$('cTgGo').onclick=()=>{const u=C.clan.tg;if(!/^https:\/\/t\.me\//.test(u||''))return;const w=tg();if(w&&w.openTelegramLink)w.openTelegramLink(u);else window.open(u,'_blank','noopener')};
  if($('cTgRep'))$('cTgRep').onclick=()=>modal(`<div class="big">⚠️</div><p>${T('clan_tg_rep_ask')}</p>`,T('clan_tg_rep'),()=>act('clanReport',{clan:C.clan.id},()=>toast(T('clan_tg_rep_done'))),null,'crep');
- if($('cGiveAll'))$('cGiveAll').onclick=()=>{$('cGive').value=Math.floor(G.gold)};
+ cgBind();
  const haveRes=k=>k==='sh'?Math.floor(G.shards||0):Math.floor((G.mats||[])[+k[1]]||0);
  el.querySelectorAll('[data-rk]').forEach(b=>b.onclick=()=>{resK=b.dataset.rk;renderClan()});
  if($('cResAll'))$('cResAll').onclick=()=>{$('cRes').value=haveRes(resK)};
@@ -2228,7 +2251,7 @@ function renderClan(){
  if($('cgOpen'))$('cgOpen').onclick=()=>api('clanGifts').then(r=>{cgData=r.out;clanAns();renderClan()}).catch(e=>toast(errT(e)));
  el.querySelectorAll('[data-cgp]').forEach(b=>b.onclick=()=>{cgP=b.dataset.cgp;renderClan()});el.querySelectorAll('[data-cgs]').forEach(b=>b.onclick=()=>{cgS=b.dataset.cgs;renderClan()});
  if($('cAshGo'))$('cAshGo').onclick=()=>{const a=Math.floor(+$('cAsh').value||0);if(a<1)return;if(a>(G.ash||0)){toast(ERR.no_ash+': ⚱️'+fmtX(G.ash));return}clanAct('clanGiveAsh',{amt:a})};
- if($('cGiveGo'))$('cGiveGo').onclick=()=>{const a=Math.floor(+$('cGive').value||0);if(a<1)return;if(a>G.gold){toast(ERR.no_gold);return}clanAct('clanGive',{amt:a})};
+ /* 18.12: кнопку «Внести» тепер вішає cgBind (множник K/M/B/T) */
  el.querySelectorAll('[data-cc]').forEach(b=>b.onclick=()=>{craftT=+b.dataset.cc;renderClan()});
  el.querySelectorAll('[data-kbt]').forEach(b=>b.onclick=()=>{kbT=+b.dataset.kbt;renderClan()});
  {const kc=(clanData.craft||[]).find(x=>x.t===kbT);if(kc){const k1=kc.ash,inp=$('kbN'),go=$('kbGo'),mx=Math.min(500,Math.floor((G.ash||0)/k1));
