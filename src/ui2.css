@@ -1448,3 +1448,4 @@ details.clogd[open]>summary{margin-bottom:8px}
 .bdisr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 8px}.bdisr .btn{padding:6px 4px;font-size:12px;min-height:0;white-space:normal;line-height:1.2}
 .cgbox .row{gap:6px}.cgbox .inp{flex:1;min-width:0}.cgbox .chips{margin:4px 0}.cgbox .cgu{flex-wrap:nowrap}.cgbox .cgu button{min-width:30px}
 .cgsum{flex:1;font-size:13px;line-height:1.3}.cgsum small{color:var(--mut);font-size:11px;display:block}
+.mbar .bftog{flex:0 0 auto;border-radius:999px;padding:8px 12px;font-size:13px;white-space:nowrap}.mbar .bftog.on{border-color:var(--gold);color:var(--gold)}.mbar .msel{flex:1;min-width:0}
