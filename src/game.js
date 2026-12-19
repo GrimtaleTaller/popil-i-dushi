@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=31'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=32'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -1331,7 +1331,7 @@ let pfSlot='saddle',pfN=3;
 const pscoreC=it=>(it.st.ab||0)+(it.st.atk||0)+(it.st.hp||0)+(it.st.def||0)+(it.st.crit||0)*2+(it.st.xp||0)*0.5+(it.st.gold||0)*0.5;
 function pfPlan(P,PE,PI,I){const c=p2(),M=c.myth||{need:3,mat4:200,base:30,extra:10,fail:5,cap:80},A=c.ast||{sac:2,mat4:600,base:35,fail:10,cap:80},own=it=>!it.sp||it.sp===P.act;
  const legs=PI.filter(it=>it.r===4&&it.slot===pfSlot&&own(it)).sort((x,y)=>pscoreC(y)-pscoreC(x)),n=Math.max(M.need,Math.min(pfN,M.need+2,legs.length)),mOn=legs.slice(0,n),mc=Math.min(M.cap,M.base+M.extra*Math.max(0,n-M.need)+M.fail*(P.mf||0));
- const inv5=PI.filter(it=>it.r===5&&it.slot===pfSlot&&own(it)).sort((x,y)=>pscoreC(y)-pscoreC(x)),am=PE[pfSlot]&&PE[pfSlot].r===5?PE[pfSlot]:inv5[0],asac=inv5.filter(it=>!am||it.id!==am.id).sort((x,y)=>pscoreC(x)-pscoreC(y)).slice(0,A.sac); // головна — надіта прадавня (як у героя), інакше найкраща з сумки; жертви — найслабші з сумки
+ const inv5=PI.filter(it=>it.r===5&&it.slot===pfSlot&&own(it)).sort((x,y)=>pscoreC(y)-pscoreC(x)),am=PE[pfSlot]&&PE[pfSlot].r===5?PE[pfSlot]:inv5[0],asac=inv5.filter(it=>!am||(it.id!==am.id&&it.il>=am.il)).sort((x,y)=>pscoreC(x)-pscoreC(y)).slice(0,A.sac); // головна — надіта прадавня (як у героя), інакше найкраща з сумки; жертви — найслабші з сумки
  return {c,M,A,legs,mOn,mc,am,asac,ac:Math.min(A.cap,A.base+A.fail*(P.af||0)),m4:(G.mats||[])[3]||0}}
 function pfCard(P,a,PE,PI,I){const c=p2(),g=c.gear||{5:7,6:10};if(a.s<5)return '';const L=pfPlan(P,PE,PI,I);
  let h=`<h4 style="margin-top:12px">◆ ${T('pf_t')}</h4><p class="hint">${T('pf_hint',{a:g[5],b:g[6]})}</p><div class="row">${PGSLOTS.map(s=>`<button class="btn${s===pfSlot?' pri':''}" data-pfs="${s}">${PGIC[s]} ${T('pslot_'+s)}</button>`).join('')}</div>`;
