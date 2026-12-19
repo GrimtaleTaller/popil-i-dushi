@@ -29,7 +29,7 @@
       kol_gl_n: 'Сніговий голем', kol_gl_t: '❄️ Сніговий голем повалений: +{n} ⭐', kol_gl_c: '❄️ Големи сьогодні: {n}/{m} (кожен 500-й ворог, +{s} ⭐)',
       kol_gr_n: 'Гремлін-крадій', kol_how4: 'На час свята всі звичайні вороги — Гремліни-крадії (ті самі сила й здобич). Сніговий голем — кожен 500-й ворог дня, лише в бою на екрані: офлайн і без дотиків його немає.',
       kol_how3: 'Подія триває до неділі 10.01, 21:00 за Києвом. Нічого платного в ній немає.',
-      kol_pm_t: 'Королівський мішок', kol_pm_h: 'Другий ряд тих самих віх Шляху: рідкісні яйця, Самоцвіти, 850 Попелу й образ «Крижаний Владар» з рамкою «Іній Владаря». Купиш пізніше — забереш усе вже пройдене. Діє до кінця події.', kol_pm_on: 'Мішок твій: королівські нагороди забираються разом зі звичайними.', kol_pm_buy: '👑 Відкрити за {s} ⭐', sk_n_vladar: 'Крижаний Владар', pf_fr_vladar: 'Іній Владаря', pf_fr_vladar_h: 'Королівський мішок', sk_src_kpass: 'Королівський мішок Зимової Зорі', kol_skin: 'Скін «Носій Зорі»', kol_fr: 'Рамка «Зимова»', kol_fl: 'уламок Коронного яйця', kol_fy: 'уламок Кам\'яного яйця',
+      kol_pm_t: 'Королівський мішок', kol_pm_h: 'Другий ряд тих самих віх Шляху: рідкісні яйця, Самоцвіти, 850 Попелу й образ «Крижаний Владар» з рамкою «Іній Владаря». Купиш пізніше — забереш усе вже пройдене. Діє до кінця події.', kol_pm_on: 'Мішок твій: королівські нагороди забираються разом зі звичайними.', kol_pm_buy: '👑 Відкрити: {s} ⭐ або ${u}', shop_i_kolpass: '👑 Королівський мішок', sk_n_vladar: 'Крижаний Владар', pf_fr_vladar: 'Іній Владаря', pf_fr_vladar_h: 'Королівський мішок', sk_src_kpass: 'Королівський мішок Зимової Зорі', kol_skin: 'Скін «Носій Зорі»', kol_fr: 'Рамка «Зимова»', kol_fl: 'уламок Коронного яйця', kol_fy: 'уламок Кам\'яного яйця',
       log_kol_ms: '⭐ Зимова Зоря: віха {n} зірок', log_kol_gift: '🎁 Зимова Зоря: {g}', log_kol_rz: '🧊 Зимова Зоря: крижинка під подушкою', log_kol_shop: '⭐ Святкова лавка: {x} ×{n}',
       sk_n_caroler: 'Носій Зорі', sk_src_event: 'Зимова Зоря · 1 000 ⭐',
     },
@@ -57,7 +57,7 @@
       kol_gl_n: 'Снежный голем', kol_gl_t: '❄️ Снежный голем повержен: +{n} ⭐', kol_gl_c: '❄️ Големы сегодня: {n}/{m} (каждый 500-й враг, +{s} ⭐)',
       kol_gr_n: 'Гремлин-воришка', kol_how4: 'На время праздника все обычные враги — Гремлины-воришки (та же сила и добыча). Снежный голем — каждый 500-й враг дня, только в бою на экране: офлайн и без касаний его нет.',
       kol_how3: 'Событие длится до воскресенья 10.01, 21:00 по Киеву. Ничего платного в нём нет.',
-      kol_pm_t: 'Королевский мешок', kol_pm_h: 'Второй ряд тех же вех Пути: редкие яйца, Самоцветы, 850 Пепла и образ «Ледяной Владыка» с рамкой «Иней Владыки». Купишь позже — заберёшь всё уже пройденное. Действует до конца события.', kol_pm_on: 'Мешок твой: королевские награды забираются вместе с обычными.', kol_pm_buy: '👑 Открыть за {s} ⭐', sk_n_vladar: 'Ледяной Владыка', pf_fr_vladar: 'Иней Владыки', pf_fr_vladar_h: 'Королевский мешок', sk_src_kpass: 'Королевский мешок Зимней Звезды', kol_skin: 'Скин «Несущий Звезду»', kol_fr: 'Рамка «Зимняя»', kol_fl: 'осколок Коронного яйца', kol_fy: 'осколок Каменного яйца',
+      kol_pm_t: 'Королевский мешок', kol_pm_h: 'Второй ряд тех же вех Пути: редкие яйца, Самоцветы, 850 Пепла и образ «Ледяной Владыка» с рамкой «Иней Владыки». Купишь позже — заберёшь всё уже пройденное. Действует до конца события.', kol_pm_on: 'Мешок твой: королевские награды забираются вместе с обычными.', kol_pm_buy: '👑 Открыть: {s} ⭐ или ${u}', shop_i_kolpass: '👑 Королевский мешок', sk_n_vladar: 'Ледяной Владыка', pf_fr_vladar: 'Иней Владыки', pf_fr_vladar_h: 'Королевский мешок', sk_src_kpass: 'Королевский мешок Зимней Звезды', kol_skin: 'Скин «Несущий Звезду»', kol_fr: 'Рамка «Зимняя»', kol_fl: 'осколок Коронного яйца', kol_fy: 'осколок Каменного яйца',
       log_kol_ms: '⭐ Зимняя Звезда: веха {n} звёзд', log_kol_gift: '🎁 Зимняя Звезда: {g}', log_kol_rz: '🧊 Зимняя Звезда: льдинка под подушкой', log_kol_shop: '⭐ Праздничная лавка: {x} ×{n}',
       sk_n_caroler: 'Несущий Звезду', sk_src_event: 'Зимняя Звезда · 1 000 ⭐',
     },
@@ -85,7 +85,7 @@
       kol_gl_n: 'Snow Golem', kol_gl_t: '❄️ Snow Golem defeated: +{n} ⭐', kol_gl_c: '❄️ Golems today: {n}/{m} (every 500th enemy, +{s} ⭐)',
       kol_gr_n: 'Gift-Thief Gremlin', kol_how4: 'During the holiday every ordinary enemy is a Gift-Thief Gremlin (same strength and loot). The Snow Golem is every 500th enemy of the day, only while you watch the fight: none offline or when idle.',
       kol_how3: 'The event lasts until Sunday 10.01, 19:00 UTC. Nothing in it is paid.',
-      kol_pm_t: 'Royal Sack', kol_pm_h: 'A second row on the same Path milestones: rare eggs, Gems, 850 Ash and the Ice Sovereign skin with the Sovereign Frost frame. Buy later and you still get everything already reached. Lasts until the event ends.', kol_pm_on: 'The Sack is yours: royal rewards are claimed together with the regular ones.', kol_pm_buy: '👑 Unlock for {s} ⭐', sk_n_vladar: 'Ice Sovereign', pf_fr_vladar: 'Sovereign Frost', pf_fr_vladar_h: 'Royal Sack', sk_src_kpass: 'Winter Star Royal Sack', kol_skin: '“Star Bearer” skin', kol_fr: '“Winter” frame', kol_fl: 'Crown egg shard', kol_fy: 'Stone egg shard',
+      kol_pm_t: 'Royal Sack', kol_pm_h: 'A second row on the same Path milestones: rare eggs, Gems, 850 Ash and the Ice Sovereign skin with the Sovereign Frost frame. Buy later and you still get everything already reached. Lasts until the event ends.', kol_pm_on: 'The Sack is yours: royal rewards are claimed together with the regular ones.', kol_pm_buy: '👑 Unlock: {s} ⭐ or ${u}', shop_i_kolpass: '👑 Royal Sack', sk_n_vladar: 'Ice Sovereign', pf_fr_vladar: 'Sovereign Frost', pf_fr_vladar_h: 'Royal Sack', sk_src_kpass: 'Winter Star Royal Sack', kol_skin: '“Star Bearer” skin', kol_fr: '“Winter” frame', kol_fl: 'Crown egg shard', kol_fy: 'Stone egg shard',
       log_kol_ms: '⭐ Winter Star: {n} stars milestone', log_kol_gift: '🎁 Winter Star: {g}', log_kol_rz: '🧊 Winter Star: an icicle under the pillow', log_kol_shop: '⭐ Holiday shop: {x} ×{n}',
       sk_n_caroler: 'Star Bearer', sk_src_event: 'Winter Star · 1,000 ⭐',
     },
@@ -270,7 +270,7 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
       h += `<div class="card kolc kolpm${P.prem ? ' on' : ''}"><div class="kolpmban"><b>👑 ${T('kol_pm_t')}</b>${P.buy ? `<span>⭐ ${nf(P.stars)}</span>` : P.prem ? `<span>✓</span>` : ''}</div><p class="hint" style="margin:0 0 4px">${T(P.prem ? 'kol_pm_on' : 'kol_pm_h')}</p>`;
       k.ms.forEach((v, i) => { const gt = !!(P.got & (1 << i)), can = P.prem && !gt && k.tot >= v;
         h += `<div class="kolr${gt ? ' got' : can ? ' ok' : ''}"><div class="n">⭐${nf(v)}</div><div class="rw">${rw(P.r[i])}</div><div class="s">${gt ? T('kol_done') : !P.prem ? '🔒' : can ? T('kol_can') : T('kol_lock', { n: nf(v - k.tot) })}</div></div>`; });
-      if (P.buy) h += `<button class="btn pri kolpmb" data-kolpm="1" style="width:100%;margin-top:6px">${T('kol_pm_buy', { s: nf(P.stars) })}</button>`;
+      if (P.buy) h += `<button class="btn pri kolpmb" data-kolpm="1" style="width:100%;margin-top:6px">${T('kol_pm_buy', { s: nf(P.stars), u: P.usd })}</button>`;
       h += `</div>`;
     }
     h += `<div class="card kolc"><h4>🛍️ ${T('kol_shop_t')}</h4><p class="hint" style="margin:0 0 6px">${T('kol_shop_h')}<br><b style="color:#ffd36b">⭐ ${nf(k.bal)}</b></p><div class="kolsh">`;
@@ -292,7 +292,7 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
     on('[data-kol="claim"]', () => run('kolClaim', {}, (o) => { got = [...(o.got || []), ...(o.pm || [])].map((x) => x.r); gmsg = ''; }));
     on('[data-kol="gift"]', () => run('kolGift', {}, (o) => { if (o.rz) { got = null; gmsg = '🌿 ' + T('kol_rz', { n: o.need || 3 }); } else { got = [o.r || {}]; gmsg = ''; } }));
     on('[data-kolb]', (b) => run('kolShop', { k: b.dataset.kolb, n: 1 }, (o) => { const s = (Kv().shop || []).find((x) => x.k === o.k); got = s ? [s.r] : null; gmsg = ''; }));
-    on('[data-kolpm]', () => { try { H.shopBuy('kolpass', 'stars'); } catch (e) { toast(errT(e)); } });
+    on('[data-kolpm]', () => { try { if (H.shopPick) H.shopPick('kolpass', 1); else H.shopBuy('kolpass', 'stars'); } catch (e) { toast(errT(e)); } }); // 19.12 (Влад): усі способи оплати, як у товарів
     on('[data-kolf]', (b) => run('eggFrag', { e: b.dataset.kolf }, () => { got = [{ egg: 'r' }]; gmsg = ''; }));
     on('[data-kol="snow"]', () => { try { localStorage.setItem('kolSnow', snowOn() ? '0' : '1'); } catch (e) { /* без сховища */ } decor(); draw(); });
   }
