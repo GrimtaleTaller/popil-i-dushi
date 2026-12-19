@@ -1449,3 +1449,35 @@ details.clogd[open]>summary{margin-bottom:8px}
 .cgbox .row{gap:6px}.cgbox .inp{flex:1;min-width:0}.cgbox .chips{margin:4px 0}.cgbox .cgu{flex-wrap:nowrap}.cgbox .cgu button{min-width:30px}
 .cgsum{flex:1;font-size:13px;line-height:1.3}.cgsum small{color:var(--mut);font-size:11px;display:block}
 .mbar .bftog{flex:0 0 auto;border-radius:999px;padding:8px 12px;font-size:13px;white-space:nowrap}.mbar .bftog.on{border-color:var(--gold);color:var(--gold)}.mbar .msel{flex:1;min-width:0}
+/* 19.12: Горн перековки Матеріалу I–IV — у стилі ковадла Кузні */
+.mfopen{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 2px;padding:10px 12px;border-radius:14px;border:1px solid #e0743d55;background:radial-gradient(120% 140% at 0% 50%,#5a1d1255,#1a121400 60%),linear-gradient(180deg,#2a1812,#17100f);color:#f3d79a;text-align:left;box-shadow:inset 0 1px 0 #ffffff10,0 0 18px #c2481c22}
+.mfopen img{width:40px;height:40px;filter:drop-shadow(0 0 8px #ff7a3a66)}.mfopen span{flex:1;display:flex;flex-direction:column;gap:2px}.mfopen b{font-size:14.5px}.mfopen small{font-size:11px;color:#b8a888;font-weight:400}.mfopen i{font-style:normal;font-size:22px;color:#e0743d}
+.mfw{text-align:left}
+.mfhead{position:relative;text-align:center;margin:-4px -4px 10px;padding:14px 10px 10px;border-radius:16px;background:radial-gradient(80% 120% at 50% 0%,#7a2a1466,#00000000 70%)}
+.mfhead h3{margin:0 0 4px;color:#f5d9a6;letter-spacing:.3px}.mfhead p{margin:0;font-size:12px;color:#b8a888;line-height:1.35}
+.mfflame{width:34px;height:34px;margin:0 auto 4px;background:url(../assets/res/souls.webp?v=1) center/contain no-repeat;filter:drop-shadow(0 0 10px #ff6a2a)}
+.mflab{font-size:11px;letter-spacing:.6px;text-transform:uppercase;color:#a58f6c;margin:8px 2px 5px}
+.mfrow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mft{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px 6px;border-radius:12px;background:linear-gradient(180deg,#221a1e,#151116);border:1px solid #3a2f38;color:#d9c7a4;transition:transform .12s var(--ease)}
+.mft img{width:34px;height:34px}.mft b{font-size:13px}.mft small{font-size:10.5px;color:#9b8b74}
+.mft.on{border-color:#e9a23b;background:linear-gradient(180deg,#3a2414,#1d1410);box-shadow:0 0 0 1px #e9a23b55,0 0 14px #e9a23b33;color:#ffe2a8}
+.mft.off{opacity:.3}
+.mfanvil{position:relative;display:grid;grid-template-columns:1fr 1.15fr 1fr;align-items:center;gap:4px;margin:10px 0 4px;padding:16px 6px;border-radius:18px;background:radial-gradient(60% 90% at 50% 55%,#6b1a1c88,#2a0f12aa 55%,#120c10 100%);border:1px solid #4a2228;box-shadow:inset 0 0 30px #00000088}
+.mfanvil.up{background:radial-gradient(60% 90% at 50% 55%,#6b3a1a88,#2a1a0faa 55%,#120c10 100%);border-color:#4a3622}
+.mfside{display:flex;flex-direction:column;align-items:center;gap:2px}.mfside img{width:46px;height:46px;padding:6px;border-radius:14px;border:1.5px solid #e9a23b;background:#1c1410;box-shadow:0 0 12px #e9a23b44}
+.mfside b{font-size:15px;color:#ffe2a8}.mfside small{font-size:10px;color:#a58f6c;text-align:center}
+.mfcore{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:96px;height:96px;margin:0 auto;border-radius:28px;border:2px solid #c0393f;background:radial-gradient(circle at 50% 45%,#7c1f24,#2a0d10 70%);box-shadow:0 0 22px #c0393f66,inset 0 0 18px #000a}
+.mfanvil.up .mfcore{border-color:#e0743d;background:radial-gradient(circle at 50% 45%,#7c3f1f,#2a170d 70%);box-shadow:0 0 22px #e0743d66,inset 0 0 18px #000a}
+.mfcore em{font-style:normal;font-size:22px;line-height:1;filter:drop-shadow(0 0 6px #ff8a4a)}.mfcore b{font-size:15px;color:#fff}.mfcore small{font-size:9.5px;color:#e8c9a0;text-align:center;line-height:1.15;padding:0 4px}
+.mfqty{display:grid;grid-template-columns:44px 1fr 44px;gap:6px;margin:12px 0 6px}
+.mfqty button{border-radius:10px;border:1px solid #4a3a2c;background:#1e1712;color:#f3d79a;font-size:20px}
+.mfqty input{min-width:0;text-align:center;font:700 17px/1 inherit;color:#ffe2a8;background:#120e10;border:1px solid #4a3a2c;border-radius:10px;padding:9px 4px}
+.mfchips{display:flex;flex-wrap:wrap;gap:6px}.mfchips button{flex:1 0 auto;padding:6px 9px;border-radius:999px;border:1px solid #5a4630;background:#1e1712;color:#d9c7a4;font-size:12.5px;font-weight:700}
+.mfchips button.on{border-color:#e9a23b;color:#1b1209;background:linear-gradient(180deg,#f2c46a,#d59a3a)}
+.mfneeds{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:12px 0 6px}
+.mfneed{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 3px 8px;border-radius:14px;border:1px solid #3c6b45;background:linear-gradient(180deg,#17231a,#111712)}
+.mfneed .ric{width:32px;height:32px}.mfneed b{font-size:13.5px;color:#7fe39a}.mfneed b i{font-style:normal;font-weight:400;color:#8fae95;font-size:11px}.mfneed span{font-size:10.5px;color:#b8a888;text-align:center;line-height:1.15}
+.mfneed.bad{border-color:#7a2e2e;background:linear-gradient(180deg,#2a1414,#170f10)}.mfneed.bad b{color:#ff7d6e}
+.mfhow{margin:6px 0 10px;font-size:12px;color:#b8a888}.mfhow summary{color:#e9a23b;cursor:pointer}.mfhow p{margin:6px 0 0;line-height:1.4}
+.mfgo{display:block;width:100%;padding:13px 10px!important;font-size:16px;font-weight:800;border-radius:14px!important}
+.mfgo:disabled{opacity:.55;filter:grayscale(.4)}
