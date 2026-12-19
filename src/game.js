@@ -877,7 +877,7 @@ function renderForge(){
  const extra=Math.max(0,(mPick?mPick.length:mN)-need),fails=G.mythFails||0,chance=Math.min(F.myth.cap,F.myth.base+F.myth.extra*extra+F.myth.fail*fails);
  const il=LG.length?Math.max(...(mPick?LG.filter(i=>mPick.includes(i.id)):LG.slice(0,mN)).map(i=>i.il)):0,souls=Math.round(150+il*5);
  const ec=F.ench,eLegs=enchLegs(),legAll=eLegs.length,eMax=G.ench>=F.enchMax,eIt=enchPicked(eLegs);
- let h='';if(fsub==='res')h+=`<div class="card"><h4>${T('res')}</h4><div class="resg2">${[['souls','souls',fmt(G.souls)],['ash','ash',fmt(G.ash)],['shards','shards',fmt(G.shards)],['cat','cats',fmt(G.cat||0)],['ess','ess',fmt(G.ess||0)],['key','res_keys',fmt(Object.values(G.keys||{}).reduce((s,x)=>s+(+x||0),0))]].map(([k,l,v])=>`<div>${RIC(k)}<b>${v}</b><span>${T(l).replace(/^\S+\s+/,'')}</span></div>`).join('')}</div><h4 style="margin:12px 0 6px">${T('mats')}</h4><div class="resg2 m4">${MATN.map((x,i)=>`<div>${RIC('m'+(i+1))}<b>${fmt((G.mats||[])[i]||0)}</b><span>${T('mat_n',{n:x})}</span></div>`).join('')}</div><p class="hint">${T('mats_hint')}</p>${V&&V.mforge?`<button class="mfopen" id="mfopen"><img src="assets/res/m4.webp?v=1" alt=""><span><b>${T('mf_t')}</b><small>${T('mf_sub')}</small></span><i>›</i></button>`:''}
+ let h='';if(fsub==='res')h+=`<div class="card"><h4>${T('res')}</h4><div class="resg2">${[['souls','souls',fmt(G.souls)],['ash','ash',fmt(G.ash)],['shards','shards',fmt(G.shards)],['cat','cats',fmt(G.cat||0)],['ess','ess',fmt(G.ess||0)],['key','res_keys',fmt(Object.values(G.keys||{}).reduce((s,x)=>s+(+x||0),0))]].map(([k,l,v])=>`<div>${RIC(k)}<b>${v}</b><span>${T(l).replace(/^\S+\s+/,'')}</span></div>`).join('')}</div><h4 style="margin:12px 0 6px">${T('mats')}</h4><div class="resg2 m4">${MATN.map((x,i)=>`<div>${RIC('m'+(i+1))}<b>${fmt((G.mats||[])[i]||0)}</b><span>${T('mat_n',{n:x})}</span></div>`).join('')}</div><p class="hint">${T('mats_hint')}</p>${V&&V.mforge?`<button class="mfopen" id="mfopen"><img src="assets/res/m4.webp?v=1" alt=""><span><b>${T('mf_t')}</b><small>${mfLeft()?'🔥 '+T('mf_hot')+' · '+mfClock(mfLeft()):T('mf_sub')}</small></span><i>›</i></button>`:''}
   <p class="hint">${T('forge_hint',{r:fmt(F.soulsPerHour)})}</p></div>`;
  if(fsub==='res')h+=`<div class="card"><h4>${T('dis_title')}</h4>
   <div class="chips"><button data-dm="shards" class="${G.dismode!=='xp'?'act':''}">${RIS('shards')}${T('to_shards').replace(/^\S+\s+/,'')}</button><button data-dm="xp" class="${G.dismode==='xp'?'act':''}">${RIS('xp')}${T('to_xp').replace(/^\S+\s+/,'')}</button></div>
@@ -2462,35 +2462,44 @@ const queue=[];
 function gemMoveAsk(o){if(!o||!o.pairs)return;const n=o.moved+o.back,bk=o.back?`<p class="hint">${T('gm_mv_back',{b:o.back})}</p>`:'';
  if((G.ash||0)<o.cost){modal(`<div class="big">💎</div><p>${T('gm_mv_noash',{n,c:fmt(o.cost)})}</p>`,'OK',null,null,'gmmv');return}
  modal(`<div class="big">💎</div><p>${T('gm_mv_q',{n,c:fmt(o.cost)})}</p>${bk}`,T('gm_mv_go'),()=>act('gemMove',{pairs:o.pairs},r=>{haptic('light');toast(T('gm_mv_ok',{m:r.out.moved,c:fmt(r.out.cost)})+(r.out.back?' · '+T('gm_mv_bk',{b:r.out.back}):''))}),null,'gmmv')}
-// ---------- 19.12: Горн перековки Матеріалу I–IV (сервер: logic.ts MFORGE / actMatForge; тут лише показ і ті самі формули) ----------
-let mfF=3,mfT=2,mfN=100;
-const mfGems=()=>['a','h','d','c'].reduce((a,t)=>a+((G.gems||{})[t+((V.mforge&&V.mforge.cfg.gemL)||1)]||0),0);
-function mfCost(f,t,n){const C=V.mforge.cfg,up=t>f,st=Math.abs(t-f),c=up?C.up:C.down;let made=0;for(let i=0;i<st;i++)made+=n*Math.pow(c.rate,i);return{up,st,take:n*Math.pow(c.rate,st),souls:Math.round(c.souls*made),gems:Math.ceil(c.gem*made-1e-9),rate:c.rate}}
-function mfMax(f,t){const ok=n=>{const c=mfCost(f,t,n);return((G.mats||[])[f]||0)>=c.take&&(G.souls||0)>=c.souls&&mfGems()>=c.gems};if(f===t||!ok(1))return 0;let lo=1,hi=V.mforge.cfg.maxOut;if(ok(hi))return hi;while(hi-lo>1){const m=Math.floor((lo+hi)/2);if(ok(m))lo=m;else hi=m}return lo}
+// ---------- 19.12: Горн перековки Матеріалу I–IV (варіант 3: камені I розпалюють Горн на час, перековка за Іскри; сервер — logic.ts MFORGE) ----------
+let mfF=3,mfT=2,mfN=100,mfTick=0;
+const mfGems=()=>['a','h','d','c'].reduce((a,t)=>a+((G.gems||{})[t+V.mforge.cfg.fire.gemL]||0),0);
+const mfLeft=()=>Math.max(0,((V.mforge&&V.mforge.end)||0)-Date.now());
+const mfClock=ms=>{const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')};
+function mfCost(f,t,n){const C=V.mforge.cfg,up=t>f,st=Math.abs(t-f),c=up?C.up:C.down;let made=0;for(let i=0;i<st;i++)made+=n*Math.pow(c.rate,i);return{up,st,take:n*Math.pow(c.rate,st),souls:Math.round(c.souls*made),rate:c.rate,per:c.souls}}
+function mfMax(f,t){if(f===t)return 0;const c=mfCost(f,t,1);return Math.max(0,Math.min(V.mforge.cfg.maxOut,Math.floor(((G.mats||[])[f]||0)/c.take),Math.floor((G.souls||0)/c.souls)))}
+function mfFireHtml(){const F=V.mforge.cfg.fire,left=mfLeft(),gm=mfGems(),room=Math.floor((F.maxMs-left)/F.ms+1e-9),hs=[1,3,12].map(h=>Math.min(h,room)).filter((h,i,a)=>h>0&&a.indexOf(h)===i);
+ return `<div class="mffire ${left?'hot':'cold'}"><div class="mfembers"><i></i><i></i><i></i></div>
+  <div class="mffst"><b>${left?T('mf_hot'):T('mf_cold_t')}</b>${left?`<span class="mfclock" id="mfclock">${mfClock(left)}</span>`:`<small>${T('mf_cold_s')}</small>`}</div>
+  <div class="mffuel"><span>${T('mf_fuel',{g:F.gems})}</span><em><img src="assets/gems/a1.webp?v=1" alt="">${fmt(gm)}</em></div>
+  <div class="mffbtn">${room<1?`<small>${T('mf_full_s')}</small>`:hs.map(h=>`<button data-mfh="${h}"${gm>=h*F.gems?'':' disabled'}>${left?'+':''}${T('mf_h',{n:h})}<small>${fmt(h*F.gems)} <img src="assets/gems/a1.webp?v=1" alt=""></small></button>`).join('')}</div></div>`}
 function mfHtml(){
- const M=G.mats||[],c=mfCost(mfF,mfT,mfN),mx=mfMax(mfF,mfT),gm=mfGems(),okM=(M[mfF]||0)>=c.take,okS=(G.souls||0)>=c.souls,okG=gm>=c.gems,can=okM&&okS&&okG;
+ const M=G.mats||[],c=mfCost(mfF,mfT,mfN),mx=mfMax(mfF,mfT),hot=mfLeft()>0,okM=(M[mfF]||0)>=c.take,okS=(G.souls||0)>=c.souls,can=hot&&okM&&okS;
  const tile=(i,side)=>{const on=side==='f'?i===mfF:i===mfT,off=side==='t'&&i===mfF;return `<button class="mft${on?' on':''}${off?' off':''}" data-mf${side}="${i}"${off?' disabled':''}><img src="assets/res/m${i+1}.webp?v=1" alt=""><b>${MATN[i]}</b><small>${fmt(M[i]||0)}</small></button>`};
- const arrow=c.up?'⬆':'⬇',ratio=c.up?`${Math.pow(c.rate,c.st)} → 1`:'1 → 1';
  const need=(ic,l,n,h,ok)=>`<div class="mfneed${ok?'':' bad'}">${ic}<b>${fmt(n)}<i>/${fmt(h)}</i></b><span>${l}</span></div>`;
- return `<div id="mfw" class="mfw"><div class="mfhead"><div class="mfflame"></div><h3>${T('mf_t')}</h3><p>${T('mf_lead')}</p></div>
-  <div class="mflab">${T('mf_from')}</div><div class="mfrow">${[0,1,2,3].map(i=>tile(i,'f')).join('')}</div>
+ return `<div id="mfw" class="mfw${hot?'':' cold'}"><div class="mfhead"><h3>${T('mf_t')}</h3><p>${T('mf_lead')}</p></div>
+  ${mfFireHtml()}
+  <div class="mfwork"><div class="mflab">${T('mf_from')}</div><div class="mfrow">${[0,1,2,3].map(i=>tile(i,'f')).join('')}</div>
   <div class="mfanvil ${c.up?'up':'dn'}"><div class="mfside"><img src="assets/res/m${mfF+1}.webp?v=1" alt=""><b>${fmt(c.take)}</b><small>${T('mat_n',{n:MATN[mfF]})}</small></div>
-   <div class="mfcore"><em>${arrow}</em><b>${ratio}</b><small>${T(c.up?'mf_up':'mf_dn')} · ${T('mf_steps',{n:c.st})}</small></div>
+   <div class="mfcore"><em>${c.up?'⬆':'⬇'}</em><b>${c.up?Math.pow(c.rate,c.st)+' → 1':'1 → 1'}</b><small>${T(c.up?'mf_up_r':'mf_dn_r',{s:c.per})}</small></div>
    <div class="mfside"><img src="assets/res/m${mfT+1}.webp?v=1" alt=""><b>${fmt(mfN)}</b><small>${T('mat_n',{n:MATN[mfT]})}</small></div></div>
   <div class="mflab">${T('mf_to')}</div><div class="mfrow">${[0,1,2,3].map(i=>tile(i,'t')).join('')}</div>
   <div class="mfqty"><button data-mfq="-">−</button><input id="mfn" type="number" inputmode="numeric" min="1" value="${mfN}"><button data-mfq="+">+</button></div>
   <div class="mfchips">${[[100,'100'],[1000,'1K'],[10000,'10K']].map(([n,l])=>`<button data-mfs="${n}"${mfN===n?' class="on"':''}>${l}</button>`).join('')}<button data-mfs="max"${mx&&mfN===mx?' class="on"':''}>${T('mf_max')}${mx?' · '+fmt(mx):''}</button></div>
-  <div class="mfneeds">${need(RIC('souls'),T('souls').replace(/^\S+\s+/,''),c.souls,G.souls||0,okS)}${need(`<img class="ric" src="assets/gems/a1.webp?v=1" alt="">`,T('mf_gems'),c.gems,gm,okG)}${need(RIC('m'+(mfF+1)),T('mat_n',{n:MATN[mfF]}),c.take,M[mfF]||0,okM)}</div>
+  <div class="mfneeds two">${need(RIC('souls'),T('souls').replace(/^\S+\s+/,''),c.souls,G.souls||0,okS)}${need(RIC('m'+(mfF+1)),T('mat_n',{n:MATN[mfF]}),c.take,M[mfF]||0,okM)}</div></div>
   <details class="mfhow"><summary>${T('dng_how')}</summary><p>${T('mf_how')}</p></details>
-  <button class="btn pri mfgo" id="mfgo"${can?'':' disabled'}>🔥 ${can?T('mf_go',{n:fmt(mfN),m:MATN[mfT]}):!okM?T('mf_lack_m'):!okS?T('mf_lack_s'):T('mf_lack_g')}</button></div>`}
+  <button class="btn pri mfgo" id="mfgo"${can?'':' disabled'}>🔥 ${!hot?T('mf_need_fire'):can?T('mf_go',{n:fmt(mfN),m:MATN[mfT]}):!okM?T('mf_lack_m'):T('mf_lack_s')}</button></div>`}
 function mfDraw(){const w=$('mfw');if(!w)return;w.outerHTML=mfHtml();mfWire()}
 function mfWire(){const w=$('mfw');if(!w)return;
+ clearInterval(mfTick);mfTick=setInterval(()=>{const e=$('mfclock');if(!$('mfw')){clearInterval(mfTick);return}const l=mfLeft();if(!l&&e){mfDraw();return}if(e)e.textContent=mfClock(l)},1000);
+ w.querySelectorAll('[data-mfh]').forEach(b=>b.onclick=()=>act('mfFire',{h:+b.dataset.mfh},r=>{const o=r.out||{};toast(T('mf_lit',{h:o.h||+b.dataset.mfh,g:fmt(o.gems||0)}));haptic('medium');setTimeout(mfDraw,30)}));
  w.querySelectorAll('[data-mff]').forEach(b=>b.onclick=()=>{mfF=+b.dataset.mff;if(mfT===mfF)mfT=mfF>0?mfF-1:1;mfDraw()});
  w.querySelectorAll('[data-mft]').forEach(b=>b.onclick=()=>{mfT=+b.dataset.mft;mfDraw()});
  w.querySelectorAll('[data-mfq]').forEach(b=>b.onclick=()=>{const s=mfN>=10000?1000:mfN>=1000?100:mfN>=100?10:1;mfN=Math.max(1,mfN+(b.dataset.mfq==='+'?s:-s));mfDraw()});
  w.querySelectorAll('[data-mfs]').forEach(b=>b.onclick=()=>{mfN=b.dataset.mfs==='max'?Math.max(1,mfMax(mfF,mfT)):+b.dataset.mfs;mfDraw()});
  const i=$('mfn');i.onchange=()=>{mfN=Math.max(1,Math.min(V.mforge.cfg.maxOut,Math.floor(+i.value)||1));mfDraw()};
- $('mfgo').onclick=()=>act('matForge',{from:mfF,to:mfT,n:mfN},r=>{const o=r.out||{};toast(T('mf_done',{n:fmt(o.n||mfN),m:MATN[mfT],s:fmt(o.souls||0),g:fmt(o.gems||0)}));haptic('heavy');setTimeout(mfDraw,30)})}
+ $('mfgo').onclick=()=>act('matForge',{from:mfF,to:mfT,n:mfN},r=>{const o=r.out||{};toast(T('mf_done',{n:fmt(o.n||mfN),m:MATN[mfT],s:fmt(o.souls||0)}));haptic('heavy');setTimeout(mfDraw,30)})}
 function mfOpen(){if(!V||!V.mforge)return;modal(mfHtml(),null,null,mfWire,'mforge')}
 function modal(html,btn,cb,on,tag){if(tag&&queue.some(q=>q.tag===tag))return;queue.push({html,btn,cb,on,tag});if(queue.length===1)showModal()} // on — підключити обробники саме цього вікна, коли воно показане (05.11); tag — не відкривати те саме вікно двічі
 // вікно з дією (cb) завжди можна закрити без дії: червоний ✕ у куті або тап поза вікном (04.11)
