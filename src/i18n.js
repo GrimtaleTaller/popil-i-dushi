@@ -457,9 +457,9 @@ Object.assign(window.I18N.en.err,{cyc_off:'The Cyclops Cave opens on 23.11',cyc_
 Object.assign(window.I18N.ru.err,{cyc_off:'Пещера Циклопа откроется 23.11',cyc_young:'Поход — для тех, кто в клане 3+ дня',cyc_lead:'Сегодня ты уже собрал 2 отряда',cyc_day:'На сегодня походов достаточно — возвращайся завтра',cyc_in:'Ты уже в отряде',cyc_gone:'Отряда уже нет',cyc_full:'Отряд полон',cyc_rights:'Запустить поход может только тот, кто собрал отряд',cyc_few:'Мало участников (от 3, в клане 3+ дня)'});
 
 // Жнива: щоденне підземелля й Циклоп у «Як отримати очки»; Циклоп без клану; bad_args (критики 21.11)
-Object.assign(window.I18N.uk.t,{zh_k_ddng:'Щоденне підземелля',zh_kp_ddng:'20 за перемогу',zh_k_cyc:'Печера Циклопа',zh_kp_cyc:'15 за похід (2 на день)',cyc_noclan:'Похід — для учасників клану.'});
-Object.assign(window.I18N.en.t,{zh_k_ddng:'Daily dungeon',zh_kp_ddng:'20 per win',zh_k_cyc:'Cyclops Cave',zh_kp_cyc:'15 per raid (2 a day)',cyc_noclan:'Raids are for clan members.'});
-Object.assign(window.I18N.ru.t,{zh_k_ddng:'Ежедневное подземелье',zh_kp_ddng:'20 за победу',zh_k_cyc:'Пещера Циклопа',zh_kp_cyc:'15 за поход (2 в день)',cyc_noclan:'Поход — для участников клана.'});
+Object.assign(window.I18N.uk.t,{zh_k_ddng:'Щоденне підземелля',zh_kp_ddng:'за перемогу (Звич. · Героїч. · Кошмар): 12 · 16 · 20',zh_k_cyc:'Печера Циклопа',zh_kp_cyc:'15 за похід (2 на день)',cyc_noclan:'Похід — для учасників клану.'});
+Object.assign(window.I18N.en.t,{zh_k_ddng:'Daily dungeon',zh_kp_ddng:'per win (Normal · Heroic · Nightmare): 12 · 16 · 20',zh_k_cyc:'Cyclops Cave',zh_kp_cyc:'15 per raid (2 a day)',cyc_noclan:'Raids are for clan members.'});
+Object.assign(window.I18N.ru.t,{zh_k_ddng:'Ежедневное подземелье',zh_kp_ddng:'за победу (Обыч. · Героич. · Кошмар): 12 · 16 · 20',zh_k_cyc:'Пещера Циклопа',zh_kp_cyc:'15 за поход (2 в день)',cyc_noclan:'Поход — для участников клана.'});
 Object.assign(window.I18N.uk.err,{bad_args:'Щось пішло не так — онови гру'});
 Object.assign(window.I18N.en.err,{bad_args:'Something went wrong — refresh the game'});
 Object.assign(window.I18N.ru.err,{bad_args:'Что-то пошло не так — обнови игру'});
