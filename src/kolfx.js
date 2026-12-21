@@ -29,6 +29,17 @@
       kol_gl_n: 'Сніговий голем', kol_gl_t: '❄️ Сніговий голем повалений: +{n} ⭐', kol_gl_c: '❄️ Големи сьогодні: {n}/{m} (кожен 500-й ворог, +{s} ⭐)',
       kol_gr_n: 'Гремлін-крадій', kol_how4: 'На час свята всі звичайні вороги — Гремліни-крадії (ті самі сила й здобич). Сніговий голем — кожен 500-й ворог дня, лише в бою на екрані: офлайн і без дотиків його немає.',
       kol_how3: 'Подія триває до неділі 10.01, 21:00 за Києвом. Нічого платного в ній немає.',
+      santa_tri: 'Крюк-цукерка!', santa_breath: 'Мішком!', santa_fall_s: 'Очки — за кожну прожиту секунду, рани й прийоми', santa_stood_s: 'Найкращий бій — повні 30 секунд', santa_tk_fire: 'встояв проти мішка', santa_tk_crit: 'крит крізь вугілля', santa_dark: 'Із завірюхи світяться червоні очі…', santa_awake: 'Злий Санта прокинувся · {h}', santa_pts_u: 'очок трофея', santa_lock: 'ще {n}',
+      santa_n: 'Злий Санта', santa_wk: 'Злий Санта · тиждень {n}/3', santa_h: 'Бос сервера: до {n} боїв на день по 30 с. Очки бою — від того, як довго встояв, ран і прийомів, а не від сили: слабкий і топ мають рівні шанси.',
+      santa_ab_fire: 'Мішок без дна', santa_ab_stone: 'Вугілля в панчоху', santa_ab_shadow: 'Крюк-цукерка',
+      santa_abh_fire: 'Санта б\'є мішком на 10, 20 і 30 с — встоїш з половиною здоров\'я, отримаєш прийом.', santa_abh_stone: 'Вугілля гасить звичайні удари, крит і укус Вовка проходять повністю.', santa_abh_shadow: 'Кожен 3-й удар крюком — потрійний; ухилення й шкура дають прийоми.',
+      santa_day: 'Уміння дня', santa_go: '⚔️ Бій із Сантою ({n}/{m})', santa_go0: 'Бої на сьогодні скінчились', santa_srv: 'Весь сервер: {a} / {b} очок', santa_mul: 'Самоцвіти й Есенція трофея ×{m}',
+      santa_tr: '🏆 Трофей тижня', santa_pts: '{n} очок', santa_claim: '🎁 Забрати ({n})', santa_upd: '🎁 Забрати доплату', santa_none: 'Поки нічого забрати',
+      santa_kz: '🔥 Казан Санти ×{n}', santa_kz_h: 'Переплавляє {k} найслабших вільних прадавніх із Сумки в {s} Сувої і {e} Есенції. Наступне переплавлення — на 1 прадавню більше.', santa_kz_go: 'Переплавити {k} прадавніх', santa_kz_few: 'Потрібно {k} вільних прадавніх, у Сумці {h}',
+      santa_bag: '🎒 З мішка', santa_got: 'Забрано з трофея', santa_xb: '+{p}% досвіду {h} год', santa_kzr: 'Казан', santa_fr: 'рамка й титул', santa_end: 'Бої до: {t}',
+      santa_formula: '({t} с + {w} ран + {k} прийомів) × 100 / {d} = {s} очок (не більше 100)', santa_kzd: '🔥 Переплавлено {k} прадавніх: +{s} Сувої, +{e} Есенції',
+      santa_how: 'Як рахується', santa_how1: 'Бій — 30 с проти Санти на твоєму рекомендованому рівні. Очки бою (до 100) йдуть у твій трофей тижня і в спільне здоров\'я Санти.', santa_how2: 'Коли весь сервер знімає 25 / 50 / 75 / 100 %, Самоцвіти й Есенція трофея множаться для всіх (і за вже забрані — доплата).', santa_how3: 'Незабране наприкінці тижня видається автоматично. Казани й лічильник Казана — на всю подію.',
+      ttl_santa: 'Гроза Санти', pf_tt_santa_h: 'трофей Злого Санти, рівень 6', pf_fr_santa: 'Борода Санти', pf_fr_santa_h: 'трофей Злого Санти, рівень 6',
       kol_pm_t: 'Королівський мішок', kol_pm_h: 'Другий ряд тих самих віх Шляху: рідкісні яйця, Самоцвіти, 850 Попелу й образ «Крижаний Владар» з рамкою «Іній Владаря». Купиш пізніше — забереш усе вже пройдене. Діє до кінця події.', kol_pm_on: 'Мішок твій: королівські нагороди забираються разом зі звичайними.', kol_pm_buy: '👑 Відкрити: {s} ⭐ або ${u}', shop_i_kolpass: '👑 Королівський мішок', sk_n_vladar: 'Крижаний Владар', pf_fr_vladar: 'Іній Владаря', pf_fr_vladar_h: 'Королівський мішок', sk_src_kpass: 'Королівський мішок Зимової Зорі', kol_skin: 'Скін «Носій Зорі»', kol_fr: 'Рамка «Зимова»', kol_fl: 'уламок Коронного яйця', kol_fy: 'уламок Кам\'яного яйця',
       log_kol_ms: '⭐ Зимова Зоря: віха {n} зірок', log_kol_gift: '🎁 Зимова Зоря: {g}', log_kol_rz: '🧊 Зимова Зоря: крижинка під подушкою', log_kol_shop: '⭐ Святкова лавка: {x} ×{n}',
       sk_n_caroler: 'Носій Зорі', sk_src_event: 'Зимова Зоря · 1 000 ⭐',
@@ -57,6 +68,17 @@
       kol_gl_n: 'Снежный голем', kol_gl_t: '❄️ Снежный голем повержен: +{n} ⭐', kol_gl_c: '❄️ Големы сегодня: {n}/{m} (каждый 500-й враг, +{s} ⭐)',
       kol_gr_n: 'Гремлин-воришка', kol_how4: 'На время праздника все обычные враги — Гремлины-воришки (та же сила и добыча). Снежный голем — каждый 500-й враг дня, только в бою на экране: офлайн и без касаний его нет.',
       kol_how3: 'Событие длится до воскресенья 10.01, 21:00 по Киеву. Ничего платного в нём нет.',
+      santa_tri: 'Крюк-леденец!', santa_breath: 'Мешком!', santa_fall_s: 'Очки — за каждую прожитую секунду, раны и приёмы', santa_stood_s: 'Лучший бой — полные 30 секунд', santa_tk_fire: 'выстоял против мешка', santa_tk_crit: 'крит сквозь уголь', santa_dark: 'Из метели светятся красные глаза…', santa_awake: 'Злой Санта проснулся · {h}', santa_pts_u: 'очков трофея', santa_lock: 'ещё {n}',
+      santa_n: 'Злой Санта', santa_wk: 'Злой Санта · неделя {n}/3', santa_h: 'Босс сервера: до {n} боёв в день по 30 с. Очки боя — от того, как долго выстоял, ран и приёмов, а не от силы: у слабого и топа равные шансы.',
+      santa_ab_fire: 'Бездонный мешок', santa_ab_stone: 'Уголь в носок', santa_ab_shadow: 'Крюк-леденец',
+      santa_abh_fire: 'Санта бьёт мешком на 10, 20 и 30 с — выстоишь с половиной здоровья, получишь приём.', santa_abh_stone: 'Уголь гасит обычные удары, крит и укус Волка проходят полностью.', santa_abh_shadow: 'Каждый 3-й удар крюком — тройной; уклонение и шкура дают приёмы.',
+      santa_day: 'Умение дня', santa_go: '⚔️ Бой с Сантой ({n}/{m})', santa_go0: 'Бои на сегодня закончились', santa_srv: 'Весь сервер: {a} / {b} очков', santa_mul: 'Самоцветы и Эссенция трофея ×{m}',
+      santa_tr: '🏆 Трофей недели', santa_pts: '{n} очков', santa_claim: '🎁 Забрать ({n})', santa_upd: '🎁 Забрать доплату', santa_none: 'Пока нечего забрать',
+      santa_kz: '🔥 Котёл Санты ×{n}', santa_kz_h: 'Переплавляет {k} самых слабых свободных древних из Сумки в {s} Свитка и {e} Эссенции. Следующая переплавка — на 1 древнюю больше.', santa_kz_go: 'Переплавить {k} древних', santa_kz_few: 'Нужно {k} свободных древних, в Сумке {h}',
+      santa_bag: '🎒 Из мешка', santa_got: 'Забрано из трофея', santa_xb: '+{p}% опыта {h} ч', santa_kzr: 'Котёл', santa_fr: 'рамка и титул', santa_end: 'Бои до: {t}',
+      santa_formula: '({t} с + {w} ран + {k} приёмов) × 100 / {d} = {s} очков (не больше 100)', santa_kzd: '🔥 Переплавлено {k} древних: +{s} Свитка, +{e} Эссенции',
+      santa_how: 'Как считается', santa_how1: 'Бой — 30 с против Санты на твоём рекомендуемом уровне. Очки боя (до 100) идут в твой трофей недели и в общее здоровье Санты.', santa_how2: 'Когда весь сервер снимает 25 / 50 / 75 / 100 %, Самоцветы и Эссенция трофея умножаются для всех (и за уже забранные — доплата).', santa_how3: 'Незабранное в конце недели выдаётся автоматически. Котлы и счётчик Котла — на всё событие.',
+      ttl_santa: 'Гроза Санты', pf_tt_santa_h: 'трофей Злого Санты, уровень 6', pf_fr_santa: 'Борода Санты', pf_fr_santa_h: 'трофей Злого Санты, уровень 6',
       kol_pm_t: 'Королевский мешок', kol_pm_h: 'Второй ряд тех же вех Пути: редкие яйца, Самоцветы, 850 Пепла и образ «Ледяной Владыка» с рамкой «Иней Владыки». Купишь позже — заберёшь всё уже пройденное. Действует до конца события.', kol_pm_on: 'Мешок твой: королевские награды забираются вместе с обычными.', kol_pm_buy: '👑 Открыть: {s} ⭐ или ${u}', shop_i_kolpass: '👑 Королевский мешок', sk_n_vladar: 'Ледяной Владыка', pf_fr_vladar: 'Иней Владыки', pf_fr_vladar_h: 'Королевский мешок', sk_src_kpass: 'Королевский мешок Зимней Звезды', kol_skin: 'Скин «Несущий Звезду»', kol_fr: 'Рамка «Зимняя»', kol_fl: 'осколок Коронного яйца', kol_fy: 'осколок Каменного яйца',
       log_kol_ms: '⭐ Зимняя Звезда: веха {n} звёзд', log_kol_gift: '🎁 Зимняя Звезда: {g}', log_kol_rz: '🧊 Зимняя Звезда: льдинка под подушкой', log_kol_shop: '⭐ Праздничная лавка: {x} ×{n}',
       sk_n_caroler: 'Несущий Звезду', sk_src_event: 'Зимняя Звезда · 1 000 ⭐',
@@ -85,6 +107,17 @@
       kol_gl_n: 'Snow Golem', kol_gl_t: '❄️ Snow Golem defeated: +{n} ⭐', kol_gl_c: '❄️ Golems today: {n}/{m} (every 500th enemy, +{s} ⭐)',
       kol_gr_n: 'Gift-Thief Gremlin', kol_how4: 'During the holiday every ordinary enemy is a Gift-Thief Gremlin (same strength and loot). The Snow Golem is every 500th enemy of the day, only while you watch the fight: none offline or when idle.',
       kol_how3: 'The event lasts until Sunday 10.01, 19:00 UTC. Nothing in it is paid.',
+      santa_tri: 'Candy Hook!', santa_breath: 'Sack swing!', santa_fall_s: 'Points come from every second survived, wounds and tricks', santa_stood_s: 'Best fight: the full 30 seconds', santa_tk_fire: 'withstood the sack', santa_tk_crit: 'crit through the coal', santa_dark: 'Red eyes glow through the blizzard…', santa_awake: 'Evil Santa woke up · {h}', santa_pts_u: 'trophy points', santa_lock: '{n} to go',
+      santa_n: 'Evil Santa', santa_wk: 'Evil Santa · week {n}/3', santa_h: 'Server boss: up to {n} fights a day, 30 s each. Fight points come from how long you last, wounds and tricks, not raw power: weak and top players have equal chances.',
+      santa_ab_fire: 'Bottomless Sack', santa_ab_stone: 'Coal in the Stocking', santa_ab_shadow: 'Candy Hook',
+      santa_abh_fire: 'Santa swings the sack at 10, 20 and 30 s — stay above half health to earn a trick.', santa_abh_stone: 'Coal dampens normal hits; crits and the Wolf bite go through in full.', santa_abh_shadow: 'Every 3rd hook strike is triple; dodges and the skin earn tricks.',
+      santa_day: 'Skill of the day', santa_go: '⚔️ Fight Santa ({n}/{m})', santa_go0: 'No fights left today', santa_srv: 'Whole server: {a} / {b} points', santa_mul: 'Trophy Gems and Essence ×{m}',
+      santa_tr: '🏆 Weekly trophy', santa_pts: '{n} points', santa_claim: '🎁 Claim ({n})', santa_upd: '🎁 Claim top-up', santa_none: 'Nothing to claim yet',
+      santa_kz: '🔥 Santa\'s Cauldron ×{n}', santa_kz_h: 'Melts the {k} weakest free Ancient items in your Bag into {s} Scrolls and {e} Essence. Each next melt takes 1 more Ancient.', santa_kz_go: 'Melt {k} Ancient items', santa_kz_few: 'Needs {k} free Ancient items, you have {h}',
+      santa_bag: '🎒 From the sack', santa_got: 'Claimed from the trophy', santa_xb: '+{p}% XP for {h} h', santa_kzr: 'Cauldron', santa_fr: 'frame and title', santa_end: 'Fights until: {t}',
+      santa_formula: '({t} s + {w} wounds + {k} tricks) × 100 / {d} = {s} points (max 100)', santa_kzd: '🔥 Melted {k} Ancient items: +{s} Scrolls, +{e} Essence',
+      santa_how: 'How it works', santa_how1: 'A fight is 30 s against Santa at your recommended level. Fight points (up to 100) go to your weekly trophy and to Santa\'s shared health.', santa_how2: 'When the whole server takes off 25 / 50 / 75 / 100 %, trophy Gems and Essence are multiplied for everyone (with a top-up for levels already claimed).', santa_how3: 'Anything unclaimed at week end is given automatically. Cauldrons and the Cauldron counter last the whole event.',
+      ttl_santa: 'Santa\'s Bane', pf_tt_santa_h: 'Evil Santa trophy, level 6', pf_fr_santa: 'Santa\'s Beard', pf_fr_santa_h: 'Evil Santa trophy, level 6',
       kol_pm_t: 'Royal Sack', kol_pm_h: 'A second row on the same Path milestones: rare eggs, Gems, 850 Ash and the Ice Sovereign skin with the Sovereign Frost frame. Buy later and you still get everything already reached. Lasts until the event ends.', kol_pm_on: 'The Sack is yours: royal rewards are claimed together with the regular ones.', kol_pm_buy: '👑 Unlock: {s} ⭐ or ${u}', shop_i_kolpass: '👑 Royal Sack', sk_n_vladar: 'Ice Sovereign', pf_fr_vladar: 'Sovereign Frost', pf_fr_vladar_h: 'Royal Sack', sk_src_kpass: 'Winter Star Royal Sack', kol_skin: '“Star Bearer” skin', kol_fr: '“Winter” frame', kol_fl: 'Crown egg shard', kol_fy: 'Stone egg shard',
       log_kol_ms: '⭐ Winter Star: {n} stars milestone', log_kol_gift: '🎁 Winter Star: {g}', log_kol_rz: '🧊 Winter Star: an icicle under the pillow', log_kol_shop: '⭐ Holiday shop: {x} ×{n}',
       sk_n_caroler: 'Star Bearer', sk_src_event: 'Winter Star · 1,000 ⭐',
@@ -100,9 +133,9 @@
   });
   for (const l of Object.keys(TX)) if (I18N[l] && I18N[l].t) Object.assign(I18N[l].t, TX[l]);
   const ERRS = {
-    uk: { kol_over: 'Зимова Зоря завершилась', kol_none: 'Поки нічого забрати', kol_nogift: 'Сьогодні святкового подарунка немає', kol_gift_got: 'Подарунок уже забрано', kol_limit: 'Ліміт лавки на подію вичерпано', kol_stars: 'Не вистачає зірок' },
-    ru: { kol_over: 'Зимняя Звезда завершилась', kol_none: 'Пока нечего забрать', kol_nogift: 'Сегодня праздничного подарка нет', kol_gift_got: 'Подарок уже забран', kol_limit: 'Лимит лавки на событие исчерпан', kol_stars: 'Не хватает звёзд' },
-    en: { kol_over: 'Winter Star is over', kol_none: 'Nothing to claim yet', kol_nogift: 'There is no holiday gift today', kol_gift_got: 'Gift already claimed', kol_limit: 'Shop limit for the event reached', kol_stars: 'Not enough stars' },
+    uk: { kol_over: 'Зимова Зоря завершилась', kol_none: 'Поки нічого забрати', kol_nogift: 'Сьогодні святкового подарунка немає', kol_gift_got: 'Подарунок уже забрано', kol_limit: 'Ліміт лавки на подію вичерпано', kol_stars: 'Не вистачає зірок', santa_off: 'Санта зараз не приймає бій', santa_used: 'Бої з Сантою на сьогодні скінчились', santa_nothing: 'Поки нічого забрати', santa_no_kz: 'Немає Казана Санти', santa_kz_items: 'Не вистачає вільних прадавніх у Сумці' },
+    ru: { kol_over: 'Зимняя Звезда завершилась', kol_none: 'Пока нечего забрать', kol_nogift: 'Сегодня праздничного подарка нет', kol_gift_got: 'Подарок уже забран', kol_limit: 'Лимит лавки на событие исчерпан', kol_stars: 'Не хватает звёзд', santa_off: 'Санта сейчас не принимает бой', santa_used: 'Бои с Сантой на сегодня закончились', santa_nothing: 'Пока нечего забрать', santa_no_kz: 'Нет Котла Санты', santa_kz_items: 'Не хватает свободных древних в Сумке' },
+    en: { kol_over: 'Winter Star is over', kol_none: 'Nothing to claim yet', kol_nogift: 'There is no holiday gift today', kol_gift_got: 'Gift already claimed', kol_limit: 'Shop limit for the event reached', kol_stars: 'Not enough stars', santa_off: 'Santa is not taking fights now', santa_used: 'No Santa fights left today', santa_nothing: 'Nothing to claim yet', santa_no_kz: 'No Santa\'s Cauldron', santa_kz_items: 'Not enough free Ancient items in the Bag' },
   }; ERRS.es = ERRS.en;
   for (const l of Object.keys(ERRS)) if (I18N[l]) I18N[l].err = Object.assign(I18N[l].err || {}, ERRS[l]);
 
@@ -123,6 +156,10 @@
 .kolbar{position:relative;height:10px;border-radius:5px;background:#ffffff14;margin:10px 12px 16px}.kolbar>i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#c0392b,#e5b04a,#ffd36b)}
 .kolbar u{position:absolute;top:-4px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#2a2030;border:2px solid #e5b04a66;text-decoration:none}.kolbar u.on{background:#ffd36b;border-color:#fff3}
 .kolr{display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid #ffffff12}.kolr .n{width:54px;flex:none;font-weight:800;color:#ffd36b;font-size:13px;white-space:nowrap}.kolr .rw{flex:1;justify-content:flex-start;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.kolr .s{font-size:11px;opacity:.8;white-space:nowrap}
+.kolsa{border-color:#ff5a4a55;background:linear-gradient(180deg,#2a1420cc,#151020cc)}.kolsaban{position:relative;height:120px;border-radius:12px;overflow:hidden;margin:-2px 0 8px}.kolsaban img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 22%}.kolsaban b{position:absolute;left:10px;bottom:26px;font-size:16px;color:#fff;text-shadow:0 2px 6px #000}.kolsaban span{position:absolute;left:10px;bottom:8px;font-size:12.5px;color:#ffe0d0;text-shadow:0 1px 4px #000}
+.kolsad{display:flex;gap:10px;align-items:flex-start;margin:6px 0;padding:9px 11px;border-radius:12px;border:1px solid #ffffff22;background:#1d141e}.kolsad .ic{font-size:26px;line-height:1}.kolsad b{display:block;font-size:14px;color:#ffb39b}.kolsad p{margin:3px 0 0;font-size:12.5px;line-height:1.35;opacity:.9}
+.kolsrv{margin:6px 0 2px}.kolsrv .r{display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px}.kolsrv .r b{color:#ffd36b}.kolsrv .kolbar{margin-bottom:16px}.kolsrv em{position:absolute;top:12px;transform:translateX(-50%);font-size:10.5px;font-style:normal;opacity:.8;white-space:nowrap}.kolsrv em:last-child{transform:translateX(-100%)}
+.kolkz{margin-top:10px;padding:9px 11px;border-radius:12px;background:#2a1a12;border:1px solid #ff9a4a44}.kolkz b{color:#ffb36b}
 .kolpm{border-color:#7fb4ff66;background:linear-gradient(180deg,#1c2a4ccc,#141a2acc)}.kolpmban{position:relative;height:104px;border-radius:12px;overflow:hidden;margin:-2px 0 8px;background:linear-gradient(90deg,#0b1330ee 0,#0b133088 45%,transparent 70%),url(assets/kol/pm_banner.webp?v=1) right center/cover;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;text-align:left;padding:0 12px}.kolpmban b{font-size:18px;max-width:58%;line-height:1.15;color:#dff0ff;text-shadow:0 2px 6px #000}.kolpmban span{margin-top:4px;font-weight:800;color:#ffd36b;font-size:15px;text-shadow:0 1px 4px #000}.kolpm.on{border-color:#ffd36b88}.kolpmb{background:linear-gradient(180deg,#5b8cff,#3a5bd6)!important;color:#fff!important}.kolr.got{opacity:.55}.kolr.ok .s{color:#9be36b;opacity:1;font-weight:800}
 .kz{display:inline-flex;align-items:center;gap:3px;font-weight:700;font-size:13px}.kz img{width:22px;height:22px;object-fit:contain}.kz img.eg{width:20px;height:24px}.kz img.sk{width:30px;height:30px;border-radius:8px;background:#ffcf6b22}.kz img.fr{width:26px;height:26px}
 .kolg{border:1.5px solid #e5b04a;border-radius:14px;padding:10px;margin:0 0 8px;background:linear-gradient(135deg,#3a1418,#1c1a33)}.kolg h4{margin:0 0 4px;color:#ffe7a0}.kolg p{margin:0 0 6px;font-size:13px}.kolg .gv{float:right;height:74px;margin:-4px -2px 0 6px}.kolg .rw{clear:both;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 8px}
@@ -245,6 +282,40 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
     if (g.rz) { const d = (k.q || []).filter((q) => q.ok).length; return `<div class="kolg"><img class="gv" src="assets/kol/giver.webp?v=1" alt=""><h4>🧊 ${T('kol_g_nick')}</h4><p>${T('kol_rz2', { n: k.rzN })}</p><p class="hint" style="margin:0">${d}/${k.rzN}</p></div>`; }
     return `<div class="kolg">${g.id === 'nick' ? '<img class="gv" src="assets/kol/giver.webp?v=1" alt="">' : ''}<h4>🎁 ${T('kol_g_' + g.id)}</h4>${g.id === 'nick' && g.act !== undefined ? `<p class="kolj">${T('kol_g_n' + g.act)}</p>` : ''}<p>${g.id === 'nick' ? T('kol_g_nick_h') : T('kol_g_h', { t: tLeft(g.to - now()) })}</p><div class="rw">${rw(g.r)}</div><button class="btn pri" data-kol="gift" style="width:100%">${T('kol_g_take')}</button></div>`;
   }
+  // ---------- Злий Санта (18.12): картка у вікні події; бій — повтор рушієм Цербера (cerfx.js, тема 'santa') ----------
+  let sGot = null;
+  const sR = (r) => [r.cat ? `<span class="kz">${zi('assets/res/cat.webp?v=1')}×${r.cat}</span>` : '', r.es ? `<span class="kz">${zi('assets/res/ess.webp?v=1')}×${r.es}</span>` : '',
+    r.sc ? `<span class="kz">${zi('assets/res/scroll.webp?v=1')}×${r.sc}</span>` : '', r.kz ? `<span class="kz">🔥${T('santa_kzr')}${r.kz > 1 ? ' ×' + r.kz : ''}</span>` : '',
+    r.xb ? `<span class="kz">📈${T('santa_xb', { p: r.xb[0], h: r.xb[1] })}</span>` : '', r.prU ? `<span class="kz">🎅${T('santa_fr')}</span>` : ''].join('');
+  function santaHtml() {
+    const S = V0() && V0().santa; if (!S) return '';
+    const t = now(), sv = S.srv, top = S.thr[S.thr.length - 1], pct = Math.min(100, S.pts / top * 100), IC = { fire: '🎒', stone: '🪨', shadow: '🍭' };
+    let h = `<div class="card kolc kolsa"><div class="kolsaban"><img src="assets/kol/santa_poster.jpg?v=1" alt=""><b>🎅 ${T('santa_wk', { n: S.n })}</b><span>⏳ ${S.live ? T('santa_end', { t: tLeft(S.end - t) }) : '—'}</span></div>
+<p class="hint" style="margin:0 0 6px">${T('santa_h', { n: S.fights })}</p>`;
+    if (sGot) h += `<div class="kolgot"><b>${sGot.t}</b><div>${sGot.r.map(sR).join('')}</div></div>`;
+    h += `<div class="kolsad ${S.ab === 'sack' ? 'fire' : S.ab === 'coal' ? 'stone' : 'shadow'}"><div class="ic">${IC[S.ab === 'sack' ? 'fire' : S.ab === 'coal' ? 'stone' : 'shadow']}</div><div><b>${T('santa_day')}: ${T('santa_ab_' + (S.ab === 'sack' ? 'fire' : S.ab === 'coal' ? 'stone' : 'shadow'))}</b><p>${T('santa_abh_' + (S.ab === 'sack' ? 'fire' : S.ab === 'coal' ? 'stone' : 'shadow'))}</p></div></div>`;
+    h += `<div class="kolsrv"><div class="r"><span>${T('santa_srv', { a: nf(sv.total), b: nf(sv.hp) })}</span><b>${Math.floor(sv.frac * 100)}%</b></div><div class="kolbar"><i style="width:${(sv.frac * 100).toFixed(1)}%"></i>${sv.st.map((v, i) => `<u class="${sv.frac >= v ? 'on' : ''}" style="left:${v * 100}%"></u><em style="left:${v * 100}%">×${sv.mul[i + 1]}</em>`).join('')}</div>
+<small class="hint">${T('santa_mul', { m: String(sv.m).replace('.', ',') })}</small></div>`;
+    h += S.live ? `<button class="btn pri" data-san="atk" style="width:100%;margin:8px 0 4px" ${S.left ? '' : 'disabled'}>${S.left ? T('santa_go', { n: S.left, m: S.fights }) : T('santa_go0')}</button>` : '';
+    h += `<h4 style="margin:10px 0 4px">${T('santa_tr')}</h4><div class="kolme"><b>${nf(S.pts)}</b><span>${T('santa_pts', { n: '' }).trim()}</span></div>
+<div class="kolbar"><i style="width:${pct.toFixed(1)}%"></i>${S.thr.map((v) => `<u class="${S.pts >= v ? 'on' : ''}" style="left:${(v / top * 100).toFixed(1)}%"></u>`).join('')}</div>`;
+    S.thr.forEach((v, i) => { const gt = i < S.got, can = !gt && S.pts >= v;
+      h += `<div class="kolr${gt ? ' got' : can ? ' ok' : ''}"><div class="n">${i + 1} · ${nf(v)}</div><div class="rw">${sR(S.lvR[i])}</div><div class="s">${gt ? T('kol_done') : can ? T('kol_can') : T('santa_lock', { n: nf(v - S.pts) })}</div></div>`; });
+    h += `<button class="btn pri" data-san="claim" style="width:100%;margin-top:6px" ${S.can > 0 || S.up ? '' : 'disabled'}>${S.can > 0 ? T('santa_claim', { n: S.can }) : S.up ? T('santa_upd') : T('santa_none')}</button>`;
+    const K = S.kz; if (K.n > 0) h += `<div class="kolkz"><b>${T('santa_kz', { n: K.n })}</b><p class="hint" style="margin:2px 0 6px">${T('santa_kz_h', { k: K.need, s: K.sc, e: K.es })}</p><button class="btn" data-san="kz" style="width:100%" ${K.have >= K.need ? '' : 'disabled'}>${K.have >= K.need ? T('santa_kz_go', { k: K.need }) : T('santa_kz_few', { k: K.need, h: K.have })}</button></div>`;
+    h += `<details class="dinfo"><summary>ℹ️ ${T('santa_how')}</summary><p>${T('santa_how1')}</p><p>${T('santa_how2')}</p><p>${T('santa_how3')}</p></details></div>`;
+    return h;
+  }
+  function santaFight() {
+    if (busy) return; busy = true;
+    api('santaAtk', {}).then((r) => {
+      const o = r.out || {}, b = o.bag || {}; sGot = null; haptic('heavy'); draw();
+      const res = `<p class="fm">${T('santa_bag')}: ${sR(b)}</p>`;
+      if (window.cerPlay) window.cerPlay(Object.assign({}, o, { pts: o.p }), { T, fmt: nf, esc: (x) => x, bid: 'santa', name: '', ab: {}, div: S_DIV, res });
+      else { sGot = { t: `+${o.p} · ${T('santa_bag')}`, r: [b] }; draw(); }
+    }).catch((e) => toast(errT(e))).finally(() => { busy = false; });
+  }
+  const S_DIV = 95; // = SANTA.div на сервері
   function html(k) {
     const t = now(), top = k.ms[k.ms.length - 1], pct = Math.min(100, k.tot / top * 100);
     const sn = Array.from({ length: 14 }, (_, i) => `<i style="left:${(i * 37) % 96}%;top:${-10 + (i * 23) % 40}px;animation-delay:-${((i * .53) % 6).toFixed(2)}s"></i>`).join('');
@@ -253,6 +324,7 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
     if (got && got.length) h += `<div class="kolgot"><b>${T('kol_got')}</b><div>${got.map((r) => rw(r)).join('')}</div></div>`;
     else if (gmsg) h += `<div class="kolgot"><b>${gmsg}</b></div>`;
     h += giftHtml(k);
+    h += santaHtml();
     if (k.live && k.q.length) {
       h += `<div class="card kolc"><h4>📜 ${T('kol_q_t')}</h4><p class="hint" style="margin:0 0 4px">${T('kol_q_h', { s: k.qS, a: k.allS })}</p>`;
       k.q.forEach((q, i) => { h += `<div class="kolq${q.ok ? ' ok' : ''}"><div class="n">${q.ok ? '✓' : i + 1}</div><div class="b"><b>${T('kol_q_' + q.k, { n: nf(q.n) })}</b><div class="pb"><i style="width:${Math.round(q.c / q.n * 100)}%"></i></div></div><div class="s">${q.ok ? '✓' : nf(q.c) + '/' + nf(q.n)} · ⭐${k.qS}</div></div>`; });
@@ -294,6 +366,9 @@ body.kolon #mbox{box-shadow:inset 0 10px 18px -12px #cfe8ff,inset 0 0 0 1px #cfe
     on('[data-kolb]', (b) => run('kolShop', { k: b.dataset.kolb, n: 1 }, (o) => { const s = (Kv().shop || []).find((x) => x.k === o.k); got = s ? [s.r] : null; gmsg = ''; }));
     on('[data-kolpm]', () => { try { if (H.shopPick) H.shopPick('kolpass', 1); else H.shopBuy('kolpass', 'stars'); } catch (e) { toast(errT(e)); } }); // 19.12 (Влад): усі способи оплати, як у товарів
     on('[data-kolf]', (b) => run('eggFrag', { e: b.dataset.kolf }, () => { got = [{ egg: 'r' }]; gmsg = ''; }));
+    on('[data-san="atk"]', () => santaFight());
+    on('[data-san="claim"]', () => run('santaClaim', {}, (o) => { sGot = { t: T('santa_got'), r: [...(o.got || []), ...(o.up && (o.up.cat || o.up.es) ? [o.up] : [])] }; }));
+    on('[data-san="kz"]', () => run('santaKazan', {}, (o) => { sGot = { t: T('santa_kzd', { k: o.burn, s: o.sc, e: o.es }), r: [] }; }));
     on('[data-kol="snow"]', () => { try { localStorage.setItem('kolSnow', snowOn() ? '0' : '1'); } catch (e) { /* без сховища */ } decor(); draw(); });
   }
   function draw() { const w = document.querySelector('#mbox .kolw'), k = Kv(); if (!w || !k) return; const p = w.parentNode; w.outerHTML = html(k); const n = p.querySelector('.kolw'); if (n) bind(n); }

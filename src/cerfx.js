@@ -126,6 +126,7 @@ try { if (typeof ERR === 'object' && typeof LANG === 'string' && I18N[LANG] && I
 .cfx2 .ey{position:absolute;z-index:5;width:16px;height:9px;margin:-4px 0 0 -8px;border-radius:50%;background:radial-gradient(circle,#eaffd9 0,#7dff9a 45%,#2bff6a00 75%);opacity:0;transition:opacity .4s;box-shadow:0 0 12px #6dff8c}
 .cfx2 .ey.on{opacity:1}
 .cfx2.starmaw .ey{width:14px;height:14px;margin:-7px 0 0 -7px;background:radial-gradient(circle,#fbf3ff 0,#c08bff 45%,#7a3dff00 75%);box-shadow:0 0 14px #a66bff}
+.cfx2.santa .ey{width:12px;height:12px;margin:-6px 0 0 -6px;background:radial-gradient(circle,#fff4e8 0,#ff4a2a 45%,#ff000000 75%);box-shadow:0 0 14px #ff3a1a}
 .cfx2.starmaw .au.fire{background:radial-gradient(circle,#ffd27a99,#ff7a2a44 45%,transparent 70%)}.cfx2.starmaw .au.shadow{background:radial-gradient(circle,#c79bff99,#5a2dff44 45%,transparent 70%)}
 .cfx2 .hc{position:relative;display:flex;align-items:center;gap:10px;margin-top:8px;background:#140f19;border:1px solid #ffffff1c;border-radius:14px;padding:8px 10px}
 .cfx2 .hc .pc{position:relative;width:64px;height:64px;flex:none}.cfx2 .hc .hr{height:64px;display:block;margin:0 auto}
@@ -151,6 +152,10 @@ try { if (typeof ERR === 'object' && typeof LANG === 'string' && I18N[LANG] && I
   const ICON0 = { fire: '🔥', stone: '🪨', shadow: '🌑' };
   // 06.12 (Влад «підготуй а і б вже»): «Зоряний Пожирач» (starmaw) — той самий бій, інші арт і точки ефектів; режими дня замість голів:
   // fire — Метеоритний дощ, stone — Астероїдний панцир, shadow — Щупальця Пустоти. Тему обирає game.js: o.bid = V.wb.id.
+  // 18.12 (Влад): «Злий Санта» — бос Зимової Зорі, той самий бій; уміння дня замість голів: fire — Мішок без дна, stone — Вугілля в панчоху,
+  // shadow — Крюк-цукерка. Очки — очки трофея (не лють): (життя + рани + прийоми) × 100 / o.div, не більше 100. Тему обирає kolfx.js: o.bid = 'santa'.
+  const SA = { icon: '🎅', ICON: { fire: '🎒', stone: '🪨', shadow: '🍭' }, HEAD: { fire: [34.6, 16], stone: [74, 22], shadow: [88, 76] },
+    EYES: [[56, 17.2, 'fire'], [61.5, 17.6, 'fire'], [56, 17.2, 'stone'], [61.5, 17.6, 'stone'], [56, 17.2, 'shadow'], [61.5, 17.6, 'shadow']], poster: 'assets/kol/santa_poster.jpg?v=1', vid: '', track: false };
   const SM = { icon: '☄️', ICON: { fire: '☄️', stone: '🪨', shadow: '🌀' }, HEAD: { fire: [28, 10], stone: [50, 24], shadow: [20, 46] },
     EYES: [[36.5, 33.5, 'stone'], [41, 37.5, 'stone'], [58.5, 34.5, 'stone'], [63, 36.5, 'stone']], poster: 'assets/boss/starmaw_poster.jpg?v=1', vid: 'assets/boss/starmaw_idle.mp4?v=1', track: false };
   // 06.12 (Влад «анімація так»): цикл starmaw_idle.mp4 (Seedance 2.5, вирівняний під постер; постер = 1-й кадр циклу). Голова майже не рухається (до 1,2% висоти), тож очі й аури стоять на місці (track: false).
@@ -182,13 +187,14 @@ try { if (typeof ERR === 'object' && typeof LANG === 'string' && I18N[LANG] && I
   window.cerF = (n) => { n = Math.round((+n || 0) * 10) / 10; const l = document.documentElement.lang; try { return n.toLocaleString(l === 'en' ? 'en-US' : l === 'ru' ? 'ru-RU' : l === 'es' ? 'es-ES' : 'uk-UA', { maximumFractionDigits: 1 }); } catch (e) { return String(n); } }; // очки — повністю, з десятою
   window.cerPlay = function (r, o) {
     const open = document.querySelector('.cfx2'); if (open) return open;
-    addCss(); const sm = o.bid === 'starmaw', ICON = sm ? SM.ICON : ICON0, HEAD = sm ? SM.HEAD : HEAD0, EYES = sm ? SM.EYES : EYES0; // 06.12: тема боса
-    const T = o.T, fmt = o.fmt, esc = o.esc || ((s) => s), L = r.ev || [], TIME = 30, END = Math.min(TIME, r.life || TIME), dead = r.died != null ? !!r.died : (r.life || TIME) < TIME, head = r.head || 'fire', lv = r.lv || 1, ref = r.ref || 0;
-    const el = document.createElement('div'); el.className = 'cfx2' + (sm ? ' starmaw' : ''); const n1 = (v) => String(Math.round(Number(v) * 10) / 10).replace('.', T('cer_dec')), n2 = (v) => String(Math.round(Number(v) * 100) / 100).replace('.', T('cer_dec'));
+    addCss(); const sa = o.bid === 'santa', sm = o.bid === 'starmaw' || sa, TH = sa ? SA : SM, ICON = sm ? TH.ICON : ICON0, HEAD = sm ? TH.HEAD : HEAD0, EYES = sm ? TH.EYES : EYES0; // 06.12: тема боса; 18.12: Санта
+    const SAK = { cer_tri: 'santa_tri', cer_breath: 'santa_breath', cer_fall_s: 'santa_fall_s', cer_stood_s: 'santa_stood_s', cer_tk_fire: 'santa_tk_fire', cer_tk_crit: 'santa_tk_crit', cer_dark: 'santa_dark', cer_awake: 'santa_awake', cer_pts_u: 'santa_pts_u', cer_head_fire: 'santa_ab_fire', cer_head_stone: 'santa_ab_stone', cer_head_shadow: 'santa_ab_shadow' }; // 18.12: тексти Санти поверх Цербера/Пожирача
+    const T = sa ? (k, a) => o.T(SAK[k] || k, a) : o.T, fmt = o.fmt, esc = o.esc || ((s) => s), L = r.ev || [], TIME = 30, END = Math.min(TIME, r.life || TIME), dead = r.died != null ? !!r.died : (r.life || TIME) < TIME, head = r.head || 'fire', lv = r.lv || 1, ref = r.ref || 0;
+    const el = document.createElement('div'); el.className = 'cfx2' + (sm ? ' starmaw' : '') + (sa ? ' santa' : ''); const n1 = (v) => String(Math.round(Number(v) * 10) / 10).replace('.', T('cer_dec')), n2 = (v) => String(Math.round(Number(v) * 100) / 100).replace('.', T('cer_dec'));
     const ab = o.ab || {}, chips = [ab.skin && T('cer_skin_b', { n: ab.skin }), ab.dodge && T('cfx_dodge_b', { n: Math.round(ab.dodge) }), ab.sight && T('cfx_sight', { n: Math.round(ab.sight) }), ab.bite && T('cfx_bite', { n: Math.round(ab.bite) }), ab.rebirth && T('cfx_reb', { n: Math.round(ab.rebirth) }), ab.stomp && T('cer_stomp_b', { n: Math.round(ab.stomp) })].filter(Boolean);
-    el.innerHTML = `<div class="g"><div class="top"><b>${sm ? SM.icon : '🐾'} ${T('sbx_name')} · ${T('cer_lv_n', { n: lv })}<br><small style="opacity:.85">${ICON[head]} ${T('cer_head_' + head)}</small></b><span class="pill" data-k="ck">⏳ ${TIME} ${T('cyc_s')}</span></div>
+    el.innerHTML = `<div class="g"><div class="top"><b>${sm ? TH.icon : '🐾'} ${sa ? T('santa_n') : T('sbx_name')} · ${T('cer_lv_n', { n: lv })}<br><small style="opacity:.85">${ICON[head]} ${sa ? T('santa_ab_' + head) : T('cer_head_' + head)}</small></b><span class="pill" data-k="ck">⏳ ${TIME} ${T('cyc_s')}</span></div>
 <div class="tb"><i data-k="tb"></i></div>${chips.length ? `<div class="bf">${chips.map((c) => `<span>${c}</span>`).join('')}</div>` : ''}
-<div class="ar" data-k="ar"><img class="po" src="${sm ? SM.poster : 'assets/boss/cerber_poster.jpg?v=1'}" alt="">${sm ? (SM.vid ? `<video src="${SM.vid}" autoplay muted loop playsinline></video>` : '') : '<video src="assets/boss/cerber_idle.mp4?v=1" autoplay muted loop playsinline></video>'}
+<div class="ar" data-k="ar"><img class="po" src="${sm ? TH.poster : 'assets/boss/cerber_poster.jpg?v=1'}" alt="">${sm ? (TH.vid ? `<video src="${TH.vid}" autoplay muted loop playsinline></video>` : '') : '<video src="assets/boss/cerber_idle.mp4?v=1" autoplay muted loop playsinline></video>'}
 ${Object.keys(HEAD).map((k) => `<div class="au ${k}${k === head ? ' on' : ''}" data-h="${k}" style="left:${HEAD[k][0]}%;top:${HEAD[k][1]}%"></div>`).join('')}
 ${EYES.map(([x, y, h]) => `<div class="ey" data-h="${h}" style="left:${x}%;top:${y}%"></div>`).join('')}
 <div class="sc">${T('cer_pts')}<b data-k="pt">0</b></div><div class="fx" data-k="fx"></div><div class="tk" data-k="tk"></div><div class="bn" data-k="bn"></div><div class="dk" data-k="dk"></div></div>
@@ -209,7 +215,7 @@ ${EYES.map(([x, y, h]) => `<div class="ey" data-h="${h}" style="left:${x}%;top:$
     const tag = (s, col) => { const g = q('tg'); g.textContent = s; g.style.color = col; g.classList.add('on'); later(800, () => g.classList.remove('on')); };
     const hurtFx = () => { hc.classList.remove('hit'); void hc.offsetWidth; hc.classList.add('hit'); };
     const setHp = (x) => { hpNow = Math.max(0, Math.min(1, x)); q('hp').style.width = hpNow * 100 + '%'; hc.classList.toggle('lo', hpNow < 0.3); q('hs').textContent = '❤️ ' + fmt(Math.round((r.hp || 0) * hpNow)); };
-    const score = (tt) => { q('pt').textContent = fmt(Math.round(lv * (Math.min(tt, END) + Math.min(w, tt) + Math.min(tr, o.trickMax || 30)) / (o.pts || 6))); }; // прийоми — не більше межі сервера
+    const score = (tt) => { const x = Math.min(tt, END) + Math.min(w, tt) + Math.min(tr, o.trickMax || 30); q('pt').textContent = fmt(sa ? Math.min(100, Math.round(x * 100 / (o.div || 95))) : Math.round(lv * x / (o.pts || 6))); }; // прийоми — не більше межі сервера
     const trick = (v, kd) => { tr += v; const d = document.createElement('div'); d.textContent = `+${n1(v)} ${T('cer_wnd')} · ${T('cer_tk_' + kd)}`; q('tk').appendChild(d); setTimeout(() => d.remove(), 1800); };
     const biteAt = (hd) => { const b = document.createElement('div'); b.className = 'bt'; b.style.left = (HEAD[hd][0] + hoff[hd][0]) + '%'; b.style.top = (HEAD[hd][1] + hoff[hd][1]) + '%'; fx.appendChild(b); setTimeout(() => b.remove(), 430); };
     const HD = ['fire', 'stone', 'shadow'];
@@ -243,7 +249,7 @@ ${EYES.map(([x, y, h]) => `<div class="ey" data-h="${h}" style="left:${x}%;top:$
       q('rs').innerHTML = `<div class="rs"><div class="big">${window.cerF(r.pts)}<small>${T('cer_pts_u')}</small></div>
 <div class="row"><span>${T('cer_lv_t')}</span><b>${lv}</b></div><div class="row"><span>${T('cer_life')}</span><b>${dead ? '💀 ' : '✓ '}${n1(END)} ${T('cyc_s')}</b></div>
 <div class="row"><span>${T('cer_wnds')}</span><b>${n1(r.wounds)}</b></div><div class="row"><span>${T('cer_tks')}</span><b>${n1(r.trick)}</b></div>
-<p class="fm">${T('cer_formula', { l: lv, t: n2(END), w: n2(r.wounds), k: n2(r.trick), p: o.pts || 6, s: window.cerF(r.pts) })}</p>${o.res || ''}</div>
+<p class="fm">${sa ? T('santa_formula', { t: n2(END), w: n2(r.wounds), k: n2(r.trick), d: o.div || 95, s: r.p }) : T('cer_formula', { l: lv, t: n2(END), w: n2(r.wounds), k: n2(r.trick), p: o.pts || 6, s: window.cerF(r.pts) })}</p>${o.res || ''}</div>
 <div class="ct"><button class="btn pri" data-k="ok">${T('ok')}</button></div>`;
       q('ok').onclick = close;
     }
