@@ -3352,6 +3352,6 @@ setInterval(()=>{const n=performance.now();let dt=Math.min(1,(n-lt)/1000);lt=n;
  if(G){renderTop();if(dirty[tab])flush()}},100);
 setInterval(sync,SYNC_MS);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lt=performance.now();sync()}});
-window.__G=()=>G;window.__B=B;window.__TW={api,chatApi,T,REGIONS,IMG,mobHp,mobAtk,fmt,sync,lang:()=>LANG,RIC,rTile}; /* 20.12: Башня босів (src/twr.js, стенд) */
+window.__G=()=>G;window.__B=B;window.__TW={api,chatApi,T,REGIONS,IMG,mobHp,mobAtk,fmt,sync,lang:()=>LANG,RIC,rTile,modal,toast}; /* 20.12: Башня босів (src/twr.js, стенд) */
 start();
 })();
