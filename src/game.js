@@ -1035,7 +1035,7 @@ function dTierBody(Tt,DF,cd,left){const tr=T,rw=cd.rw,e=cd.est;
   <div class="dbtns"><button class="btn pri dgo" data-dng="${Tt.t}" data-d="${cd.d}" data-e="${e}" ${busy||(!left&&!Tt.keys&&(G.ash||0)<Tt.pay)?'disabled':''}>${left?tr('enter_free'):Tt.keys?tr('enter_key',{n:Tt.keys}):tr('enter',{p:fmt(Tt.pay)})}</button>${(left+Tt.keys)>1?`<button class="btn" data-dngn="${Tt.t}" data-d="${cd.d}" data-e="${e}" ${busy?'disabled':''}>⚡ ${tr('batch',{n:Math.min(10,left+Tt.keys)})}</button>`:''}</div>`}
 function dngList(){
  const D=V.dng,tr=T,left=D.left!=null?D.left:5,daily=D.daily||5,keys=D.tiers.reduce((s,x)=>s+(x.keys||0),0);
- let h=`<div class="dstat"><div><span>🏰</span><b>${left}/${daily}</b><small>${tr('dng_free_s')}</small></div><div><span>${RIC('key')}</span><b>${keys}</b><small>${tr('dng_keys_s')}</small></div><div><span>💪</span><b>${fmt(V.hero.power)}</b><small>${tr('dng_pow_s')}</small></div></div>`;
+ let h=(window.twCard?window.twCard():'')+`<div class="dstat"><div><span>🏰</span><b>${left}/${daily}</b><small>${tr('dng_free_s')}</small></div><div><span>${RIC('key')}</span><b>${keys}</b><small>${tr('dng_keys_s')}</small></div><div><span>💪</span><b>${fmt(V.hero.power)}</b><small>${tr('dng_pow_s')}</small></div></div>`;
  if(G.maxStage<D.unlockStage)h+=`<div class="empty">${tr('dng_unlock',{n:D.unlockStage})}</div>`;
  for(const Tt of D.tiers){const d=DNG[Tt.t-1],DF=Tt.diffs||[{d:1,open:Tt.open,rw:Tt.rw,est:Tt.est}];
   if(!dngD[Tt.t]||!DF[dngD[Tt.t]-1]||!DF[dngD[Tt.t]-1].open)dngD[Tt.t]=Math.max(1,...DF.filter(x=>x.open).map(x=>x.d));
@@ -3349,6 +3349,6 @@ setInterval(()=>{const n=performance.now();let dt=Math.min(1,(n-lt)/1000);lt=n;
  if(G){renderTop();if(dirty[tab])flush()}},100);
 setInterval(sync,SYNC_MS);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lt=performance.now();sync()}});
-window.__G=()=>G;window.__B=B;
+window.__G=()=>G;window.__B=B;window.__TW={api,chatApi,T,REGIONS,IMG,mobHp,mobAtk,fmt,sync,lang:()=>LANG,RIC,rTile}; /* 20.12: Башня босів (src/twr.js, стенд) */
 start();
 })();
