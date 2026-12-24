@@ -897,6 +897,8 @@ function renderForge(){
  const resC=(have,need,ic)=>`<span style="color:${have>=need?'inherit':'var(--red)'}">${ic}${fmt(have)}/${fmt(need)}</span>`;
  const maxExtra=Math.max(0,Math.ceil((F.myth.cap-F.myth.base-F.myth.fail*fails)/F.myth.extra));
  const LGs=[...LG].sort((a,b)=>itemScore(b)-itemScore(a)),onA=mPick?LGs.filter(i=>mPick.includes(i.id)):LGs.slice(0,mN),ilA=onA.length?Math.max(...onA.map(i=>i.il)):0,soA=Math.round(150+ilA*5),eqM=G.eq[mSlot],estM=onA.length?rarEst(onA[0],5):0;
+ // 24.12 (Влад: «додай в кузню, там де кування прадавніх»): другий вхід до Казана Санти (той самий, що в картці Злого Санти)
+ {const K=V&&V.santa&&V.santa.kz;if(fsub==='myth'&&K&&K.n>0)h+=`<div class="card kolkzf" style="border-color:#ff9a4a66"><b style="color:#ffb36b">${T('santa_kz',{n:K.n})}</b><p class="hint" style="margin:2px 0 6px">${T('santa_kz_h',{k:K.need,s:K.sc,e:K.es})}</p><button class="btn" id="fKz" style="width:100%" ${K.have>=K.need?'':'disabled'}>${K.have>=K.need?T('santa_kz_go',{k:K.need}):T('santa_kz_few',{k:K.need,h:K.have})}</button></div>`}
  if(fsub==='myth')h+=`<div class="card">${setBan('anc',RAR[5].c,'◆')}
   ${slotG(s=>legs(s).length,mSlot,'data-ms',need)}
   <div class="anrow"><span>${T('anvil',{a:onA.length,b:need})}${extra?' <b style="color:var(--gold)">+'+extra+'</b>':''}</span><button class="btn" id="mMinB">${T('btn_min')}</button><button class="btn" id="mMaxB" ${maxN>need?'':'disabled'}>${T('btn_max')}</button></div>
@@ -943,6 +945,7 @@ function renderForge(){
  if($('mMinB'))$('mMinB').onclick=()=>{mN=need;mPick=null;renderForge()};
  if($('mMaxB'))$('mMaxB').onclick=()=>{mN=Math.min(Math.max(need,maxN),need+maxExtra);mPick=null;renderForge()};
  $('p-forge').querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{aSlot=b.dataset.as;aSel=null;aPick=null;aXp=[];renderForge()});
+ if($('fKz'))$('fKz').onclick=()=>kzPick(V.santa.kz.need,ids=>act('santaKazan',{ids},r=>{const o=r.out||{};toast(T('santa_kzd',{k:o.burn,s:o.sc,e:o.es}))}));
  $('p-forge').querySelectorAll('[data-xp]').forEach(b=>b.onclick=()=>{const id=+b.dataset.xp;if(aXp.includes(id))aXp=aXp.filter(x=>x!==id);else if(aXp.length<aXN)aXp=[...aXp,id];else{toast(T('ast_ex_full'));return}haptic('light');renderForge()}); // 17.12: додаткові жертви
  if($('axFill'))$('axFill').onclick=()=>{aXp=aXc.slice(0,aXN).map(i=>i.id);haptic('light');renderForge()};
  if($('axClr'))$('axClr').onclick=()=>{aXp=[];renderForge()};
