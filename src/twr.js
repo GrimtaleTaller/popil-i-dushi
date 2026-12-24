@@ -114,7 +114,7 @@ function load(){return api2('twInfo').then(o=>{I=o;if(!sel||sel>Math.min(I.tw.ma
 function watch(){clearInterval(poll);poll=0;if(!I||!I.party)return;poll=setInterval(peek,F?2000:3000)} /* 3 с у лобі: сервер дає 4 с відліку перед боєм */
 function peek(){if(!I||!I.party||document.hidden)return; /* 21.12 критики: прихована вкладка не навантажує сервер */const args={id:I.party.id};if(F&&!F.done)args.dmg=Math.round(F.S.dmg);
  api2('twPeek',args).then(o=>{if(!root)return;if(o.st==='gone'){I.party=null;F=null;watch();load();return}const P=o.party,was=I.party;I.party=P;
-  if(F){F.mates=P.members;if(!F.done&&P.st==='open'&&P.last&&P.last.run===F.run)return finish(); /* загін уже переміг — здаю свій бій */if(F.done&&P.st==='open'&&P.last&&P.last.run===F.run){const run=F.run;F=null;clearInterval(poll);api2('twInfo').then(x=>{I=x;showRes(run,x.got)}).catch(()=>{});return}}
+  if(F){F.mates=P.members;if(!F.done&&P.st==='open'&&P.last&&P.last.run===F.run)return finish(); /* загін уже переміг — здаю свій бій */if(F.done&&F.ok&&P.st==='open'&&P.last&&P.last.run===F.run){const run=F.run;F=null;clearInterval(poll);api2('twInfo').then(x=>{I=x;showRes(run,x.got)}).catch(()=>{});return}}
   else if(P.st==='fight'&&P.fight&&P.fight.P&&(!was||was.st!=='fight'||!F))startFight(P);
   else if(!F){sel=P.f;selD=P.d;draw()}}).catch(()=>{})}
 function showGot(got){if(!got||!got.length||F)return;const g=got[got.length-1],L=I.party&&I.party.last&&I.party.last.f===g.f?I.party.last:null;resView={L:L||{f:g.f,d:g.d,win:g.win,sum:0,hp:0,dm:{}},got:g}} // нагорода, забрана пізніше (напр. загін здав бій без мене)
@@ -183,8 +183,9 @@ function loop(){if(!F||F.done)return;F.S=twSim(F.P,F.inp,F.seed,ft());const S=F.
 const mateDmg=()=>(F.mates||[]).filter(m=>m.fin&&m.id!==(I.party&&meId())).reduce( /* 21.12 критики: лише здана й переграна сервером шкода */(s,m)=>s+(m.dmg||0),0);
 const meId=()=>I&&I.party?I.party.me:0;
 function tap(k){if(!F||F.done||F.S.dead||Date.now()+off<F.at)return;const t=Math.ceil(ft()*10)/10;if(k==='h'&&ft()-F.S.hitAt<0.9)return;const z=F.inp[F.inp.length-1];if(z&&z[0]===t&&z[1]===k)return; /* 21.12 критики: затиснутий пробіл */F.inp.push([t,k]);F.S=twSim(F.P,F.inp,F.seed,ft()+0.1);drawFight()}
-function finish(){if(F.done)return;F.done=true;cancelAnimationFrame(raf);drawFight();
- api2('twFin',{id:I.party.id,run:F.run,inp:F.inp}).then(o=>{I=o;const P=o.party;if(P&&P.st==='open'&&P.last&&P.last.run===F.run){const run=F.run;F=null;showRes(run,o.got)}else{clearInterval(poll);poll=setInterval(peek,2000)}}).catch(()=>{F=null;load()})}
+function finish(){if(F.done)return;F.done=true;cancelAnimationFrame(raf);drawFight();sendFin(0)}
+function sendFin(k){if(!F)return; /* 24.12 (Влад, BLONAS1): збій зв'язку чи «зайнято» — повторити, інакше бій не зарахується */
+ api2('twFin',{id:I.party.id,run:F.run,inp:F.inp}).then(o=>{F.ok=1;I=o;const P=o.party;if(P&&P.st==='open'&&P.last&&P.last.run===F.run){const run=F.run;F=null;showRes(run,o.got)}else{clearInterval(poll);poll=setInterval(peek,2000)}}).catch(e=>{const c=String(e&&e.message||e);if(k<3&&(c==='busy'||TX.uk['e_'+c]==null))return setTimeout(()=>sendFin(k+1),1500*(k+1));F=null;load()})}
 const EVT={h:['⚔','#ece6f0'],cr:['💥','#f2c14e'],bite:['🐺','#9be36b'],mv:['🗡','#f2c14e'],mvb:['🛡💥','#f2c14e'],b:['🩸','#e0484e'],wh:['🌪','#e0484e'],heal:['✚','#56c271'],blk:['🛡','#8fd0ff'],pet:['🐺×2','#9be36b'],sh:['🛡','#8fd0ff'],po:['☠','#9be36b'],ww:['⚠','#e0484e'],dead:['💀','#e0484e'],stomp:['🦶','#9be36b'],skin:['🪨','#8fd0ff'],dodge:['👻','#8fd0ff'],reb:['🔥','#f2c14e']};
 function drawFight(full){if(!root||!F)return;const S=F.S,t=ft(),B=bossOf(F.f),mates=(F.mates||[]),me=S;
  const left=Math.max(0,F.hp-S.dmg-mateDmg()),hitIn=Math.max(0,1-(t-S.hitAt));
