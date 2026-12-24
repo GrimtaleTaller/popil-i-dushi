@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=42'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=43'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -600,15 +600,15 @@ let bagFilter='all';
 // 14.11 (Влад): фільтри Сумки як на Ринку — сховати рідкості, точна рідкість, сортування; запам'ятовуються на пристрої
 let bagF=(()=>{try{const f=JSON.parse(localStorage.getItem('gt_bag_f')||'{}')||{};return {show:Array.isArray(f.show)?f.show:[],sort:f.sort||'def',open:!!f.open}}catch(e){return {show:[],sort:'def',open:false}}})(); // 14.11: «Сховати» → «Показати лише» (порожньо = усі) + «Скинути»
 const bagFSave=()=>{try{localStorage.setItem('gt_bag_f',JSON.stringify(bagF))}catch(e){}};
-function chestIc(g){if(g>=1&&g<=3||!g)return `<img class="svi chimg" src="assets/res/chest${g||1}.webp?v=1" alt="">`; // 15.11 (Влад): намальовані скрині (звичайна/рідкісна/епічна)
+function chestIc(g){if(g>=1&&g<=4||!g)return `<img class="svi chimg" src="assets/res/chest${g||1}.webp?v=1" alt="">`; // 15.11 (Влад): намальовані скрині (звичайна/рідкісна/епічна)
  const c=RAR[g||1].c;return `<svg class="svi" viewBox="0 0 32 32"><path d="M4 13.5C4 8 8 5 16 5s12 3 12 8.5z" fill="#8a5a2b" stroke="#2b2f36" stroke-width="1.4" stroke-linejoin="round"/><rect x="4" y="13.5" width="24" height="14" rx="1.5" fill="#6e4521" stroke="#2b2f36" stroke-width="1.4"/><path d="M4 13.5h24M9 5.9v21.6M23 5.9v21.6" stroke="${c}" stroke-width="2.4" fill="none"/><rect x="13.5" y="11.5" width="5" height="6" rx="1" fill="${c}" stroke="#2b2f36" stroke-width="1.1"/></svg>`}
-function chestGroups(){const r={1:0,2:0,3:0};for(const[k,n]of Object.entries(G.chests||{})){const g=Math.max(1,Math.min(3,Number(k.split(':')[1])||1));r[g]+=n}return r}
+function chestGroups(){const r={1:0,2:0,3:0,4:0};for(const[k,n]of Object.entries(G.chests||{})){const g=Math.max(1,Math.min(4,Number(k.split(':')[1])||1));r[g]+=n}return r}
 function chestCount(){return Object.values(G.chests||{}).reduce((a,b)=>a+b,0)}
 function renderBag(){
  const cc=chestCount(),vlt=(G.vault||[]).length,ov=G.ovf||{v:0,d:0,sh:0};
  let h=(ov.v||ov.d?`<div class="card ovf"><b>⚠️ ${T('bag_full_title')}</b><p class="hint">${T('ovf_txt',{v:ov.v,d:ov.d,s:fmt(ov.sh),p:Math.round((V.inv&&V.inv.rate||0.5)*100)})}</p><div class="row"><button class="btn" id="ovfOk">${T('ok')}</button></div></div>`:'')
  +(vlt?`<div class="chestbar vault">📦<span>${T('vault',{n:vlt,m:V.inv&&V.inv.vaultMax||100})}</span><button class="btn pri" id="vTake">${T('take')}</button></div>`:'')
- +keysBar()+(cc?`<div class="chestbar"><span>${(()=>{const cg=chestGroups();return [3,2,1].filter(g=>cg[g]).map(g=>`<span class="chg" style="color:${RAR[g].c}">${chestIc(g)} ${T('chest_'+g)} ×${cg[g]}</span>`).join('')})()}</span><button class="btn pri" id="openC">${T('open')}</button></div>`:'')+`${bagF.open?`<div class="filter">${['all',...SLOTS].map(f=>`<button data-f="${f}" class="${bagFilter===f?'act':''}">${f==='all'?T('all'):SLOT[f].ic+' '+SLOT[f].n}</button>`).join('')}</div>
+ +keysBar()+(cc?`<div class="chestbar"><span>${(()=>{const cg=chestGroups();return [4,3,2,1].filter(g=>cg[g]).map(g=>`<span class="chg" style="color:${RAR[g].c}">${chestIc(g)} ${T('chest_'+g)} ×${cg[g]}</span>`).join('')})()}</span><button class="btn pri" id="openC">${T('open')}</button></div>`:'')+`${bagF.open?`<div class="filter">${['all',...SLOTS].map(f=>`<button data-f="${f}" class="${bagFilter===f?'act':''}">${f==='all'?T('all'):SLOT[f].ic+' '+SLOT[f].n}</button>`).join('')}</div>
  <div class="mhide bshow"><span>${T('bag_show')}</span>${[0,1,2,3,4,5,6].filter(r=>RAR[r]).map(r=>`<button data-bh="${r}" class="${bagF.show.includes(r)?'on':bagF.show.length?'off':''}" style="--rc:${RAR[r].c}">${RAR[r].n}</button>`).join('')}</div>`:''}
  <div class="mbar"><button class="btn bftog${bagF.open?' on':''}" id="bagFt">${bagF.open?'▴':'▾'} ${T('bag_flt')}${(bagFilter!=='all'?1:0)+bagF.show.length?` · ${(bagFilter!=='all'?1:0)+bagF.show.length}`:''}</button><label class="msel"><select data-bsel="sort">${['def','pow','r','lvl'].map(k=>`<option value="${k}" ${bagF.sort===k?'selected':''}>↕ ${T('bag_sort_'+k)}</option>`).join('')}</select></label><button class="btn bfreset" id="bagRst" ${bagF.show.length||bagF.sort!=='def'||bagFilter!=='all'?'':'disabled'}>✕ ${T('bag_reset')}</button></div>
  <div class="dmbag"><span>${T('dis_to')}</span><div class="chips"><button data-bdm="shards" class="${G.dismode!=='xp'?'act':''}">${RIS('shards')}${T('to_shards').replace(/^\S+\s+/,'')}</button><button data-bdm="xp" class="${G.dismode==='xp'?'act':''}">${RIS('xp')}${T('to_xp').replace(/^\S+\s+/,'')}</button></div></div>
@@ -632,7 +632,7 @@ function renderBag(){
  $('p-bag').querySelectorAll('[data-rf]').forEach(b=>b.onclick=()=>refineDlg(+b.dataset.rf));
  if($('vTake'))$('vTake').onclick=()=>act('vault',{},r=>toast(T('vault_took',{n:r.out.n})));
  if($('bagUp'))$('bagUp').onclick=()=>act('bag',{},r=>{toast(T('bag_up',{n:r.out.max}));haptic('light')});
- if(cc)$('openC').onclick=()=>{const g0=Math.max(1,...Object.keys(G.chests||{}).map(k=>Math.min(3,+k.split(':')[1]||1)));act('openChests',{},r=>{toast(T('opened',{n:r.out.n})+(r.out.x2?' · '+T('chest2_t',{n:r.out.x2}):'')+(r.out.best>=3?' · '+RAR[r.out.best].n+'!':''));if(r.out.best>=3)haptic('heavy');if(r.out.best>=4)chestShow(r.out,g0)})}; // 01.12 (Влад «А»): легендарна чи краща зі скрині — вікно на весь екран (chestShow вирішує, чи показувати)
+ if(cc)$('openC').onclick=()=>{const g0=Math.max(1,...Object.keys(G.chests||{}).map(k=>Math.min(4,+k.split(':')[1]||1)));act('openChests',{},r=>{toast(T('opened',{n:r.out.n})+(r.out.x2?' · '+T('chest2_t',{n:r.out.x2}):'')+(r.out.best>=3?' · '+RAR[r.out.best].n+'!':''));if(r.out.best>=3)haptic('heavy');if(r.out.best>=4)chestShow(r.out,g0)})}; // 01.12 (Влад «А»): легендарна чи краща зі скрині — вікно на весь екран (chestShow вирішує, чи показувати)
  if(G.inv.some(i=>i.nw)){G.inv.forEach(i=>delete i.nw);api('seen').catch(()=>{})}
  $('p-bag').querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{bagFilter=b.dataset.f;renderBag()});$('p-bag').querySelectorAll('[data-bh]').forEach(b=>b.onclick=()=>{const r=+b.dataset.bh,H=bagF.show;bagF.show=H.includes(r)?H.filter(x=>x!==r):[...H,r];bagFSave();haptic('light');renderBag()});$('p-bag').querySelectorAll('[data-bsel]').forEach(sl=>sl.onchange=()=>{bagF[sl.dataset.bsel]=sl.value;bagFSave();renderBag()});if($('bagFt'))$('bagFt').onclick=()=>{bagF.open=!bagF.open;bagFSave();renderBag()}; // 18.12 (Влад): вкладки слотів і «Показати лише» ховаються під кнопку «Фільтри»
  {const rb=$('bagRst');if(rb)rb.onclick=()=>{bagF={show:[],sort:'def',open:bagF.open};bagFilter='all';bagFSave();haptic('light');renderBag()}}
@@ -2106,7 +2106,7 @@ const PETE={wolf:'🐺',golem:'🗿',raven:'🐦‍⬛',owl:'🦉',ghost:'👻',
 function cycDo(a,args,cb){return act(a,args,r=>{if(r.out&&r.out.live!==undefined)cycData=r.out;else cycData=null;dirty.clan=1;if(cb)cb(r)})}
 function cycRes(f,mine){if(!f||!f.res)return;if(f.id)cyfMark(f.id);
  const rows=f.res.map(x=>`<div><span>${PETE[x.pet]||'👤'} ${esc(x.name)} <small style="opacity:.6">${T('stage',{n:x.st})}</small></span><b>${x.t>=60?'✓':'💀'} ${x.t} ${T('cyc_s')} · ${fmt(Math.round(x.pts))}</b></div>`).join('');
- const m=mine?`<p>${T('cyc_mine',{n:mine.n,k:T('chest_'+mine.g),m:MATN[mine.mat],q:mine.matN})}${mine.ess?' · '+T('r_ess')+' +1':''}</p>`:'';
+ const m=mine?`<p>${T('cyc_mine',{n:mine.n,k:T('chest_'+mine.g),m:MATN[mine.mat],q:mine.matN})}${mine.ess?' · '+T('r_ess')+' +1':''}${mine.leg?` · <b style="color:${RAR[4].c}">${chestIc(4)} ${T('chest_4')} ×${mine.leg}</b>`:''}</p>`:'';
  if(f.zv&&window.zvPlay){window.zvPlay(f,{T,esc,fmt,mine:m,skf:typeof SKF==='object'?SKF:null});return} // 24.12: Звіролов — свій повтор
  if(f.sc&&f.log&&f.log.length&&window.scPlay){window.scPlay(f,{T,esc,fmt,mine:m,skf:typeof SKF==='object'?SKF:null});return} // 29.11: бій зі Скорпіоном — свій повтор (пустеля)
  if(f.log&&f.log.length&&window.cycPlay&&!f.sc&&!f.zv){window.cycPlay(f,{T,esc,fmt,mine:m,eye:[54.8,18.7],ver:1,skf:SKF});return} // 23.11 (Влад): бій — анімацією за журналом сервера; старі походи без журналу — таблицею
@@ -2123,7 +2123,7 @@ function cyfCheck(){
  if(Date.now()<cyfWait||document.hidden||B.rep||$('dngv')||$('boot')||document.body.classList.contains('chfull')||document.querySelector('.modal.show')||document.querySelector('.cfx,.sfx,.zfx')||tutCur&&tutCur.block)return;
  if(tab==='clan'&&csub==='cyc'){cyfPlay(c.id,c.rw);return}
  cyfMark(c.id);haptic('medium');
- modal(`<div class="nimg" style="background-image:url(${V&&V.zvir?'assets/zvir/poster.jpg?v=1':V&&V.scorp?'assets/scorp/poster.jpg?v=2':'assets/cyc/cave.jpg?v=1'})"></div><h3>${V&&V.zvir?'🕸️':V&&V.scorp?'🦂':'👁️'} ${T('cyf_t')}</h3><p>${T('cyf_h')}</p>`,T('cyf_go'),()=>{cyfPlay(c.id,c.rw,1)},null,'cyf');
+ modal(`<div class="nimg" style="background-image:url(${V&&V.zvir?'assets/zvir/poster.jpg?v=2':V&&V.scorp?'assets/scorp/poster.jpg?v=2':'assets/cyc/cave.jpg?v=1'})"></div><h3>${V&&V.zvir?'🕸️':V&&V.scorp?'🦂':'👁️'} ${T('cyf_t')}</h3><p>${T('cyf_h')}</p>`,T('cyf_go'),()=>{cyfPlay(c.id,c.rw,1)},null,'cyf');
 }
 setInterval(cyfCheck,2500);
 function cycHtml(){const D=cycData;
@@ -3374,4 +3374,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){lt=perfor
 window.__G=()=>G;window.__B=B;window.__TW={api,chatApi,T,REGIONS,IMG,mobHp,mobAtk,fmt,sync,lang:()=>LANG,RIC,rTile,modal,toast}; /* 20.12: Башня босів (src/twr.js, стенд) */
 start();
 })();
-(function(){const ok=()=>{try{scOn();dirty.clan=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/zvfx.js?v=1'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 24.12 (Влад): Звіролов — модуль і тексти
+(function(){const ok=()=>{try{scOn();dirty.clan=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/zvfx.js?v=2'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 24.12 (Влад): Звіролов — модуль і тексти
