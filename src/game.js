@@ -2126,7 +2126,7 @@ function cyfCheck(){
  if(Date.now()<cyfWait||document.hidden||B.rep||$('dngv')||$('boot')||document.body.classList.contains('chfull')||document.querySelector('.modal.show')||document.querySelector('.cfx,.sfx,.zfx')||tutCur&&tutCur.block)return;
  if(tab==='clan'&&csub==='cyc'){cyfPlay(c.id,c.rw);return}
  cyfMark(c.id);haptic('medium');
- modal(`<div class="nimg" style="background-image:url(${V&&V.zvir?'assets/zvir/poster.jpg?v=2':V&&V.scorp?'assets/scorp/poster.jpg?v=2':'assets/cyc/cave.jpg?v=1'})"></div><h3>${V&&V.zvir?'🕸️':V&&V.scorp?'🦂':'👁️'} ${T('cyf_t')}</h3><p>${T('cyf_h')}</p>`,T('cyf_go'),()=>{cyfPlay(c.id,c.rw,1)},null,'cyf');
+ modal(`<div class="nimg" style="background-image:url(${V&&V.zvir?'assets/zvir/poster.jpg?v=3':V&&V.scorp?'assets/scorp/poster.jpg?v=2':'assets/cyc/cave.jpg?v=1'})"></div><h3>${V&&V.zvir?'🕸️':V&&V.scorp?'🦂':'👁️'} ${T('cyf_t')}</h3><p>${T('cyf_h')}</p>`,T('cyf_go'),()=>{cyfPlay(c.id,c.rw,1)},null,'cyf');
 }
 setInterval(cyfCheck,2500);
 function cycHtml(){const D=cycData;
@@ -3377,4 +3377,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){lt=perfor
 window.__G=()=>G;window.__B=B;window.__TW={api,chatApi,T,REGIONS,IMG,mobHp,mobAtk,fmt,sync,lang:()=>LANG,RIC,rTile,modal,toast}; /* 20.12: Башня босів (src/twr.js, стенд) */
 start();
 })();
-(function(){const ok=()=>{try{scOn();dirty.clan=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/zvfx.js?v=2'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 24.12 (Влад): Звіролов — модуль і тексти
+(function(){const ok=()=>{try{scOn();dirty.clan=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/zvfx.js?v=3'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 24.12 (Влад): Звіролов — модуль і тексти
