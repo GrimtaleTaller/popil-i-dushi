@@ -182,8 +182,8 @@ function loop(){if(!F||F.done)return;F.S=twSim(F.P,F.inp,F.seed,ft());const S=F.
  drawFight();raf=requestAnimationFrame(()=>setTimeout(loop,90))}
 const mateTrack=ms=>{const n=Date.now(),M=F.mr||(F.mr={});for(const m of ms){if(m.id===meId())continue;const o=M[m.id],d=m.dmg||0;if(!o){M[m.id]={d,t:n,r:0};continue}if(d!==o.d){const dt=(n-o.t)/1000;o.r=dt>0.3?Math.max(0,(d-o.d)/dt):o.r;o.d=d;o.t=n}}}
 /* 24.12 (Влад: «лінія життя боса для кожного окремо»): на смужці — жива шкода всього загону (опитування раз на 1 с + темп між опитуваннями); перемогу все одно вирішує сервер */
-const mateOne=m=>{const o=F.mr&&F.mr[m.id];return m.fin||!o?(m.dmg||0):o.d+o.r*Math.min(2,(Date.now()-o.t)/1000)},mateLive=()=>(F.mates||[]).filter(m=>m.id!==meId()).reduce((s,m)=>s+mateOne(m),0);
-const mateDmg=()=>(F.mates||[]).filter(m=>m.fin&&m.id!==(I.party&&meId())).reduce( /* 21.12 критики: лише здана й переграна сервером шкода */(s,m)=>s+(m.dmg||0),0);
+const mateOne=m=>{const o=F.mr&&F.mr[m.id];return m.fin||!o?(m.dmg||0):o.d+o.r*Math.min(1,(Date.now()-o.t)/1000)},mateLive=()=>(F.mates||[]).filter(m=>m.id!==meId()).reduce((s,m)=>s+mateOne(m),0);
+const mateDmg=()=>(F.mates||[]).filter(m=>m.id!==(I.party&&meId())).reduce( /* 25.12 (Влад: «бос давно впав, а бити можна до кінця таймера»): шкода товаришів, яку вони вже передали серверу (без прогнозу темпу) — бос упав на смужці, отже здаю свій бій одразу */(s,m)=>s+(m.dmg||0),0);
 const meId=()=>I&&I.party?I.party.me:0;
 function tap(k){if(!F||F.done||F.S.dead||Date.now()+off<F.at)return;const t=Math.ceil(ft()*10)/10;if(k==='h'&&ft()-F.S.hitAt<0.9)return;const z=F.inp[F.inp.length-1];if(z&&z[0]===t&&z[1]===k)return; /* 21.12 критики: затиснутий пробіл */F.inp.push([t,k]);F.S=twSim(F.P,F.inp,F.seed,ft()+0.1);drawFight()}
 function finish(){if(F.done)return;F.done=true;cancelAnimationFrame(raf);drawFight();sendFin(0)}
