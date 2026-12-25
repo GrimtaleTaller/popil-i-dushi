@@ -102,6 +102,9 @@ html,body{font-size:13.5px}
 .btn:not(.pri):active{background:#e2b97a26}
 .row .btn:not(.pri){padding:6px 12px}
 .item .acts .btn:not(.pri){padding:2px 9px;margin-top:3px}
+/* 25.12 (Влад): довгий напис («спершу вийми камені», «Потрібен рівень …») розтягував колонку кнопок у Сумці й стискав опис речі — тепер переноситься */
+#p-bag .item .acts{flex:0 0 auto;max-width:112px}
+#p-bag .item .acts .btn{white-space:normal;overflow-wrap:break-word;line-height:1.25}
 .ubtns .btn:not(.pri){padding:6px 12px}
 .btn:not(.pri):disabled{border-color:#ffffff10;background:none}
 .row{gap:6px}
