@@ -1523,3 +1523,5 @@ details.clogd[open]>summary{margin-bottom:8px}
 /* 26.12 (Влад): банери решти товарів магазину — Дар, Клятва, пропуск, набір новачка, інкубатор, сумка, ім'я */
 .artcard .sqcap{width:46%}.artcard .sah{font-size:24px;overflow-wrap:break-word}
 .sadur .ashv{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 12px}.sadur .ashv>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.saxp{color:#a8ffcb}
+/* 26.12: ринок каменів і одягу вихованців */
+.mno{display:block;text-align:center;color:var(--mut);margin-top:4px;font-size:11.5px}.mtabs{gap:2px}.item .sub .pet-ic{width:22px;height:22px;vertical-align:-6px}.mmat summary .svi{width:18px;height:18px;vertical-align:-4px}
