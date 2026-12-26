@@ -1507,3 +1507,8 @@ details.clogd[open]>summary{margin-bottom:8px}
 .mfold{position:relative;margin:6px 0 0;font-size:11px;color:#ffcf7a}
 .mfspd{margin:4px 0 0;font-size:11px;color:#9b8b74;text-align:center}
 .mffbtn button.ghost{background:transparent;border-color:#6a5050;color:#c9a7a0}
+/* 26.12: подарунки топ-15 арени героїв */
+.arg{display:flex;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:13px}
+.arg>b{flex:0 0 42px;text-align:center;color:var(--gold)}
+.arg>div{display:flex;flex-wrap:wrap;gap:5px 11px}
+.argi{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}.argi img{width:20px;height:20px;object-fit:contain}
