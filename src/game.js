@@ -672,10 +672,16 @@ const MKT_MAX={ash:1e6,gold:1e13}; // 18.11: межа ціни лота, як н
 const MKT_MIN={4:{ash:100,gold:1e6},5:{ash:300},6:{ash:600}}; // 22.11 (Влад): мінімальні ціни речей, як на сервері (MARKET.minPrice); вище вічної — як вічна
 function mktMin(r){r=Math.min(r,6);return (mktData&&mktData.minP&&mktData.minP[r])||MKT_MIN[r]||null}
 // 26.12 (критик): args.cur — валюта продажу, а не фільтр: лоти з такої відповіді не беремо (інакше після продажу за Золото видно лише лоти за золото); так само, якщо фільтр уже змінили
-let mktHold=0,mmV={q:'',p:''}; // mktHold — до цього часу тап по ціні не купує (другий тап поспіль під тим самим пальцем); mmV — введені кількість і ціна матеріалів
-function mktAct(a,args,cb){const k0=mktK(),fa=document.activeElement;if(fa&&fa.closest&&fa.closest('#p-market'))fa.blur();act(a,{...mkQ(),...args},r=>{if(r.out)mktData=k0===mktK()&&(args.cur===undefined||args.cur===mktF.cur)?r.out:mktData&&{...r.out,lots:mktData.lots.filter(l=>l.id!==args.lot)};if(a==='marketBuy')mktHold=Date.now()+700;dirty.market=1;cb&&cb(r)})}
-// автооновлення не перемальовує вкладку, поки гравець вводить число чи тримає відкритим системний список, — лише коли він закінчить
-function mktAuto(){const a=document.activeElement;if(mktData&&a&&a.matches&&a.matches('#p-market input,#p-market select')){dirty.market=1;a.onblur=()=>setTimeout(()=>{if(tab==='market')flush()},400);return}renderMarket()}
+let mktHold=0,mktHoldT=0,mmV={q:'',p:''}; // mmV — введені кількість і ціна матеріалів
+// коротка пауза, поки список зсувається під пальцем: другий тап поспіль не купує й не відкриває сусідній лот; ціни на цей час пригаслі
+function mktHoldSet(ms){mktHold=Math.max(mktHold,Date.now()+ms);const e=$('p-market');e.classList.add('mwait');clearTimeout(mktHoldT);mktHoldT=setTimeout(()=>e.classList.remove('mwait'),mktHold-Date.now())}
+function mktAct(a,args,cb){const k0=mktK(),fa=document.activeElement;if(fa&&fa.closest&&fa.closest('#p-market'))fa.blur();if(a==='marketBuy')mktHoldSet(450);act(a,{...mkQ(),...args},r=>{if(r.out)mktData=k0===mktK()&&(args.cur===undefined||args.cur===mktF.cur)?r.out:mktData&&{...r.out,lots:mktData.lots.filter(l=>l.id!==args.lot)};if(a==='marketBuy')mktHoldSet(250);mktWait=0;dirty.market=1;cb&&cb(r)})}
+// автооновлення не перемальовує вкладку, поки гравець вводить число, тримає відкритим системний список чи саме натискає кнопку; довше 15 с без вводу не чекаємо, щоб ціни не застаріли (flush кличе головний цикл, тож досить лишити dirty)
+let mktInpAt=0,mktWait=0;const mktInpEl=e=>!!(e&&e.matches&&e.matches('#p-market input,#p-market select'));
+['focusin','input'].forEach(k=>document.addEventListener(k,e=>{if(mktInpEl(e.target))mktInpAt=Date.now()},true));
+['focusout','pointerdown'].forEach(k=>document.addEventListener(k,e=>{if(k==='pointerdown'?e.target.closest&&e.target.closest('#p-market'):mktInpEl(e.target))mktWait=Date.now()+400},true));
+function mktAuto(){const a=document.activeElement,f=mktInpEl(a),n=Date.now();if(mktData&&(n<mktWait||f&&n-mktInpAt<15e3)){dirty.market=1;return}
+ renderMarket();if(f&&a.id&&$(a.id)&&$(a.id)!==a)$(a.id).focus({preventScroll:true})}
 function curChips(id,sel,lockAsh){return `<div class="chips" id="${id}">${['ash','gold'].map(c=>`<button data-cur="${c}" class="${sel===c?'act':''}" ${lockAsh&&c==='gold'?'disabled':''}>${T('cur_'+c)}</button>`).join('')}</div>`}
 function bindCur(id,set){const w=$(id);if(!w)return;w.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{if(b.disabled)return;set(b.dataset.cur);w.querySelectorAll('[data-cur]').forEach(x=>x.classList.toggle('act',x===b))})}
 function petSellCard(){const st=((G.pet&&G.pet.st)||[]).filter(x=>!PET_RACE.includes(x.sp)&&!PET_GUARD.includes(x.sp)),m=(mktData&&mktData.petMin)||{c:150,r:300};const g={};for(const x of st)g[x.sp]=(g[x.sp]||0)+1; // 28.11 (критик): Циклопеня не продається — на ринку його немає
@@ -724,8 +730,8 @@ function mktMoreOn(el,more){if(mktIO){mktIO.disconnect();mktIO=null}
 const mktRarNm=()=>{const a=[...mktShow].sort();return a.length%5?`<b style="color:${RAR[a[0]].c}">${RAR[a[0]].n}</b>${a.length>1?`<i>+${a.length-1}</i>`:''}`:T('mkt_all_r')};
 const mktRarList=()=>`<button data-mh="0" class="${mktShow.length%5?'':'on'}" aria-pressed="${!(mktShow.length%5)}"><i></i>${T('mkt_all_r')}</button>`+[2,3,4,5,6].map(r=>`<button data-mh="${r}" class="${mktShow.includes(r)?'on':''}" aria-pressed="${mktShow.includes(r)}" style="--rc:${RAR[r].c}"><i></i>${RAR[r].n}</button>`).join('');
 let mktRarWas=null; // що було вибрано, коли список відкрили; null — список закрито. Лоти перечитуємо один раз, при закритті
-function mktRarClose(){if(mktRarWas===null)return;const ch=mktRarWas!==mktShow.join();mktRarWas=null;const b=$('mRar');if(b){b.parentElement.classList.remove('open');b.setAttribute('aria-expanded','false')}if(!ch)return;mktData=null;if(tab==='market')renderMarket();else dirty.market=1}
-document.addEventListener('click',e=>{if(mktRarWas!==null&&!e.target.closest('#modal')&&(!e.target.closest('.mrar')||e.target.classList.contains('mrar'))){e.preventDefault();e.stopPropagation();mktHold=Date.now()+500;mktRarClose()}},true);document.addEventListener('keydown',e=>{if(e.key==='Escape')mktRarClose()}); // тап поза списком лише закриває його, а не купує лот під пальцем
+function mktRarClose(){if(mktRarWas===null)return;mktHoldSet(450);const ch=mktRarWas!==mktShow.join();mktRarWas=null;const b=$('mRar');if(b){b.parentElement.classList.remove('open');b.setAttribute('aria-expanded','false')}if(!ch)return;mktData=null;if(tab==='market')renderMarket();else dirty.market=1}
+document.addEventListener('click',e=>{if(mktRarWas===null||!e.isTrusted)return;if(tab!=='market'){mktRarClose();return}if(!e.target.closest('#modal')&&(!e.target.closest('.mrar')||e.target.classList.contains('mrar'))){e.preventDefault();e.stopPropagation();mktRarClose()}},true);document.addEventListener('keydown',e=>{if(e.key==='Escape')mktRarClose()}); // тап поза списком лише закриває його, а не купує лот під пальцем
 function renderMarket(){
  const el=$('p-market');
  if(!mktData){mktN=MKT_STEP;if(mktIO){mktIO.disconnect();mktIO=null}el.innerHTML=`<div class="empty">${T('loading')}</div>`;mktLoad();return}
@@ -751,7 +757,7 @@ function renderMarket(){
  h+=LL.slice(0,mktN).map(mRow).join('')+(LL.length>mktN?mktMoreBtn(LL.length-mktN):'');
  if(!LL.length)h+=`<div class="empty">${T(fOn?'mkt_f_none':'mkt_empty')}</div>`;
  el.innerHTML=h;
- if(!el.dataset.ci){el.dataset.ci=1;el.addEventListener('click',e=>{const x=e.target.closest('[data-mi]');if(!x)return;const l=((mktData&&mktData.lots)||[]).find(z=>z.id===+x.dataset.mi);if(l&&l.item&&SLOT[l.item.slot])itemCard(l.item,l.seller||'')})} // 04.12 (Влад): картка речі й на Ринку; одна делегація — порції «Показати ще» теж
+ if(!el.dataset.ci){el.dataset.ci=1;el.addEventListener('click',e=>{const x=e.target.closest('[data-mi]');if(!x||Date.now()<mktHold)return;const l=((mktData&&mktData.lots)||[]).find(z=>z.id===+x.dataset.mi);if(l&&l.item&&SLOT[l.item.slot])itemCard(l.item,l.seller||'')})} // 04.12 (Влад): картка речі й на Ринку; одна делегація — порції «Показати ще» теж
  $('mRef').onclick=()=>{mktData=null;renderMarket()};$('mHist').onclick=mktHist;$('mMine').onclick=()=>mktMine();
  el.querySelectorAll('details[data-mo]').forEach(d=>d.ontoggle=()=>{mktOpen[d.dataset.mo]=d.open});
  if($('mRar')){const bR=()=>el.querySelectorAll('[data-mh]').forEach(b=>b.onclick=()=>{const r=+b.dataset.mh,a=!r?[]:mktShow.includes(r)?mktShow.filter(x=>x!==r):[...mktShow,r];mktShowSet(a);haptic('light');el.querySelector('.mrarl>div').innerHTML=mktRarList();$('mRar').firstChild.innerHTML=mktRarNm();bR()});bR();
@@ -3179,7 +3185,7 @@ function setScene(){const g=groupOf(tab),sc=g==='forge'||g==='clan'||g==='dng'?g
   b.style.backgroundImage=`radial-gradient(ellipse at center,#000a 0%,#0005 45%,transparent 75%),linear-gradient(0deg,#0b0a0fcc,transparent 40%),url(${IMG(bg)})`;
   b.innerHTML=`<div><b>${T(sw?'sw_name':'scene_dng')}</b><span>${T(sw?'scene_sw_s':'scene_dng_s')}</span></div>`;return}
  if(sc){b.innerHTML=`<div class="sc-ic">${sc==='forge'?'⚒️':'🏰'}</div><div><b>${T(sc==='forge'?'scene_forge':'scene_clan')}</b><span>${T(sc==='forge'?'scene_forge_s':'scene_clan_s')}</span></div>`}}
-function showPane(){if(tab==='pet')petStripAct=null; // відкрили Вихованців — активний знову в центр стрічки (критик 28.11, коло 3)
+function showPane(){if(tab!=='market')mktRarClose();if(tab==='pet')petStripAct=null; // відкрили Вихованців — активний знову в центр стрічки (критик 28.11, коло 3)
 if(tab==='clan')clanUsrAt=Date.now(); // 07.12: перехід на вкладку клану малюється одразу, без утримання
 if((tab!=='clan'||csub!=='chat')&&document.body.classList.contains('chfull'))chFull(0);if(!SHEETS.includes(groupOf(tab)))prevTab=tab;heroSheet(SHEETS.includes(groupOf(tab)));document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('act',p.id==='p-'+tab));dirty[tab]=1;flush();renderSub()}
 // «Герой» (Спорядження / Вихованець / Тренування / Журнал / Профіль) — окреме вікно-шторка поверх гри (04.11, ідея Влада: менше загромадження).
