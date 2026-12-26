@@ -3375,6 +3375,6 @@ setInterval(()=>{const n=performance.now();let dt=Math.min(1,(n-lt)/1000);lt=n;
 setInterval(sync,SYNC_MS);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lt=performance.now();sync()}});
 window.__G=()=>G;window.__B=B;window.__TW={api,chatApi,T,REGIONS,IMG,mobHp,mobAtk,fmt,sync,lang:()=>LANG,RIC,rTile,modal,toast}; /* 20.12: Башня босів (src/twr.js, стенд) */
+(function(){const ok=()=>{try{scOn();dirty.clan=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/zvfx.js?v=3'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 24.12 (Влад): Звіролов — модуль і тексти
 start();
 })();
-(function(){const ok=()=>{try{scOn();dirty.clan=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/zvfx.js?v=3'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 24.12 (Влад): Звіролов — модуль і тексти
