@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=47'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=49'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -665,23 +665,25 @@ const mkQ=()=>({...mktF,slot:mktTab==='pet'?'pet':mktF.slot||(mktTab==='mat'?'ma
 // Повна дія 'market' — лише коли є не забрана виручка (unpaid): сервер її зараховує, гра показує «Продано». Збій легкого запиту (напр. старий сервер) — повна дія, як раніше.
 const mktLite=()=>chatApi('marketList',mkQ()).then(o=>{if(!o||!Array.isArray(o.lots))throw new Error('bad');const{unpaid,...d}=o;return{d,up:Number(unpaid)||0}});
 // 26.12 (критик): поки відповідь ішла, гравець змінив фільтр чи вкладку — такі лоти не показуємо, а питаємо ще раз
-const mktK=()=>JSON.stringify(mkQ());
-function mktLoad(fullNow){if(mktBusy)return;mktBusy=true;const k0=mktK();const full=()=>act('market',mkQ(),r=>{mktData=r.out;const g=r.out.got;if(g&&g.n){const x=[g.ash?'⚱️'+fmt(g.ash):'',g.gold?'💰'+fmt(g.gold):''].filter(Boolean).join(' + ');modal(`<div class="big">⚱️</div><h3>${T('mkt_sold_t')}</h3><p>${T('mkt_sold',{n:g.n,x,p:Math.round(r.out.fee*100)})}</p>`,T('ok'))}dirty.market=1});
- (fullNow?full():mktLite().then(x=>{if(x.up>0)return full();mktData=x.d;dirty.market=1;flush()},()=>full())).finally(()=>{mktBusy=false;if(k0!==mktK()){mktData=null;dirty.market=1;flush()}else if(!mktData){mktErrN=Math.min(6,mktErrN+1);setTimeout(()=>{dirty.market=1;flush()},800*Math.pow(2,mktErrN))}else mktErrN=0})} // 15.11 (критик): після помилки — наростаюча пауза 1,6…51 с, не шторм запитів
+let mktSeq=0;const mktK=()=>mktSeq+JSON.stringify(mkQ()); // mktSeq росте з кожною купівлею чи продажем: список, запитаний до неї, теж не беремо (щойно куплений лот повертався на екран)
+function mktLoad(fullNow){if(mktBusy)return;mktBusy=true;const k0=mktK();const full=()=>act('market',mkQ(),r=>{if(k0===mktK())mktData=r.out;const g=r.out.got;if(g&&g.n){const x=[g.ash?'⚱️'+fmt(g.ash):'',g.gold?'💰'+fmt(g.gold):''].filter(Boolean).join(' + ');modal(`<div class="big">⚱️</div><h3>${T('mkt_sold_t')}</h3><p>${T('mkt_sold',{n:g.n,x,p:Math.round(r.out.fee*100)})}</p>`,T('ok'))}dirty.market=1});
+ (fullNow?full():mktLite().then(x=>{if(x.up>0)return full();if(k0===mktK())mktData=x.d;dirty.market=1;flush()},()=>full())).finally(()=>{mktBusy=false;if(k0!==mktK()){dirty.market=1;flush()}else if(!mktData){mktErrN=Math.min(6,mktErrN+1);setTimeout(()=>{dirty.market=1;flush()},800*Math.pow(2,mktErrN))}else mktErrN=0})} // 15.11 (критик): після помилки — наростаюча пауза 1,6…51 с, не шторм запитів
 const MKT_MAX={ash:1e6,gold:1e13}; // 18.11: межа ціни лота, як на сервері (MARKET.maxPrice) — гравець бачить, у чому помилка
 const MKT_MIN={4:{ash:100,gold:1e6},5:{ash:300},6:{ash:600}}; // 22.11 (Влад): мінімальні ціни речей, як на сервері (MARKET.minPrice); вище вічної — як вічна
 function mktMin(r){r=Math.min(r,6);return (mktData&&mktData.minP&&mktData.minP[r])||MKT_MIN[r]||null}
 // 26.12 (критик): args.cur — валюта продажу, а не фільтр: лоти з такої відповіді не беремо (інакше після продажу за Золото видно лише лоти за золото); так само, якщо фільтр уже змінили
-let mktHold=0,mktHoldT=0,mmV={q:'',p:''}; // mmV — введені кількість і ціна матеріалів
+let mktHold=0,mktBuyN=0,mmV={q:'',p:''}; // mmV — введені кількість і ціна матеріалів
 // коротка пауза, поки список зсувається під пальцем: другий тап поспіль не купує й не відкриває сусідній лот; ціни на цей час пригаслі
-function mktHoldSet(ms){mktHold=Math.max(mktHold,Date.now()+ms);const e=$('p-market');e.classList.add('mwait');clearTimeout(mktHoldT);mktHoldT=setTimeout(()=>e.classList.remove('mwait'),mktHold-Date.now())}
-function mktAct(a,args,cb){const k0=mktK(),fa=document.activeElement;if(fa&&fa.closest&&fa.closest('#p-market'))fa.blur();if(a==='marketBuy')mktHoldSet(450);act(a,{...mkQ(),...args},r=>{if(r.out)mktData=k0===mktK()&&(args.cur===undefined||args.cur===mktF.cur)?r.out:mktData&&{...r.out,lots:mktData.lots.filter(l=>l.id!==args.lot)};if(a==='marketBuy')mktHoldSet(250);mktWait=0;dirty.market=1;cb&&cb(r)})}
-// автооновлення не перемальовує вкладку, поки гравець вводить число, тримає відкритим системний список чи саме натискає кнопку; довше 15 с без вводу не чекаємо, щоб ціни не застаріли (flush кличе головний цикл, тож досить лишити dirty)
+const mktDim=()=>$('p-market').classList.toggle('mwait',mktBuyN>0||Date.now()<mktHold);
+function mktHoldSet(ms){mktHold=Math.max(mktHold,Date.now()+ms);mktDim();setTimeout(mktDim,mktHold-Date.now()+5)}
+function mktAct(a,args,cb){const k0=mktK(),fa=document.activeElement,buy=a==='marketBuy';if(fa&&fa.closest&&fa.closest('#p-market'))fa.blur();if(buy){mktBuyN++;mktHoldSet(450)}
+ act(a,{...mkQ(),...args},r=>{const same=k0===mktK()&&(args.cur===undefined||args.cur===mktF.cur);mktSeq++;if(r.out)mktData=same?r.out:mktData&&{...r.out,lots:mktData.lots.filter(l=>l.id!==args.lot)};mktWait=0;dirty.market=1;cb&&cb(r);if(buy){mktHoldSet(120);setTimeout(flush,0)}}).finally(()=>{if(buy){mktBuyN--;mktDim()}})}
+// автооновлення не перемальовує вкладку, поки гравець вводить число, тримає відкритим системний список чи саме натискає кнопку; довше 15 с (у полі — 60 с без вводу) не чекаємо, щоб ціни не застаріли (flush кличе головний цикл, тож досить лишити dirty)
 let mktInpAt=0,mktWait=0;const mktInpEl=e=>!!(e&&e.matches&&e.matches('#p-market input,#p-market select'));
 ['focusin','input'].forEach(k=>document.addEventListener(k,e=>{if(mktInpEl(e.target))mktInpAt=Date.now()},true));
 ['focusout','pointerdown'].forEach(k=>document.addEventListener(k,e=>{if(k==='pointerdown'?e.target.closest&&e.target.closest('#p-market'):mktInpEl(e.target))mktWait=Date.now()+400},true));
-function mktAuto(){const a=document.activeElement,f=mktInpEl(a),n=Date.now();if(mktData&&(n<mktWait||f&&n-mktInpAt<15e3)){dirty.market=1;return}
- renderMarket();if(f&&a.id&&$(a.id)&&$(a.id)!==a)$(a.id).focus({preventScroll:true})}
+function mktAuto(){const a=document.activeElement,f=mktInpEl(a),n=Date.now();if(mktData&&(n<mktWait||f&&n-mktInpAt<(a.id?6e4:15e3))){dirty.market=1;return}
+ renderMarket();const e=f&&a.id&&$(a.id);if(e&&e!==a){e.focus({preventScroll:true});const v=e.value;e.value='';e.value=v}} // курсор — у кінець числа: без цього він ставав на початок, і «15» + «0» давало «015»
 function curChips(id,sel,lockAsh){return `<div class="chips" id="${id}">${['ash','gold'].map(c=>`<button data-cur="${c}" class="${sel===c?'act':''}" ${lockAsh&&c==='gold'?'disabled':''}>${T('cur_'+c)}</button>`).join('')}</div>`}
 function bindCur(id,set){const w=$(id);if(!w)return;w.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{if(b.disabled)return;set(b.dataset.cur);w.querySelectorAll('[data-cur]').forEach(x=>x.classList.toggle('act',x===b))})}
 function petSellCard(){const st=((G.pet&&G.pet.st)||[]).filter(x=>!PET_RACE.includes(x.sp)&&!PET_GUARD.includes(x.sp)),m=(mktData&&mktData.petMin)||{c:150,r:300};const g={};for(const x of st)g[x.sp]=(g[x.sp]||0)+1; // 28.11 (критик): Циклопеня не продається — на ринку його немає
@@ -731,7 +733,7 @@ const mktRarNm=()=>{const a=[...mktShow].sort();return a.length%5?`<b style="col
 const mktRarList=()=>`<button data-mh="0" class="${mktShow.length%5?'':'on'}" aria-pressed="${!(mktShow.length%5)}"><i></i>${T('mkt_all_r')}</button>`+[2,3,4,5,6].map(r=>`<button data-mh="${r}" class="${mktShow.includes(r)?'on':''}" aria-pressed="${mktShow.includes(r)}" style="--rc:${RAR[r].c}"><i></i>${RAR[r].n}</button>`).join('');
 let mktRarWas=null; // що було вибрано, коли список відкрили; null — список закрито. Лоти перечитуємо один раз, при закритті
 function mktRarClose(){if(mktRarWas===null)return;mktHoldSet(450);const ch=mktRarWas!==mktShow.join();mktRarWas=null;const b=$('mRar');if(b){b.parentElement.classList.remove('open');b.setAttribute('aria-expanded','false')}if(!ch)return;mktData=null;if(tab==='market')renderMarket();else dirty.market=1}
-document.addEventListener('click',e=>{if(mktRarWas===null||!e.isTrusted)return;if(tab!=='market'){mktRarClose();return}if(!e.target.closest('#modal')&&(!e.target.closest('.mrar')||e.target.classList.contains('mrar'))){e.preventDefault();e.stopPropagation();mktRarClose()}},true);document.addEventListener('keydown',e=>{if(e.key==='Escape')mktRarClose()}); // тап поза списком лише закриває його, а не купує лот під пальцем
+document.addEventListener('click',e=>{if(mktRarWas===null||!e.isTrusted)return;if(tab!=='market'||!e.target.closest('#p-market,#modal')){mktRarClose();return}if(!e.target.closest('#modal')&&(!e.target.closest('.mrar')||e.target.classList.contains('mrar'))){e.preventDefault();e.stopPropagation();mktRarClose()}},true);document.addEventListener('keydown',e=>{if(e.key==='Escape')mktRarClose()}); // тап поза списком лише закриває його, а не купує лот під пальцем
 function renderMarket(){
  const el=$('p-market');
  if(!mktData){mktN=MKT_STEP;if(mktIO){mktIO.disconnect();mktIO=null}el.innerHTML=`<div class="empty">${T('loading')}</div>`;mktLoad();return}
