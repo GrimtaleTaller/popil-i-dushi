@@ -114,7 +114,7 @@ function load(){return api2('twInfo').then(o=>{I=o;if(!sel||sel>Math.min(I.tw.ma
 function watch(){clearInterval(poll);poll=0;if(!I||!I.party)return;poll=setInterval(peek,F?1000:3000)} /* 3 с у лобі: сервер дає 4 с відліку перед боєм */
 function peek(){if(!I||!I.party||document.hidden)return; /* 21.12 критики: прихована вкладка не навантажує сервер */const args={id:I.party.id};if(F&&!F.done)args.dmg=Math.round(F.S.dmg);
  api2('twPeek',args).then(o=>{if(!root)return;if(o.st==='gone'){I.party=null;F=null;watch();load();return}const P=o.party,was=I.party;I.party=P;
-  if(F){F.mates=P.members;mateTrack(P.members);if(!F.done&&P.st==='open'&&P.last&&P.last.run===F.run)return finish(); /* загін уже переміг — здаю свій бій */if(F.done&&F.ok&&P.st==='open'&&P.last&&P.last.run===F.run){const run=F.run;F=null;clearInterval(poll);api2('twInfo').then(x=>{I=x;showRes(run,x.got)}).catch(()=>{});return}}
+  if(F){F.mates=P.members;if(!F.done&&P.st==='open'&&P.last&&P.last.run===F.run)return finish(); /* загін уже переміг — здаю свій бій */if(F.done&&F.ok&&P.st==='open'&&P.last&&P.last.run===F.run){const run=F.run;F=null;clearInterval(poll);api2('twInfo').then(x=>{I=x;showRes(run,x.got)}).catch(()=>{});return}}
   else if(P.st==='fight'&&P.fight&&P.fight.P&&(!was||was.st!=='fight'||!F))startFight(P);
   else if(!F){sel=P.f;selD=P.d;draw()}}).catch(()=>{})}
 function showGot(got){if(!got||!got.length||F)return;const g=got[got.length-1],L=I.party&&I.party.last&&I.party.last.f===g.f?I.party.last:null;resView={L:L||{f:g.f,d:g.d,win:g.win,sum:0,hp:0,dm:{}},got:g}} // нагорода, забрана пізніше (напр. загін здав бій без мене)
@@ -180,10 +180,8 @@ function loop(){if(!F||F.done)return;F.S=twSim(F.P,F.inp,F.seed,ft());const S=F.
  for(;F.shown<S.ev.length;F.shown++){const e=S.ev[F.shown];F.evs.unshift(e);F.evs=F.evs.slice(0,4)}
  const left=F.hp-S.dmg-mateDmg();if(left<=0||S.dead||ft()>=F.lim)return finish();
  drawFight();raf=requestAnimationFrame(()=>setTimeout(loop,90))}
-const mateTrack=ms=>{const n=Date.now(),M=F.mr||(F.mr={});for(const m of ms){if(m.id===meId())continue;const o=M[m.id],d=m.dmg||0;if(!o){M[m.id]={d,t:n,r:0};continue}if(d!==o.d){const dt=(n-o.t)/1000;o.r=dt>0.3?Math.max(0,(d-o.d)/dt):o.r;o.d=d;o.t=n}}}
-/* 24.12 (Влад: «лінія життя боса для кожного окремо»): на смужці — жива шкода всього загону (опитування раз на 1 с + темп між опитуваннями); перемогу все одно вирішує сервер */
-const mateOne=m=>{const o=F.mr&&F.mr[m.id];return m.fin||!o?(m.dmg||0):o.d+o.r*Math.min(2,(Date.now()-o.t)/1000)},mateLive=()=>(F.mates||[]).filter(m=>m.id!==meId()).reduce((s,m)=>s+mateOne(m),0);
-const mateDmg=()=>(F.mates||[]).filter(m=>m.fin&&m.id!==(I.party&&meId())).reduce( /* 21.12 критики: лише здана й переграна сервером шкода */(s,m)=>s+(m.dmg||0),0);
+/* 25.12 (Влад, поверх 35 Кошмар: смужка 0, а бій триває): без прогнозу темпу — смужка показує рівно те, з чим бій здається (своя шкода + передана серверу шкода товаришів, раз на 1 с) */
+const mateDmg=()=>(F.mates||[]).filter(m=>m.id!==(I.party&&meId())).reduce( /* 25.12 (Влад: «бос давно впав, а бити можна до кінця таймера»): шкода товаришів, яку вони вже передали серверу (без прогнозу темпу) — бос упав на смужці, отже здаю свій бій одразу */(s,m)=>s+(m.dmg||0),0);
 const meId=()=>I&&I.party?I.party.me:0;
 function tap(k){if(!F||F.done||F.S.dead||Date.now()+off<F.at)return;const t=Math.ceil(ft()*10)/10;if(k==='h'&&ft()-F.S.hitAt<0.9)return;const z=F.inp[F.inp.length-1];if(z&&z[0]===t&&z[1]===k)return; /* 21.12 критики: затиснутий пробіл */F.inp.push([t,k]);F.S=twSim(F.P,F.inp,F.seed,ft()+0.1);drawFight()}
 function finish(){if(F.done)return;F.done=true;cancelAnimationFrame(raf);drawFight();sendFin(0)}
@@ -191,7 +189,7 @@ function sendFin(k){if(!F)return; /* 24.12 (Влад, BLONAS1): збій зв'я
  api2('twFin',{id:I.party.id,run:F.run,inp:F.inp}).then(o=>{F.ok=1;I=o;const P=o.party;if(P&&P.st==='open'&&P.last&&P.last.run===F.run){const run=F.run;F=null;showRes(run,o.got)}else{clearInterval(poll);poll=setInterval(peek,2000)}}).catch(e=>{const c=String(e&&e.message||e);if(k<3&&(c==='busy'||TX.uk['e_'+c]==null))return setTimeout(()=>sendFin(k+1),1500*(k+1));F=null;load()})}
 const EVT={h:['⚔','#ece6f0'],cr:['💥','#f2c14e'],bite:['🐺','#9be36b'],mv:['🗡','#f2c14e'],mvb:['🛡💥','#f2c14e'],b:['🩸','#e0484e'],wh:['🌪','#e0484e'],heal:['✚','#56c271'],blk:['🛡','#8fd0ff'],pet:['🐺×2','#9be36b'],sh:['🛡','#8fd0ff'],po:['☠','#9be36b'],ww:['⚠','#e0484e'],dead:['💀','#e0484e'],stomp:['🦶','#9be36b'],skin:['🪨','#8fd0ff'],dodge:['👻','#8fd0ff'],reb:['🔥','#f2c14e']};
 function drawFight(full){if(!root||!F)return;const S=F.S,t=ft(),B=bossOf(F.f),mates=(F.mates||[]),me=S;
- const left=Math.max(0,F.hp-S.dmg-mateLive()),hitIn=Math.max(0,1-(t-S.hitAt));
+ const left=Math.max(0,F.hp-S.dmg-mateDmg()),hitIn=Math.max(0,1-(t-S.hitAt));
  if(full||!root.querySelector('#tw-fb')){root.innerHTML=`<div class="tw-w tw-fw"><div class="tw-hd"><h2>${X('fl',{n:F.f})} · ${DN(F.d)}</h2><span class="tw-m" id="tw-t"></span></div>
   <div class="tw-c"><div class="tw-big" id="tw-bi">${B.svg('f')}</div><div class="tw-row tw-sp" style="margin-top:6px"><b>${E(B.n)}</b><span class="tw-m" id="tw-bs"></span></div><div class="tw-m">${X('boss_hp')}</div><div class="tw-bar" id="tw-fb"><i></i></div>${(()=>{const p=F.P||{},b=[p.bite?'🐺 '+X('b_bite')+' '+Math.round(p.bite)+'%':'',p.stomp?'👁️ '+X('b_stomp')+' '+Math.round(p.stomp)+'%':'',p.dodge?'👻 '+X('b_dodge')+' '+Math.round(p.dodge)+'%':'',p.rebirth?'🔥 '+X('b_reb')+' '+Math.round(p.rebirth)+'%':'',p.red?'🗿 '+X('b_skin')+' −'+Math.round(p.red*100)+'%':''].filter(Boolean);return b.length?`<div class="tw-m" style="font-size:11.5px;margin-top:3px">${X('buf')}: ${b.join(' · ')}</div>`:''})()}
   <div class="tw-ev" id="tw-ev"></div>
@@ -207,7 +205,7 @@ function drawFight(full){if(!root||!F)return;const S=F.S,t=ft(),B=bossOf(F.f),ma
  const C=TWS.cost,sk=q('#tw-sk');if(!sk.children.length)sk.innerHTML=['mv','pet','heal','blk'].map(k=>`<button class="tw-b" data-tw="sk" data-v="${k}" title="${E(X('sk_'+k+'_h'))}"><img class="tw-ic" src="assets/tw/sk_${k}.webp?v=1" alt=""><span><b>${X('sk_'+k)}</b><small></small></span></button>`).join(''); // кнопки з іконками — один раз, далі лише стан (без перемальовування картинок щокадру)
  ['mv','pet','heal','blk'].forEach((k,i)=>{const cd=Math.max(0,S.rd[k]-t),dis=F.done||S.dead||cd>0||S.en<C[k][0],hot=(k==='blk'&&S.w>0)||(k==='mv'&&S.sh>0)||(k==='heal'&&S.po>0),b=sk.children[i];
   b.disabled=dis;b.className='tw-b'+(hot?' hot':'');const tx=cd>0?cd.toFixed(1)+' с':`${C[k][0]} ${X('za')}`,sm=b.querySelector('small');if(sm.textContent!==tx)sm.textContent=tx});
- q('#tw-pt').innerHTML=`<h3>${X('party')}</h3>`+mates.map(m=>{const mine=m.id===meId();return `<div class="tw-mem"><span>${mine?'⭐ ':''}${E(m.name)}</span><b>${fmt(mine?S.dmg:mateOne(m))}${m.fin&&!mine?' ✓':''}</b></div>`}).join('')+`<p class="tw-m">${X('hits',{n:S.hits,m:Math.floor(t)})}</p>`}
+ q('#tw-pt').innerHTML=`<h3>${X('party')}</h3>`+mates.map(m=>{const mine=m.id===meId();return `<div class="tw-mem"><span>${mine?'⭐ ':''}${E(m.name)}</span><b>${fmt(mine?S.dmg:m.dmg||0)}${m.fin&&!mine?' ✓':''}</b></div>`}).join('')+`<p class="tw-m">${X('hits',{n:S.hits,m:Math.floor(t)})}</p>`}
 window.twOpen=open;
 window.twCard=()=>{try{const g=window.__G&&window.__G(),w=I&&I.tw?I.tw:g&&g.tw,n=w?(w.best||0)+1:1; /* до відкриття башні — поверх зі стану гри, не «1» (Влад 20:58) */return `<button class="btn" style="width:100%;margin-bottom:10px;padding:12px;font-size:15px" onclick="window.twOpen&&window.twOpen()">${X('ent')}<small style="display:block;opacity:.75;font-weight:400">${X('ent_s',{n})}</small></button>`}catch(e){return''}};
 })();
