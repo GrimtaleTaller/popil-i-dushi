@@ -1245,13 +1245,13 @@ details.clogd[open]>summary{margin-bottom:8px}
 .ic.achic.gold{box-shadow:inset 0 0 0 2px #f2c14e,inset 0 0 0 4px #5a4320,0 0 10px #f2c14e55}
 /* 04.12 (Влад) «Профіль гравця»: аватар у рамці, титул, картка гравця, налаштування */
 .pav{position:relative;display:inline-block;flex-shrink:0;vertical-align:middle}
-.pav .ava{position:absolute;z-index:1;border-radius:50%;background-repeat:no-repeat!important;background-color:#2a2030!important;box-shadow:inset 0 0 0 1px #0008}
+.pav .ava{position:absolute;left:22%;top:22%;width:56%;height:56%;z-index:1;border-radius:50%;background-repeat:no-repeat!important;background-color:#2a2030!important;box-shadow:inset 0 0 0 1px #0008}
 .pav .frm{position:absolute;z-index:0;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 .pav.f-bronze .ava{left:17%;top:17%;width:66%;height:66%}
 .pav.f-silver .ava{left:20%;top:19%;width:60%;height:60%}
 .pav.f-gold .ava{left:21%;top:25%;width:58%;height:58%}
-.pav.f-vip .ava,.pav.f-moon .ava,.pav.f-winter .ava,.pav.f-champ .ava{left:22%;top:22%;width:56%;height:56%;z-index:0}
-.pav.f-vip .frm,.pav.f-moon .frm,.pav.f-winter .frm,.pav.f-champ .frm{z-index:1}
+.pav.f-vip .ava,.pav.f-moon .ava,.pav.f-winter .ava,.pav.f-champ .ava,.pav.f-santa .ava,.pav.f-vladar .ava{left:22%;top:22%;width:56%;height:56%;z-index:0}
+.pav.f-vip .frm,.pav.f-moon .frm,.pav.f-winter .frm,.pav.f-champ .frm,.pav.f-santa .frm,.pav.f-vladar .frm{z-index:1} /* 26.12: без цього рядка в рамках «Борода Санти» й «Іній Владаря» аватар мав розмір 0; розмір за замовчуванням — у .pav .ava */
 .pav.f-none .ava{left:4%;top:4%;width:92%;height:92%;box-shadow:0 0 0 2px #6b5a4a}
 .ptitle{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#f2c14e;font-weight:600;letter-spacing:.2px;line-height:1.2}
 .ptitle img{width:20px;height:20px;flex-shrink:0}
