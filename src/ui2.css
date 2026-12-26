@@ -1507,3 +1507,6 @@ details.clogd[open]>summary{margin-bottom:8px}
 .mfold{position:relative;margin:6px 0 0;font-size:11px;color:#ffcf7a}
 .mfspd{margin:4px 0 0;font-size:11px;color:#9b8b74;text-align:center}
 .mffbtn button.ghost{background:transparent;border-color:#6a5050;color:#c9a7a0}
+/* 26.12 (Влад): банери решти товарів магазину — Дар, Клятва, пропуск, набір новачка, інкубатор, сумка, ім'я */
+.artcard .sqcap{width:46%}.artcard .sah{font-size:24px;overflow-wrap:break-word}
+.sadur .ashv{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 12px}.sadur .ashv>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.saxp{color:#a8ffcb}

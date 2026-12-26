@@ -942,3 +942,7 @@ Object.assign(window.I18N.en.err,{"mf_busy": "The Hearth is busy — wait for th
 Object.assign(window.I18N.uk.t,{top_first:'При рівному етапі вище той, хто дійшов до нього першим.'});
 Object.assign(window.I18N.en.t,{top_first:'If the stage is the same, whoever reached it first ranks higher.'});
 Object.assign(window.I18N.ru.t,{top_first:'При равном этапе выше тот, кто дошёл до него первым.'});
+// 26.12 (Влад): банери Дару Хранителя й Клятви Мисливця
+Object.assign(window.I18N.uk.t,{"sa_left": "Можна купити ще {n}", "sa_x15": "×1,5", "sa_daily": "Попелу щодня", "sa_eggs": "Яйця вихованців", "sa_n_ash30": "Забирай щодня в «Завданнях» або тут — пропущений день згорає. Повторна покупка додає 30 днів.", "sa_n_hunt30": "Бонуси діють на монстрів. Яйця — по одному раз на 6 днів. Повторна покупка додає 30 днів і ще 5 яєць."});
+Object.assign(window.I18N.en.t,{"sa_left": "{n} more available", "sa_x15": "×1.5", "sa_daily": "Ash every day", "sa_eggs": "Pet eggs", "sa_n_ash30": "Claim daily in Tasks or here — a missed day is lost. Buying again adds 30 days.", "sa_n_hunt30": "Bonuses apply to monsters. Eggs come one every 6 days. Buying again adds 30 days and 5 more eggs."});
+Object.assign(window.I18N.ru.t,{"sa_left": "Можно купить ещё {n}", "sa_x15": "×1,5", "sa_daily": "Пепла в день", "sa_eggs": "Яйца питомцев", "sa_n_ash30": "Забирай ежедневно в «Заданиях» или здесь — пропущенный день сгорает. Повторная покупка добавляет 30 дней.", "sa_n_hunt30": "Бонусы действуют на монстров. Яйца — по одному раз в 6 дней. Повторная покупка добавляет 30 дней и ещё 5 яиц."});
