@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=42'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=47'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -673,7 +673,7 @@ function mktAct(a,args,cb){act(a,{...mkQ(),...args},r=>{if(r.out)mktData=r.out;d
 function curChips(id,sel,lockAsh){return `<div class="chips" id="${id}">${['ash','gold'].map(c=>`<button data-cur="${c}" class="${sel===c?'act':''}" ${lockAsh&&c==='gold'?'disabled':''}>${T('cur_'+c)}</button>`).join('')}</div>`}
 function bindCur(id,set){const w=$(id);if(!w)return;w.querySelectorAll('[data-cur]').forEach(b=>b.onclick=()=>{if(b.disabled)return;set(b.dataset.cur);w.querySelectorAll('[data-cur]').forEach(x=>x.classList.toggle('act',x===b))})}
 function petSellCard(){const st=((G.pet&&G.pet.st)||[]).filter(x=>!PET_RACE.includes(x.sp)&&!PET_GUARD.includes(x.sp)),m=(mktData&&mktData.petMin)||{c:150,r:300};const g={};for(const x of st)g[x.sp]=(g[x.sp]||0)+1; // 28.11 (критик): Циклопеня не продається — на ринку його немає
- return `<div class="card"><h4>🐾 ${T('mkt_pet_sell')}</h4><p class="hint">${T('mkt_pet_hint',{c:m.c,r:m.r,p:Math.round(((mktData&&mktData.fee)||.1)*100)})}</p>`+(st.length?Object.keys(g).map(sp=>`<div class="item"><div class="ic">${petIc(sp,0,1)}</div><div class="info"><div class="nm">${T('pet_'+sp)}${g[sp]>1?' ×'+g[sp]:''}</div><div class="sub">${T(PET_RARE.includes(sp)?'pet_kind_r':'pet_kind_c')} · ${T('mkt_pet_min',{n:petMinOf(sp)})}</div></div><div class="acts"><button class="btn" data-pss="${sp}">${T('mkt_put')}</button></div></div>`).join(''):`<p class="hint">${T('mkt_pet_none')}</p>`)+'</div>'}
+ return `<details class="card mmat" data-mo="pet"${mktOpen.pet?' open':''}><summary><h4>🐾 ${T('mkt_pet_sell')}${st.length?' · '+st.length:''}</h4></summary><p class="hint">${T('mkt_pet_hint',{c:m.c,r:m.r,p:Math.round(((mktData&&mktData.fee)||.1)*100)})}</p>`+(st.length?Object.keys(g).map(sp=>`<div class="item"><div class="ic">${petIc(sp,0,1)}</div><div class="info"><div class="nm">${T('pet_'+sp)}${g[sp]>1?' ×'+g[sp]:''}</div><div class="sub">${T(PET_RARE.includes(sp)?'pet_kind_r':'pet_kind_c')} · ${T('mkt_pet_min',{n:petMinOf(sp)})}</div></div><div class="acts"><button class="btn" data-pss="${sp}">${T('mkt_put')}</button></div></div>`).join(''):`<p class="hint">${T('mkt_pet_none')}</p>`)+'</details>'}
 function petSellDlg(sp){const st=(G.pet&&G.pet.st)||[],x=st.find(e=>e.sp===sp&&!e.b)||st.find(e=>e.sp===sp);if(!x)return;const mn=petMinOf(sp);
  modal(`<div class="big">${petIc(sp,1,1)}</div><h3>${T('pet_'+sp)}</h3><p class="hint">${T('mkt_pet_sell_h',{p:Math.round(((mktData&&mktData.fee)||.1)*100)})}</p><p class="hint">${T('mkt_pet_min',{n:mn})} · ${T('mkt_pet_ash')}</p><input id="psPrice" class="inp" type="number" min="${mn}" inputmode="numeric" placeholder="⚱️ ${T('mkt_price')} (≥ ${mn})">`,T('mkt_put'),()=>{const p=Math.floor(+$('psPrice').value||0);if(p<mn){toast(errT({message:'pet_min_price'}));return false}if(p>MKT_MAX.ash){toast(T('mkt_price_max',{n:fmt(MKT_MAX.ash),c:curIc('ash')}));return false}
   mktAct('marketSell',{kind:'pet',id:x.id,price:p},()=>{toast(T('mkt_listed'));haptic('medium');dirty.pet=1})})}
@@ -702,7 +702,7 @@ function lotView(l){const it=l.item||{};
  if(it.kind==='mat'){const u=l.price/Math.max(1,it.n|0);return {c:'#8a7a5a',ic:RIC('m'+((it.m|0)+1)),nm:T('mat_w')+' '+MATN[it.m]+' ×'+fmt(it.n),sub:T('mkt_unit',{p:curIc(l.cur)+' '+(u>=100?fmt(Math.round(u)):String(Math.round(u*100)/100).replace('.',LANG==='en'?'.':','))}),st:''}} // 19.11: ціна за 1 шт
  if(!SLOT[it.slot])return null;const eq=G.eq[it.slot];
  return {c:RAR[it.r].c,ic:gearIc(it),nm:`<span style="color:${RAR[it.r].c}">${itemName(it)}</span>`,sub:RAR[it.r].n+' · '+T('lvl',{n:it.il})+powTag(it),st:statLine(it.st,eq?fullSt(eq):{},gemSum(it))}}
-let mktMatOpen=false,mktTab=(()=>{try{const t=localStorage.getItem('gt_mkt_tab');return t==='mat'||t==='pet'?t:'it'}catch(e){return 'it'}})(); // 19.11 (Влад): підвкладки ринку — речі й матеріали; 24.11 — і вихованці
+let mktOpen={},mktTab=(()=>{try{const t=localStorage.getItem('gt_mkt_tab');return t==='mat'||t==='pet'?t:'it'}catch(e){return 'it'}})(); // 19.11 (Влад): підвкладки ринку — речі й матеріали; 24.11 — і вихованці
 if(mktTab==='mat'||mktTab==='pet')mktF.slot=mktTab;
 // 01.12: ринок малюється порціями — mktN лотів на екрані; нові фільтри чи вкладка (mktData=null) знову з MKT_STEP, автооновлення раз на 30 с і купівля — кількість не скидають
 const MKT_STEP=30;let mktN=MKT_STEP,mktIO=null;
@@ -714,23 +714,29 @@ function mktMoreOn(el,more){if(mktIO){mktIO.disconnect();mktIO=null}
   box.querySelector('[data-mmore]').onclick=go;
   if(typeof IntersectionObserver==='function'){mktIO=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting))go()},{root:mktScroller(el),rootMargin:'600px 0px'});mktIO.observe(box)}};
  hook()}
+// 26.12 (Влад): «все на купі» — рідкості випадним списком (можна кілька), решта фільтрів сіткою 2×2 без обрізаних назв, правила й «Продати» згорнуті
+const mktRarNm=()=>{const a=[...mktShow].sort();return a.length?`<b style="color:${RAR[a[0]].c}">${RAR[a[0]].n}</b>${a.length>1?`<i>+${a.length-1}</i>`:''}`:T('mkt_all_r')};
+const mktRarList=()=>`<button data-mh="0" class="${mktShow.length?'':'on'}"><i></i>${T('mkt_all_r')}</button>`+[2,3,4,5,6].map(r=>`<button data-mh="${r}" class="${mktShow.includes(r)?'on':''}" style="--rc:${RAR[r].c}"><i></i>${RAR[r].n}</button>`).join('');
+let mktRarWas=null; // що було вибрано, коли список відкрили; null — список закрито. Лоти перечитуємо один раз, при закритті
+function mktRarClose(){if(mktRarWas===null)return;const ch=mktRarWas!==mktShow.join();mktRarWas=null;if(ch)mktData=null;if(tab==='market')renderMarket();else dirty.market=1}
+document.addEventListener('click',e=>{if(mktRarWas!==null&&(!e.target.closest('.mrar')||e.target.classList.contains('mrar'))){e.preventDefault();e.stopPropagation();mktRarClose()}},true); // тап поза списком лише закриває його, а не купує лот під пальцем
 function renderMarket(){
  const el=$('p-market');
  if(!mktData){mktN=MKT_STEP;if(mktIO){mktIO.disconnect();mktIO=null}el.innerHTML=`<div class="empty">${T('loading')}</div>`;mktLoad();return}
  const M=mktData;
  live('mkt',()=>mktLite().then(x=>{if(x.up>0){mktLoad(1);return null}return x.d}),o=>{if(same(o,mktData))return false;mktData=o;return true},3e4);
- let h=`<div class="chestbar" style="background:var(--panel);border-color:var(--line)">⚱️<span>${fmt(G.ash||0)} · 💰${fmt(G.gold)}</span><button class="btn" id="mMine">📦 ${M.mine.length}/${M.maxLots}</button><button class="btn" id="mHist">📜 ${T('mkt_hist')}</button><button class="btn" id="mRef">🔄</button></div><p class="hint">${T('mkt_hint',{p:Math.round(M.fee*100),r:RAR[M.minR].n})}</p>`;
+ let h=`<div class="chestbar" style="background:var(--panel);border-color:var(--line)">⚱️<span>${fmt(G.ash||0)} · 💰${fmt(G.gold)}</span><button class="btn" id="mMine">📦 ${M.mine.length}/${M.maxLots}</button><button class="btn" id="mHist">📜 ${T('mkt_hist')}</button><button class="btn" id="mRef">🔄</button></div>`;
  const have=(G.mats||[])[mktMat]||0,isMat=mktTab==='mat';
  const isPet=mktTab==='pet';
- h+=`<div class="chips mtabs"><button data-mt="it" class="${isMat||isPet?'':'act'}">🗡️ ${T('mkt_items')}</button><button data-mt="mat" class="${isMat?'act':''}">${T('mkt_mats')}</button><button data-mt="pet" class="${isPet?'act':''}">🐾 ${T('mkt_pets')}</button></div>`;
+ h+=`<div class="chips mtabs"><button data-mt="it" class="${isMat||isPet?'':'act'}">🗡️ ${T('mkt_items')}</button><button data-mt="mat" class="${isMat?'act':''}">${T('mkt_mats')}</button><button data-mt="pet" class="${isPet?'act':''}">🐾 ${T('mkt_pets')}</button></div><div class="mtop"><details class="mrul" data-mo="rul"${mktOpen.rul?' open':''}><summary>${T('mkt_rules')}</summary><p class="hint">${T('mkt_hint',{p:Math.round(M.fee*100),r:RAR[M.minR].n})}</p></details>${!isPet&&((!isMat&&(mktShow.length||mktF.slot))||(isMat&&mktF.t)||mktF.cur||mktF.sort!=='price')?`<button class="mrst" id="mRst">✕ ${T('bag_reset')}</button>`:''}</div>`;
  if(isPet)h+=petSellCard();
- if(isMat)h+=`<div class="card mmat"><h4>⛏️ ${T('mkt_sell_mats')}</h4><div class="chips">${[0,1,2,3].map(m=>`<button data-mm="${m}" class="${mktMat===m?'act':''}">${MATN[m]} · ${fmt((G.mats||[])[m]||0)}</button>`).join('')}</div>${curChips('mmCur',mktCur,false)}
-  <div class="row" style="align-items:center"><input id="mmQty" class="inp" type="number" min="1" inputmode="numeric" placeholder="${T('mkt_qty')} (${fmt(have)})"><input id="mmPrice" class="inp" type="number" min="1" inputmode="numeric" placeholder="${T('mkt_price')}"><button class="btn pri" id="mmGo" ${have?'':'disabled'}>${T('mkt_put')}</button></div></div>`;
- if(isMat)h+=`<div class="chips mtier">${[0,1,2,3,4].map(t=>`<button data-mtt="${t}" class="${(mktF.t||0)===t?'act':''}">${t?RIS('m'+t)+' '+MATN[t-1]:T('mkt_all_tiers')}</button>`).join('')}</div>`; // 19.11 (Влад): матеріали — фільтр за тиром
- if(!isMat&&!isPet)h+=`<div class="mhide bshow"><span>${T('bag_show')}</span>${[2,3,4,5,6].map(r=>`<button data-mh="${r}" class="${mktShow.includes(r)?'on':mktShow.length?'off':''}" style="--rc:${RAR[r].c}">${RAR[r].n}</button>`).join('')}</div>`; // 14.11 (гравці): сховати кілька рідкостей
- h+=isPet?`<div class="mbar"><label class="msel"><select data-msel="sort">${['price','new'].map(k=>`<option value="${k}" ${mktF.sort===k?'selected':''}>↕ ${T('mkt_sort_'+k)}</option>`).join('')}</select></label></div>`:`<div class="mbar">${isMat?'':`<label class="msel"><select data-msel="slot">${['',...SLOTS].map(f=>`<option value="${f}" ${mktF.slot===f?'selected':''}>${f==='mat'?T('mkt_mats'):f?SLOT[f].n:T('mkt_all_slots')}</option>`).join('')}</select></label>`}
-  <label class="msel"><select data-msel="cur">${['','ash','gold'].map(c=>`<option value="${c}" ${mktF.cur===c?'selected':''}>${c?T('cur_'+c):T('mkt_all_cur')}</option>`).join('')}</select></label>
-  <label class="msel"><select data-msel="sort">${['price','lvl','new'].map(k=>`<option value="${k}" ${mktF.sort===k?'selected':''}>↕ ${T((isMat?({price:'mkt_sort_unit',lvl:'mkt_sort_qty'})[k]:0)||'mkt_sort_'+k)}</option>`).join('')}</select></label><button class="btn bfreset" id="mRst" ${mktShow.length||(mktF.slot&&!isMat)||(isMat&&mktF.t)||mktF.cur||mktF.sort!=='price'?'':'disabled'}>✕ ${T('bag_reset')}</button></div>`;
+ if(isMat)h+=`<details class="card mmat" data-mo="mat"${mktOpen.mat?' open':''}><summary><h4>⛏️ ${T('mkt_sell_mats')}</h4></summary><div class="chips">${[0,1,2,3].map(m=>`<button data-mm="${m}" class="${mktMat===m?'act':''}">${MATN[m]} · ${fmt((G.mats||[])[m]||0)}</button>`).join('')}</div>${curChips('mmCur',mktCur,false)}
+  <div class="row" style="align-items:center"><input id="mmQty" class="inp" type="number" min="1" inputmode="numeric" placeholder="${T('mkt_qty')} (${fmt(have)})"><input id="mmPrice" class="inp" type="number" min="1" inputmode="numeric" placeholder="${T('mkt_price')}"><button class="btn pri" id="mmGo" ${have?'':'disabled'}>${T('mkt_put')}</button></div></details>`;
+ const mSel=(k,a)=>`<label class="msel"><select data-msel="${k}">${a.map(([v,t])=>`<option value="${v}" ${String(mktF[k]||(k==='t'?0:''))===String(v)?'selected':''}>${t}</option>`).join('')}</select></label>`;
+ const mSort=(isPet?['price','new']:['price','lvl','new']).map(k=>[k,'↕ '+T((isMat?({price:'mkt_sort_unit',lvl:'mkt_sort_qty'})[k]:0)||'mkt_sort_'+k)]),mCurs=['','ash','gold'].map(c=>[c,c?T('cur_'+c):T('mkt_all_cur')]);
+ h+=`<div class="mflt">`+(isPet?'':isMat?mSel('t',[0,1,2,3,4].map(t=>[t,t?T('mat_w')+' '+MATN[t-1]:T('mkt_all_mats')])) // 19.11 (Влад): матеріали — фільтр за тиром
+  :`<div class="mrar${mktRarWas!==null?' open':''}"><button class="mrarb" id="mRar" aria-expanded="${mktRarWas!==null}"><span>${mktRarNm()}</span></button><div class="mrarl"><div>${mktRarList()}</div><button class="btn pri" id="mRarOk">${T('mkt_show_lots')}</button></div></div>`+mSel('slot',['',...SLOTS].map(f=>[f,f?SLOT[f].n:T('mkt_all_slots')])))
+  +(isPet?'':mSel('cur',mCurs))+mSel('sort',mSort)+`</div>`;
  // 01.12 (Влад: «вкладка ринку довго грузиться… щоб по трохи список вигружався»): спершу MKT_STEP лотів, далі ще по MKT_STEP, коли гравець догортає до кінця.
  // Сервер віддає ті самі до 200 лотів (~45 КБ) — довго було малювати 200 карток на телефоні (замір, CPU ×4: 670 мс → ~230 мс).
  const LL=M.lots.filter(l=>{const it=l.item||{},kd=it.kind;return isPet?kd==='pet':isMat?kd==='mat':kd!=='mat'&&kd!=='pet'&&!!SLOT[it.slot]}); // 19.11: сервер не віддає slot у лоті — вид лота видно з item.kind; 24.11 — вихованці окремо; річ без відомого слота lotView не малює
@@ -741,8 +747,11 @@ function renderMarket(){
  el.innerHTML=h;
  if(!el.dataset.ci){el.dataset.ci=1;el.addEventListener('click',e=>{const x=e.target.closest('[data-mi]');if(!x)return;const l=((mktData&&mktData.lots)||[]).find(z=>z.id===+x.dataset.mi);if(l&&l.item&&SLOT[l.item.slot])itemCard(l.item,l.seller||'')})} // 04.12 (Влад): картка речі й на Ринку; одна делегація — порції «Показати ще» теж
  $('mRef').onclick=()=>{mktData=null;renderMarket()};$('mHist').onclick=mktHist;$('mMine').onclick=()=>mktMine();
- el.querySelectorAll('[data-mtt]').forEach(b=>b.onclick=()=>{mktF.t=+b.dataset.mtt;haptic('light');mktData=null;renderMarket()});el.querySelectorAll('[data-mh]').forEach(b=>b.onclick=()=>{const r=+b.dataset.mh;mktShowSet(mktShow.includes(r)?mktShow.filter(x=>x!==r):[...mktShow,r]);haptic('light');mktData=null;renderMarket()});{const rb=$('mRst');if(rb)rb.onclick=()=>{Object.assign(mktF,{slot:isMat?'mat':'',r:0,t:0,cur:'',sort:'price'});mktShowSet([]);haptic('light');mktData=null;renderMarket()}}
- el.querySelectorAll('[data-msel]').forEach(sel=>sel.onchange=()=>{const k=sel.dataset.msel;mktF[k]=k==='r'?+sel.value:sel.value;mktData=null;renderMarket()});
+ el.querySelectorAll('details[data-mo]').forEach(d=>d.ontoggle=()=>{mktOpen[d.dataset.mo]=d.open});
+ if($('mRar')){const bR=()=>el.querySelectorAll('[data-mh]').forEach(b=>b.onclick=()=>{const r=+b.dataset.mh,a=!r?[]:mktShow.includes(r)?mktShow.filter(x=>x!==r):[...mktShow,r];mktShowSet(a.length===5?[]:a);haptic('light');el.querySelector('.mrarl>div').innerHTML=mktRarList();$('mRar').firstChild.innerHTML=mktRarNm();bR()});bR();
+  $('mRar').onclick=()=>{haptic('light');if(mktRarWas!==null)return mktRarClose();mktRarWas=mktShow.join();$('mRar').parentElement.classList.add('open');$('mRar').setAttribute('aria-expanded','true')};$('mRarOk').onclick=mktRarClose}
+ {const rb=$('mRst');if(rb)rb.onclick=()=>{Object.assign(mktF,{slot:isMat?'mat':'',r:0,t:0,cur:'',sort:'price'});mktShowSet([]);haptic('light');mktData=null;renderMarket()}}
+ el.querySelectorAll('[data-msel]').forEach(sel=>sel.onchange=()=>{const k=sel.dataset.msel;mktF[k]=k==='t'?+sel.value:sel.value;mktData=null;renderMarket()});
  el.querySelectorAll('[data-mt]').forEach(b=>b.onclick=()=>{const t=b.dataset.mt;if(t===mktTab)return;mktTab=t;try{localStorage.setItem('gt_mkt_tab',t)}catch(e){}mktF.slot=t==='mat'||t==='pet'?t:'';if(t==='pet'&&mktF.sort==='lvl')mktF.sort='price';haptic('light');mktData=null;renderMarket()});
  el.querySelectorAll('[data-pss]').forEach(b=>b.onclick=()=>petSellDlg(b.dataset.pss));
  el.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{mktMat=+b.dataset.mm;renderMarket()});
