@@ -94,7 +94,7 @@
   window.krRisk = (el, C, lv, T) => { const e = el.querySelector('.cerl .rk'); if (e && C.fall) { e.className = 'rk ' + rkC(C, lv); e.textContent = T(RK[rkC(C, lv)]); } };
   window.krPanel = (C, lv, T) => `<div class="cerl"><div class="h"><b>${T('kr_lv')}</b><button class="rc" data-cr="1">${T('kr_rec', { n: C.rec })}</button></div>
 <div class="r"><button data-cl="-10">−10</button><button data-cl="-1">−1</button><div class="v" data-k="clv">${lv}<small></small></div><button data-cl="1">+1</button><button data-cl="10">+10</button></div>${C.fall ? `<div class="rk ${rkC(C, lv)}">${T(RK[rkC(C, lv)])}</div>` : ''}<div class="t">${T('kr_lvh', { a: C.min, b: C.max })}</div></div>`;
-  // f — стан бою з сервера, o: {T, act, haptic, res(r) — рядок скрині, done()}
+  // f — стан бою з сервера, o: {T, act, haptic, res() — рядок скрині за спробу, done()}
   window.krPlay = function (f, o) {
     const old = document.querySelector('.krf'); if (old) old.remove();
     const T = o.T, el = document.createElement('div'); el.className = 'krf'; let F = f, wait = false;
@@ -112,15 +112,15 @@
     };
     const n2 = (x) => String(Math.round(x * 100) / 100).replace('.', document.documentElement.lang === 'en' ? '.' : ',');
     const show = (e) => { const L = [];
-      if (e.a === 'H') L.push(['g', T('kr_hid')]); else if (e.a === 'S' && e.m === 'L') L.push(['b', T('kr_miss')]); else if (e.got) L.push(['g', T('kr_got', { n: n1(e.got) })]);
-      if (e.lost) L.push(['b', T('kr_lost', { n: n1(e.lost) })]); if (e.reborn) L.push(['g', T('kr_reb')]); else if (e.skin) L.push(['g', T('kr_skin')]);
+      if (e.a === 'H') L.push(['g', T('kr_hid')]); else if (e.a === 'S' && e.m === 'L') L.push(['b', T('kr_miss')]); else if (e.got >= .05) L.push(['g', T('kr_got', { n: n1(e.got) })]);
+      if (e.lost >= .05) L.push(['b', T('kr_lost', { n: n1(e.lost) })]); if (e.reborn) L.push(['g', T('kr_reb')]); else if (e.skin) L.push(['g', T('kr_skin')]);
       const x = el.querySelector('.fl'); if (x) x.remove(); const d = document.createElement('div'); d.className = 'fl'; d.innerHTML = L.map(([c, t]) => `<div class="${c}">${IC[e.m]} ${t}</div>`).join(''); ar.appendChild(d);
       ar.classList.remove('hit', 'str'); void ar.offsetWidth; ar.classList.add(e.a === 'S' && e.m !== 'L' ? 'str' : 'hit'); setTimeout(() => ar.classList.remove('hit', 'str'), 450); o.haptic(e.lost || e.dead ? 'heavy' : 'light'); };
     const go = async (a) => { if (wait) return; wait = true; pn.querySelectorAll('button').forEach((b) => b.disabled = true);
       let R = null; await o.act('krMove', { a, i: F.i }, (r) => { R = r; }); wait = false; if (!el.isConnected) return;
       if (!R) { const f2 = o.fight(); if (f2) { F = f2; paint(); } else close(); return; } // помилка вже показана; стан — з сервера
       const x = R.out; show(x.ev); if (!x.fin) { F = x.fight; paint(); return; }
-      q('[data-k=t]').textContent = ''; pn.innerHTML = `<div class="en"><h2>${T(x.ev.dead ? 'kr_dead' : 'kr_win')}</h2><div class="p">${n1(x.pts)}</div><p>${T('kr_sum', { l: n2(x.loot), v: x.lv })}</p>${x.ev.dead ? `<p>${T('kr_deadh')}</p>` : ''}${x.boss && x.boss.killed ? `<p>☠️ ${T('sbx_kill_me')}</p>` : ''}<button>${T('kr_close')}</button></div>`; pn.querySelector('button').onclick = close; };
+      q('[data-k=t]').textContent = ''; pn.innerHTML = `<div class="en"><h2>${T(x.ev.dead ? 'kr_dead' : 'kr_win')}</h2><div class="p">${n1(x.pts)}</div><p>${T('kr_sum', { l: n2(x.loot), v: x.lv })}</p>${x.ev.dead ? `<p>${T('kr_deadh')}</p>` : ''}${o.res && o.res() ? `<p>${o.res()}</p>` : ''}${x.boss && x.boss.killed ? `<p>☠️ ${T('sbx_kill_me')}</p>` : ''}<button>${T('kr_close')}</button></div>`; pn.querySelector('button').onclick = close; };
     paint(); return el;
   };
 })();
