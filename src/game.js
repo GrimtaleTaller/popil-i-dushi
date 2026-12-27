@@ -2465,7 +2465,7 @@ function crHtml(C){
  const rcy=cyWk(D.wk),rtw=twWk(D.wk),rsc=scWk(D.wk),rzv=zvWk(D.wk),pts=r=>rsc||rcy||rtw||rzv?`<small style="opacity:.65">${rzv?'🕸️':rtw?'🗼':rcy?'👁️':'🦂'} ${fmt(r.cy)}</small>`:`<small style="opacity:.65">🌾 ${fmt(r.zh)} · 👁️ ${fmt(r.cy)}</small>`; // 29.11: гонка — лише Скорпіон
  let h=`<div class="card"><h4 style="display:flex;align-items:center;gap:8px"><span style="flex:1">🏁 ${T('cyc_race')} <small class="hint">· ${wl}</small></span>${rb}</h4>`;
  h+=D.place?`<p><b>${T('cr_place',{p:D.place,n:D.n,v:fmt(D.v)})}</b>${D.bank?` · <span style="color:var(--gold)">${T('cr_bank',{a:D.bank})}</span>`:''}</p>${D.pa?`<p class="sub">🎁 ${T(D.place===1?'cr_pa1':D.place<=5?'cr_pa5':'cr_pa',{a:D.pa,m:D.min})}</p>`:''}`:`<p class="hint">${T('cr_noplace')}</p>`;
- h+=D.past?`<p class="hint">⏸ ${T('race_pause_t')}. ${T(rcy||rtw?'race_past_cy':'race_past')}</p>`:`<p class="sub">⏳ ${T('prize_reset',{t:T('dhm',{d:dd,h:hh,m:mm})})}</p><p class="hint">${T('cr_h',{n:D.top,m:D.min})}</p>`; // 07.12 (Влад): гонка на паузі — показуємо підсумок останньої (Скорпіон), хто в клані був активний
+ h+=D.past?`<p class="hint">⏸ ${T('race_pause_t')}. ${T(rcy||rtw||rzv?'race_past_cy':'race_past')}</p>`:`<p class="sub">⏳ ${T('prize_reset',{t:T('dhm',{d:dd,h:hh,m:mm})})}</p><p class="hint">${T('cr_h',{n:D.top,m:D.min})}</p>`; // 07.12 (Влад): гонка на паузі — показуємо підсумок останньої (Скорпіон), хто в клані був активний
  const petOn=D.pet!=null?!!D.pet:!scWk(D.wk),pN=petOn&&D.place>=1&&D.place<=5?RACE_PET_TOP[D.place-1]:0; if(petOn)h+=`<p class="sub cr-pet">${D.egg?'<img src="assets/eggs/egg_y.webp?v=1" alt="" style="width:18px;height:18px;vertical-align:-4px">':petIc('cyc',0,1)} ${T(D.egg?'cr_egg':'cr_pet',{m:D.min})}${pN?` <b>${T('cr_pet_n',{n:pN})}</b>`:''}</p>`; // 29.11 (Влад): за тиждень Скорпіона Циклопеня поки не видається — сервер D.pet=0, рядок і 🐾 сховано // 28.11: Циклопеня найактивнішим топ-5
  if(D.x)h+=`<p class="hint">${T('cr_x')}</p>`;
  const R=D.rows||[];
@@ -3412,6 +3412,6 @@ setInterval(()=>{const n=performance.now();let dt=Math.min(1,(n-lt)/1000);lt=n;
 setInterval(sync,SYNC_MS);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lt=performance.now();sync()}});
 window.__G=()=>G;window.__B=B;window.__TW={api,chatApi,T,REGIONS,IMG,mobHp,mobAtk,fmt,sync,lang:()=>LANG,RIC,rTile,modal,toast}; /* 20.12: Башня босів (src/twr.js, стенд) */
-(function(){const ok=()=>{try{scOn();dirty.clan=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/zvfx.js?v=3'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 24.12 (Влад): Звіролов — модуль і тексти
+(function(){const ok=()=>{try{scOn();dirty.clan=1;flush()}catch(e){}},go=r=>{const s=document.createElement('script');s.src='src/zvfx.js?v=4'+(r?'&r=1':'');s.async=true;s.onload=ok;if(!r)s.onerror=()=>setTimeout(()=>go(1),3000);document.head.appendChild(s)};go(0)})(); // 24.12 (Влад): Звіролов — модуль і тексти
 start();
 })();
