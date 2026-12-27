@@ -1518,3 +1518,20 @@ details.clogd[open]>summary{margin-bottom:8px}
 /* 26.12 (Влад): банери решти товарів магазину — Дар, Клятва, пропуск, набір новачка, інкубатор, сумка, ім'я */
 .artcard .sqcap{width:46%}.artcard .sah{font-size:24px;overflow-wrap:break-word}
 .sadur .ashv{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:2px 12px}.sadur .ashv>span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}.saxp{color:#a8ffcb}
+
+/* 27.12 Плавильня: Тигель (легендарні → Іскри) і Горн */
+.mlseg{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:0 0 8px;padding:4px;border-radius:14px;background:#120e10;border:1px solid #3a2a26}
+.mlseg button{display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 6px;border:0;border-radius:11px;background:none;color:#b8a888;font-size:13.5px;font-weight:700}
+.mlseg img{width:26px;height:26px;object-fit:contain}.mlseg em{font-style:normal;font-size:12px}
+.mlseg button.on{background:linear-gradient(180deg,#5a2412,#2a130c);color:#ffe2a8;box-shadow:inset 0 0 0 1px #e0743d88,0 0 14px #c2481c33}
+.mlscene{position:relative;overflow:hidden;border-radius:18px;border:1px solid #5a3a2a;background:#0b0a0f;margin:0 0 10px}
+.mlscene>img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;object-position:50% 62%;filter:brightness(.82);transition:filter .3s}.mlscene.hot>img{filter:none}.mlscene.full{border-color:#ffb04a;box-shadow:0 0 24px #ff8a3a55}
+.mlscene.hot .mfembers{opacity:1;bottom:52%}.mlscene.horn>img{filter:none;aspect-ratio:2/1;object-fit:cover}
+.mlslots{position:absolute;left:0;right:0;top:3%;display:grid;grid-template-columns:repeat(5,40px);gap:5px 9px;justify-content:center}
+.mlsl{width:40px;height:40px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:11px;border:1px dashed #a5805a77;background:#0d0a0c88}
+.mlsl.on{border:1.5px solid #ff9a3c;background:radial-gradient(circle at 50% 60%,#ff8a3a44,#160f0ddd 75%);box-shadow:0 0 12px #ff8a3a55}.mlsl .gart{width:34px;height:34px}
+.mlout{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:#120c0ae6;border:1px solid #e0743d99;white-space:nowrap}
+.mlout b{font-size:20px;color:#ffcf7a}.mlout small{font-size:11.5px;color:#cdb893}
+.mlgrid{justify-content:center;max-height:252px;overflow-y:auto;padding:5px 4px}.mlgrid .apick{opacity:.8}.mlgrid .apick.on{opacity:1}.mlgrid .atile b{color:#ffcf7a}.apick i.up{background:#2f6fb0;font-size:10px}
+.mlmat .mfhead{display:none}
+.mlwin{position:relative;margin:-4px 0 10px;border-radius:14px;overflow:hidden}.mlwin>img{display:block;width:100%}.mlwin b{position:absolute;left:0;right:0;top:12%;display:flex;align-items:center;justify-content:center;gap:8px;font-size:32px;color:#ffe2a8;text-shadow:0 2px 8px #000,0 0 18px #ff8a3a}
