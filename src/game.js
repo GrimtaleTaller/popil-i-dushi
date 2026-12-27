@@ -2417,7 +2417,7 @@ function renderArena(){
  const A=V.arena,el=$('p-arena');
  if(!A||G.maxStage<A.stage){el.innerHTML=`<div class="empty">${T('arena_unlock',{n:A?A.stage:10})}</div>`;return}
  if(!arenaLoaded){arenaLoaded=true;el.innerHTML=`<div class="empty">${T('loading')}</div>`;act('arena',{},r=>{arenaInfo=r.out});return}
- const dv=arenaInfo&&!(A.fix&&!A.rating)?T('div_'+arenaInfo.div)+' · '+T('top_pct',{p:arenaInfo.top}):'';
+ const dv=arenaInfo&&!(A.fix&&!A.rating)?T('div_'+arenaInfo.div)+' · '+T('top_pct',{p:arenaInfo.top}):arenaInfo?T('pass_pts_s'):'';
  let h=`<div class="card arenah"><div><b>🏆 ${A.rating}</b><span>${dv}</span></div><div><b>⚔️ ${A.left}/${A.daily}</b><span>${T('fights_left')}</span></div><div><b>🎖️ ${A.pts}</b><span>${T('arena_pts')}</span></div></div>
  <div class="row" style="margin:0 0 8px;align-items:center"><span class="hint" style="flex:2;margin:0">${T('arena_w_l',{w:A.w,l:A.l})}</span>${A.fix?'':`<button class="btn" id="aRef">🔄 ${T('refresh')}</button>`}</div>`; // 26.12 (Влад): A.fix — фіксовані очки з тижня 28.12, нові суперники лише після бою
  h+=`<div class="chips mtabs arsub"><button data-arsub="fight" class="${arSub==='fight'?'act':''}">⚔️ ${T('sub_pvp')}</button><button data-arsub="shop" class="${arSub==='shop'?'act':''}">🏪 ${T('lv_tab')}</button></div>`;
