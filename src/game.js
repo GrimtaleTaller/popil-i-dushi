@@ -917,6 +917,10 @@ function enchLegs(){return G.inv.filter(i=>i.r===4&&!(i.gm&&i.gm.length)&&!i.lk)
 function enchPicked(L){if(enchSel){const x=L.find(i=>i.id===enchSel);if(x)return x}const eqOf=i=>G.eq[i.slot],low=A=>[...A].sort((a,b)=>a.il-b.il||itemScore(a)-itemScore(b))[0]; /* 14.11 (Влад): за замовчуванням — найнижчий рівень (серед гірших за надіте) */return low(L.filter(i=>!eqOf(i)||itemScore(i)<=itemScore(eqOf(i))))||low(L)||null}
 function enchPickModal(){const L=enchLegs(),cur=enchPicked(L);if(!L.length)return;
  modal(`<div class="big">🔥</div><h3>${T('ench_pick_t')}</h3><div class="gpick">${L.map(i=>`<button class="btn${cur&&cur.id===i.id?' pri':''}" data-epk="${i.id}" style="text-align:left;display:flex;gap:12px;align-items:center;border-radius:14px;padding:8px 12px"><span style="width:48px;height:48px;flex:0 0 48px;display:flex;align-items:center;justify-content:center">${gearIc(i)}</span><span style="flex:1;min-width:0"><b style="color:${RAR[i.r].c}">${itemName(i)}</b><small style="display:block">${SLOT[i.slot].n} · ${T('lvl',{n:i.il})} · ≈ ${T('power',{n:fmt(Math.round(itemVal(i)))})}</small></span></button>`).join('')}</div>`,null,null,()=>document.querySelectorAll('[data-epk]').forEach(b=>b.onclick=()=>{enchSel=+b.dataset.epk;queue.shift();showModal();renderForge()}),'epick')}
+// 27.12 (Влад): у прадавньому лишні (заради шансу) — найнижчого рівня; зі вставками, зірками чи перекиданням — останніми. Основні need — найсильніші, серед них завжди є річ найвищого рівня (рівень прадавньої — від неї)
+function mythAuto(L,need,n){const S=[...L].sort((a,b)=>itemScore(b)-itemScore(a)),M=S.slice(0,need),top=Math.max(0,...S.map(i=>i.il)),up=i=>i.gm&&i.gm.length?2:i.sr||i.rr?1:0;
+ if(M.length&&!M.some(i=>i.il===top))M[M.length-1]=S.find(i=>i.il===top);
+ return[...M,...S.filter(i=>!M.includes(i)).sort((a,b)=>up(a)-up(b)||a.il-b.il||itemScore(a)-itemScore(b)).slice(0,Math.max(0,n-need))]}
 function renderForge(){
  const F=V.forge,legs=s=>G.inv.filter(i=>i.r===4&&i.slot===s&&!i.lk);
  if(!mSlot||!legs(mSlot).length)mSlot=SLOTS.find(s=>legs(s).length>=3)||SLOTS.find(s=>legs(s).length)||'weapon';
@@ -947,7 +951,7 @@ function renderForge(){
  const tile=(it)=>`<div class="atile" style="border-color:${RAR[it.r].c}">${gearArt(it.slot,it.r,it.nm)}<b>${fmt(itemVal(it))}</b></div>`;
  const resC=(have,need,ic)=>`<span style="color:${have>=need?'inherit':'var(--red)'}">${ic}${fmt(have)}/${fmt(need)}</span>`;
  const maxExtra=Math.max(0,Math.ceil((F.myth.cap-F.myth.base-F.myth.fail*fails)/F.myth.extra));
- const LGs=[...LG].sort((a,b)=>itemScore(b)-itemScore(a)),onA=mPick?LGs.filter(i=>mPick.includes(i.id)):LGs.slice(0,mN),ilA=onA.length?Math.max(...onA.map(i=>i.il)):0,soA=Math.round(150+ilA*5),eqM=G.eq[mSlot],estM=onA.length?rarEst(onA[0],5):0;
+ const LGs=[...LG].sort((a,b)=>itemScore(b)-itemScore(a)),aIds=mPick||mythAuto(LG,need,mN).map(i=>i.id),onA=LGs.filter(i=>aIds.includes(i.id)),ilA=onA.length?Math.max(...onA.map(i=>i.il)):0,soA=Math.round(150+ilA*5),eqM=G.eq[mSlot],estM=onA.length?rarEst(onA[0],5):0;
  // 24.12 (Влад: «додай в кузню, там де кування прадавніх»): другий вхід до Казана Санти (той самий, що в картці Злого Санти)
  {const K=V&&V.santa&&V.santa.kz;if(fsub==='myth'&&K&&K.n>0)h+=`<div class="card kolkzf" style="border-color:#ff9a4a66"><b style="color:#ffb36b">${T('santa_kz',{n:K.n})}</b><p class="hint" style="margin:2px 0 6px">${T('santa_kz_h',{k:K.need,s:K.sc,e:K.es})}</p><button class="btn" id="fKz" style="width:100%" ${K.have>=K.need?'':'disabled'}>${K.have>=K.need?T('santa_kz_go',{k:K.need}):T('santa_kz_few',{k:K.need,h:K.have})}</button></div>`}
  if(fsub==='myth')h+=`<div class="card">${setBan('anc',RAR[5].c,'◆')}
@@ -994,7 +998,7 @@ function renderForge(){
  if($('enchPick'))$('enchPick').onclick=enchPickModal;
  if($('mfopen'))$('mfopen').onclick=mfOpen; // 19.12: Горн перековки
  $('p-forge').querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{mSlot=b.dataset.ms;mN=need;mPick=null;renderForge()});
- $('p-forge').querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>{const id=+b.dataset.mp;let P=mPick||LGs.slice(0,mN).map(i=>i.id);if(P.includes(id))P=P.filter(x=>x!==id);else if(P.length<capN)P=[...P,id];else{toast(T('anvil_full',{n:capN}));return}mPick=P;haptic('light');renderForge()}); // 21.11 (гравець): тап по речі — додати/прибрати з ковадла
+ $('p-forge').querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>{const id=+b.dataset.mp;let P=aIds;if(P.includes(id))P=P.filter(x=>x!==id);else if(P.length<capN)P=[...P,id];else{toast(T('anvil_full',{n:capN}));return}mPick=P;haptic('light');renderForge()}); // 21.11 (гравець): тап по речі — додати/прибрати з ковадла
  if($('mMinB'))$('mMinB').onclick=()=>{mN=need;mPick=null;renderForge()};
  if($('mMaxB'))$('mMaxB').onclick=()=>{mN=Math.min(Math.max(need,maxN),need+maxExtra);mPick=null;renderForge()};
  $('p-forge').querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{aSlot=b.dataset.as;aSel=null;aSec=null;aPick=null;aXp=[];renderForge()});
