@@ -627,6 +627,7 @@
   let paTopBusy = false;
   function paTopLoad() { if (paTopBusy) return; paTopBusy = true; api('paTop', {}).then((r) => { paTopD = r.out; paTopAt = Date.now(); }).catch((e) => { toast(errT(e)); paTopD = { rows: [], err: 1, pot: 0 }; paTopAt = Date.now(); }).finally(() => { paTopBusy = false; dirty.parena = 1; flush(); }); } // критик 04.12: помилка — показ з 🔄, а не нескінченні запити
   function weekLeft() { const n = new Date(Date.now()), d = (7 - n.getUTCDay()) % 7; let t = Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate() + d, 19); if (t <= Date.now()) t += 7 * 864e5; return t - Date.now(); }
+  window.PA_TOP = { ash: () => PA_ASH.map(([from, to, ash]) => ({ from, to, ash })), left: weekLeft }; // 27.12: для вкладки «Арена звірів» у Рейтингах (game.js renderRank)
   window.paRender = function () {
     const el = document.getElementById('p-parena'); if (!el) return;
     const R = R0(); if (!R || !R.live) { el.innerHTML = `<div class="empty">${T('trn_soon')}</div>`; return; }

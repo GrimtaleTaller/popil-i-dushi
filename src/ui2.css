@@ -1542,3 +1542,12 @@ details.clogd[open]>summary{margin-bottom:8px}
 .mlgrid{justify-content:center;max-height:252px;overflow-y:auto;padding:5px 4px}.mlgrid .apick{opacity:.8}.mlgrid .apick.on{opacity:1}.mlgrid .atile b{color:#ffcf7a}.apick i.up{background:#2f6fb0;font-size:10px}
 .mlmat .mfhead{display:none}
 .mlwin{position:relative;margin:-4px 0 10px;border-radius:14px;overflow:hidden}.mlwin>img{display:block;width:100%}.mlwin b{position:absolute;left:0;right:0;top:12%;display:flex;align-items:center;justify-content:center;gap:8px;font-size:32px;color:#ffe2a8;text-shadow:0 2px 8px #000,0 0 18px #ff8a3a}
+/* 27.12 (Влад): вкладки рейтингів — намальовані плитки, 4 в ряд */
+.rktabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:4px 0 12px}
+.rktabs button{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;min-height:86px;padding:7px 3px 6px;border-radius:12px;border:1px solid var(--line);background:linear-gradient(180deg,#2a2430,#1a161f);color:#b9b0c2;transition:border-color .2s,background .2s,color .2s}
+.rktabs img{width:44px;height:44px;object-fit:contain;opacity:.9;transition:opacity .2s,transform .2s}
+.rktabs [data-tk=race] img,.rktabs [data-tk=stage] img{filter:brightness(1.55)}
+.rktabs span{flex:1;display:flex;align-items:center;justify-content:center;font-size:11.5px;line-height:1.15;font-weight:600;text-align:center;overflow-wrap:break-word;max-width:100%}
+.rktabs button.act{border-color:#d9a441;background:radial-gradient(90% 65% at 50% 32%,#e8953a4d,transparent 72%),linear-gradient(180deg,#3a2a24,#211820);color:#ffe2a8;box-shadow:0 0 0 1px #d9a44166,0 3px 12px #e8953a2e}
+.rktabs button.act img{opacity:1;transform:scale(1.08)}
+.rktabs button:active{transform:scale(.97)}
