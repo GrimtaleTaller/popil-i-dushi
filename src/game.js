@@ -1233,11 +1233,12 @@ const LOGT={
  astral:a=>a[0]?`<span style="color:${RAR[6].c}">${T('log_ast_ok',{s:SLOT[a[1]].n})}</span>`:T('log_ast_fail',{c:a[2]}),
  myth:a=>a[0]?`<span style="color:${RAR[5].c}">${T('log_myth_ok',{s:SLOT[a[1]].n})}</span>`:T('log_myth_fail',{c:a[2]})
 };
+LOGT.legMelt=a=>T('lg_melt',{n:a[0]||0,v:fmt(a[1]||0)}); // 27.12: Тигель Іскор
 LOGT.upgrst=a=>T('lg_upgrst',{s:SLOT[a[0]]?SLOT[a[0]].n:a[0]}); // 29.11: скинуто зірки й перекидання
 LOGT.reforge=a=>`<span style="color:${RAR[6].c}">${T(a[1]===2?'lg_rf2':a[1]?'lg_rf1':'lg_rf0',{s:SLOT[a[0]]?SLOT[a[0]].n:a[0],k:STATN[a[2]]||a[2]||''})}</span>`; // 02.12: перековка вічної (0 — нова пропозиція, 1 — лишено нове, 2 — друга характеристика)
 // 02.12 (Влад: «щоб у журналі були дії по фільтру, як у клані, і більше ніж 12 годин… найкраще для гравців»): журнал за 7 днів із сервера (logGet, таблиця player_log),
 // фільтр-чипи, дні з заголовками «Сьогодні / Вчора / дата», «Показати ще» по 100; поки вантажиться — останні записи зі збереження
-const LGF={fight:['boss','bossDeath','bossTimeout','wb','sco','zvi','arena','dng','gate','swamp'],loot:['loot','bagfull','offline','lvl','start','scroll','chest2'],forge:['refine','star','ench','astral','myth','dis','upgrst','reforge'],pet:['pet','petEvo','pcraft','adEgg','petBank','pmyth','past'],trade:['mp','mpAuto','igive','igot','skin','skinAsh','skinBuy'],rew:['daily','reward','relic','pass','passAuto','dqAll','bio','tgn','ad','adTask','adTaskDup','card','sub','subLost','ptn','ach','rb']};
+const LGF={fight:['boss','bossDeath','bossTimeout','wb','sco','zvi','arena','dng','gate','swamp'],loot:['loot','bagfull','offline','lvl','start','scroll','chest2'],forge:['refine','star','ench','astral','myth','dis','upgrst','reforge','legMelt'],pet:['pet','petEvo','pcraft','adEgg','petBank','pmyth','past'],trade:['mp','mpAuto','igive','igot','skin','skinAsh','skinBuy'],rew:['daily','reward','relic','pass','passAuto','dqAll','bio','tgn','ad','adTask','adTaskDup','card','sub','subLost','ptn','ach','rb']};
 let lgF='all',lgRows=null,lgMore=false,lgBusy=false,lgAt=0,lgErr=0;
 const lgOk=e=>lgF==='all'||(LGF[lgF]||[]).includes(e.k);
 function lgLoad(more){if(lgBusy)return;lgBusy=true;const f=lgF,ks=f==='all'?[]:LGF[f],before=more&&lgRows&&lgRows.length?lgRows[lgRows.length-1].t:0;
@@ -2577,7 +2578,7 @@ function mfWire(){const w=$('mfw');if(!w)return;
  const i=$('mfn');i.onchange=()=>{mfN=Math.max(1,Math.min(mfMaxN(),Math.floor(+i.value)||1));mfDraw()};
  $('mfgo').onclick=()=>act('matForge',{from:mfF,to:mfT,n:mfN},r=>{const o=r.out||{};toast(T('mf_done',{n:fmt(o.n||mfN),m:MATN[mfT],t:mfHrs(o.ms||0)}));haptic('heavy');setTimeout(mfDraw,30)})}
 // ---------- 27.12 (Влад): Плавильня — Тигель (легендарні → Іскри, сервер legMelt / LMELT) і Горн перековки в одній вкладці ----------
-let meltK='leg',lmSel=[];const LM_ART=2;
+let meltK='leg',lmSel=[];
 const lmFree=()=>G.inv.filter(i=>i.r===4&&!i.cl&&!(i.gm&&i.gm.length)&&!i.lk&&!i.sr&&!i.rr).sort((a,b)=>a.il-b.il||itemVal(a)-itemVal(b));
 const lmOne=i=>Math.round(Math.round(150+i.il*5)*V.lmelt.k);
 const lmSum=L=>Math.round(L.reduce((a,i)=>a+lmOne(i),0)*(L.length>=V.lmelt.max?1+V.lmelt.full:1));
@@ -2589,7 +2590,7 @@ function meltPane(){
  const M=V.lmelt,F=lmFree(),all=G.inv.filter(i=>i.r===4&&!i.cl).length;lmSel=lmSel.filter(id=>F.some(i=>i.id===id)).slice(0,M.max);
  const S=lmSel.map(id=>F.find(i=>i.id===id)),sum=lmSum(S),n=S.length,full=n>=M.max,hid=all-F.length;
  const slot=k=>{const i=S[k];return i?`<button class="mlsl on" data-ml="${i.id}">${gearArt(i.slot,i.r,i.nm)}</button>`:'<span class="mlsl"></span>'};
- return seg+`<div class="mlscene${n?' hot':''}${full?' full':''}"><img src="assets/forge/tyg${LM_ART}.webp?v=1" alt=""><div class="mlslots">${Array.from({length:M.max},(_,k)=>slot(k)).join('')}</div><div class="mfembers"><i></i><i></i><i></i></div>
+ return seg+`<div class="mlscene${n?' hot':''}${full?' full':''}"><img src="assets/forge/tyg.webp?v=1" alt=""><div class="mlslots">${Array.from({length:M.max},(_,k)=>slot(k)).join('')}</div><div class="mfembers"><i></i><i></i><i></i></div>
   <div class="mlout">${RIS('souls')}<b>${lmN(sum)}</b><small>${full?T('ml_full',{p:Math.round(M.full*100)}):n+' / '+M.max}</small></div></div>
   <div class="card mlcard"><h4>${T('ml_t')}</h4><p class="hint">${T('ml_d',{p:Math.round(M.full*100),m:M.max})}</p>
   <div class="row"><button class="btn" id="mlFill" ${F.length?'':'disabled'}>${T('ml_fill',{n:Math.min(M.max,F.length)||M.max})}</button><button class="btn" id="mlClr" ${n?'':'disabled'}>${T('ast_ex_clr')}</button></div>
@@ -2603,7 +2604,7 @@ function meltWire(){const P=$('p-forge');
  $('mlFill').onclick=()=>{lmSel=lmFree().slice(0,V.lmelt.max).map(i=>i.id);haptic('light');renderForge()};
  $('mlClr').onclick=()=>{lmSel=[];renderForge()};
  $('mlGo').onclick=()=>{const ids=[...lmSel],S=lmFree().filter(i=>ids.includes(i.id)),up=S.filter(lmBest).length;if(!S.length)return;
-  const go=()=>act('legMelt',{ids},r=>{const o=r.out||{};lmSel=[];haptic('heavy');modal(`<div class="mlwin"><img src="assets/forge/tyg${LM_ART}.webp?v=1" alt=""><b>${RIC('souls')}+${lmN(o.souls||0)}</b></div><h3>${T('ml_done_t')}</h3><p>${T('ml_done',{n:o.n||0,h:fmt(G.souls||0)})}</p>`,T('ok'),null,null,'mldone')});
+  const go=()=>act('legMelt',{ids},r=>{const o=r.out||{};lmSel=[];haptic('heavy');modal(`<div class="mlwin"><img src="assets/forge/tyg.webp?v=1" alt=""><b>${RIC('souls')}+${lmN(o.souls||0)}</b></div><h3>${T('ml_done_t')}</h3><p>${T('ml_done',{n:o.n||0,h:fmt(G.souls||0)})}</p>`,T('ok'),null,null,'mldone')});
   if(up)modal(`<h3>${T('ml_ask_t')}</h3><p>${T('ml_ask',{n:up})}</p>`,T('ml_ask_ok'),()=>{go()});else go()}}
 function modal(html,btn,cb,on,tag){if(tag&&queue.some(q=>q.tag===tag))return;queue.push({html,btn,cb,on,tag});if(queue.length===1)showModal()} // on — підключити обробники саме цього вікна, коли воно показане (05.11); tag — не відкривати те саме вікно двічі
 // вікно з дією (cb) завжди можна закрити без дії: червоний ✕ у куті або тап поза вікном (04.11)
