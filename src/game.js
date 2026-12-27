@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=55'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=58'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -3411,7 +3411,7 @@ function egOpen(){const it=egItem();if(!it)return;haptic('medium');const st=it.s
    <div class="nbcap"><span class="nbtag egtag">👑 ${T('mp_tag_new')}</span><h3 class="nbh">${T('egg_pop_t')}</h3><span class="nbdays">${T('egg_tag',{m:st.cap})}</span></div></div>
   <div class="nbpr"><div class="nbprice"><b>$${it.usd.toFixed(2)}</b></div><div class="nbcd egleftb"><small>${T('egg_pop_left')}</small><b>${out?T('egg_sold'):st.left+' / '+st.cap}</b><div class="egbar"><i style="width:${pct}%"></i></div></div></div>
   <p class="egd">${T('shop_d_egg_leg')}</p>
-  <div class="nbg g3">${tile('⏳',T('egg_48'),T('egg_pop_h'))}${tile('❔','?',T('egg_pop_who'))}${tile('👤','1',T('egg_pop_one'))}</div>
+  <div class="nbg g3">${tile('⏳',T('egg_48'),T('egg_pop_h'))}${tile('❔','?',T('egg_pop_who'))}${tile('👤','∞',T('egg_pop_one'))}</div>
   ${mine?`<p class="hint"><b>${T(eggHave()?'egg_mine':'egg_got')}</b></p>`:out?`<p class="hint"><b>${T('egg_sold_h')}</b></p>`:`<div class="nbbuy"><button class="btn pri nbmain" data-egm="usdt">💵 ${it.usd.toFixed(2)} USDT · ${T('egg_pop_buy')}</button>
    <div class="nbpay"><button class="btn" data-egm="stars">⭐ ${it.stars}</button>${it.gram?`<button class="btn" data-egm="gram">💎 GRAM</button>`:''}<button class="btn" data-egm="other">🪙 ${T('nb_other')}</button></div>${bal?`<button class="btn shbalb" data-egm="bal" style="width:100%;margin-top:6px">💰 ${T('shop_bal_btn',{x:it.usd.toFixed(2)})}</button>`:''}<button class="btn shoth mpsee" data-egm="see">🛒 ${T('egg_pop_shop')} ›</button></div>`}
   <p class="nbonce">${T('egg_pop_note',{m:st.cap})}</p></div>`,null,null,()=>{
