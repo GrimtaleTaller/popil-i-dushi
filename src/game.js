@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=66'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=67'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -197,7 +197,7 @@ function floatNum(txt,cls,side){
  e.style.left=(side==='m'?62+Math.random()*18:12+Math.random()*18)+'%';e.style.top=(95+Math.random()*30)+'px';
  a.appendChild(e);setTimeout(()=>e.remove(),800);
 }
-// 28.12 (Влад): іскри, уламки й тряска — src/bfx.js; без файлу бій іде як раніше
+// 28.12 (Влад): розчерк, жарини, замах і тряска — src/bfx.js; без файлу бій іде як раніше
 const bHit=(el,o)=>{try{window.bfx&&window.bfx.hit(el,o)}catch(e){}},bDie=(el,b)=>{try{window.bfx&&window.bfx.death(el,b)}catch(e){}};
 // замах: гра кличе його заздалегідь, щоб удар припав на мить шкоди; вимкнені ефекти — старий короткий випад
 const bWind=(el,o)=>{try{return !!(window.bfx&&window.bfx.lv()&&window.bfx.wind(el,o))}catch(e){return false}},bBusy=el=>{try{return !!(window.bfx&&window.bfx.busy(el))}catch(e){return false}},WND=.3;
@@ -1817,7 +1817,7 @@ function renderShop(){
  if(ssub==='deal'&&SQ_DEAL){const q=S.items.find(x=>x.k==='pets30');if(q)h+=sqShopCard(q,soon,S)} // 29.11 (Влад): Загін — і у «Вигідному», не лише у VIP
  if(ssub==='skin')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_skin_h')}</p>`;
  if(ssub==='ash')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_ash_h',{a:fmt(G.ash||0)})}</p><p class="hint" style="margin:0 4px 10px">🔥 ${T('shop_d_ash')}</p>`;
- {const sl=(S.items||[]).find(x=>x.sale>0&&x.saleTo>Date.now());if(sl&&ssub!=='mine')h+=`<div class="card shsale"><h4 style="margin:0 0 4px">${T('shop_sale',{p:sl.sale})}</h4><p class="hint" style="margin:0">${T('shop_sale_h',{h:new Date(sl.saleTo).toISOString().slice(11,16),t:sbHms(sl.saleTo-Date.now())})}</p></div>`} // 20.12 (Влад): знижка понеділка −25% на всі пакети (сервер L.SALE: it.sale, it.was, it.saleTo)
+ {const sl=(S.items||[]).find(x=>x.sale>0&&x.saleTo>Date.now());if(sl&&ssub!=='mine')h+=`<div class="card shsale"><h4 style="margin:0 0 4px">${T(sl.sd?'shop_sale_ny':'shop_sale',{p:sl.sale})}</h4><p class="hint" style="margin:0">${T('shop_sale_h',{t:sbHms(sl.saleTo-Date.now()),u:new Date(sl.saleTo).toISOString().slice(11,16)})}</p></div>`} // 20.12 (Влад): знижка понеділка −25% на всі пакети (сервер L.SALE: it.sale, it.was, it.saleTo)
  if(ssub!=='mine'&&list.length)h+=`<div class="crnote"><span>💱</span><p>${T('shop_cr_rate')}</p></div>`; // 14.11 (Влад): ціна в крипті — за курсом
  for(const it of list){
   if(it.k==='egg_leg'){h+=eggShopCard(it,soon,S);continue} // 29.11: преміум-яйце — своя картка з банером і «лишилось N з 50»
@@ -2662,10 +2662,13 @@ function modal(html,btn,cb,on,tag){if(tag&&queue.some(q=>q.tag===tag))return;que
 function showModal(){const q=queue[0];if(!q){$('modal').classList.remove('show');return}const cl=!!q.cb||!q.btn;$('mbox').innerHTML=(cl?`<button class="mx" id="mcl" aria-label="${T('m_close')}">✕</button>`:'')+q.html+(q.btn?`<div class="row"><button class="btn pri" id="mok">${q.btn}</button></div>`:'');$('modal').classList.add('show');if(q.btn)$('mok').onclick=()=>{if(q.cb&&q.cb()===false)return;queue.shift();showModal()}; // cb може повернути false — вікно лишається (напр., не обрано отримувача)
  const close=()=>{queue.shift();showModal()};if(cl)$('mcl').onclick=close;$('modal').onclick=e=>{if(cl&&e.target===$('modal'))close()};if(q.on)q.on()}
 let dailyShown='',clanInvBusy=0;
+function salePop(){const sl=V&&V.sale;if(!sl||!sl.p||sl.to<=Date.now()||tutCur)return;const k='gt_salepop';try{if(localStorage.getItem(k)===String(sl.to))return;localStorage.setItem(k,String(sl.to))}catch(e){return}
+ modal(`<div class="big">🎁</div><h3>${T(sl.sd?'shop_sale_ny':'shop_sale',{p:sl.p})}</h3><p>${T('sale_pop_h',{u:new Date(sl.to).toISOString().slice(11,16)})}</p>`,T('sale_pop_go'),()=>{const t=document.querySelector('.tabs button[data-t="shop"]');if(t)t.click()},null,'salepop')}
 function afterSync(r){
  const p=r.prog;if(G&&G.maxStage>=(V.clanStage||5)&&!clanInvBusy){try{if(localStorage.getItem('gt_cinv_p')){clanInvBusy=1;setTimeout(()=>{clanInvBusy=0;clanInvite()},1500)}}catch(e){}}
  if(G&&(G.buyN||0)>(G.buySeen||0)){modal(`<div class="big">🎁</div><h3>${T('shop_ok_t')}</h3><p>${T('shop_ok')}</p>`,'OK',null,null,'buy');api('buySeen').catch(()=>{});shopData=null}
  if(r.news)showNews(r.news);
+ salePop(); // 28.12 (Влад): «має бути тільки плашка при першому заході в гру» — раз за день знижки
  if(r.reward)modal(`<div class="big">🏆</div><h3>${T('reward_t')}</h3><p>${T('reward_txt',{a:fmt(r.reward)})}</p>`,T('claim'));
  if(p&&p.offline&&p.sec>=60&&p.kills>0){const h=Math.floor(p.sec/3600),m=Math.floor(p.sec%3600/60);
   modal(`<div class="big">🌙</div><h3>${T('away')}</h3><p>${T('away_line',{t:(h?T('hours',{n:h})+' ':'')+T('mins',{n:m}),s:p.stage})}</p><p>${T('p_killed')} <b>${fmt(p.kills)}</b></p><p>${T('p_gold')} <b>+${fmt(p.gold)}</b></p><p>${T('p_xp')} <b>+${fmt(p.xp)}</b></p>${p.souls?`<p>${T('p_souls')} <b>+${fmt(p.souls)}</b></p>`:''}${p.items?`<p>${T('p_items')} <b>${p.items}</b>${p.offBy?' <small>('+[2,3].filter(r=>p.offBy[r]).map(r=>`<span style="color:${RAR[r].c}">${RAR[r].n} ${p.offBy[r]}</span>`).join(', ')+')</small>':''}</p>`:''}${p.offSh?`<p>${T('p_offsh',{n:(p.offBy?p.offBy[0]+p.offBy[1]:0)})} <b>+🔩${fmt(p.offSh)}</b></p>`:''}`,T('claim'))}
