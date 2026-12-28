@@ -1810,7 +1810,7 @@ function renderShop(){
  if(ssub==='deal'&&SQ_DEAL){const q=S.items.find(x=>x.k==='pets30');if(q)h+=sqShopCard(q,soon,S)} // 29.11 (Влад): Загін — і у «Вигідному», не лише у VIP
  if(ssub==='skin')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_skin_h')}</p>`;
  if(ssub==='ash')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_ash_h',{a:fmt(G.ash||0)})}</p><p class="hint" style="margin:0 4px 10px">🔥 ${T('shop_d_ash')}</p>`;
- {const sl=(S.items||[]).find(x=>x.sale>0&&x.saleTo>Date.now());if(sl&&ssub!=='mine')h+=`<div class="card shsale"><h4 style="margin:0 0 4px">${T('shop_sale',{p:sl.sale})}</h4><p class="hint" style="margin:0">${T('shop_sale_h',{t:sbHms(sl.saleTo-Date.now())})}</p></div>`} // 20.12 (Влад): знижка понеділка −25% на всі пакети (сервер L.SALE: it.sale, it.was, it.saleTo)
+ {const sl=(S.items||[]).find(x=>x.sale>0&&x.saleTo>Date.now());if(sl&&ssub!=='mine')h+=`<div class="card shsale"><h4 style="margin:0 0 4px">${T(sl.sd?'shop_sale_ny':'shop_sale',{p:sl.sale})}</h4><p class="hint" style="margin:0">${T('shop_sale_h',{t:sbHms(sl.saleTo-Date.now()),u:new Date(sl.saleTo).toISOString().slice(11,16)})}</p></div>`} // 20.12 (Влад): знижка понеділка −25% на всі пакети (сервер L.SALE: it.sale, it.was, it.saleTo)
  if(ssub!=='mine'&&list.length)h+=`<div class="crnote"><span>💱</span><p>${T('shop_cr_rate')}</p></div>`; // 14.11 (Влад): ціна в крипті — за курсом
  for(const it of list){
   if(it.k==='egg_leg'){h+=eggShopCard(it,soon,S);continue} // 29.11: преміум-яйце — своя картка з банером і «лишилось N з 50»
