@@ -135,10 +135,10 @@ function lnchTick(){const el=$('lnch');if(!el)return;const left=lnchAt-(Date.now
  const r=$('lnchR');if(r.dataset.l!==LANG){r.dataset.l=LANG;r.textContent=T('lnch_note');$('lnchChT').textContent=T('lnch_ch')}
  if(el.hidden){el.hidden=false;document.body.classList.add('haslnch')}}
 // між скиданням прогресу й стартом (картка 1): лише заставка з таймером, гра закрита; о старті — перезавантаження
-// час старту мовою гравця (рішення Влада 10.11): uk — за Києвом, ru — за МСК, en — за GMT; зсуви сталі для листопада (без переходу на літній час)
-function lnchWhen(at){const z={uk:[2,'Київ'],ru:[3,'МСК'],en:[0,'GMT']}[LANG]||[2,'Київ'],t=new Date(at+z[0]*36e5),p2=x=>String(x).padStart(2,'0');
+// час старту й техробіт — лише UTC для всіх мов (рішення Влада 28.12; до того — Київ/МСК/GMT)
+function lnchWhen(at){const t=new Date(at),p2=x=>String(x).padStart(2,'0');
  const hm=p2(t.getUTCHours())+':'+p2(t.getUTCMinutes())+':'+p2(t.getUTCSeconds()),wd=T('wd'+t.getUTCDay());
- return LANG==='en'?wd+' '+t.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][t.getUTCMonth()]+', '+hm+' '+z[1]:wd+' '+p2(t.getUTCDate())+'.'+p2(t.getUTCMonth()+1)+(LANG==='ru'?' в ':' о ')+hm+' ('+z[1]+')'}
+ return LANG==='en'?wd+' '+t.getUTCDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][t.getUTCMonth()]+', '+hm+' UTC':wd+' '+p2(t.getUTCDate())+'.'+p2(t.getUTCMonth()+1)+(LANG==='ru'?' в ':' о ')+hm+' UTC'}
 // заставка на час скидання (10.11): як екран гри, але без жодної кнопки; смуга завантаження = частка часу, що минула від закриття гри до старту
 function lnchLock(l){let e=$('lnchLock');if(!e){e=document.createElement('div');e.id='lnchLock';e.className='lnchlock';e.innerHTML='<img class="lnchv" src="assets/restart/restart.jpg?v=2" alt=""><video class="lnchv" src="assets/restart/restart.mp4?v=2" poster="assets/restart/restart.jpg?v=2" autoplay muted loop playsinline></video><div class="lnchbox"><p class="lnchprep" id="lnchLP"></p><div class="lnchbar"><i id="lnchLB"></i><b id="lnchLPc"></b></div><p id="lnchLT"></p><p class="lnchat" id="lnchLA"></p><p class="hint" id="lnchLR"></p></div><div class="lnchrun"><span id="lnchLM"></span></div>';document.body.appendChild(e);const v=e.querySelector('video');if(v){v.onerror=()=>v.remove();try{const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(x){}}}
  const off=l.now-Date.now(),p2=x=>String(x).padStart(2,'0'),from=l.from&&l.from<l.at?l.from:l.at-33*6e4;
@@ -381,7 +381,7 @@ function penI(p,w=24){if(!(p&&p[0]&&window.penSvg))return '';let s=window.penSvg
 var raceWinK='';function raceWinChk(){const p=V&&V.pen;if(!(p&&p[2]>=1&&p[2]<=5))return;if(window.relicWin&&window.relicWin(p,{T,penI,fxOn,haptic,lang:LANG,go:()=>{csub='castle';dirty.clan=1;const b=document.querySelector(tabBtn('clan'));if(b)b.click()}}))return;const wk=Math.floor((Date.now()+5*36e5+3*864e5)/(7*864e5)),k=wk+'|'+p[0]+'|'+p[2];if(raceWinK===k)return;raceWinK=k;let seen='';try{seen=localStorage.getItem('raceWin')||''}catch(e){}if(seen===k)return;try{localStorage.setItem('raceWin',k)}catch(e){}
   modal(`<div class="rwin"><div class="rwin-crest rc${p[2]}">${penI(p,64)}</div><h3>${T('race_win_t',{p:T('race_pl_'+p[2])})}</h3><p>${T('race_win',{c:esc(p[0]),i:'«<b>'+T('race_ins_'+p[2])+'</b>»'})}</p></div>`,T('ok'),null,null,'racewin')} // 06.12 (Влад «Вікно нагородження»): тиждень після етапу Скорпіона замість цього вікна — реліквія клану на весь екран (src/relicfx.js, window.relicWin)
 function rpenI(p){return p&&p[0]?`<em class="rpen">${penI(p,20)}</em>`:''}function rcrC(p){return p&&p[2]>=1&&p[2]<=5?' rcr':''}
-function raceTill(ms){const d=new Date(ms),z=n=>String(n).padStart(2,'0');return `${T('race_dow').split(',')[d.getDay()]} ${z(d.getDate())}.${z(d.getMonth()+1)}, ${z(d.getHours())}:${z(d.getMinutes())}`}
+function raceTill(ms){const d=new Date(ms),z=n=>String(n).padStart(2,'0');return `${T('race_dow').split(',')[d.getUTCDay()]} ${z(d.getUTCDate())}.${z(d.getUTCMonth()+1)}, ${z(d.getUTCHours())}:${z(d.getUTCMinutes())} UTC`}
 function raceWk(wk){const t=Date.parse(wk+'T00:00:00Z'),a=new Date(t-7*864e5),b=new Date(t-864e5),z=n=>String(n).padStart(2,'0');return `${z(a.getUTCDate())}${a.getUTCMonth()===b.getUTCMonth()?'':'.'+z(a.getUTCMonth()+1)}–${z(b.getUTCDate())}.${z(b.getUTCMonth()+1)}`}
 // 13.11 (Влад «А»): зелена плашка балансу виводу в шапці — видно на всіх екранах; тап → Герой → 💸 Вивід
 var wdUsd=null;function wdChip(u){if(u!=null)wdUsd=Number(u)||0;const c=$('wdChip');if(!c||wdUsd==null)return;c.hidden=false;const t='$'+wdUsd.toFixed(2);if($('wdChipV').textContent!==t)$('wdChipV').textContent=t;
@@ -1810,7 +1810,7 @@ function renderShop(){
  if(ssub==='deal'&&SQ_DEAL){const q=S.items.find(x=>x.k==='pets30');if(q)h+=sqShopCard(q,soon,S)} // 29.11 (Влад): Загін — і у «Вигідному», не лише у VIP
  if(ssub==='skin')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_skin_h')}</p>`;
  if(ssub==='ash')h+=`<p class="hint" style="margin:2px 4px 8px">${T('ssub_ash_h',{a:fmt(G.ash||0)})}</p><p class="hint" style="margin:0 4px 10px">🔥 ${T('shop_d_ash')}</p>`;
- {const sl=(S.items||[]).find(x=>x.sale>0&&x.saleTo>Date.now());if(sl&&ssub!=='mine')h+=`<div class="card shsale"><h4 style="margin:0 0 4px">${T('shop_sale',{p:sl.sale})}</h4><p class="hint" style="margin:0">${T('shop_sale_h',{t:sbHms(sl.saleTo-Date.now())})}</p></div>`} // 20.12 (Влад): знижка понеділка −25% на всі пакети (сервер L.SALE: it.sale, it.was, it.saleTo)
+ {const sl=(S.items||[]).find(x=>x.sale>0&&x.saleTo>Date.now());if(sl&&ssub!=='mine')h+=`<div class="card shsale"><h4 style="margin:0 0 4px">${T('shop_sale',{p:sl.sale})}</h4><p class="hint" style="margin:0">${T('shop_sale_h',{h:new Date(sl.saleTo).toISOString().slice(11,16),t:sbHms(sl.saleTo-Date.now())})}</p></div>`} // 20.12 (Влад): знижка понеділка −25% на всі пакети (сервер L.SALE: it.sale, it.was, it.saleTo)
  if(ssub!=='mine'&&list.length)h+=`<div class="crnote"><span>💱</span><p>${T('shop_cr_rate')}</p></div>`; // 14.11 (Влад): ціна в крипті — за курсом
  for(const it of list){
   if(it.k==='egg_leg'){h+=eggShopCard(it,soon,S);continue} // 29.11: преміум-яйце — своя картка з банером і «лишилось N з 50»
@@ -2456,7 +2456,7 @@ function zhRew(r){return ['⚱️'+r.ash,r.ch?'🧰'+r.ch[1]+' '+T(r.ch[0]>=3?'z
 function zhCard(d){const Z0=V&&V.zh;if(!Z0||!Z0.live)return'';const Z={th:ZH_TH,thR:ZH_THR,got:0,x2:ZH_X2D[(new Date().getUTCDay()+6)%7],norm:{},c:{},...Z0}; // 24.11: запасні пороги/нагороди — якщо сервер не прислав (збій f253bc2), вкладка не падає
  const nx=Z.th.find(v=>Z.pts<v),can=Z.th.some((v,i)=>Z.pts>=v&&!(Z.got&(1<<i)));
  let h=`<div class="card zh"><div class="dd-art" style="background-image:url(assets/news/n11.jpg?v=1)"></div><h4>${RIS('zh')} ${T('zh_t')}</h4><p class="hint">${T('zh_hint')}</p>
- ${Z.quiet?`<p class="hint" style="color:#f2c14e">⏸ ${T('zh_quiet',{t:new Date(Z.quiet).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})})}</p>`:''}
+ ${Z.quiet?`<p class="hint" style="color:#f2c14e">⏸ ${T('zh_quiet')}</p>`:''}
  <div class="zh-pts"><b>${fmtX(Math.floor(Z.pts))}</b><span>${T('zh_week_pts')}</span></div>
  <p class="sub">${T('zh_today',{d:Z.day,c:Z.cap})}${Z.x2?' · '+T('zh_x2',{a:ZH_I[Z.x2]+' '+T('zh_k_'+Z.x2)}):''}</p>
  <div class="zh-th">${Z.th.map((v,i)=>{const got=Z.got&(1<<i),ok=Z.pts>=v;return `<div class="${got?'got':ok?'ok':''}"><b>${got?'✅':ok?'🎁':'🔒'} ${v}</b><span>${zhRew(Z.thR[i])}</span></div>`}).join('')}</div>
@@ -2497,7 +2497,7 @@ function crHtml(C){
  if(D.err||!D.wk)return `<div class="card"><h4 style="display:flex;align-items:center;gap:8px"><span style="flex:1">🏁 ${T('cyc_race')}</span>${rb}</h4><p class="hint">${T('race_soon')}</p></div>`;
  if(racePz(D.wk))return `<div class="card"><h4>🏰 ${T('race_pause_t')}</h4><p class="hint">${T(String(D.wk)>'2026-12-14'?'race_pause2':'race_pause')}</p></div>`; // 03.12 (Влад): гонка кланів — пауза з тижня 07.12
  const p2=n=>String(n).padStart(2,'0'),w0=new Date(D.wk+'T00:00:00Z'),w1=new Date(w0.getTime()+6*864e5),wl=w0.getUTCMonth()===w1.getUTCMonth()?`${p2(w0.getUTCDate())}–${p2(w1.getUTCDate())}.${p2(w1.getUTCMonth()+1)}`:`${p2(w0.getUTCDate())}.${p2(w0.getUTCMonth()+1)}–${p2(w1.getUTCDate())}.${p2(w1.getUTCMonth()+1)}`;
- const ms=Math.max(0,(D.left||0)-(Date.now()-crAt)),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4),dt=t=>{const d=new Date(t);return `${p2(d.getDate())}.${p2(d.getMonth()+1)} ${p2(d.getHours())}:${p2(d.getMinutes())}`};
+ const ms=Math.max(0,(D.left||0)-(Date.now()-crAt)),dd=Math.floor(ms/864e5),hh=Math.floor(ms%864e5/36e5),mm=Math.floor(ms%36e5/6e4),dt=t=>{const d=new Date(t);return `${p2(d.getUTCDate())}.${p2(d.getUTCMonth()+1)} ${p2(d.getUTCHours())}:${p2(d.getUTCMinutes())} UTC`};
  const rcy=cyWk(D.wk),rtw=twWk(D.wk),rsc=scWk(D.wk),rzv=zvWk(D.wk),pts=r=>rsc||rcy||rtw||rzv?`<small style="opacity:.65">${rzv?'🕸️':rtw?'🗼':rcy?'👁️':'🦂'} ${fmt(r.cy)}</small>`:`<small style="opacity:.65">🌾 ${fmt(r.zh)} · 👁️ ${fmt(r.cy)}</small>`; // 29.11: гонка — лише Скорпіон
  let h=`<div class="card"><h4 style="display:flex;align-items:center;gap:8px"><span style="flex:1">🏁 ${T('cyc_race')} <small class="hint">· ${wl}</small></span>${rb}</h4>`;
  h+=D.place?`<p><b>${T('cr_place',{p:D.place,n:D.n,v:fmt(D.v)})}</b>${D.bank?` · <span style="color:var(--gold)">${T('cr_bank',{a:D.bank})}</span>`:''}</p>${D.pa?`<p class="sub">🎁 ${T(D.place===1?'cr_pa1':D.place<=5?'cr_pa5':'cr_pa',{a:D.pa,m:D.min})}</p>`:''}`:`<p class="hint">${T('cr_noplace')}</p>`;
@@ -3194,7 +3194,7 @@ const wbArtFix=()=>{if(wbArt()==='upyr')return;const a='assets/boss/'+wbArt()+'_
 let wbTab='week';
 // 22.11 (Влад): Граф утік — вкладка лишається з підсумками: до закриття тижня — рейтинг шкоди й очікувані призи, після — хто скільки отримав (Попіл і гроші)
 function wbWkL(wk){const a=new Date(Date.parse(wk+'T00:00:00Z')),b=new Date(a.getTime()+6*864e5),z=n=>String(n).padStart(2,'0');return `${z(a.getUTCDate())}${a.getUTCMonth()===b.getUTCMonth()?'':'.'+z(a.getUTCMonth()+1)}–${z(b.getUTCDate())}.${z(b.getUTCMonth()+1)}`}
-function wbGone(el,D){if(V&&V.wb&&V.wb.usd===0&&wbTab==='cash')wbTab='week';const R=D.res,hm=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return z(d.getHours())+':'+z(d.getMinutes())};
+function wbGone(el,D){if(V&&V.wb&&V.wb.usd===0&&wbTab==='cash')wbTab='week';const R=D.res,hm=t=>{const d=new Date(t),z=n=>String(n).padStart(2,'0');return z(d.getUTCHours())+':'+z(d.getUTCMinutes())+' UTC'};
  let h=`<div class="sbx sbx-gone"><img class="sbx-v" src="assets/boss/${wbArt()}_poster.jpg?v=1" alt=""><div class="sbx-o"><div class="sbx-nm">${T('sbx_gone_t')}</div><div class="sbx-lv">${R?T('sbx_gone_res',{w:wbWkL(R.week)}):T('sbx_gone_pre',{t:hm(D.end)})}</div></div></div>`;
  if(!R){ // тиждень ще не закрито: рейтинг шкоди заморожено, призи — орієнтовні
   const cm=D.cashMe?(D.cash||[]).find(x=>x.place===D.cashMe.place):null;
@@ -3391,7 +3391,7 @@ function mpShopCard(o){const promo=o.until>Date.now(),S=mpSum(o.rw),gr=((shopDat
   <div class="row shopb"><button class="btn pri" data-buy="mpass" data-m="stars">⭐ ${promo?o.stars:o.ostars}</button>${gr?`<button class="btn" data-buy="mpass" data-m="gram">💎 ${gr} GRAM</button>`:''}<button class="btn" data-buy="mpass" data-m="usdt">💵 ${(promo?o.usd:o.old).toFixed(2)} USDT</button></div>${balBtn('mpass',promo?o.usd:o.old,V.launch&&!V.isAdmin,'data-bal')}
   <button class="btn shoth" data-other="mpass">${T('shop_other_link')} ›</button><button class="btn shoth" data-mpopen>${T('mp_more')} ›</button></div>`}
 // 16.12 (Влад «А»): гравець, у якого стежка діє, не бачив її в магазині й думав, що її прибрали (Uns, 16.12) — тепер картка «Відкрита до …» з переходом до стежки
-function mpOnCard(o){const d=new Date(o.end),dd=String(d.getDate()).padStart(2,'0')+'.'+String(d.getMonth()+1).padStart(2,'0'),c=mpCan(o);
+function mpOnCard(o){const d=new Date(o.end),dd=String(d.getUTCDate()).padStart(2,'0')+'.'+String(d.getUTCMonth()+1).padStart(2,'0'),c=mpCan(o);
  return `<div class="card shopc mpcard mpon"><div class="mpthumb" data-mpgo><img src="assets/offer/mpass.webp?v=1" alt=""><span class="mptag2">🌙 ${T('mp_on_t',{d:dd})}</span></div>
   <h4 class="shh"><span>${T('mp_t')}</span></h4><p class="hint">${T('mp_on_lv',{n:o.lv,m:o.max,t:tLeft(o.end-Date.now())})}${c?` · <b>${T('mp_on_claim',{n:c})}</b>`:''}</p>
   <div class="row shopb"><button class="btn pri" data-mpgo>🌙 ${T('mp_on_go')} ›</button></div><p class="hint" style="margin-top:6px">${T('mp_on_new')}</p></div>`}

@@ -3,7 +3,7 @@
 // window.zvRace() — лише тексти гонки (тиждень 28.12); window.zvTab(D, o) — картка вкладки; window.zvPlay(f, o) — повтор бою за журналом.
 (function () { const I18N = window.I18N; if (!I18N) return;
   const TX = {
-uk: { cyc_end: 'Лігво відкрите ще {d} д {h} год — до неділі 21:00 за Києвом',
+uk: { cyc_end: 'Лігво відкрите ще {d} д {h} год — до неділі 19:00 UTC',
       csub_cyc: '🕸️ Звіролов', cyc_t: 'Звіролов', zh_k_cyc: 'Звіролов', cyc_soon: 'Звіролов ще не вийшов на полювання.',
       cyc_lore: 'Він краде циклопенят і тримає їх у клітках посеред лісу, а лігво стереже Пес. Герої ламають його обладунок, вихованці б’ються з Псом і визволяють героїв із сітей.',
       zv_how: 'Загін {a}–{b} учасників клану, бій іде сам 60 с. Збирає будь-хто: безкоштовний збір ({l} на день) списується лише з того, хто зібрав, інші йдуть безкоштовно (до {n} походів на день). Загін чекає {m} хв. Кожна наступна пластина обладунку міцніша, а удари у відповідь — сильніші. На 12, 27 і 42 секунді Звіролов кидає сіті на половину загону: спійманий герой не б’є, поки його трійка з Арени звірів не перегризе мотузки. Активні вихованці підсилюють увесь загін, як у Печері.',
@@ -15,7 +15,7 @@ uk: { cyc_end: 'Лігво відкрите ще {d} д {h} год — до не
       cyf_t: 'Твій загін полював на Звіролова', log_zvi: '🕸️ Похід на Звіролова: {p} очок, 🧰 {n}', lc_zv: '{n} веде загін 👥{c} на Звіролова · очки: {p}', lc_cage: '🗝️ Клан відкрив клітку Звіролова ({c} з 5): {a} у казну',
       zv_dark: 'У лісі хтось свистить…', zv_awake: '🕸️ Звіролов спускає Пса!', zv_net: '🕸️ Сіті!', zv_free: '🐾 вільний', zv_innet: '🕸️ {s} с', zv_aoe: '💥 Гак — по всіх', zv_away: 'Звіролов тікає в ліс', zv_fall_s: 'Звіролов замикає клітки',
       zv_br: '⚔️ {h} + 🐾 {p} + 10', zv_br2: '🛡 {n} · 🕸 {s} с', zv_res_h: 'Очки: ⚔️ за зламані пластини + 🐾 за Силу трійки, помножені на частку часу в бою (без сітей і після падіння), і ще 10 за похід.' },
-    ru: { cyc_end: 'Логово открыто ещё {d} д {h} ч — до воскресенья 21:00 по Киеву',
+    ru: { cyc_end: 'Логово открыто ещё {d} д {h} ч — до воскресенья 19:00 UTC',
       csub_cyc: '🕸️ Зверолов', cyc_t: 'Зверолов', zh_k_cyc: 'Зверолов', cyc_soon: 'Зверолов ещё не вышел на охоту.',
       cyc_lore: 'Он крадёт циклопят и держит их в клетках посреди леса, а логово стережёт Пёс. Герои ломают его доспех, питомцы дерутся с Псом и освобождают героев из сетей.',
       zv_how: 'Отряд {a}–{b} участников клана, бой идёт сам 60 с. Собирает кто угодно: бесплатный сбор ({l} в день) списывается только с того, кто собрал, остальные идут бесплатно (до {n} походов в день). Отряд ждёт {m} мин. Каждая следующая пластина доспеха крепче, а ответные удары — сильнее. На 12, 27 и 42 секунде Зверолов бросает сети на половину отряда: пойманный герой не бьёт, пока его тройка с Арены зверей не перегрызёт верёвки. Активные питомцы усиливают весь отряд, как в Пещере.',
@@ -27,7 +27,7 @@ uk: { cyc_end: 'Лігво відкрите ще {d} д {h} год — до не
       cyf_t: 'Твой отряд охотился на Зверолова', log_zvi: '🕸️ Поход на Зверолова: {p} очков, 🧰 {n}', lc_zv: '{n} ведёт отряд 👥{c} на Зверолова · очки: {p}', lc_cage: '🗝️ Клан открыл клетку Зверолова ({c} из 5): {a} в казну',
       zv_dark: 'В лесу кто-то свистит…', zv_awake: '🕸️ Зверолов спускает Пса!', zv_net: '🕸️ Сети!', zv_free: '🐾 свободен', zv_innet: '🕸️ {s} с', zv_aoe: '💥 Крюк — по всем', zv_away: 'Зверолов убегает в лес', zv_fall_s: 'Зверолов запирает клетки',
       zv_br: '⚔️ {h} + 🐾 {p} + 10', zv_br2: '🛡 {n} · 🕸 {s} с', zv_res_h: 'Очки: ⚔️ за сломанные пластины + 🐾 за Силу тройки, умноженные на долю времени в бою (без сетей и после падения), и ещё 10 за поход.' },
-    en: { cyc_end: 'The lair stays open for {d} d {h} h, until Sunday 21:00 Kyiv time',
+    en: { cyc_end: 'The lair stays open for {d} d {h} h, until Sunday 19:00 UTC',
       csub_cyc: '🕸️ Beastcatcher', cyc_t: 'The Beastcatcher', zh_k_cyc: 'The Beastcatcher', cyc_soon: 'The Beastcatcher is not out hunting yet.',
       cyc_lore: 'He steals cyclops cubs and keeps them caged deep in the forest, with a Hound guarding the lair. Heroes break his armor while pets fight the Hound and free heroes from the nets.',
       zv_how: 'A squad of {a}–{b} clan members; the 60 s fight plays by itself. Anyone can gather one: the free gathering ({l} a day) is charged only to the one who gathered it, others go free (up to {n} raids a day). The squad waits {m} min. Each next armor plate is tougher and the blows in return are harder. At 12, 27 and 42 seconds the Beastcatcher nets half the squad: a caught hero can’t attack until their Beast Arena trio bites through the ropes. Active pets buff the whole squad, as in the Cave.',
@@ -39,7 +39,7 @@ uk: { cyc_end: 'Лігво відкрите ще {d} д {h} год — до не
       cyf_t: 'Your squad hunted the Beastcatcher', log_zvi: '🕸️ Beastcatcher raid: {p} points, 🧰 {n}', lc_zv: '{n} leads a squad 👥{c} against the Beastcatcher · points: {p}', lc_cage: '🗝️ The clan opened a Beastcatcher cage ({c} of 5): {a} to the treasury',
       zv_dark: 'Someone whistles in the forest…', zv_awake: '🕸️ The Beastcatcher unleashes the Hound!', zv_net: '🕸️ Nets!', zv_free: '🐾 free', zv_innet: '🕸️ {s} s', zv_aoe: '💥 Hook — hits everyone', zv_away: 'The Beastcatcher flees into the forest', zv_fall_s: 'The Beastcatcher locks the cages',
       zv_br: '⚔️ {h} + 🐾 {p} + 10', zv_br2: '🛡 {n} · 🕸 {s} s', zv_res_h: 'Points: ⚔️ for broken plates + 🐾 for trio Power, multiplied by the share of time spent fighting (not in nets, not fallen), plus 10 for the raid.' },
-    es: { cyc_end: 'La guarida sigue abierta {d} d {h} h, hasta el domingo a las 21:00 (hora de Kiev)',
+    es: { cyc_end: 'La guarida sigue abierta {d} d {h} h, hasta el domingo a las 19:00 UTC',
       csub_cyc: '🕸️ Cazabestias', cyc_t: 'El Cazabestias', zh_k_cyc: 'El Cazabestias', cyc_soon: 'El Cazabestias aún no ha salido de caza.',
       cyc_lore: 'Roba crías de cíclope y las encierra en jaulas en el bosque; un Sabueso vigila la guarida. Los héroes rompen su armadura; las mascotas luchan con el Sabueso y liberan a los héroes de las redes.',
       zv_how: 'Escuadra de {a}–{b} miembros del clan; el combate de 60 s va solo. Cualquiera puede reunirla: la reunión gratis ({l} al día) solo se cobra a quien la reunió, los demás van gratis (hasta {n} incursiones al día). La escuadra espera {m} min. Cada placa de armadura es más dura y los golpes de respuesta, más fuertes. A los 12, 27 y 42 segundos el Cazabestias lanza redes a media escuadra: el héroe atrapado no ataca hasta que su trío de la Arena de bestias muerda las cuerdas. Las mascotas activas refuerzan a toda la escuadra, como en la Cueva.',
