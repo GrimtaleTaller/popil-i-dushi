@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=64'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=65'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -420,7 +420,7 @@ function renderTop(){
  $('timer').style.display=B.rep?'block':'none';if(B.rep)$('timeri').style.width=Math.max(0,(BOSS_TIME-B.rep.t)/BOSS_TIME*100)+'%';
  const nw=G.inv.filter(i=>i.nw).length,nb=$('newb');nb.style.display=nw?'inline':'none';nb.textContent=nw;
  {const cb=document.querySelector('.tabs button[data-t="clan"]');if(cb){let b=cb.querySelector('.cbadge');const n=chatU||0;if(n&&!b){b=document.createElement('span');b.className='badge cbadge';cb.appendChild(b)}if(b){b.textContent=n>99?'99+':n;b.style.display=n?'':'none'}}} // 14.11: непрочитані в чаті клану
- {const qb=$('qb'),d=subDots();if(qb)qb.style.display=d.quest||d.ach||d.tasks?'inline':'none';document.querySelectorAll('#subtabs button[data-s]').forEach(b=>b.classList.toggle('sdot',!!d[b.dataset.s]||(b.dataset.s==='chat'&&chatU>0&&csub!=='chat')))} // 09.11 (Влад): «!» на Завданнях — і крапка на тій підвкладці, де є що забрати
+ {const qb=$('qb'),d=subDots();if(qb)qb.style.display=d.quest||d.ach||d.tasks?'inline':'none';document.querySelectorAll('#subtabs button[data-s]').forEach(b=>b.classList.toggle('sdot',!!d[b.dataset.s]||(b.dataset.s==='chat'&&chatU>0&&csub!=='chat')||(b.dataset.s==='melt'&&mfDot())))} // 09.11 (Влад): «!» на Завданнях — і крапка на тій підвкладці, де є що забрати
  {const hc=$('hsCur');if(hc&&document.body.classList.contains('hs-open'))hc.innerHTML=`<span><img class="hic" src="assets/res/gold.webp?v=1" alt="">${fmt(gold)}</span><span>${RIS('souls')}${fmt(G.souls||0)} · ${RIS('ash')}${fmt(G.ash||0)}</span>`} // баланс у шторці «Герой»: верхня панель під нею не видна (04.11)
  if(tab==='train')renderTrainBtns();
 }
@@ -932,7 +932,7 @@ function renderForge(){
  const extra=Math.max(0,(mPick?mPick.length:mN)-need),fails=G.mythFails||0,chance=Math.min(F.myth.cap,F.myth.base+F.myth.extra*extra+F.myth.fail*fails);
  const il=LG.length?Math.max(...(mPick?LG.filter(i=>mPick.includes(i.id)):LG.slice(0,mN)).map(i=>i.il)):0,souls=Math.round(150+il*5);
  const ec=F.ench,eLegs=enchLegs(),legAll=eLegs.length,eMax=G.ench>=F.enchMax,eIt=enchPicked(eLegs);
- let h='';if(fsub==='res')h+=`<div class="card"><h4>${T('res')}</h4><div class="resg2">${[['souls','souls',fmt(G.souls)],['ash','ash',fmt(G.ash)],['shards','shards',fmt(G.shards)],['cat','cats',fmt(G.cat||0)],['ess','ess',fmt(G.ess||0)],['key','res_keys',fmt(Object.values(G.keys||{}).reduce((s,x)=>s+(+x||0),0))]].map(([k,l,v])=>`<div>${RIC(k)}<b>${v}</b><span>${T(l).replace(/^\S+\s+/,'')}</span></div>`).join('')}</div><h4 style="margin:12px 0 6px">${T('mats')}</h4><div class="resg2 m4">${MATN.map((x,i)=>`<div>${RIC('m'+(i+1))}<b>${fmt((G.mats||[])[i]||0)}</b><span>${T('mat_n',{n:x})}</span></div>`).join('')}</div><p class="hint">${T('mats_hint')}</p>${V&&V.mforge?`<button class="mfopen" id="mfopen"><img src="assets/res/m4.webp?v=1" alt=""><span><b>${T('mf_t')}</b><small>${mfB()?(mfLeft()?'🔥 '+fmt(mfDone(mfB()))+' / '+fmt(mfB().n)+' · '+mfClock(mfLeft()):'✅ '+T('mf_ready')):T('mf_sub')}</small></span><i>›</i></button>`:''}
+ let h='';if(fsub==='res')h+=`<div class="card"><h4>${T('res')}</h4><div class="resg2">${[['souls','souls',fmt(G.souls)],['ash','ash',fmt(G.ash)],['shards','shards',fmt(G.shards)],['cat','cats',fmt(G.cat||0)],['ess','ess',fmt(G.ess||0)],['key','res_keys',fmt(Object.values(G.keys||{}).reduce((s,x)=>s+(+x||0),0))]].map(([k,l,v])=>`<div>${RIC(k)}<b>${v}</b><span>${T(l).replace(/^\S+\s+/,'')}</span></div>`).join('')}</div><h4 style="margin:12px 0 6px">${T('mats')}</h4><div class="resg2 m4">${MATN.map((x,i)=>`<div>${RIC('m'+(i+1))}<b>${fmt((G.mats||[])[i]||0)}</b><span>${T('mat_n',{n:x})}</span></div>`).join('')}</div><p class="hint">${T('mats_hint')}</p>
   <p class="hint">${T('forge_hint',{r:fmt(F.soulsPerHour)})}</p></div>`;
  if(fsub==='res')h+=`<div class="card"><h4>${T('dis_title')}</h4>
   <div class="chips"><button data-dm="shards" class="${G.dismode!=='xp'?'act':''}">${RIS('shards')}${T('to_shards').replace(/^\S+\s+/,'')}</button><button data-dm="xp" class="${G.dismode==='xp'?'act':''}">${RIS('xp')}${T('to_xp').replace(/^\S+\s+/,'')}</button></div>
@@ -998,7 +998,6 @@ function renderForge(){
  $('p-forge').querySelectorAll('[data-disr]').forEach(b=>b.onclick=()=>disRar(+b.dataset.disr));
  const eb=$('ench');if(eb)eb.onclick=()=>{const it=enchPicked(enchLegs());if(!it)return;act('enchant',{id:it.id},r=>{enchSel=null;toast(T('ench_done',{n:r.out.ench}));haptic('heavy')})};
  if($('enchPick'))$('enchPick').onclick=enchPickModal;
- if($('mfopen'))$('mfopen').onclick=()=>{meltK='mat';fsub='melt';dirty.forge=1;showPane()}; // 27.12: Горн переїхав у Плавильню
  $('p-forge').querySelectorAll('[data-ms]').forEach(b=>b.onclick=()=>{mSlot=b.dataset.ms;mN=need;mPick=null;renderForge()});
  $('p-forge').querySelectorAll('[data-mp]').forEach(b=>b.onclick=()=>{const id=+b.dataset.mp;let P=aIds;if(P.includes(id))P=P.filter(x=>x!==id);else if(P.length<capN)P=[...P,id];else{toast(T('anvil_full',{n:capN}));return}mPick=P;haptic('light');renderForge()}); // 21.11 (гравець): тап по речі — додати/прибрати з ковадла
  if($('mMinB'))$('mMinB').onclick=()=>{mN=need;mPick=null;renderForge()};
@@ -2580,6 +2579,7 @@ const mfB=()=>V.mforge&&V.mforge.b;
 const mfDone=B=>Math.min(B.n,Math.floor(B.n*Math.max(0,mfNow()-B.t0)/B.d));
 const mfOld=()=>Math.max(0,(V.mforge&&V.mforge.left||0)-(Date.now()-mfAt));
 const mfLeft=()=>{const B=mfB();return B?Math.max(0,B.t0+B.d-mfNow()):0};
+const mfDot=()=>fsub!=='melt'&&!!mfB()&&!mfLeft(); // 28.12: крапка на «Плавильні», коли партія Горна готова
 const mfClock=ms=>{const s=Math.ceil(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':':'')+String(m).padStart(h?2:1,'0')+':'+String(x).padStart(2,'0')};
 const mfHrs=ms=>{const m=Math.ceil(ms/60e3),h=Math.floor(m/60);return h&&m%60?T('mf_hm',{h,m:m%60}):h?T('mf_h',{n:h}):T('mf_m',{n:m})};
 const mfMaxN=()=>Math.floor(V.mforge.cfg.speed*V.mforge.cfg.fire.maxMs/V.mforge.cfg.fire.ms);
@@ -3318,7 +3318,7 @@ function renderSub(){
  const items=g==='hero'?null:g==='arena'?(()=>{const L=[['arena','sub_pvp'],...(window.trnOn&&trnOn()?[['parena','sub_parena']]:[])];return L.length>1?L:null})():g==='quest'?[['tasks','sub_tasks'],['quest','sub_pass'],['ach','sub_ach'],['coll','sub_coll'],['ptn','sub_ptn']]:g==='bag'?[['bag','sub_bag'],['market','sub_market']]:g==='me'?[['prof','sub_prof'],...(V&&V.sk?[['skins','sub_skins']]:[]),['wd','sub_wd'],['log','sub_log']]:g==='top'?null:g==='shop'?[['deal','ssub_deal'],['ash','ssub_ash'],['vip','ssub_vip'],...(V&&V.sk?[['skin','ssub_skin']]:[]),['conv','ssub_conv'],['mine','ssub_mine']]:g==='forge'?['res','gem',...(V&&V.lmelt?['melt']:[]),'ench','myth','ast'].map(k=>[k,'sub_'+k]):g==='clan'&&clanData&&clanData.clan?['castle','main','fight','members','chat'].map(k=>[k,'csub_'+k]):g==='dng'&&V&&(V.swamp||V.dd&&V.dd.live)?[['dng','dsub_dng'],...(V.dd&&V.dd.live&&G&&G.maxStage>=5?[['dd','dsub_dd']]:[]),...(V.swamp?[['sw','dsub_sw']]:[])]:null;
  if(!items){e.style.display='none';return}
  const cur=g==='forge'?fsub:g==='clan'?(fightIn()?'fight':csub==='keys'?'main':csub==='log'?'members':csub):g==='shop'?ssub:g==='dng'?dsub:tab;e.style.display='flex'; // 27.11: «Битви» підсвічені і в Гонці, і в Циклопі
- const sd=g==='quest'?subDots():{};e.innerHTML=items.map(([k,l])=>`<button data-s="${k}" class="${k===cur?'act':''}${sd[k]||(k==='chat'&&chatU&&cur!=='chat')?' sdot':''}${g==='clan'||g==='dng'||g==='forge'?' csb':''}">${g==='clan'?cIc(k)+T(l).replace(/^\S+\s+/,''):g==='dng'?DIC(k)+T(l):g==='forge'?`<img class="cic" src="assets/forge/${k}.webp?v=1" alt="">`+T(l):T(l)}</button>`).join(''); // 15.11: у клані — намальовані значки
+ const sd=g==='quest'?subDots():{};e.innerHTML=items.map(([k,l])=>`<button data-s="${k}" class="${k===cur?'act':''}${sd[k]||(k==='chat'&&chatU&&cur!=='chat')||(k==='melt'&&mfDot())?' sdot':''}${g==='clan'||g==='dng'||g==='forge'?' csb':''}">${g==='clan'?cIc(k)+T(l).replace(/^\S+\s+/,''):g==='dng'?DIC(k)+T(l):g==='forge'?`<img class="cic" src="assets/forge/${k}.webp?v=1" alt="">`+T(l):T(l)}</button>`).join(''); // 15.11: у клані — намальовані значки
  e.querySelectorAll('button').forEach(b=>b.onclick=()=>{const k=b.dataset.s;if(g==='forge'){fsub=k;dirty.forge=1}else if(g==='shop'){ssub=k;dirty.shop=1;window.scrollTo(0,0)}else if(g==='clan'){if(k==='chat'&&csub!=='chat')chFrom=csub;csub=k==='fight'?fightGo():k;if(csub==='race'&&Date.now()-crAt>3e4)crGo=1;dirty.clan=1;window.scrollTo(0,0)}else if(g==='dng'){dsub=k;dirty.dng=1;window.scrollTo(0,0)}else{tab=k;lastSub[g]=k}showPane()});
  {const a=e.querySelector('button.act');if(a&&(a.offsetLeft+a.offsetWidth>e.scrollLeft+e.clientWidth||a.offsetLeft<e.scrollLeft))e.scrollLeft=Math.max(0,a.offsetLeft-12)} // 24.11: активна підвкладка завжди видна (5 штук не влазять на вузькому екрані)
 }
