@@ -1464,8 +1464,6 @@ details.clogd[open]>summary{margin-bottom:8px}
 .cgsum{flex:1;font-size:13px;line-height:1.3}.cgsum small{color:var(--mut);font-size:11px;display:block}
 .mbar .bftog{flex:0 0 auto;border-radius:999px;padding:8px 12px;font-size:13px;white-space:nowrap}.mbar .bftog.on{border-color:var(--gold);color:var(--gold)}.mbar .msel{flex:1;min-width:0}
 /* 19.12: Горн перековки Матеріалу I–IV — у стилі ковадла Кузні */
-.mfopen{display:flex;align-items:center;gap:10px;width:100%;margin:10px 0 2px;padding:10px 12px;border-radius:14px;border:1px solid #e0743d55;background:radial-gradient(120% 140% at 0% 50%,#5a1d1255,#1a121400 60%),linear-gradient(180deg,#2a1812,#17100f);color:#f3d79a;text-align:left;box-shadow:inset 0 1px 0 #ffffff10,0 0 18px #c2481c22}
-.mfopen img{width:40px;height:40px;filter:drop-shadow(0 0 8px #ff7a3a66)}.mfopen span{flex:1;display:flex;flex-direction:column;gap:2px}.mfopen b{font-size:14.5px}.mfopen small{font-size:11px;color:#b8a888;font-weight:400}.mfopen i{font-style:normal;font-size:22px;color:#e0743d}
 .mfw{text-align:left}
 .mfhead{position:relative;text-align:center;margin:-4px -4px 10px;padding:14px 10px 10px;border-radius:16px;background:radial-gradient(80% 120% at 50% 0%,#7a2a1466,#00000000 70%)}
 .mfhead h3{margin:0 0 4px;color:#f5d9a6;letter-spacing:.3px}.mfhead p{margin:0;font-size:12px;color:#b8a888;line-height:1.35}
