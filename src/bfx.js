@@ -1,5 +1,6 @@
 // 28.12 (Влад: «іскри й уламки при ударі, сильніші на криті, легка тряска»): ефекти удару на головному екрані й у підземеллі.
 // window.bfx: lv() — рівень ефектів 0 вимкнено / 1 легкі / 2 повні (gt_fx на пристрої; без вибору — телефон 1, комп'ютер 2);
+//   wind(el, {ms, rest, crit, left}) — замах: удар припаде рівно через ms, далі повернення rest мс; busy(el) — чи ще триває;
 //   set(n); hit(el, {crit, boss, taken}) — удар по спрайту el; death(el, boss) — смерть ворога.
 // Частинки — одне кільце на N місць (масиви створені раз); картинки намальовані раз у спільний аркуш. Кадри йдуть лише поки щось летить.
 // Полотно лежить під цифрами шкоди, назвами, смужками життя й кнопками (z-index у CSS нижче). Не світиться: світіння — лише магія й вогонь.
@@ -15,6 +16,7 @@
     c: { hit: { e: 5, x: 1 }, crit: { s: 5, e: 13, x: 2 }, die: { e: 18 } },
   };
   let V = VAR.b;
+  const still = () => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
   const N = 128, SPARK = 0, SHARD = 1, EMBER = 2, SMOKE = 3, FLASH = 4, SLASH = 5;
   const f32 = () => new Float32Array(N), X = f32(), Y = f32(), VX = f32(), VY = f32(), R = f32(), VR = f32(), S = f32(), L = f32(), M = f32(), K = new Uint8Array(N), F = new Uint8Array(N);
   let head = 0, live = 0, raf = 0, last = 0, cv = null, c = null, dpr = 1, W = 0, H = 0, sheet = null, css = false, shAt = 0, lvl = -1;
@@ -65,10 +67,39 @@
   }
   function shake(host, px) {
     const t = performance.now(); if (t - shAt < 260) return; shAt = t;
-    try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch (e) { return; }
+    if (still()) return;
     // трясемо героїв і фон підземелля, а не цифри й кнопки; translate окремо від transform, щоб не збити випад і удар
     const k = [0, -1, .8, -.5, .25, 0].map((v, i) => ({ translate: `${v * px}px ${(i % 2 ? .5 : -.4) * v * px}px` }));
     host.parentNode.querySelectorAll(".sprite,.petf,.dv-bg").forEach((e) => { if (e.animate) e.animate(k, { duration: 240, easing: "linear" }); });
+  }
+
+  // ---------- замах і удар ----------
+  // Рука з мечем вирізана прямо з малюнка героя (clip-path): у Мандрівника й скінів поза однакова, тож нові картинки не потрібні.
+  // Лікоть — 63.2% 39.1% картинки; у стані спокою показуємо звичайний малюнок без шарів.
+  const ELB = [.632, .391], ARM = "60% 37%,63% 34.5%,67% 36%,70.5% 43%,74% 50.5%,83% 47%,100% 55%,100% 88%,88% 82%,72% 66.5%,68.8% 63%,68.8% 58.5%,65% 55.5%,60% 51.5%,60.5% 47%,59.5% 43%",
+    BODY = "polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,61% 43%,66% 42.5%,69% 41%,70.5% 43%,74% 50.5%,83% 47%,100% 55%,100% 88%,88% 82%,72% 66.5%,68.8% 63%,68.8% 58.5%,65% 55.5%,60% 51.5%,60.5% 47%,61% 43%,0 0)";
+  const FLY = /\/(bat|ghost|harpy|frost|devour)\./, SLAM = /\/(boss\d|golem|troll|yeti|crab|garg)\./, NOARM = /_vladar/;
+  let arc = null;
+  function busy(el) { return !!(el && el._atk); }
+  function rest0(el) { const a = el && el._atk; if (!a) return; el._atk = null; a.an.forEach((x) => x.cancel()); clearTimeout(a.t); if (a.arm) { a.arm.remove(); a.img.style.clipPath = a.img.style.animation = ""; } }
+  function wind(el, o) {
+    const img = el && el.querySelector("img"); if (!img || !el.animate || still()) return false; const p = at(el); if (!p) return false;
+    rest0(el);
+    const W = o.ms, B = o.rest || 260, D = W + B, q = (t) => Math.min(1, Math.max(0, t / D)), up = Math.max(W * .55, W - 160), go = Math.max(up, W - 70), hold = W + Math.min(70, B * .3), big = o.crit ? 1.25 : 1, left = !!o.left, src = img.getAttribute("src") || "", org = "50% 100%";
+    const K = (t, tr, e) => ({ offset: q(t), transform: tr, transformOrigin: org, easing: e || "ease-in-out" }), none = "translate(0,0) rotate(0deg) scale(1,1)";
+    const s = left ? -1 : 1, T = (x, y, a, sx, sy) => `translate(${(x * s * big).toFixed(1)}px,${(y * big).toFixed(1)}px) rotate(${(a * s * big).toFixed(1)}deg) scale(${sx},${sy})`;
+    const [a, b] = left && FLY.test(src) ? [T(-14, -26, -10, .97, 1.04), T(40, 8, 14, 1.06, .96)] : left && SLAM.test(src) ? [T(-6, -20, -9, .96, 1.07), T(26, 3, 10, 1.1, .9)] : left ? [T(-13, 0, -8, 1.05, .93), T(36, -3, 10, 1.06, .96)] : [T(-10, 0, -6, 1.03, .95), T(38, -2, 8, 1.05, .97)];
+    const an = [el.animate([K(0, none, "ease-out"), K(up, a), K(go, a, "cubic-bezier(.6,0,.9,.5)"), K(W, b), K(hold, b), K(D, none)], { duration: D })], A = { an, t: 0 };
+    if (!left && !NOARM.test(src)) {
+      // дихання на час удару стоїть, інакше рука й тіло розійдуться
+      const arm = img.cloneNode(); arm.removeAttribute("id"); arm.style.cssText = `position:absolute;left:${img.offsetLeft}px;top:${img.offsetTop}px;width:${img.offsetWidth}px;height:${img.offsetHeight}px;max-width:none;animation:none;clip-path:polygon(${ARM});transform-origin:${ELB[0] * 100}% ${ELB[1] * 100}%`;
+      img.style.animation = "none"; img.style.clipPath = BODY; el.appendChild(arm); A.arm = arm; A.img = img;
+      const R = (t, d, e) => ({ offset: q(t), transform: `rotate(${d}deg)`, easing: e || "ease-in-out" }), top = o.crit ? -132 : -112;
+      an.push(arm.animate([R(0, 0, "ease-out"), R(up, top), R(go, top - 6, "cubic-bezier(.5,0,.9,.6)"), R(W, 14), R(hold, 20), R(D, 0)], { duration: D }));
+      A.t = setTimeout(() => { if (el._atk !== A || !lv()) return; arc = { x: p.x + p.w * ELB[0] + 30 * big, y: p.y + p.h * ELB[1], r: p.h * .41, a0: -.75, a1: 1.05, t: 0 }; run(); }, Math.max(0, W - 30));
+    }
+    el._atk = A; an[0].onfinish = () => { if (el._atk === A) rest0(el); };
+    return true;
   }
 
   function hit(el, o) {
@@ -81,21 +112,28 @@
       else { add(FLASH, x, y, 0, 0, (o.crit ? 1 : .55) * pow, .1, 0); VR[(head + N - 1) % N] = 0; }
       burst(x, y, dir, q, pow);
     }
+    if (!o.taken && !still() && el.animate) el.animate([{ translate: "0 0" }, { translate: (o.crit ? 9 : 5) + "px 0", offset: .25 }, { translate: "0 0" }], { duration: 200, easing: "ease-out" }); // ворога відкидає
     if (o.crit || (o.boss && o.taken)) shake(p.host, (o.boss ? 3 : 1.5) * (lv() > 1 ? 1.4 : 1));
     run();
   }
   function death(el, boss) {
+    rest0(el);
     const p = at(el); if (!p) return; const x = p.x + p.w / 2, y = p.y + p.h * .55;
     if (boss) { for (let i = lv() > 1 ? 9 : 5; i--;) add(SMOKE, x + rnd(-30, 30), y + rnd(-25, 25), rnd(-25, 25), rnd(-55, -20), rnd(.9, 1.5), rnd(.7, 1.2), 0); shake(p.host, lv() > 1 ? 5 : 3); }
     burst(x, y, 1, V.die, boss ? 1.3 : 1); burst(x, y, -1, V.die, boss ? 1.3 : 1); run();
   }
 
   function run() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-  function stop() { cancelAnimationFrame(raf); raf = 0; L.fill(0); live = 0; if (c) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); } }
+  function stop() { arc = null; cancelAnimationFrame(raf); raf = 0; L.fill(0); live = 0; if (c) { c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, cv.width, cv.height); } }
   function frame(now) {
     raf = 0; if (!cv.isConnected) { stop(); return; }
     const dt = Math.min(.05, Math.max(0, (now - last) / 1000)); last = now;
     c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.clearRect(0, 0, cv.width, cv.height);
+    if (arc) { // слід меча: серп за вістрям, без світіння
+      arc.t += dt; const g = Math.min(1, arc.t / .06), f = Math.max(0, (arc.t - .06) / .13), e = arc.a0 + (arc.a1 - arc.a0) * g, b = arc.a0 + (arc.a1 - arc.a0) * Math.min(1, f) * .85, m = (b + e) / 2;
+      if (f >= 1) arc = null;
+      else { c.setTransform(dpr, 0, 0, dpr, arc.x * dpr, arc.y * dpr); c.globalAlpha = .85 * (1 - f); c.beginPath(); c.arc(0, 0, arc.r, b, e); c.arc(-Math.cos(m) * arc.r * .2, -Math.sin(m) * arc.r * .2, arc.r * .93, e, b, true); c.closePath(); c.fillStyle = "#fff3cf"; c.fill(); }
+    }
     for (let i = 0; i < N; i++) {
       if (L[i] <= 0) continue; L[i] -= dt; if (L[i] <= 0) { live--; continue; }
       const k = K[i], t = 1 - L[i] / M[i]; let sx = S[i], sy = sx, r = R[i], a = 1, f = F[i];
@@ -109,7 +147,7 @@
       const cs = Math.cos(r) * dpr, sn = Math.sin(r) * dpr; c.globalAlpha = a; c.setTransform(cs * sx, sn * sx, -sn * sy, cs * sy, X[i] * dpr, Y[i] * dpr);
       c.drawImage(sheet, f * C, k * C, C, C, -C / 2, -C / 2, C, C);
     }
-    if (live > 0) raf = requestAnimationFrame(frame);
+    if (live > 0 || arc) raf = requestAnimationFrame(frame);
   }
-  window.bfx = { lv, set, hit, death, vary: (k) => { V = VAR[k] || V; }, live: () => live };
+  window.bfx = { lv, set, hit, death, wind, busy, rest: rest0, vary: (k) => { V = VAR[k] || V; }, live: () => live };
 })();

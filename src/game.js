@@ -19,7 +19,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 // ---------- мова ----------
 // 06.12 (Влад «Б»): + іспанська. Додаткові мови (XL) — окремі файли src/i18n_<мова>.js, вантажаться лише тим, кому треба
 // (index.html до game.js або lazyLang при виборі в Профілі); основа в них — англійська.
-const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=64'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
+const LANGS=['uk','en','ru','es'],XL={es:'src/i18n_es.js?v=66'},LNAME={uk:'Українська',en:'English',ru:'Русский',es:'Español'};
 function detectLang(){
  try{const v=localStorage.getItem('gt_lang');if(LANGS.includes(v)&&I18N[v])return v}catch(e){}
  const w=window.Telegram&&window.Telegram.WebApp,u=w&&w.initDataUnsafe&&w.initDataUnsafe.user;
@@ -179,10 +179,10 @@ function spawn(){
  const m=pick(r.mobs);
  B.m={n:m[0]+(tier?' '+ROMAN[tier]:''),sp:m[1],hp:mobHp(s)*rnd(0.9,1.1),max:0,atk:mobAtk(s),gold:mobGold(s),xp:mobXp(s),boss:false};
  try{window.kolSpawn&&window.kolSpawn(B.m)}catch(e){} // 18.12: «Зимова Зоря» — кожен сотий ворог дня стає Гремліном-крадієм (лише вигляд, зірку рахує сервер)
- B.m.max=B.m.hp;B.mt=0.6;B.ht=0;showMob();
+ B.m.max=B.m.hp;B.mt=0.6;B.ht=0;B.wh=null;B.wm=0;showMob();
 }
 function showMob(){
- const ms=$('ms');ms.className='sprite'+(B.m.boss?' big':'');ms.innerHTML=`<img alt="" src="${IMG(B.m.sp)}">`;void ms.offsetWidth;ms.classList.add('appear');setTimeout(()=>ms.classList.remove('appear'),360);
+ const ms=$('ms');try{window.bfx&&window.bfx.rest(ms)}catch(e){}ms.className='sprite'+(B.m.boss?' big':'');ms.innerHTML=`<img alt="" src="${IMG(B.m.sp)}">`;void ms.offsetWidth;ms.classList.add('appear');setTimeout(()=>ms.classList.remove('appear'),360);
  $('mn').textContent=(B.m.boss?'👑 ':'')+B.m.n;
 }
 function paintArena(){
@@ -199,7 +199,9 @@ function floatNum(txt,cls,side){
 }
 // 28.12 (Влад): іскри, уламки й тряска — src/bfx.js; без файлу бій іде як раніше
 const bHit=(el,o)=>{try{window.bfx&&window.bfx.hit(el,o)}catch(e){}},bDie=(el,b)=>{try{window.bfx&&window.bfx.death(el,b)}catch(e){}};
-function anim(id,c){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),c==='hit'?250:130)}
+// замах: гра кличе його заздалегідь, щоб удар припав на мить шкоди; вимкнені ефекти — старий короткий випад
+const bWind=(el,o)=>{try{return !!(window.bfx&&window.bfx.lv()&&window.bfx.wind(el,o))}catch(e){return false}},bBusy=el=>{try{return !!(window.bfx&&window.bfx.busy(el))}catch(e){return false}},WND=.3;
+function anim(id,c){if(c.indexOf('lunge')===0&&bBusy($(id)))return;const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),c==='hit'?250:130)}
 // 29.11 (Влад, відео: «немає ніякої анімації атаки у циклопа»): активний вихованець б'є разом з героєм, як рахує сервер (biteMul, STOMP):
 // Тупіт Циклопеняти — кожен 4-й удар героя (атака × сила вміння %, наступний удар ворога на 0,5 с пізніше), Укус Вовка — кожен 5-й.
 const PSK={stomp:{n:4,ic:'👁️',stun:.5},bite:{n:5,ic:'🐺'}};
@@ -231,19 +233,21 @@ function tick(dt){
  if(B.rep){replayTick(dt);return}
  if(B.hp>H.hp)B.hp=H.hp;
  if(B.dead>0){B.dead-=dt;if(B.dead<=0){$('dead').style.display='none';B.hp=H.hp;spawn()}return}
- {const k=afkLv();if(k){dt*=k>1?0:0.5;if(!dt)return}} // 14.11: без дій бій на екрані як на сервері — удвічі повільніше або стоїть
+ let slow=1;{const k=afkLv();if(k){dt*=k>1?0:0.5;slow=2;if(!dt)return}} // 14.11: без дій бій на екрані як на сервері — удвічі повільніше або стоїть
  if(B.resp>0){B.hp=Math.min(H.hp,B.hp+H.hp*0.02*dt);B.resp-=dt;if(B.resp<=0)spawn();return}
  if(!B.m)spawn();
  B.hp=Math.min(H.hp,B.hp+H.hp*0.02*dt);
  B.ht+=dt;
+ if(B.wh==null&&B.ht>=1-WND&&B.ht<1){B.wh=Math.random()*100<H.crit;bWind($('hs'),{ms:(1-B.ht)*1e3*slow,crit:B.wh})}
  if(B.ht>=1){B.ht-=1;
-  const cr=Math.random()*100<H.crit,d=H.atk*rnd(0.92,1.08)*(cr?(H.cd||2):1);B.m.hp-=d;
-  anim('hs','lunge-r');anim('ms','hit');bHit($('ms'),{crit:cr});floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');
+  const cr=B.wh==null?Math.random()*100<H.crit:B.wh,d=H.atk*rnd(0.92,1.08)*(cr?(H.cd||2):1);B.m.hp-=d;
+  anim('hs','lunge-r');anim('ms','hit');bHit($('ms'),{crit:cr});floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');B.wh=null;
   if(B.m.hp<=0){petHit(0);killFx();return}
   petHit(1);
  }
  B.mt+=dt;
- if(B.mt>=1.4){B.mt-=1.4;
+ if(!B.wm&&B.mt>=1.4-WND&&B.mt<1.4){B.wm=1;bWind($('ms'),{ms:(1.4-B.mt)*1e3*slow,left:1})}
+ if(B.mt>=1.4){B.mt-=1.4;B.wm=0;
   const d=B.m.atk*B.m.atk/(B.m.atk+Math.max(0,H.def))*rnd(0.9,1.1);B.hp-=d;anim('ms','lunge-l');anim('hs','hit');bHit($('hs'),{taken:1});floatNum('-'+fmt(d),'taken','h');
   if(B.hp<=0){B.dead=2.5;$('dead').style.display='grid';haptic('medium')}
  }
@@ -265,6 +269,7 @@ function startReplay(res,after){
 }
 function replayTick(dt){
  const R=B.rep;R.t+=dt;
+ for(let j=Math.max(R.i,R.w||0);j<R.res.ev.length&&R.res.ev[j][0]<=R.t+WND;j++){R.w=j+1;const [t,who,,cr]=R.res.ev[j],ms=(t-R.t)*1e3;if(ms<120)continue;if(who===0)bWind($('hs'),{ms,crit:cr});else if(who===1||who===3||who===4)bWind($('ms'),{ms,left:1})}
  while(R.i<R.res.ev.length&&R.res.ev[R.i][0]<=R.t){
   const [,who,d,cr]=R.res.ev[R.i++];
   if(who===0){B.m.hp-=d;anim('hs','lunge-r');anim('ms','hit');bHit($('ms'),{crit:cr,boss:1});floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');B.hp=Math.min(R.maxHp,B.hp+R.maxHp*0.02)}
@@ -1162,17 +1167,17 @@ function dngPlay(o){
  $('dvSkip').onclick=fin;
  const at=(ms,f)=>timers.push(setTimeout(()=>{if(!done)f()},ms));
  const fl=(txt,cls,side)=>{const e=document.createElement('div');e.className='dmg '+cls;e.textContent=txt;e.style.left=(side==='m'?60+Math.random()*20:12+Math.random()*20)+'%';e.style.top=(42+Math.random()*8)+'%';el.appendChild(e);setTimeout(()=>e.remove(),800)};
- const hit=(id,c)=>{const e=$(id);if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),c==='hit'?250:130)};
+ const hit=(id,c)=>{const e=$(id);if(!e||c.indexOf('lunge')===0&&bBusy(e))return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),c==='hit'?250:130)};
  // темп: увесь забіг ~12–16 с, але не швидше 110 мс на удар
  const totalEv=o.rooms.reduce((a,x)=>a+x.ev.length,0),step=Math.max(110,Math.min(450,13000/Math.max(1,totalEv)));
  let t=300;
  o.rooms.forEach((x,i)=>{
   const mob=x.boss?R.boss:R.mobs[i%R.mobs.length],start=t;
   at(start,()=>{$('dvRoom').textContent=x.boss?T('boss'):T(sw?'sw_wave':'room',{n:i+1});const r=$('dvR'+i);if(r)r.classList.add('cur');
-   const m=$('dvM');m.className='sprite'+(x.boss?' big':'');m.innerHTML=`<img alt="" src="${IMG(mob[1])}">`;void m.offsetWidth;m.classList.add('appear');
+   const m=$('dvM');try{window.bfx&&window.bfx.rest(m)}catch(e){}m.className='sprite'+(x.boss?' big':'');m.innerHTML=`<img alt="" src="${IMG(mob[1])}">`;void m.offsetWidth;m.classList.add('appear');
    $('dvMn').textContent=(x.boss?'👑 ':'')+mob[0];$('dvMh').style.width='100%';$('dvHh').style.width=Math.max(0,x.hp0/o.heroHp*100)+'%'});
   let hp=x.hp0,fh=x.foeHp;
-  x.ev.forEach((e,k)=>{t+=step;const tt=t;at(tt,()=>{
+  x.ev.forEach((e,k)=>{t+=step;const tt=t,wd=Math.min(300,step*.65),he=e[1]===0;if(step>=200&&(he||e[1]===1||e[1]===3||e[1]===4))at(tt-wd,()=>bWind($(he?'dvH':'dvM'),{ms:wd,rest:Math.min(260,step*.5),crit:he&&e[3],left:!he}));at(tt,()=>{
    if(e[1]===0){fh-=e[2];hit('dvH','lunge-r');hit('dvM','hit');bHit($('dvM'),{crit:e[3],boss:x.boss});fl(fmt(e[2])+(e[3]?'!':''),e[3]?'crit':'','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'}
    else if(e[1]===2){fh-=e[2];hit('dvM','hit');bHit($('dvM'),{boss:x.boss});fl('🐺'+fmt(e[2]),'crit','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'}
    else if(e[1]===6){fh-=e[2];hit('dvM','hit');bHit($('dvM'),{boss:x.boss});fl('👁️'+fmt(e[2]),'crit','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'} // 28.11: Тупіт
@@ -1446,7 +1451,7 @@ function petLayout(h,P,D,I,C,a,now,intro=''){const sec={},ps=h.split(/<!--T:(\w+
  o+=(TB.length>1?`<div class="ptabs">`+TB.map(([k,l])=>`<button class="${k===petTab?'on':''}" data-ptab="${k}">${T(l)}</button>`).join('')+`</div>`:'')+TB.map(([k])=>`<div data-ptsec="${k}"${k===petTab?'':' style="display:none"'}>${sec[k]}</div>`).join('');
  if(S&&(S.on||S.parts.length)){const t2=S.parts.slice().sort((x,y)=>y.v-x.v).slice(0,2);o+=`<button class="psq-ban${S.on?' on':''}" data-psq="1"><img src="${IMG('pets/squad_hall')}" alt="" loading="lazy" decoding="async"><i></i><span class="psq-tx"><b>${T('sq_t')}</b><span>${S.on?T('sqb_on',{d:dt(S.Q.end)}):T('sqb_off')}</span>${t2.length?`<span class="up">${(S.on?'':T('sqb_would')+' ')+t2.map(x=>pctS(x.v)+' '+T(SQK[x.b])).join(' · ')}</span>`:''}</span><span class="psq-go">${T('sqb_open')}</span></button>`}
  return o+(sec.end||'')+`</div>`}
-// 02.12 (Влад): «Попільна данина» щеняти-вартового — щодня Попіл, 10 за кожну зірку; забирати кнопкою раз на день UTC (пропущений день згорає)
+// 02.12 (Влад): «Попільна данина» щеняти-вартового — щодня Попіл за зірками (28.12: 50/80/120/160/200); забирати кнопкою раз на день UTC (пропущений день згорає)
 const utcDay=()=>new Date(Date.now()).toISOString().slice(0,10);
 function pashInfo(){const a=((V&&V.pet||{}).info||{}).ash,P=G&&G.pet;if(!a||!P||!P.list||!P.list[a.sp])return null;return {...a,ready:P.ashD!==utcDay()}}
 function pashRow(){const a=pashInfo();if(!a)return '';const t=Math.max(0,Date.UTC(...utcDay().split('-').map((x,i)=>i===1?x-1:+x))+864e5-Date.now());
