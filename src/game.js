@@ -200,7 +200,8 @@ function floatNum(txt,cls,side){
 // 28.12 (Влад): розчерк, жарини, замах і тряска — src/bfx.js; без файлу бій іде як раніше
 const bHit=(el,o)=>{try{window.bfx&&window.bfx.hit(el,o)}catch(e){}},bDie=(el,b)=>{try{window.bfx&&window.bfx.death(el,b)}catch(e){}};
 // замах: гра кличе його заздалегідь, щоб удар припав на мить шкоди; вимкнені ефекти — старий короткий випад
-const bWind=(el,o)=>{try{return !!(window.bfx&&window.bfx.lv()&&window.bfx.wind(el,o))}catch(e){return false}},bBusy=el=>{try{return !!(window.bfx&&window.bfx.busy(el))}catch(e){return false}},WND=.3;
+const bWind=(el,o)=>{try{return !!(window.bfx&&window.bfx.lv()&&window.bfx.wind(el,o))}catch(e){return false}},bBusy=el=>{try{return !!(window.bfx&&window.bfx.busy(el))}catch(e){return false}},WND=.3,
+ tickMs=s=>Math.ceil(s*10-.05)*100; // шкода йде кроком 100 мс, тож і удар — на найближчий крок
 function anim(id,c){if(c.indexOf('lunge')===0&&bBusy($(id)))return;const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),c==='hit'?250:130)}
 // 29.11 (Влад, відео: «немає ніякої анімації атаки у циклопа»): активний вихованець б'є разом з героєм, як рахує сервер (biteMul, STOMP):
 // Тупіт Циклопеняти — кожен 4-й удар героя (атака × сила вміння %, наступний удар ворога на 0,5 с пізніше), Укус Вовка — кожен 5-й.
@@ -238,7 +239,7 @@ function tick(dt){
  if(!B.m)spawn();
  B.hp=Math.min(H.hp,B.hp+H.hp*0.02*dt);
  B.ht+=dt;
- if(B.wh==null&&B.ht>=1-WND&&B.ht<1){B.wh=Math.random()*100<H.crit;bWind($('hs'),{ms:(1-B.ht)*1e3*slow,crit:B.wh})}
+ if(B.wh==null&&B.ht>=1-WND&&B.ht<1){B.wh=Math.random()*100<H.crit;bWind($('hs'),{ms:tickMs((1-B.ht)*slow),crit:B.wh})}
  if(B.ht>=1){B.ht-=1;
   const cr=B.wh==null?Math.random()*100<H.crit:B.wh,d=H.atk*rnd(0.92,1.08)*(cr?(H.cd||2):1);B.m.hp-=d;
   anim('hs','lunge-r');anim('ms','hit');bHit($('ms'),{crit:cr});floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');B.wh=null;
@@ -246,7 +247,7 @@ function tick(dt){
   petHit(1);
  }
  B.mt+=dt;
- if(!B.wm&&B.mt>=1.4-WND&&B.mt<1.4){B.wm=1;bWind($('ms'),{ms:(1.4-B.mt)*1e3*slow,left:1})}
+ if(!B.wm&&B.mt>=1.4-WND&&B.mt<1.4){B.wm=1;bWind($('ms'),{ms:tickMs((1.4-B.mt)*slow),left:1})}
  if(B.mt>=1.4){B.mt-=1.4;B.wm=0;
   const d=B.m.atk*B.m.atk/(B.m.atk+Math.max(0,H.def))*rnd(0.9,1.1);B.hp-=d;anim('ms','lunge-l');anim('hs','hit');bHit($('hs'),{taken:1});floatNum('-'+fmt(d),'taken','h');
   if(B.hp<=0){B.dead=2.5;$('dead').style.display='grid';haptic('medium')}
