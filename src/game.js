@@ -197,6 +197,8 @@ function floatNum(txt,cls,side){
  e.style.left=(side==='m'?62+Math.random()*18:12+Math.random()*18)+'%';e.style.top=(95+Math.random()*30)+'px';
  a.appendChild(e);setTimeout(()=>e.remove(),800);
 }
+// 28.12 (Влад): іскри, уламки й тряска — src/bfx.js; без файлу бій іде як раніше
+const bHit=(el,o)=>{try{window.bfx&&window.bfx.hit(el,o)}catch(e){}},bDie=(el,b)=>{try{window.bfx&&window.bfx.death(el,b)}catch(e){}};
 function anim(id,c){const e=$(id);e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),c==='hit'?250:130)}
 // 29.11 (Влад, відео: «немає ніякої анімації атаки у циклопа»): активний вихованець б'є разом з героєм, як рахує сервер (biteMul, STOMP):
 // Тупіт Циклопеняти — кожен 4-й удар героя (атака × сила вміння %, наступний удар ворога на 0,5 с пізніше), Укус Вовка — кожен 5-й.
@@ -220,10 +222,9 @@ function petStrike(k,cb){
 // фарм на екрані: лічильник ударів героя → удар вихованця (шкода, як у biteMul сервера)
 // лічильник іде з кожним ударом героя; якщо удар, на який припадає вміння, добив ворога — вихованець б'є наступного з першого ж удару
 function petHit(alive){const pa=petAb();if(!pa){B.ph=0;B.pdue=0;return}const s=PSK[pa.k];B.ph=(B.ph||0)+1;if(B.ph%s.n===0)B.pdue=1;if(!B.pdue||!alive||!B.m)return;B.pdue=0;const m=B.m;
- petStrike(pa.k,()=>{if(B.rep||!B.m||B.m!==m)return;const d=H.atk*pa.v/100*rnd(.95,1.05);B.m.hp-=d;anim('ms','hit');floatNum(s.ic+fmt(d),'pet p-'+pa.k,'m');if(s.stun)B.mt-=s.stun;if(B.m.hp<=0)killFx()})}
+ petStrike(pa.k,()=>{if(B.rep||!B.m||B.m!==m)return;const d=H.atk*pa.v/100*rnd(.95,1.05);B.m.hp-=d;anim('ms','hit');bHit($('ms'));floatNum(s.ic+fmt(d),'pet p-'+pa.k,'m');if(s.stun)B.mt-=s.stun;if(B.m.hp<=0)killFx()})}
 function haptic(t){const w=tg();try{w&&w.HapticFeedback&&(t==='heavy'?w.HapticFeedback.notificationOccurred('success'):w.HapticFeedback.impactOccurred(t))}catch(e){}}
-function deathFx(){const ms=$('ms');ms.classList.remove('hit','lunge-l');ms.classList.add('die');$('mhp').style.width='0%';
- const a=$('arena');for(let i=0;i<14;i++){const e=document.createElement('div');e.className='ember';e.style.background=Math.random()<.5?'#f2a33a':'#a07bd0';e.style.left=(62+Math.random()*26)+'%';e.style.top=(120+Math.random()*90)+'px';e.style.setProperty('--dx',(Math.random()*40-20)+'px');e.style.animationDelay=(Math.random()*.2)+'s';a.appendChild(e);setTimeout(()=>e.remove(),1200)}}
+function deathFx(boss){const ms=$('ms');bDie(ms,boss);ms.classList.remove('hit','lunge-l');ms.classList.add('die');$('mhp').style.width='0%'}
 
 function tick(dt){
  if(!G)return;
@@ -237,13 +238,13 @@ function tick(dt){
  B.ht+=dt;
  if(B.ht>=1){B.ht-=1;
   const cr=Math.random()*100<H.crit,d=H.atk*rnd(0.92,1.08)*(cr?(H.cd||2):1);B.m.hp-=d;
-  anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');
+  anim('hs','lunge-r');anim('ms','hit');bHit($('ms'),{crit:cr});floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');
   if(B.m.hp<=0){petHit(0);killFx();return}
   petHit(1);
  }
  B.mt+=dt;
  if(B.mt>=1.4){B.mt-=1.4;
-  const d=B.m.atk*B.m.atk/(B.m.atk+Math.max(0,H.def))*rnd(0.9,1.1);B.hp-=d;anim('ms','lunge-l');anim('hs','hit');floatNum('-'+fmt(d),'taken','h');
+  const d=B.m.atk*B.m.atk/(B.m.atk+Math.max(0,H.def))*rnd(0.9,1.1);B.hp-=d;anim('ms','lunge-l');anim('hs','hit');bHit($('hs'),{taken:1});floatNum('-'+fmt(d),'taken','h');
   if(B.hp<=0){B.dead=2.5;$('dead').style.display='grid';haptic('medium')}
  }
 }
@@ -266,17 +267,17 @@ function replayTick(dt){
  const R=B.rep;R.t+=dt;
  while(R.i<R.res.ev.length&&R.res.ev[R.i][0]<=R.t){
   const [,who,d,cr]=R.res.ev[R.i++];
-  if(who===0){B.m.hp-=d;anim('hs','lunge-r');anim('ms','hit');floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');B.hp=Math.min(R.maxHp,B.hp+R.maxHp*0.02)}
-  else if(who===2){B.m.hp-=d;petStrike('bite',()=>{anim('ms','hit');floatNum('🐺'+fmt(d),'crit pet p-bite','m')})} // 29.11: вихованець стрибає до боса
-  else if(who===6){B.m.hp-=d;petStrike('stomp',()=>{anim('ms','hit');floatNum('👁️'+fmt(d),'crit pet p-stomp','m')})} // 28.11: Тупіт Циклопеняти
+  if(who===0){B.m.hp-=d;anim('hs','lunge-r');anim('ms','hit');bHit($('ms'),{crit:cr,boss:1});floatNum(fmt(d)+(cr?'!':''),cr?'crit':'','m');B.hp=Math.min(R.maxHp,B.hp+R.maxHp*0.02)}
+  else if(who===2){B.m.hp-=d;petStrike('bite',()=>{anim('ms','hit');bHit($('ms'),{boss:1});floatNum('🐺'+fmt(d),'crit pet p-bite','m')})} // 29.11: вихованець стрибає до боса
+  else if(who===6){B.m.hp-=d;petStrike('stomp',()=>{anim('ms','hit');bHit($('ms'),{boss:1});floatNum('👁️'+fmt(d),'crit pet p-stomp','m')})} // 28.11: Тупіт Циклопеняти
   else if(who===3){anim('ms','lunge-l');floatNum('👻 '+T('ev_dodge'),'','h')}
   else if(who===4){anim('ms','lunge-l');floatNum('🗿 '+T('ev_skin'),'','h')}
   else if(who===5){B.hp=d;floatNum('🔥 '+T('ev_rebirth'),'crit','h');anim('hs','hit')}
-  else{B.hp-=d;anim('ms','lunge-l');anim('hs','hit');floatNum('-'+fmt(d),'taken','h')}
+  else{B.hp-=d;anim('ms','lunge-l');anim('hs','hit');bHit($('hs'),{taken:1,boss:1});floatNum('-'+fmt(d),'taken','h')}
  }
  if(R.i>=R.res.ev.length&&R.t>=(R.res.ev.length?R.res.ev[R.res.ev.length-1][0]:0)+0.4){
   const res=R.res;B.rep=null;B.boss=false;
-  if(res.win){deathFx();haptic('heavy');toast(T('boss_win')+' +💰'+fmt(res.gold)+(res.souls?' +🔥'+res.souls:'')+(res.cat?' +💎':'')+(res.ash?' +⚱️'+res.ash:'')+(res.gems?' '+res.gems.map(k=>gemIc(k)).join(''):'')+(res.egg?' +'+eggIc(res.egg)+' '+T(res.egg==='r'?'egg_r':'egg_c'):''));B.m=null;B.resp=0.8}
+  if(res.win){deathFx(1);haptic('heavy');toast(T('boss_win')+' +💰'+fmt(res.gold)+(res.souls?' +🔥'+res.souls:'')+(res.cat?' +💎':'')+(res.ash?' +⚱️'+res.ash:'')+(res.gems?' '+res.gems.map(k=>gemIc(k)).join(''):'')+(res.egg?' +'+eggIc(res.egg)+' '+T(res.egg==='r'?'egg_r':'egg_c'):''));B.m=null;B.resp=0.8}
   else{B.dead=2.5;$('dead').style.display='grid';toast(T(res.timeout?'boss_timeout':'boss_lose')+(res.auto?' '+T('auto_off'):''));B.m=null}
   R.after&&R.after();renderBoss();paintArena();
  }
@@ -330,6 +331,7 @@ function itemVal(it){const x=V&&V.sc;if(!x)return itemScore(it);return itemScore
 // 02.12 (гравець @makaronka2015: «сделай выключатель анимации крафта — с интернетом проблемы, анимация безумно тормозит»): Профіль → «✨ Анімації» вимикає вікна на весь екран
 // (кування вічної й прадавнього, яйця, еволюція, скриня) — замість них звичайне вікно гри з тим самим результатом. Зберігається на цьому пристрої.
 const fxOn=()=>{try{return localStorage.getItem('gt_fx')!=='0'}catch(e){return true}};
+const fxLv=()=>window.bfx?window.bfx.lv():fxOn()?1:0; // 28.12: 0 вимкнено, 1 легкі, 2 повні
 const itImg=(it,r)=>`assets/items/${it.slot}${(it.nm||0)%SLOT[it.slot].names.length}_${r}.webp?v=2`;
 // 01.12 (Влад «аналогічно для … предметів тиру 4»): так само кування прадавнього — з легендарних (рідкість 4) у прадавній; k: 'ast' | 'myth'
 function forgeShow(k,o0,r){const M=k==='myth',r0=M?4:5,r1=M?5:6,out=(r&&r.out)||{},F=V.forge||{},it=out.win?findItem(M?(out.item&&out.item.id):o0.id):null;let html,name,sub,btn,onBtn=null,onGo=null;
@@ -1171,16 +1173,16 @@ function dngPlay(o){
    $('dvMn').textContent=(x.boss?'👑 ':'')+mob[0];$('dvMh').style.width='100%';$('dvHh').style.width=Math.max(0,x.hp0/o.heroHp*100)+'%'});
   let hp=x.hp0,fh=x.foeHp;
   x.ev.forEach((e,k)=>{t+=step;const tt=t;at(tt,()=>{
-   if(e[1]===0){fh-=e[2];hit('dvH','lunge-r');hit('dvM','hit');fl(fmt(e[2])+(e[3]?'!':''),e[3]?'crit':'','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'}
-   else if(e[1]===2){fh-=e[2];hit('dvM','hit');fl('🐺'+fmt(e[2]),'crit','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'}
-   else if(e[1]===6){fh-=e[2];hit('dvM','hit');fl('👁️'+fmt(e[2]),'crit','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'} // 28.11: Тупіт
+   if(e[1]===0){fh-=e[2];hit('dvH','lunge-r');hit('dvM','hit');bHit($('dvM'),{crit:e[3],boss:x.boss});fl(fmt(e[2])+(e[3]?'!':''),e[3]?'crit':'','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'}
+   else if(e[1]===2){fh-=e[2];hit('dvM','hit');bHit($('dvM'),{boss:x.boss});fl('🐺'+fmt(e[2]),'crit','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'}
+   else if(e[1]===6){fh-=e[2];hit('dvM','hit');bHit($('dvM'),{boss:x.boss});fl('👁️'+fmt(e[2]),'crit','m');$('dvMh').style.width=Math.max(0,fh/x.foeHp*100)+'%'} // 28.11: Тупіт
    else if(e[1]===3){hit('dvM','lunge-l');fl('👻 '+T('ev_dodge'),'','h')}
    else if(e[1]===4){hit('dvM','lunge-l');fl('🗿 '+T('ev_skin'),'','h')}
    else if(e[1]===5){hp=e[2];fl('🔥 '+T('ev_rebirth'),'crit','h');$('dvHh').style.width=Math.max(0,hp/o.heroHp*100)+'%'}
-   else{hp-=e[2];hit('dvM','lunge-l');hit('dvH','hit');fl('-'+fmt(e[2]),'taken','h');$('dvHh').style.width=Math.max(0,hp/o.heroHp*100)+'%'}})});
+   else{hp-=e[2];hit('dvM','lunge-l');hit('dvH','hit');bHit($('dvH'),{taken:1,boss:x.boss});fl('-'+fmt(e[2]),'taken','h');$('dvHh').style.width=Math.max(0,hp/o.heroHp*100)+'%'}})});
   t+=500;const te=t;
   at(te,()=>{const r=$('dvR'+i);if(r){r.classList.remove('cur');r.classList.add(x.win?'ok':'bad')}
-   if(x.win){const m=$('dvM');m.classList.add('die');haptic('light')}else{const h=$('dvH');h.classList.add('die');haptic('medium')}});
+   if(x.win){const m=$('dvM');bDie(m,x.boss);m.classList.add('die');haptic('light')}else{const h=$('dvH');h.classList.add('die');haptic('medium')}});
   t+=450;
  });
  at(t+400,fin);
@@ -1579,7 +1581,7 @@ function renderProfile(){
  if(V.isAdmin)h+=adminHtml();
  h+=`<div class="card"><h4>📢 ${T('comm')}</h4><div class="row" style="margin:0"><button class="btn" id="pCh">📣 ${T('lnch_ch')}</button><button class="btn" id="pChat">💬 ${T('chat_pl')}</button></div><button class="btn" id="pBot" style="margin-top:8px;width:100%">🤖 ${T('chat_bot')}</button><button class="btn" id="pRules" style="margin-top:8px;width:100%">📜 ${T('rules_t')}</button></div>`;
  h+=`<div class="card"><h4>🔔 ${T('ntf')}</h4><div class="row" style="align-items:center;margin:0"><span class="hint" style="flex:2;margin:0">${T('ntf_hint')}</span><button class="btn" id="pNtf">${G.ntf===0?T('ntf_off'):T('ntf_on')}</button></div></div>`;
- h+=`<div class="card"><h4>✨ ${T('fx_t')}</h4><div class="row" style="align-items:center;margin:0"><span class="hint" style="flex:2;margin:0">${T('fx_hint')}</span><button class="btn" id="pFx">${fxOn()?T('fx_on'):T('fx_off')}</button></div></div>`; // 02.12: вимикач анімацій
+ h+=`<div class="card"><h4>✨ ${T('fx_t')}</h4><p class="hint">${T('fx_hint')}</p><div class="chips" id="pFx">${[0,1,2].map(n=>`<button data-fx="${n}" class="${fxLv()===n?'act':''}">${T('fx_l'+n)}</button>`).join('')}</div></div>`; // 02.12: вимикач анімацій; 28.12 (Влад): вимкнено / легкі / повні
  {let na=[];try{na=Object.keys(localStorage).filter(k=>k.indexOf('gt_noask_')===0)}catch(e){} // 14.11 (Влад): повернути вікна «Більше не питати»
   h+=`<div class="card"><h4>❓ ${T('ask_t')}</h4><div class="row" style="align-items:center;margin:0"><span class="hint" style="flex:2;margin:0">${na.length?T('ask_off',{n:na.length}):T('ask_on')}</span><button class="btn" id="pAsk" ${na.length?'':'disabled'}>${T('ask_reset')}</button></div></div>`}
  h+=`<div class="row"><button class="btn" id="pRef">🔄 ${T('refresh')}</button><button class="btn" id="pTut">${T('tut_restart')}</button></div>`;
@@ -1589,7 +1591,7 @@ function renderProfile(){
  $('pTut').onclick=tutRestart;
  $('pCh').onclick=openCh;$('pChat').onclick=openChat;$('pBot').onclick=()=>{const w=tg();if(V&&V.pm===0&&w&&typeof w.requestWriteAccess==='function'){try{w.requestWriteAccess(ok=>{if(ok)api('botHello').catch(()=>{});openBot()});return}catch(e){}}openBot()};
  $('pNtf').onclick=()=>act('notify',{on:G.ntf===0},()=>{dirty.prof=1});
- $('pFx').onclick=()=>{const on=!fxOn();try{localStorage.setItem('gt_fx',on?'1':'0')}catch(e){}toast(T(on?'fx_t_on':'fx_t_off'));haptic('light');dirty.prof=1;flush()};
+ $('pFx').querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{const n=+b.dataset.fx;if(window.bfx)window.bfx.set(n);toast(T('fx_t_l'+n));haptic('light');dirty.prof=1;flush()});
  $('cpId').onclick=e=>{e.preventDefault();copyText(String(P.id))};
  $('pInv').onclick=invite;$('pCopy').onclick=()=>copyText(link);
  $('pRef').onclick=()=>{profData=null;adminData=null;renderProfile()};profSetBind();
