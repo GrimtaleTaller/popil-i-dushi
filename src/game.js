@@ -1444,7 +1444,7 @@ function petLayout(h,P,D,I,C,a,now,intro=''){const sec={},ps=h.split(/<!--T:(\w+
  o+=(TB.length>1?`<div class="ptabs">`+TB.map(([k,l])=>`<button class="${k===petTab?'on':''}" data-ptab="${k}">${T(l)}</button>`).join('')+`</div>`:'')+TB.map(([k])=>`<div data-ptsec="${k}"${k===petTab?'':' style="display:none"'}>${sec[k]}</div>`).join('');
  if(S&&(S.on||S.parts.length)){const t2=S.parts.slice().sort((x,y)=>y.v-x.v).slice(0,2);o+=`<button class="psq-ban${S.on?' on':''}" data-psq="1"><img src="${IMG('pets/squad_hall')}" alt="" loading="lazy" decoding="async"><i></i><span class="psq-tx"><b>${T('sq_t')}</b><span>${S.on?T('sqb_on',{d:dt(S.Q.end)}):T('sqb_off')}</span>${t2.length?`<span class="up">${(S.on?'':T('sqb_would')+' ')+t2.map(x=>pctS(x.v)+' '+T(SQK[x.b])).join(' · ')}</span>`:''}</span><span class="psq-go">${T('sqb_open')}</span></button>`}
  return o+(sec.end||'')+`</div>`}
-// 02.12 (Влад): «Попільна данина» щеняти-вартового — щодня Попіл, 10 за кожну зірку; забирати кнопкою раз на день UTC (пропущений день згорає)
+// 02.12 (Влад): «Попільна данина» щеняти-вартового — щодня Попіл за зірками (28.12: 50/80/120/160/200); забирати кнопкою раз на день UTC (пропущений день згорає)
 const utcDay=()=>new Date(Date.now()).toISOString().slice(0,10);
 function pashInfo(){const a=((V&&V.pet||{}).info||{}).ash,P=G&&G.pet;if(!a||!P||!P.list||!P.list[a.sp])return null;return {...a,ready:P.ashD!==utcDay()}}
 function pashRow(){const a=pashInfo();if(!a)return '';const t=Math.max(0,Date.UTC(...utcDay().split('-').map((x,i)=>i===1?x-1:+x))+864e5-Date.now());
