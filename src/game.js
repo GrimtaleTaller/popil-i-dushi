@@ -2881,7 +2881,7 @@ function renderQuest(){
  $('qClaim').onclick=()=>act('passClaim',{},r=>{const o=r.out;toast('🎁 '+rwTxt({gold:o.gold,shards:o.shards,matN:o.matN,mat:o.mat,ash:o.ash})+(o.chests?' 🧰×'+o.chests:'')+(o.gems?' 💠×'+o.gems:'')+(o.cat?' 💎'+o.cat:'')+(o.eggs?(o.eggs-(o.eggR||0)>0?' '+eggIc('c')+'×'+(o.eggs-(o.eggR||0)):'')+(o.eggR?' '+eggIc('r')+' '+T('egg_r')+' ×'+o.eggR:''):''));haptic('medium')});
 }
 // ---------- щоденні завдання (08.11): реклама, Stories, біо, наші канали, партнери ----------
-let adCtl=null,adLoading=false,adQ=[];
+let adCtl=null,adLoading=false,adQ=[],adAb=null,adAbB='';
 // 01.12 (Влад «Б», скарга TaMpLieR_777 «3 дні немає реклами»): чому AdsGram не показав рекламу — тихо повідомляємо серверу (ledger adErr), без стану гри;
 // кожен вид не частіше раз на хвилину (сервер обмежує й сам); причину AdsGram дописуємо в повідомлення гравцю
 const adRepAt={},adTaskRep=new Set();function adRep(k,st,ds){const n=Date.now();if(n-(adRepAt[k]||0)<60e3)return;adRepAt[k]=n;const w=window.Telegram&&window.Telegram.WebApp;chatApi('adErr',{k,st:String(st||'').slice(0,16),ds:String(ds||'').slice(0,160),pf:String(w&&w.platform||''),tv:String(w&&w.version||'')}).catch(()=>{})}
@@ -2898,7 +2898,7 @@ let adTaskEl=null,adTaskGone=0,adTaskWait=0,adTaskTry=0,adtC='';
 // з відповіді api.adsgram.ai (fetch не змінюємо, лише читаємо копію) і повідомляємо серверу (adTaskSeen); повтор кампанії — без нагороди
 (function(){if(window.__adtWrap||!window.fetch)return;window.__adtWrap=1;const of=window.fetch.bind(window);
  const find=o=>{if(!o||typeof o!=='object')return '';for(const k in o){const v=o[k];if((k==='campaignId'||k==='campaign_id')&&(typeof v==='number'||typeof v==='string')&&String(v))return String(v);if(v&&typeof v==='object'){const r=find(v);if(r)return r}}return ''};
- window.fetch=function(u,...a){const p=of(u,...a);try{const url=String(u&&u.url||u);if(/^https:\/\/api\.adsgram\.ai\//.test(url))p.then(r=>r.clone().json()).then(j=>{const c=find(j);if(c)adtC=c}).catch(()=>{})}catch(e){}return p}})();
+ window.fetch=function(u,...a){/* 01.01: destroy() у SDK не скасовує завантаження, тож запит ролика обриваємо самі (adCancel) */try{if(adAb&&/^https:\/\/api\.adsgram\.ai\/adv\?/.test(String(u))&&new URL(u).searchParams.get('blockId')===adAbB)a[0]={...a[0],signal:adAb.signal}}catch(e){}const p=of(u,...a);try{const url=String(u&&u.url||u);if(/^https:\/\/api\.adsgram\.ai\//.test(url))p.then(r=>r.clone().json()).then(j=>{const c=find(j);if(c)adtC=c}).catch(()=>{})}catch(e){}return p}})();
 // картка #adTaskCard стоїть поза списком, який перемальовується: від'єднаний <adsgram-task> скидає стан («Забрати» губиться), тому елемент ніколи не переносимо
 function mountAdTask(K){const c=$('adTaskCard');if(!c)return;
  if(!(K.tblock&&K.task)){c.hidden=true;return}
@@ -2923,10 +2923,10 @@ let noAdNx=0;const noAdTick=()=>{const b=$('tkAd'),w=noAdNx-Date.now();if(w>0){i
 function adSkip(){const w=noAdNx-Date.now();if(w>0){toast('⏳ '+T('noad_gap',{s:Math.ceil(w/1e3)}));return}
  const C0=errCtx;errCtx={ad_gap:T('noad_gap',{s:15}),ad_limit:T('noad_limit')};
  const p=act('adSkip',{},r=>{const o=r.out||{};adEggAt=0;haptic('light');toast('📺 '+(o.egg?T('noad_egg',{m:Math.round((o.cut||0)/60e3)}):o.exp?T('noad_exp',{m:Math.round((o.cut||0)/60e3)}):T('noad_ok',{a:o.ash||0,c:o.ch||0})+(o.extra&&o.extra.epic?' + '+T('noad_ep'):'')));noAdNx=Date.now()+15e3;dirty.pet=1;dirty.tasks=1;setTimeout(noAdTick,0)});Promise.resolve(p).finally(()=>{errCtx=C0})}
-// вікно очікування реклами: ✕ або тап поза карткою скасовує показ (destroy — щоб ролик не виринув пізніше)
+// вікно очікування реклами: ✕ або тап поза карткою скасовує показ (destroy і обрив запиту — щоб ролик не виринув пізніше)
 const AD_WAIT=25e3;let adTok=0,adBusy=0,adTm=0,adAt=0;
 function adOvOff(){clearTimeout(adTm);const o=$('adOv');if(o)o.remove()}
-function adCancel(){adTok++;adBusy=0;adOvOff();adEggDrop();try{adCtl&&adCtl.destroy&&adCtl.destroy()}catch(e){}adCtl=null}
+function adCancel(){adTok++;adBusy=0;adOvOff();adEggDrop();try{adAb&&adAb.abort()}catch(e){}try{adCtl&&adCtl.destroy&&adCtl.destroy()}catch(e){}adCtl=null}
 function adOvOn(){adOvOff();const o=document.createElement('div');o.id='adOv';o.innerHTML=`<div class="adov-c"><button class="adov-x" aria-label="✕">✕</button><div class="adov-i">📺</div><b>${T('ad_load')}</b><p class="hint">${T('ad_load_h')}</p></div>`;
  o.onclick=e=>{if(e.target===o||e.target.closest('.adov-x'))adCancel()};document.body.appendChild(o)}
 function watchAd(){if(noAdOn())return setTimeout(adSkip,0); // критик 09.12: з колбека act (adIntent → watchAd) act ще зайнятий
@@ -2938,7 +2938,7 @@ const K=V.tasks;if(!K||!K.block)return toast(T('ad_soon'));
  const end=()=>{if(t!==adTok||!adBusy)return false;adBusy=0;adOvOff();return true};
  adsgram(()=>{if(t!==adTok||!adBusy)return; // скасовано, поки вантажився скрипт
   try{if(!adCtl){adCtl=window.Adsgram.init({blockId:String(K.block)});adCtl.addEventListener('onStart',adOvOff)}
-  adCtl.show().then(r=>{const mine=end();if(r&&r.done){const E=adEggOn()&&V&&V.tasks&&V.tasks[adEggK];if(E){E.n=(E.n||0)+1;E.next=Date.now()+(E.gap||7200e3);dirty.pet=1;flush()}adEggAt=0;adRep('done','','');toast(T('ad_wait'));[3e3,9e3,30e3,60e3].forEach(x=>setTimeout(()=>sync(true),x)); /* 13.11 (Влад): кнопка й таймер оновлюються одразу, а не після наступної синхронізації */
+  adAbB=String(K.block);adAb=window.AbortController?new AbortController():null;adCtl.show().then(r=>{const mine=end();if(r&&r.done){const E=adEggOn()&&V&&V.tasks&&V.tasks[adEggK];if(E){E.n=(E.n||0)+1;E.next=Date.now()+(E.gap||7200e3);dirty.pet=1;flush()}adEggAt=0;adRep('done','','');toast(T('ad_wait'));[3e3,9e3,30e3,60e3].forEach(x=>setTimeout(()=>sync(true),x)); /* 13.11 (Влад): кнопка й таймер оновлюються одразу, а не після наступної синхронізації */
     if(!E)setTimeout(()=>{const A=V&&V.tasks&&V.tasks.ads;if(A&&A.n===n0)toast(T('ad_late'))},13e3)} // нагорода лише після підтвердження AdsGram серверу; запізнюється — кажемо прямо
    else if(mine)adEggDrop()}).catch(r=>{if(!end())return;adEggDrop();const d=adDs(r);adRep('show',r&&r.state,d);toast(T('ad_none')+(d?' · AdsGram: '+d.slice(0,80):''))})}catch(e){if(!end())return;adEggDrop();const d=adDs(e);adRep('init','',d);toast(T('ad_err')+(d?' · '+d.slice(0,80):''))}},false,()=>{if(end()){adEggDrop();toast(T('ad_err'))}})}
 const SUB_N={news:'@GRIMTALENEWS',chat:'@GRIMTALECHAT',pay:'@GRIMTALEPAYOUTS',serr:'@cryptoserror',kler:'@klerNFT',tgp:'@TGGamesProfit',stark:'@starkin_money',b4d:'@B4DBOYTCRYPTO',cim:'@CryptoInvestmentsM',gtw:'@gramtowallet'};
