@@ -2887,7 +2887,7 @@ let adCtl=null,adLoading=false,adQ=[];
 const adRepAt={},adTaskRep=new Set();function adRep(k,st,ds){const n=Date.now();if(n-(adRepAt[k]||0)<60e3)return;adRepAt[k]=n;const w=window.Telegram&&window.Telegram.WebApp;chatApi('adErr',{k,st:String(st||'').slice(0,16),ds:String(ds||'').slice(0,160),pf:String(w&&w.platform||''),tv:String(w&&w.version||'')}).catch(()=>{})}
 const adDs=r=>{try{return (r&&typeof r==='object'?String(r.description||r.message||''):String(r||'')).replace(/[<>&]/g,'').trim()}catch(e){return ''}};
 function adsgram(cb,quiet,fail){if(V&&V.twin){if(!quiet)toast(T('twin_ad'));return fail&&fail()} // 14.11: двійникам реклама нагород не дає
- if(window.Adsgram)return cb();if(adLoading&&!quiet&&adQ.some(x=>!x.quiet))return;adQ.push({cb,quiet,fail});if(adLoading)return;adLoading=true;const sc=document.createElement('script');sc.src='https://sad.adsgram.ai/js/sad.min.js';sc.onload=()=>{adLoading=false;const q=adQ;adQ=[];q.forEach(x=>x.cb())};sc.onerror=()=>{adLoading=false;sc.remove();adRep('script','load','');const q=adQ;adQ=[];q.forEach(x=>{if(x.fail)x.fail();if(!x.quiet){adEggDrop();toast(T('ad_err'))}})};document.head.appendChild(sc)} // 12.11: черга колбеків (відео й рекламні завдання), quiet — без тосту
+ if(window.Adsgram)return cb();adQ.push({cb,quiet,fail});if(adLoading)return;adLoading=true;const sc=document.createElement('script');sc.src='https://sad.adsgram.ai/js/sad.min.js';sc.onload=()=>{adLoading=false;const q=adQ;adQ=[];q.forEach(x=>x.cb())};sc.onerror=()=>{adLoading=false;sc.remove();adRep('script','load','');const q=adQ;adQ=[];q.forEach(x=>{if(x.fail)x.fail()})};document.head.appendChild(sc)} // 12.11: черга колбеків (відео й рекламні завдання), quiet — без тосту
 let adEggAt=0,adEggT=0,adEggT2=0,adEggK='egg';const adEggOn=()=>Date.now()-adEggAt<170e3;
 // реклама на яйці (09.11): сервер віддає перегляд тому, на що поставлено намір; якщо реклама не показалась — намір скидаємо
 const adEggDrop=()=>{if(adEggOn()){adEggAt=0;api('adIntent',{k:''}).catch(()=>{})}};
@@ -2923,9 +2923,24 @@ let noAdNx=0;const noAdTick=()=>{const b=$('tkAd'),w=noAdNx-Date.now();if(w>0){i
 function adSkip(){const w=noAdNx-Date.now();if(w>0){toast('⏳ '+T('noad_gap',{s:Math.ceil(w/1e3)}));return}
  const C0=errCtx;errCtx={ad_gap:T('noad_gap',{s:15}),ad_limit:T('noad_limit')};
  const p=act('adSkip',{},r=>{const o=r.out||{};adEggAt=0;haptic('light');toast('📺 '+(o.egg?T('noad_egg',{m:Math.round((o.cut||0)/60e3)}):o.exp?T('noad_exp',{m:Math.round((o.cut||0)/60e3)}):T('noad_ok',{a:o.ash||0,c:o.ch||0})+(o.extra&&o.extra.epic?' + '+T('noad_ep'):'')));noAdNx=Date.now()+15e3;dirty.pet=1;dirty.tasks=1;setTimeout(noAdTick,0)});Promise.resolve(p).finally(()=>{errCtx=C0})}
+// вікно очікування реклами: ✕ або тап поза карткою скасовує показ (destroy — щоб ролик не виринув пізніше)
+const AD_WAIT=25e3;let adTok=0,adBusy=0,adTm=0,adAt=0;
+function adOvOff(){clearTimeout(adTm);const o=$('adOv');if(o)o.remove()}
+function adCancel(){adTok++;adBusy=0;adOvOff();adEggDrop();try{adCtl&&adCtl.destroy&&adCtl.destroy()}catch(e){}adCtl=null}
+function adOvOn(){adOvOff();const o=document.createElement('div');o.id='adOv';o.innerHTML=`<div class="adov-c"><button class="adov-x" aria-label="✕">✕</button><div class="adov-i">📺</div><b>${T('ad_load')}</b><p class="hint">${T('ad_load_h')}</p></div>`;
+ o.onclick=e=>{if(e.target===o||e.target.closest('.adov-x'))adCancel()};document.body.appendChild(o)}
 function watchAd(){if(noAdOn())return setTimeout(adSkip,0); // критик 09.12: з колбека act (adIntent → watchAd) act ще зайнятий
 const K=V.tasks;if(!K||!K.block)return toast(T('ad_soon'));
- adsgram(()=>{try{adCtl=adCtl||window.Adsgram.init({blockId:String(K.block)});adCtl.show().then(r=>{if(r&&r.done){const E=adEggOn()&&V&&V.tasks&&V.tasks[adEggK];if(E){E.n=(E.n||0)+1;E.next=Date.now()+(E.gap||7200e3);dirty.pet=1;flush()}adEggAt=0;toast(T('ad_wait'));setTimeout(()=>sync(true),3000);setTimeout(()=>sync(true),9000)} /* 13.11 (Влад): кнопка й таймер оновлюються одразу, а не після наступної синхронізації */else adEggDrop()}).catch(r=>{adEggDrop();const d=adDs(r);adRep('show',r&&r.state,d);toast(T('ad_none')+(d?' · AdsGram: '+d.slice(0,80):''))})}catch(e){adEggDrop();const d=adDs(e);adRep('init','',d);toast(T('ad_err')+(d?' · '+d.slice(0,80):''))}})}
+ if(V.twin)return toast(T('twin_ad'));
+ // 01.01 (скарга Надії): поки AdsGram вантажить ролик, показуємо вікно очікування. Раніше екран мовчав: гравець тиснув ще раз (AdsGram відмовляв, намір яйця губився)
+ // або йшов далі, і реклама відкривалась уже на іншому екрані
+ if(adBusy&&Date.now()-adAt<18e4)return;const t=++adTok,n0=K.ads&&K.ads.n;adBusy=1;adAt=Date.now();adOvOn();adTm=setTimeout(()=>{if(t===adTok&&adBusy){adRep('slow','load','');adCancel();toast(T('ad_slow'))}},AD_WAIT);
+ const end=()=>{if(t!==adTok||!adBusy)return false;adBusy=0;adOvOff();return true};
+ adsgram(()=>{if(t!==adTok||!adBusy)return; // скасовано, поки вантажився скрипт
+  try{if(!adCtl){adCtl=window.Adsgram.init({blockId:String(K.block)});adCtl.addEventListener('onStart',adOvOff)}
+  adCtl.show().then(r=>{const mine=end();if(r&&r.done){const E=adEggOn()&&V&&V.tasks&&V.tasks[adEggK];if(E){E.n=(E.n||0)+1;E.next=Date.now()+(E.gap||7200e3);dirty.pet=1;flush()}adEggAt=0;adRep('done','','');toast(T('ad_wait'));[3e3,9e3,30e3,60e3].forEach(x=>setTimeout(()=>sync(true),x)); /* 13.11 (Влад): кнопка й таймер оновлюються одразу, а не після наступної синхронізації */
+    if(!E)setTimeout(()=>{const A=V&&V.tasks&&V.tasks.ads;if(A&&A.n===n0)toast(T('ad_late'))},13e3)} // нагорода лише після підтвердження AdsGram серверу; запізнюється — кажемо прямо
+   else if(mine)adEggDrop()}).catch(r=>{if(!end())return;adEggDrop();const d=adDs(r);adRep('show',r&&r.state,d);toast(T('ad_none')+(d?' · AdsGram: '+d.slice(0,80):''))})}catch(e){if(!end())return;adEggDrop();const d=adDs(e);adRep('init','',d);toast(T('ad_err')+(d?' · '+d.slice(0,80):''))}},false,()=>{if(end()){adEggDrop();toast(T('ad_err'))}})}
 const SUB_N={news:'@GRIMTALENEWS',chat:'@GRIMTALECHAT',pay:'@GRIMTALEPAYOUTS',serr:'@cryptoserror',kler:'@klerNFT',tgp:'@TGGamesProfit',stark:'@starkin_money',b4d:'@B4DBOYTCRYPTO',cim:'@CryptoInvestmentsM',gtw:'@gramtowallet'};
 function tgOpen(u){const w=window.Telegram&&Telegram.WebApp;if(/^https:\/\/t\.me\//.test(u)&&w&&w.openTelegramLink)w.openTelegramLink(u);else if(w&&w.openLink)w.openLink(u);else window.open(u,'_blank')}
 var humF=0; // 15.11: гравець у чаті Grimtale, але ще не натиснув «Я людина» — підтвердити через @GrimtaleGuardBot
